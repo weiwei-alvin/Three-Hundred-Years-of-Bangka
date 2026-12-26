@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#193b38">
 <title>300 Years of Bangka · 艋舺三百年</title>
 <style>
 :root{--pine:#153733;--ivory:#fff8e5;--gold:#ffda91;--glass:rgba(16,42,40,.91);--serif:Georgia,"Times New Roman","Noto Serif TC","Songti TC",serif;--gap:clamp(14px,2.4vw,36px);--top:max(var(--gap),env(safe-area-inset-top));--bot:max(var(--gap),env(safe-area-inset-bottom));--side:max(var(--gap),env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;position:fixed;inset:0;background:#f6e8cb;color:var(--ivory);font:15px Arial,"PingFang TC","Microsoft JhengHei",sans-serif;user-select:none;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+html{width:100%;height:100%;overflow:hidden;color-scheme:only light}
+body{isolation:isolate;width:100%;height:100%;height:100dvh;margin:0;position:fixed;inset:0;background:#f6e8cb;color:var(--ivory);font:15px Arial,"PingFang TC","Microsoft JhengHei",sans-serif;user-select:none;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}
 button:focus-visible{outline:3px solid #efaf53;outline-offset:3px}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#view,.layer,#vignette{position:absolute;inset:0;height:100%;width:100%;touch-action:none}
-#view{display:block;cursor:grab}
+#view,.layer{position:absolute;inset:0;height:100%;width:100%;touch-action:none}
+#view{display:block;cursor:grab;overflow:hidden;background:#c4dbd1;z-index:0}
+#view canvas{display:block;width:100%;height:100%;pointer-events:none}
+#hud{z-index:1}#label{z-index:2}#mist{z-index:3}#curtain{z-index:4}#overlay{z-index:5}
 #view:active{cursor:grabbing}
-#vignette{pointer-events:none;background:radial-gradient(ellipse at 50% 43%,transparent 50%,#1d1e171f 100%),linear-gradient(transparent 79%,#0b201f40)}
 .layer{display:flex;align-items:center;justify-content:center}
 #hud{pointer-events:none;transition:opacity .4s}
 #hud button,#stick{pointer-events:auto}
-.glass{background:var(--glass);box-shadow:0 4px 20px #10241c25,inset 0 0 0 1px #fff6d930;backdrop-filter:blur(10px);border-radius:15px}
+.glass{background:var(--glass);box-shadow:0 4px 20px #10241c25,inset 0 0 0 1px #fff6d930;border-radius:15px}
 #era,.tools,#tip,#next,#stick,#focusHint{position:absolute}
 #era{left:var(--side);top:var(--top);display:flex;align-items:center;padding:15px 21px 15px 17px;gap:15px}
 .emblem{width:44px;height:44px;color:var(--gold);stroke-width:1.4}
@@ -71,14 +74,14 @@ h2 em{font-size:24px;color:#a15c36}
 .tabs button{border-radius:6px;flex:1;padding:10px 0;background:#ece7d5;font-size:13px}
 .tabs button.active{background:var(--pine);color:var(--ivory)}
 button:disabled{opacity:.4;cursor:default}
-#curtain{flex-direction:column;background:radial-gradient(ellipse at 50% 125%,#4f7165,#173c39 62%,#102d2b);text-align:center;padding:18px;transition:opacity .85s;overflow:hidden}
+#curtain{flex-direction:column;background:linear-gradient(165deg,#102d2b,#173c39 60%,#4f7165);text-align:center;padding:18px;transition:opacity .85s;overflow:hidden}
 #curtain .emblem{width:74px;height:74px;margin-bottom:28px}
 #curtain h1{font:normal clamp(36px,5.2vw,86px)/1.05 var(--serif);margin:17px 0}
 #curtain p{font:22px var(--serif);letter-spacing:5px}
 #curtain .primary{margin-top:28px}
 #curtain .eyebrow:before,#curtain .eyebrow:after{content:"";width:38px;height:1px;background:currentColor}
 #curtain.clear{opacity:0;pointer-events:none}
-#mist{pointer-events:none;background:radial-gradient(ellipse at center,#ffedcf,#e8ede0);opacity:0;transition:opacity .75s}
+#mist{visibility:hidden;pointer-events:none;background:#f5ecd7;opacity:0;transition:opacity .75s}
 @media(hover:hover){button.glass:hover{background:#23534b}.row:hover,.close:hover{background:#15373312}.primary:hover,#next:hover{filter:brightness(1.1)}}
 @media(max-width:920px){#eraZh{display:block;font-size:12px;margin:4px 0 0}#era{padding:12px 15px;gap:10px}#era .text{padding-left:12px}.emblem{width:34px;height:34px}}
 @media(pointer:coarse),(max-width:720px){
@@ -86,10 +89,10 @@ button:disabled{opacity:.4;cursor:default}
 #focusHint{bottom:calc(var(--bot) + 66px);max-width:58vw;white-space:normal}
 #next{font-size:14px;padding:13px 18px}#era .emblem,#full{display:none}#era .text{padding:0;border:0}
 .tools{gap:6px}#book{padding:11px;gap:8px;font-size:12px}#bars{gap:2px}#bars i{width:6px}#book b{font-size:14px}
-#era{max-width:calc(100% - 185px);padding:12px}#eraName{font-size:19px}#epoch{font-size:9px;letter-spacing:1px;gap:4px}.round{width:38px;height:38px}.sheet{padding:24px}
+#era{max-width:calc(100% - 2 * var(--side) - 187px);padding:12px}#eraName{font-size:19px}#epoch{font-size:9px;letter-spacing:1px;gap:4px}.round{width:38px;height:38px}.sheet{padding:24px}
 }
-@media(max-width:440px){#book svg{display:none}#era{max-width:calc(100% - 161px)}#tip{padding:10px}.sheet h2{font-size:34px}}
-@media(max-height:480px){#curtain .emblem,#eraZh{display:none}#stick{width:90px;height:90px}#era{max-width:55%}}
+@media(max-width:440px){#book svg{display:none}#era{max-width:calc(100% - 2 * var(--side) - 154px)}#tip{padding:10px}.sheet h2{font-size:34px}}
+@media(max-height:480px){#curtain .emblem,#eraZh{display:none}#stick{width:90px;height:90px}#era{max-width:min(55%,calc(100% - 2 * var(--side) - 154px))}}
 </style>
 </head>
 <body>
@@ -99,8 +102,7 @@ button:disabled{opacity:.4;cursor:default}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
 </defs></svg>
-<canvas id="view" tabindex="0" aria-label="Explore Bangka with WASD and drag to look. Press J for journal."></canvas>
-<div id="vignette"></div>
+<div id="view" role="application" tabindex="0" aria-label="Explore Bangka with WASD and drag to look. Press J for journal."><canvas></canvas></div>
 <div class="layer" id="hud">
 <div class="glass" id="era"><svg class="emblem"><use href="#junk"/></svg><div class="text"><div class="eyebrow" id="epoch"></div><div id="eraName"></div></div></div>
 <div class="tools">
@@ -120,7 +122,7 @@ button:disabled{opacity:.4;cursor:default}
 <script>
 const DATA={"acts":[{"act":1,"era":"c. early 1700s","name_en":"The Riverbank","name_zh":"河岸渡口"},{"act":2,"era":"1738","name_en":"The Legend of Lungshan Temple","name_zh":"龍山寺傳說"},{"act":3,"era":"1800s","name_en":"Bopiliao Merchant Street","name_zh":"清領剝皮寮"},{"act":4,"era":"1908","name_en":"The Red House","name_zh":"日治西門紅樓"}],"cards":[{"act":1,"def_en":"A boat moved by wind in its sails.","def_zh":"靠風帆航行的船。","en":"sailboat","id":"act1-sailboat","ja":"帆船（はんせん）","note":"Chinese sailboats carried goods between Bangka and the mainland.","pos":"n.","zh":"帆船"},{"act":1,"def_en":"A place where boats carry people across a river.","def_zh":"船隻載人渡河的地方。","en":"ferry pier","id":"act1-ferry","ja":"渡し場（わたしば）","note":"Bangka began as a river crossing on the Tamsui River system.","pos":"n.","zh":"渡口"},{"act":1,"def_en":"A large tree with roots that grow down from its branches.","def_zh":"枝條垂下氣根的大樹。","en":"banyan tree","id":"act1-banyan","ja":"ガジュマル","note":"Remember this tree. In Act 2, a legend begins under it.","pos":"n.","zh":"榕樹"},{"act":1,"def_en":"A small house with a roof made of dried grass.","def_zh":"用乾草蓋屋頂的小屋。","en":"thatched hut","id":"act1-thatched-hut","ja":"茅葺き小屋（かやぶきごや）","note":"Ketagalan indigenous families lived here before the town grew.","pos":"n.","zh":"茅草屋"},{"act":1,"def_en":"A simple shelter made of straw and bamboo.","def_zh":"用稻草和竹子搭的簡易住所。","en":"straw shed","id":"act1-straw-shed","ja":"藁小屋（わらごや）","note":"Early Han immigrants lived in sheds like this.","pos":"n.","zh":"草寮"},{"act":1,"def_en":"A net used to catch fish.","def_zh":"捕魚用的網。","en":"fishing net","id":"act1-fishing-net","ja":"漁網（ぎょもう）","note":"The river fed the first settlement.","pos":"n.","zh":"漁網"},{"act":1,"def_en":"A container made of baked clay.","def_zh":"陶土燒製的容器。","en":"clay pot","id":"act1-clay-pot","ja":"土器（どき）","note":"Used for water, rice, and trade goods.","pos":"n.","zh":"陶罐"},{"act":1,"def_en":"A narrow boat made from a single tree trunk.","def_zh":"整根樹幹挖成的小船。","en":"canoe","id":"act1-canoe","ja":"カヌー","note":"Indigenous boatmen knew every bend of the river.","pos":"n.","zh":"獨木舟"},{"act":1,"def_en":"Tall grass that grows at the edge of rivers.","def_zh":"長在河邊的高草。","en":"reeds","id":"act1-reeds","ja":"葦（あし）","note":"Reed beds marked the old riverbank.","pos":"n.","zh":"蘆葦"},{"act":1,"def_en":"A pole carried on the shoulder with loads at both ends.","def_zh":"挑在肩上、兩端掛重物的長桿。","en":"carrying pole","id":"act1-carrying-pole","ja":"天秤棒（てんびんぼう）","note":"Everything moved on shoulders before carts and cars.","pos":"n.","zh":"扁擔"},{"act":2,"def_en":"A small cloth pouch of incense ash, carried for blessing.","def_zh":"裝香灰的小布袋，隨身佩戴求平安。","en":"incense pouch","id":"act2-incense-pouch","ja":"香り袋（かおりぶくろ）","note":"LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.","pos":"n.","zh":"香火袋"},{"act":2,"def_en":"A building for worship.","def_zh":"祭祀神明的建築。","en":"temple","id":"act2-temple","ja":"お寺（おてら）","note":"FACT: Lungshan Temple was built in 1738, funded by local residents.","pos":"n.","zh":"廟宇"},{"act":2,"def_en":"A lion statue guarding a temple gate.","def_zh":"守護廟門的獅子石雕。","en":"stone lion","id":"act2-stone-lion","ja":"石獅子（いしじし）","note":"Lions guard the entrance against evil spirits.","pos":"n.","zh":"石獅"},{"act":2,"def_en":"A stone pillar carved with a dragon.","def_zh":"刻有龍紋的石柱。","en":"dragon pillar","id":"act2-dragon-pillar","ja":"龍柱（りゅうばしら）","note":"Dragons bring rain and protection.","pos":"n.","zh":"龍柱"},{"act":2,"def_en":"A vessel where incense sticks are burned.","def_zh":"插香焚燒的爐具。","en":"incense burner","id":"act2-incense-burner","ja":"香炉（こうろ）","note":"Worshippers pray with incense in hand.","pos":"n.","zh":"香爐"},{"act":2,"def_en":"Bamboo sticks drawn to ask the gods for guidance.","def_zh":"抽取以請示神明的竹籤。","en":"fortune sticks","id":"act2-fortune-sticks","ja":"おみくじ","note":"Each stick matches a written fortune poem.","pos":"n.","zh":"籤"},{"act":2,"def_en":"A portable light in a paper or cloth cover.","def_zh":"紙或布罩著的可攜式燈。","en":"lantern","id":"act2-lantern","ja":"提灯（ちょうちん）","note":"Lanterns lit the temple front on festival nights.","pos":"n.","zh":"燈籠"},{"act":2,"def_en":"A stall selling medicinal herbs.","def_zh":"販售藥用青草的攤位。","en":"herb stall","id":"act2-herb-stall","ja":"薬草店（やくそうてん）","note":"Herb Lane beside the temple still sells traditional remedies.","pos":"n.","zh":"青草攤"},{"act":2,"def_en":"An outdoor stage for opera performed for the gods.","def_zh":"為神明演戲的戶外戲台。","en":"temple stage","id":"act2-stage","ja":"野外舞台（やがいぶたい）","note":"Opera was entertainment for people and gods alike.","pos":"n.","zh":"戲台"},{"act":2,"def_en":"A table holding food offerings for the gods.","def_zh":"擺放供品的桌子。","en":"offering table","id":"act2-altar-table","ja":"供物台（くもつだい）","note":"Fruit, cakes, and flowers express gratitude.","pos":"n.","zh":"供桌"},{"act":3,"def_en":"A covered walkway along the front of shops.","def_zh":"店面前的有頂走廊。","en":"arcade","id":"act3-arcade","ja":"アーケード","note":"Arcades shelter shoppers from sun and rain — a Taiwan street signature.","pos":"n.","zh":"騎樓"},{"act":3,"def_en":"A building block of baked red clay.","def_zh":"紅色陶土燒製的建材。","en":"red brick","id":"act3-red-brick","ja":"赤レンガ（あかレンガ）","note":"Bopiliao's red-brick shophouses still stand today.","pos":"n.","zh":"紅磚"},{"act":3,"def_en":"A building with a shop below and a home above.","def_zh":"樓下做生意、樓上住人的房子。","en":"shophouse","id":"act3-shophouse","ja":"店舗兼住宅（てんぽけんじゅうたく）","note":"Merchant families lived above their stores.","pos":"n.","zh":"街屋"},{"act":3,"def_en":"A shop selling tea leaves.","def_zh":"販售茶葉的商行。","en":"tea shop","id":"act3-tea-shop","ja":"茶屋（ちゃや）","note":"Tea made Bangka rich; it was shipped around the world.","pos":"n.","zh":"茶行"},{"act":3,"def_en":"A large bag for storing rice.","def_zh":"裝米的大袋子。","en":"rice sack","id":"act3-rice-sack","ja":"米袋（こめぶくろ）","note":"Rice and tea were the two pillars of Bangka trade.","pos":"n.","zh":"米袋"},{"act":3,"def_en":"A frame with beads used for counting.","def_zh":"撥動算珠計算的工具。","en":"abacus","id":"act3-abacus","ja":"そろばん","note":"Shopkeepers calculated faster than early calculators.","pos":"n.","zh":"算盤"},{"act":3,"def_en":"A seat carried on poles by two bearers.","def_zh":"由轎夫抬著走的座椅。","en":"sedan chair","id":"act3-sedan-chair","ja":"駕籠（かご）","note":"Wealthy merchants rode; everyone else walked.","pos":"n.","zh":"轎子"},{"act":3,"def_en":"A lamp that burns oil with a wick.","def_zh":"燃燒燈油的燈。","en":"oil lamp","id":"act3-oil-lamp","ja":"油灯（ゆとう）","note":"Before electricity, night streets glowed with oil lamps.","pos":"n.","zh":"油燈"},{"act":3,"def_en":"A deep hole dug to reach underground water.","def_zh":"挖深取地下水的洞。","en":"well","id":"act3-well","ja":"井戸（いど）","note":"Neighborhood wells were daily gathering points.","pos":"n.","zh":"水井"},{"act":3,"def_en":"A board showing a shop's name.","def_zh":"寫著店名的牌子。","en":"signboard","id":"act3-signboard","ja":"看板（かんばん）","note":"Bopiliao's name: peeling bark or peeling hides? Two theories, still debated.","pos":"n.","zh":"招牌"},{"act":4,"def_en":"An eight-sided tower.","def_zh":"八邊形的樓塔。","en":"octagonal tower","id":"act4-red-house","ja":"八角塔（はっかくとう）","note":"FACT: the Red House opened in 1908, designed by architect Kondo Juro.","pos":"n.","zh":"八角樓"},{"act":4,"def_en":"A place where people buy and sell goods.","def_zh":"買賣貨品的地方。","en":"market","id":"act4-market","ja":"市場（いちば）","note":"The Red House was Taipei's first official public market.","pos":"n.","zh":"市場"},{"act":4,"def_en":"A two-wheeled cart pulled by a person.","def_zh":"由人拉動的兩輪車。","en":"rickshaw","id":"act4-rickshaw","ja":"人力車（じんりきしゃ）","note":"Rickshaws were the taxis of Japanese-era Taipei.","pos":"n.","zh":"人力車"},{"act":4,"def_en":"A two-wheeled vehicle moved by pedals.","def_zh":"踩踏板前進的兩輪車。","en":"bicycle","id":"act4-bicycle","ja":"自転車（じてんしゃ）","note":"Bicycles were modern status symbols in 1908.","pos":"n.","zh":"腳踏車"},{"act":4,"def_en":"A shop serving coffee and light meals.","def_zh":"供應咖啡與輕食的店。","en":"café","id":"act4-cafe","ja":"喫茶店（きっさてん）","note":"Cafés brought a new urban culture to Ximending.","pos":"n.","zh":"喫茶店"},{"act":4,"def_en":"A street light powered by electricity.","def_zh":"用電力的路燈。","en":"electric street lamp","id":"act4-street-lamp","ja":"電灯（でんとう）","note":"Electric light turned Ximending into a night district.","pos":"n.","zh":"電燈"},{"act":4,"def_en":"A box where letters are posted.","def_zh":"投寄信件的箱子。","en":"postbox","id":"act4-postbox","ja":"郵便ポスト（ゆうびんポスト）","note":"The round red postbox is a Japanese-era design.","pos":"n.","zh":"郵筒"},{"act":4,"def_en":"A small open shop in a market.","def_zh":"市場裡的小型攤販位置。","en":"market stall","id":"act4-stall","ja":"屋台（やたい）","note":"Vendors sold food, cloth, and daily goods.","pos":"n.","zh":"攤位"},{"act":4,"def_en":"A tower covered with advertisements.","def_zh":"貼滿廣告的塔柱。","en":"advertising tower","id":"act4-advertising-tower","ja":"広告塔（こうこくとう）","note":"Advertising towers were the billboards of 1908.","pos":"n.","zh":"廣告塔"},{"act":4,"def_en":"Rails for a street tram.","def_zh":"路面電車行駛的軌道。","en":"tram track","id":"act4-tram-track","ja":"路面電車の線路（ろめんでんしゃのせんろ）","note":"Trams soon connected Ximending to the whole city.","pos":"n.","zh":"電車軌道"}],"note":"Trilingual vocabulary cards. Legend vs fact marked in note field. Draft 2026-12-26, pending teacher review.","title":"300 Years of Bangka"};
 const $=s=>document.querySelector(s),curtain=$('#curtain'),view=$('#view');
-function fail(msg){curtain.classList.remove('clear');curtain.innerHTML='<h1>300 Years of Bangka</h1><p>'+msg+'</p><button class="primary" onclick="location.reload()">Retry · 重試</button>'}
+function fail(msg){curtain.hidden=false;curtain.classList.remove('clear');curtain.innerHTML='<h1>300 Years of Bangka</h1><p>'+msg+'</p><button class="primary" onclick="location.reload()">Retry · 重試</button>'}
 function loadThree(backup=false){
  const el=document.createElement('script');
  el.src=backup?'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js':'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
@@ -133,14 +135,261 @@ const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Ve
 let seed=57;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const range=(a,b)=>a+rand()*(b-a),pick=a=>a[Math.floor(rand()*a.length)],each=(n,f)=>{for(let i=0;i<n;i++) f(i)};
-let render;
-try{render=new T.WebGLRenderer({canvas:view,antialias:devicePixelRatio<1.6,alpha:false,powerPreference:'high-performance'})}catch(e){fail('請使用支援 WebGL 的瀏覽器');return}
+let render,screenCanvas=view.querySelector('canvas'),width=0,height=0,scale=0,resizePending=true;
+const mobile=matchMedia('(pointer:coarse)').matches;
+let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
-let dpr=Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.45:1.8,2);
-function size(){render.setPixelRatio(dpr);render.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?76:58;camera.updateProjectionMatrix()}
-size();addEventListener('resize',size);
+// Canvas fallback for missing or lost WebGL. Use the same scene, camera and hit targets.
+// Rasterize in camera space with near clipping, perspective UVs and a depth buffer.
+function softwareRenderer(surface){
+ const ctx=surface.getContext('2d',{alpha:false}),textures=new WeakMap(),mv=new T.Matrix4();
+ let W,H,F,picture,rgba,depth,tex,shadeR,shadeG,shadeB,opacity,fog,density;
+ function resize(w,h){
+   const factor=min(1.3,sqrt(490000/(w*h)));
+   W=surface.width=max(1,Math.round(w*factor));H=surface.height=max(1,Math.round(h*factor));
+   picture=ctx.createImageData(W,H);rgba=picture.data;depth=new Float32Array(W*H)
+ }
+ function sample(map){
+   if(!map)return null;
+   if(!textures.has(map)){
+     const img=map.image, w=img.width,h=img.height;
+     textures.set(map,{w,h,pixels:img.getContext('2d').getImageData(0,0,w,h).data,u:map.repeat.x,v:map.repeat.y})
+   }
+   return textures.get(map)
+ }
+ const vert=()=>({x:0,y:0,z:0,u:0,v:0}),A=vert(),B=vert(),D=vert(),P=vert(),Q=vert();
+ function clip(out,a,b){
+   const t=(camera.near-a.z)/(b.z-a.z);
+   out.x=a.x+(b.x-a.x)*t;out.y=a.y+(b.y-a.y)*t;out.z=camera.near;
+   out.u=a.u+(b.u-a.u)*t;out.v=a.v+(b.v-a.v)*t
+ }
+ function tri(a,b,c){
+   const iz=1/a.z,jz=1/b.z,kz=1/c.z;
+   const x=W*.5+F*a.x*iz,y=H*.5-F*a.y*iz,x1=W*.5+F*b.x*jz,y1=H*.5-F*b.y*jz,x2=W*.5+F*c.x*kz,y2=H*.5-F*c.y*kz;
+   const left=max(0,Math.ceil(min(x,x1,x2))),right=min(W-1,Math.floor(max(x,x1,x2))),
+         top=max(0,Math.ceil(min(y,y1,y2))),bottom=min(H-1,Math.floor(max(y,y1,y2)));
+   if(left>right||top>bottom)return;
+   const ax=x1-x,ay=y1-y,bx=x2-x,by=y2-y,area=ax*by-ay*bx;
+   if(abs(area)<.055)return;
+   const da=by/area,db=-ay/area;
+   for(let row=top;row<=bottom;row++){
+     let u=((left-x)*by-(row-y)*bx)/area,v=((row-y)*ax-(left-x)*ay)/area;
+     let i=row*W+left;
+     for(let col=left;col<=right;col++,u+=da,v+=db,i++){
+       const w=1-u-v;
+       if(u<-.00001||v<-.00001||w<-.00001)continue;
+       const z=iz*w+jz*u+kz*v;
+       if(z<depth[i])continue;
+       let r=shadeR,g=shadeG,bv=shadeB,alpha=opacity;
+       if(tex){
+         const tu=(a.u*iz*w+b.u*jz*u+c.u*kz*v)/z*tex.u,tv=(1-(a.v*iz*w+b.v*jz*u+c.v*kz*v)/z)*tex.v;
+         const j=4*((((tv-Math.floor(tv))*tex.h)|0)*tex.w+(((tu-Math.floor(tu))*tex.w)|0));
+         const px=tex.pixels;r*=px[j]/255;g*=px[j+1]/255;bv*=px[j+2]/255;alpha*=px[j+3]/255
+       }
+       if(alpha<.01)continue;
+       let at=i*4;
+       const f=min(1,density/(z*z+density)),blend=(1-f)*alpha;
+       rgba[at]=r*blend+fog.r*f*alpha+rgba[at]*(1-alpha);
+       rgba[at+1]=g*blend+fog.g*f*alpha+rgba[at+1]*(1-alpha);
+       rgba[at+2]=bv*blend+fog.b*f*alpha+rgba[at+2]*(1-alpha);
+       if(alpha>.98)depth[i]=z
+     }
+   }
+ }
+ function clipped(a,b,c){
+   if(b.z<camera.near){
+     clip(P,a,c);clip(Q,b,c);tri(P,Q,c)
+   }else if(c.z<camera.near){
+     clip(P,a,b);clip(Q,c,b);tri(P,b,Q)
+   }else{
+     clip(P,a,b);clip(Q,a,c);tri(P,b,c);tri(P,c,Q)
+   }
+ }
+ const tone=new Float32Array(4097);
+ each(tone.length,i=>tone[i]=255*min(1,1.055*pow(i/2048,1/2.4)-.055));
+ function srgb(n){return n<=0?0:tone[min(4096,(n*2048+.5)|0)]}
+ const sun=V(),normal=V(),nm=new T.Matrix3(),white=C(0xffffff);
+ function drawMesh(o){
+   const g=o.geometry,att=g.attributes,m=o.material,idx=g.index?.array;
+   const pos=att.position.array,norm=att.normal?.array,uv=att.uv?.array,rgb=att.color?.array;
+   const base=m.color||white,litSurface=m.isMeshLambertMaterial;
+   mv.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld);nm.getNormalMatrix(o.matrixWorld);
+   const e=mv.elements;
+   tex=sample(m.map);opacity=m.opacity;
+   function transform(v,i){
+     let j=i*3,x=pos[j],y=pos[j+1],z=pos[j+2];
+     v.x=e[0]*x+e[4]*y+e[8]*z+e[12];v.y=e[1]*x+e[5]*y+e[9]*z+e[13];
+     v.z=-(e[2]*x+e[6]*y+e[10]*z+e[14]);
+     if(tex&&uv){v.u=uv[i*2];v.v=uv[i*2+1]}
+   }
+   const count=idx?idx.length:att.position.count;
+   for(let i=0;i<count;i+=3){
+     const a=idx?idx[i]:i,j=a*3;
+     transform(A,a);transform(B,idx?idx[i+1]:i+1);transform(D,idx?idx[i+2]:i+2);
+     if(max(A.z,B.z,D.z)<camera.near)continue;
+     const sx=.5*W/F,sy=.5*H/F;
+     if((A.x>sx*A.z&&B.x>sx*B.z&&D.x>sx*D.z)||(A.x< -sx*A.z&&B.x< -sx*B.z&&D.x< -sx*D.z)||
+        (A.y>sy*A.z&&B.y>sy*B.z&&D.y>sy*D.z)||(A.y< -sy*A.z&&B.y< -sy*B.z&&D.y< -sy*D.z))continue;
+     let k=1;
+     if(litSurface&&norm){
+       normal.fromArray(norm,j).applyNormalMatrix(nm);
+       k=(.49+.14*normal.y+.67*max(0,normal.dot(sun)))*(act===4?.7:1)*(1-.9*night)
+     }
+     shadeR=srgb(base.r*(rgb?rgb[j]:1)*k);
+     shadeG=srgb(base.g*(rgb?rgb[j+1]:1)*k*(litSurface?.91:1));
+     shadeB=srgb(base.b*(rgb?rgb[j+2]:1)*k*(litSurface?.78:1));
+     if(o===water){shadeR=94;shadeG=153;shadeB=161}
+     if(A.z<camera.near)clipped(A,B,D);
+     else if(B.z<camera.near)clipped(B,D,A);
+     else if(D.z<camera.near)clipped(D,A,B);
+     else tri(A,B,D)
+   }
+ }
+ const center=V();
+ function billboard(p,w,mat,smoke=false){
+   center.copy(p).applyMatrix4(camera.matrixWorldInverse);const d=-center.z;
+   if(d<=camera.near)return;
+   const x=Math.round(W/2+F*center.x/d),y=Math.round(H/2-F*center.y/d),size=w*F/d;
+   if(x<0||x>=W||y<0||y>=H||d>1/(depth[y*W+x]||.00001)+.42)return;
+   ctx.globalAlpha=smoke?mat.opacity*.5:mat.opacity;
+   if(smoke||mat.blending===T.AdditiveBlending){
+     const r=size*.48,grad=ctx.createRadialGradient(x,y,0,x,y,r);
+     grad.addColorStop(0,smoke?'#fff4da':'#ffb74a');grad.addColorStop(1,smoke?'rgba(255,244,218,0)':'rgba(255,201,127,0)');
+     ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,size,size)
+   }else ctx.drawImage(mat.map.image,x-size/2,y-size/2,size,size);
+   ctx.globalAlpha=1
+ }
+ function paint(){
+   if(!picture)return;
+   F=H*camera.projectionMatrix.elements[5]/2;
+   density=scene.fog.density**2;fog=scene.fog.color.clone().convertLinearToSRGB().multiplyScalar(255);
+   sun.copy(light.position).normalize();depth.fill(0);
+   const uni=sky.material.uniforms,high=uni.topC.value.clone().lerp(C(0x0b1930),night).convertLinearToSRGB(),
+         low=uni.edge.value.clone().lerp(C(0x243655),night).convertLinearToSRGB();
+   for(let y=0;y<H;y++){
+     let f=clamp(((H/2-y)/F+Math.tan(pitch))*1.42,0,1);
+     const r=255*(low.r+(high.r-low.r)*f),g=255*(low.g+(high.g-low.g)*f),b=255*(low.b+(high.b-low.b)*f);
+     for(let j=4*y*W,end=j+4*W;j<end;j+=4){rgba[j]=r;rgba[j+1]=g;rgba[j+2]=b;rgba[j+3]=255}
+   }
+   const transparent=[],sprites=[];
+   scene.traverseVisible(o=>{
+     if(o===sky)return;
+     if(o.isSprite||o.isPoints)sprites.push(o);
+     else if(o.isMesh)o.material.transparent?transparent.push(o):drawMesh(o)
+   });
+   transparent.forEach(drawMesh);
+   ctx.putImageData(picture,0,0);
+   for(let o of sprites){
+     if(o.isPoints){let a=o.geometry.attributes.position;each(a.count,j=>billboard(V().fromBufferAttribute(a,j),o.material.size,o.material,true))}
+     else billboard(o.position,o.scale.x,o.material)
+   }
+ }
+ return {software:true,capabilities:{getMaxAnisotropy:()=>1},setDrawingBufferSize:resize,render:paint}
+}
+
+function useCanvas(){
+ if(render?.software)return;
+ const old=render;screenCanvas=document.createElement('canvas');
+ view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
+ old?.dispose();scale=0;resizePending=true
+}
+function initRenderer(){
+ try{
+   const cfg={alpha:false,antialias:!mobile&&(window.devicePixelRatio||1)<1.6,depth:true,stencil:false,powerPreference:'default'};
+   const gl=screenCanvas.getContext('webgl2',cfg)||screenCanvas.getContext('webgl',cfg);
+   if(!gl)return useCanvas();
+   render=new T.WebGLRenderer({...cfg,canvas:screenCanvas,context:gl});
+   render.setClearColor(0xc4dbd1,1);
+   screenCanvas.addEventListener('webglcontextlost',e=>{
+     e.preventDefault();if(e.target!==screenCanvas)return;
+     useCanvas();scheduleResize()
+   });
+ }catch(err){console.warn('Using Canvas rendering',err);useCanvas()}
+}
+// Three.js specifies vertical FOV. Preserve the horizontal span of the landmarks
+// on tall screens, with an upper bound to avoid excessive wide-angle distortion.
+// A pose is [x, eye height, z, yaw, pitch]. The river is toward negative Z.
+const openings=[
+ {span:56,wide:[0,2.15,10.1,0,-.053],portrait:[1.55,3.33,15.5,.018,-.05]},
+ {span:54,wide:[-.4,1.82,11.8,.32,.145],portrait:[.85,1.82,13.95,.272,.094],
+  daylight:[0,.108],dayPortrait:[.042,.115]},
+ {span:49,wide:[.55,1.81,15,.045,.028],portrait:[.26,1.82,15.75,.017,.038]},
+ {span:56,wide:[0,1.82,16.2,0,.16],portrait:[.32,1.82,18.65,.012,.132]}
+];
+let portraitMix=0,openingLift=0,walked=0;
+function blendView(a,b){return a+(b-a)*portraitMix}
+function openingAim(){
+ const {wide,portrait,daylight,dayPortrait}=openings[act-1];
+ look=blendView(wide[3],portrait[3]);pitch=blendView(wide[4],portrait[4]);
+ if(daylight){
+   look=night*look+(1-night)*blendView(daylight[0],dayPortrait[0]);
+   pitch=night*pitch+(1-night)*blendView(daylight[1],dayPortrait[1])
+ }
+}
+function fitCamera(){
+ const aspect=width/max(1,height)||1;
+ const {wide,portrait,span}=openings[act-1];
+ const k=clamp((1.12-aspect)/.48,0,1);
+ portraitMix=k*k*(3-2*k);
+ camera.aspect=aspect;
+ const fit=2*Math.atan(Math.tan(span*PI/360)/aspect)*180/PI;
+ camera.fov=clamp(max(blendView(58,80),fit),58,110);
+ camera.updateProjectionMatrix();
+ // Mobile browser UI can settle late. Only reframe while still at the opening.
+ if(!scene||moved||dragging)return;
+ const x=blendView(wide[0],portrait[0]),z=blendView(wide[2],portrait[2]);
+ if(!allowed(x,z))throw new Error('Blocked starting position');
+ const y=blendView(wide[1],portrait[1]);
+ camera.position.set(x,y,z);
+ openingLift=act===1?y-2.15:0;walked=0;
+ openingAim()
+}
+// The element owns the CSS size. Update the projection and pixel buffer together,
+// including after orientation changes and mobile toolbar expansion.
+function size(){
+ const rect=view.getBoundingClientRect(),w=Math.round(rect.width),h=Math.round(rect.height);
+ if(w<1||h<1)return false;
+ const actual=render.software?1:min(dpr,window.devicePixelRatio||1,2,sqrt(2400000/(w*h)),4096/max(w,h));
+ if(w!==width||h!==height||scale!==actual){
+   width=w;height=h;scale=actual;
+   fitCamera();
+   render.setDrawingBufferSize(w,h,actual)
+ }
+ resizePending=false;return true
+}
+let queued=false,checkFrame=true;
+function scheduleResize(){
+ resizePending=true;checkFrame=true;
+ if(queued)return;queued=true;
+ requestAnimationFrame(()=>{queued=false;if(size()&&scene&&!document.hidden){updateScene(0);draw()}})
+}
+function draw(){
+ if((resizePending&&!size())||!scene)return;
+ try{
+   render.render(scene,camera);
+   if(checkFrame&&!render.software&&!document.hidden){
+     const gl=render.getContext(),pixel=new Uint8Array(4);
+     let dark=true;
+     for(const [u,v] of [[.5,.5],[.4,.54],[.6,.46],[.5,.65],[.5,.35]]){
+       gl.readPixels(Math.floor(gl.drawingBufferWidth*u),Math.floor(gl.drawingBufferHeight*v),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+       if(max(pixel[0],pixel[1],pixel[2])>10){dark=false;break}
+     }
+     if(dark||gl.isContextLost())throw new Error('Missing scene pixels')
+   }
+   checkFrame=false
+ }catch(err){
+   if(render.software)throw err;
+   console.warn('Switching to Canvas rendering',err);useCanvas();if(size())render.render(scene,camera)
+ }
+}
+initRenderer();size();
+if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(view);
+for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,scheduleResize);
+window.visualViewport?.addEventListener('resize',scheduleResize);
+document.addEventListener('fullscreenchange',scheduleResize);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResize()});
 const keep=o=>(resources.push(o),o),cache=new Map();
 function geometry(key,fn){if(!cache.has(key)){let g=fn();cache.set(key,g.index?g.toNonIndexed():g)}return cache.get(key)}
 const cube=geometry('cube',()=>new T.BoxGeometry()),ball=geometry('ico',()=>new T.IcosahedronGeometry(1,0)),orb=geometry('orb',()=>new T.IcosahedronGeometry(1,1)),plain=geometry('plane',()=>new T.PlaneGeometry()),matte=new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),lit=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
@@ -700,7 +949,7 @@ function updateMarks(t){
  i.ring.position.copy(i.world);i.ring.scale.setScalar(i.r*(1+.085*p));i.ring.material.opacity=(k?1:.57+.33*p)*(night?1-.87*night:1);
  i.badge.position.copy(i.world);let bump=({'act1-clay-pot':1.23,'act1-sailboat':2.46,'act1-reeds':1.55,'act1-carrying-pole':1.41,'act1-banyan':1.04,'act2-incense-pouch':1.12,'act2-fortune-sticks':1.37,'act2-incense-burner':1.63,'act2-dragon-pillar':2.64,'act2-stone-lion':1.59,'act2-lantern':.11,'act3-well':1.39,'act3-oil-lamp':1.22,'act3-sedan-chair':2.93,'act4-red-house':2.55,'act4-street-lamp':2.11,'act4-postbox':2.16,'act4-rickshaw':2.54,'act4-bicycle':.69})[i.id];
  i.badge.position.y+=(bump||.44+min(.53,dist*.027))+.045*sin(t*2.65);
- i.badge.scale.setScalar(clamp(2*dist*Math.tan(camera.fov*PI/360)*(k?58:40)/innerHeight,.18,2.7));
+ i.badge.scale.setScalar(clamp(2*dist*Math.tan(camera.fov*PI/360)*(k?58:40)/max(1,height),.18,2.7));
  i.badge.material.opacity=(k?1:.9+.1*p)*(night&&i.id!=='act2-incense-pouch'?1-.93*night:1);
  }
 }
@@ -710,19 +959,18 @@ function build(a){
  shadow=canvas(1536);shadow.translate(768,768);shadow.scale(24,24);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
  landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
- let startPos=[[0,2.15,10.1],[-.4,1.82,11.8],[.55,1.81,15],[0,1.82,16.2]][act-1];camera.position.set(...startPos);
- look=[0,.32,.045,0][act-1];pitch=[-.053,.145,.028,.16][act-1];
- if(innerWidth<innerHeight&&act===1)look=-.155;
+ // Recompute even if the preceding act had exactly the same viewport.
+ fitCamera();
  if(items.length!==10||!DATA.cards.filter(c=>c.act===a).every(c=>items.find(i=>i.id===c.id&&i.parts.length)))throw Error('Unmatched vocabulary');
- scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;updateScene(0);render.render(scene,camera)
+ scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);draw()
 }
 function updateScene(dt){
  if(act===2){
- if(!dayChange&&elapsed>=4){dayChange=true;$('#mist').style.opacity='.96'}
+ if(!dayChange&&elapsed>=4){dayChange=true;mist(.96)}
  if(dayChange&&night>0){
  night=max(0,1-(elapsed-4.36)*1.53);night=min(1,night);
- if(night<.4)$('#mist').style.opacity='0';
- if(!dragging&&!moved){look=.32*night;pitch=.145*night+.108*(1-night)}
+ if(night<.4)mist(0);
+ if(!dragging&&!moved)openingAim()
  }
  sky.material.uniforms.night.value=night;ambient.intensity=1.78-1.44*night;light.intensity=2.12-2*night;
  ambient.color.set(0xfff6dc).lerp(C(0x607ccd),night);ambient.groundColor.set(0xe5b58e).lerp(C(0x343459),night);
@@ -735,16 +983,24 @@ function updateScene(dt){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function hideTip(){clearTimeout(tipTimer);tip.style.opacity=0}
 function showHint(s){clearTimeout(hintTimer);hint.hidden=false;hint.textContent=s;hintTimer=setTimeout(()=>{hint.hidden=true;focus=null},4700)}
+let mistTimeout;
+function mist(amount){
+ const el=$('#mist');clearTimeout(mistTimeout);
+ el.style.visibility='visible';el.style.opacity=String(amount);
+ if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
+}
 async function travel(a){
  lock=true;ended=false;resetInput();moved=false;
- $('#hud').style.opacity=0;$('#mist').style.opacity=.93;if(!first)await sleep(460);curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
+ $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
  curtain.innerHTML='<svg class="emblem"><use href="#junk"/></svg><div class="eyebrow">Act '+a+' · '+data.era+'</div><h1>'+data.name_en+'</h1><p>'+data.name_zh+'</p>';
- build(a);await sleep(first?1370:1950);first=false;$('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);$('#mist').style.opacity=0;await sleep(570);
+ build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
+ $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
+ curtain.hidden=true;
  lock=false;elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
- ended=true;lock=true;resetInput();$('#hud').style.opacity=0;
+ ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;
  curtain.innerHTML='<svg class="emblem"><use href="#junk"/></svg><div class="eyebrow">300 Years of Bangka</div><h1>300 years, one street,<br>three languages.</h1><p>'+found.size+' / 40 found</p><button class="primary" id="restart">Restart · 重新探索 '+icon('arrow')+'</button><button id="review" style="margin-top:20px">Review words · 複習單字</button>';
  curtain.classList.remove('clear');$('#restart').onclick=()=>{found.clear();travel(1)};$('#review').onclick=()=>journal(4)
 }
@@ -777,17 +1033,25 @@ function journal(a){
 }
 $('#book').onclick=()=>{if(!lock)journal(act)};
 $('#help').onclick=()=>{if(lock)return;
- modal('<div class="eyebrow">艋舺三百年　·　Taipei</div><h2>300 Years of Bangka</h2><p>Find 6 of 10 objects in each era to travel forward. Stay for all 10 to fill your journal.</p><p>每幕找到 6 個物件即可前進。換幕前可繼續收集，湊齊全部 40 個單字。</p><p class="sep"><b>W A S D</b>　行走　 <b>Shift</b>　快走<br>拖曳或方向鍵轉動視角，點選物件或金色標記。手機用左下搖桿行走，右手滑動轉向。</p><p>右上角單字簿（J）可回顧詞卡、尋找方向。Esc 關閉視窗。</p><p class="sep">場景為教學想像，年代與空間經過濃縮。詞卡為待審草稿。第四幕電車軌道為想像情境。</p><button id="resume" class="primary">Explore '+icon('arrow')+'</button>');$('#resume').onclick=dismiss};
+ modal('<div class="eyebrow">艋舺三百年　·　Taipei</div><h2>300 Years of Bangka</h2><p>Find 6 of 10 objects in each era to travel forward. Stay for all 10 to fill your journal.</p><p>每幕找到 6 個物件即可前進。換幕前可繼續收集，湊齊全部 40 個單字。</p><p class="sep"><b>W A S D</b>　行走　 <b>Shift</b>　快走<br>拖曳或方向鍵轉動視角，點選物件或金色標記。手機用左下搖桿行走，右手滑動轉向。</p><p>右上角單字簿（J）可回顧詞卡、尋找方向。Esc 關閉視窗。</p><p class="sep">場景為教學想像，年代與空間經過濃縮。詞卡為待審草稿。第四幕電車軌道為想像情境。</p><button id="resume" class="primary">Explore '+icon('arrow')+'</button>');$('#resume').onclick=dismiss;
+ if(!render.software){
+   const button=document.createElement('button');button.className='row';
+   button.textContent='畫面異常？切換相容模式 · Use Canvas';
+   button.onclick=()=>{useCanvas();dismiss();scheduleResize()};
+   content.insertBefore(button,$('#resume'))
+ }
+};
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>showHint('此瀏覽器不支援全螢幕'));
 function identify(x,y,touch=false){
- pointer.set(2*x/innerWidth-1,1-2*y/innerHeight);ray.setFromCamera(pointer,camera);
+ const bounds=view.getBoundingClientRect();if(!bounds.width||!bounds.height)return;
+ pointer.set(2*(x-bounds.left)/bounds.width-1,1-2*(y-bounds.top)/bounds.height);ray.setFromCamera(pointer,camera);
  let results=ray.intersectObjects(objects,false),hit=results[0],near=hit?.distance??Infinity;
  let best=null,error=Infinity;
  for(let it of items){
  if(found.has(it.id))continue;
  let p=it.badge.position.clone().project(camera);if(abs(p.z)>1)continue;
- let dist=Math.hypot((p.x-pointer.x)*innerWidth*.5,(p.y-pointer.y)*innerHeight*.5);
+ let dist=Math.hypot((p.x-pointer.x)*width*.5,(p.y-pointer.y)*height*.5);
  if(dist<(touch?28:18)&&dist<error&&(camera.position.distanceTo(it.badge.position)<near+.4||hit.object.userData.item===it)){best=it;error=dist}
  }
  if(best)return best;
@@ -805,11 +1069,11 @@ view.onpointermove=e=>{
  if(e.pointerId!==dragging.id)return;
  let dx=e.clientX-dragging.x,dy=e.clientY-dragging.y;
  if(Math.hypot(dx,dy)>6)dragging.drag=true;
- if(dragging.drag){moved=true;hideTip();let k=2.45/max(470,innerHeight);look=dragging.yaw-dx*k;pitch=clamp(dragging.tilt-dy*k,-1.38,1.28)}
+ if(dragging.drag){moved=true;hideTip();let k=2.45/max(470,height);look=dragging.yaw-dx*k;pitch=clamp(dragging.tilt-dy*k,-1.38,1.28)}
  }else if(e.pointerType==='mouse'&&performance.now()-lastHover>60){
  lastHover=performance.now();hover=identify(e.clientX,e.clientY);
  view.style.cursor=hover?'pointer':'grab';label.hidden=!hover;
- if(hover){let c=DATA.cards.find(v=>v.id===hover.id);label.textContent=found.has(c.id)?c.en+' · '+c.zh:'◆　Discover';label.style.left=clamp(e.clientX,88,innerWidth-88)+'px';label.style.top=max(44,e.clientY-16)+'px'}
+ if(hover){let c=DATA.cards.find(v=>v.id===hover.id);label.textContent=found.has(c.id)?c.en+' · '+c.zh:'◆　Discover';label.style.left=clamp(e.clientX,88,width-88)+'px';label.style.top=max(44,e.clientY-16)+'px'}
  }
 };
 view.onpointerup=e=>{
@@ -842,20 +1106,30 @@ function walk(dt){
  if(!dx&&!dz&&!u&&!v)return;moved=true;hideTip();label.hidden=true;hover=null;
  look+=u*dt*1.64;pitch=clamp(pitch+v*dt*1.35,-1.38,1.28);
  const delta=(down('ShiftLeft')||down('ShiftRight')?6:3.38)*dt/max(1,Math.hypot(dx,dz)),p=camera.position;
+ const oldX=p.x,oldZ=p.z;
  let x=p.x+(dx*cos(look)+dz*sin(look))*delta,z=p.z+(dz*cos(look)-dx*sin(look))*delta;
  if(allowed(x,p.z))p.x=x;if(allowed(p.x,z))p.z=z;
- walkTime+=dt*9;camera.position.y=(act===1?2.15:1.82)+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
+ // Ease down from the raised river overlook only as the visitor walks.
+ const step=Math.hypot(p.x-oldX,p.z-oldZ);
+ if(!step)return;
+ walked+=step;walkTime+=dt*9;
+ const progress=clamp(walked/5.5,0,1),lift=openingLift*(1-progress*progress*(3-2*progress));
+ p.y=(act===1?2.15:1.82)+lift+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
 }
 let last=performance.now(),frames=0,span=0;
 function frame(now){
  requestAnimationFrame(frame);
- let dt=(now-last)/1000;last=now;
- if(lock||!overlay.hidden||document.hidden||!scene)return;
- elapsed+=min(dt,.35);walk(min(dt,.05));updateScene(dt);render.render(scene,camera);
+ let dt=max(0,(now-last)/1000);
+ if(render.software&&dt<1/24&&!resizePending)return;
+ last=now;
+ if(document.hidden||!scene)return;
+ if(resizePending&&!size())return;
+ if(lock||!overlay.hidden)return;
+ elapsed+=min(dt,.35);walk(min(dt,.08));updateScene(dt);draw();
  if(dt>0){frames++;span+=min(.25,dt)}
- if(span>3){if(frames/span<28&&dpr>.8){dpr=max(.8,dpr*.8);size()}frames=0;span=0}
+ if(span>3){if(!render.software&&frames/span<28&&dpr>.8){dpr=max(.8,dpr*.8);resizePending=true}frames=0;span=0}
 }
-travel(1);requestAnimationFrame(frame)
+travel(1).catch(err=>{console.error(err);fail('無法載入場景，請重新整理')});requestAnimationFrame(frame)
 }
 loadThree();
 </script>
