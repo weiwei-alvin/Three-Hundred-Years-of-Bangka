@@ -2,6 +2,8 @@
 
 GPT-6.2 Sol 補正，交 GPT-6 Luna 獨立複驗。遊戲來源為 main `7b2ac2951ec797c1854b21041e5d7915aacb6bdf`。`index.html` 的 Git blob 是 `f2f809489ba45c60ed947e49c3a1cee56a207b5c`，與前次附件使用的版本相同。現有工作區未取得原 ZIP 與 patch，本次從工單、規格、Luna 報告及 Issue 留言重建。此前的正常河岸病例與歷史覆寫保留為比對依據。 [BK-01 #2](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) · [父規格 #1](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/1) · [Luna 首輪審查](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/blob/4cdb341075135db5fef0d5a249ff4d98f142476a/docs/bangka-3d/reviews/BK-01-review.md)
 
+[驗收與偏差](FINDINGS.md) · [同尺寸四輪比對](reference/routes/compare.json) · [開場矩陣摘要](reference/summary.json)
+
 ## 重跑
 
 在要複驗的完整 SHA 上執行。環境使用 Python 3.12、Playwright 1.62.0、Pillow 13.0.0、系統 Chromium 156.0.8078.79、DPR 1、Noto Serif CJK TC 及 SwiftShader。下列指令需要可啟動 Chromium 的環境、本機 loopback 連線，以及遊戲入口原用 CDN 的連線。遊戲既有 Three.js r160 CDN 檔案在本輪抽查的 SHA-256 為 `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa`（669,884 B，未壓縮檔案）。Chromium 路徑可用 `--chromium` 自訂。
@@ -17,7 +19,7 @@ python3 -m venv /tmp/bk01-venv
   --out /tmp/bk01-report-recheck.json
 ```
 
-`--mode single --size 390x844 --score 40` 可先重播單次。每個模式需指定尚未存在的輸出目錄。測試伺服器由版本庫的 `index.html` 供應網站根入口，僅在記憶體的回應加上測試探針。原檔 SHA 與實際回應 SHA 均記在 `environment.json`。Playwright 用瀏覽器指標點單字簿與 Locate，再等相機跟上。探針從候選像素呼叫遊戲命中判斷以尋找可點位置。正式開卡仍由滑鼠事件觸發；遇遮擋時以鍵盤走動再定位。探針讀取框架、座標、渲染資料與詞卡來源。分數、開卡、換幕、結算與重玩均走網站輸入。
+`--mode single --size 390x844 --score 40` 可先重播單次。每個模式需指定尚未存在的輸出目錄。報告指令驗證證據完整性，A4 正常河岸達標與否另見輸出的失敗畫幅及偏差表。測試伺服器由版本庫的 `index.html` 供應網站根入口，僅在記憶體的回應加上測試探針。原檔 SHA 與實際回應 SHA 均記在 `environment.json`。正式路線與矩陣都由 runner 提交 `c9f3aafcf33457d78ba14104073fbe4117313775` 啟動，後續提交收錄原始輸出、證據檢核程式與說明。Playwright 用瀏覽器指標點單字簿與 Locate，再等相機跟上。探針從候選像素呼叫遊戲命中判斷以尋找可點位置。正式開卡仍由滑鼠事件觸發；遇遮擋時以鍵盤走動再定位。探針讀取框架、座標、渲染資料與詞卡來源。分數、開卡、換幕、結算與重玩均走網站輸入。
 
 矩陣每個尺寸獨立開啟全新的瀏覽器頁面，從同一入口完成四幕，每幕前 6 張。幕卡與霧退後拍下第一幕、第二幕夜、第二幕日、第三幕、第四幕各一張。路線另外用同一 390×844 尺寸各跑 24 和 40 分兩輪，核對順序、各幕計分、地標、錨點及結算。24 分末幕按 Finish journey；40 分關閉最後一張卡後自動結算。交互證據由 `events.json` 保留，含 Locate、座標、重試、複習與重玩。
 

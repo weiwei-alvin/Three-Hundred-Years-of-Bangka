@@ -94,6 +94,10 @@ def main():
                     'routeFrameSamples': routes,
                     'performanceScope': 'Interactive software-rendered samples, not the calibrated T1 30-second device rounds'})
     print(f'Verified {len(routes)} routes and {len(matrix) * len(ACT_NAMES)} opening screenshots')
+    tree_failures = [name for name, opening in matrix.items() if not opening['tree']['pass']]
+    night_failures = [name for name, opening in matrix.items() if not opening['night']['pass']]
+    print(f'A4 normal tree failures ({len(tree_failures)}/{len(matrix)}): {", ".join(tree_failures)}')
+    print(f'Normal night guard failures ({len(night_failures)}/{len(matrix)}): {", ".join(night_failures)}')
     require(not replay_errors, f'Matrix replay errors: {replay_errors}')
 
 
