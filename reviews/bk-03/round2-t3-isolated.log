@@ -1,0 +1,43 @@
+## 正式模式，自製陶罐為底
+[formal S] NC only in license_url          exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE'] current=same history=same checks_passed=0
+[formal S] author "Unknown Artist"         exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[formal S] author "?"                      exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[formal S] author "Anonymous Studio"       exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[formal S] author "---"                    exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[formal S] texture count-match swap (no sha) exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[formal S] texture declared sha, wrong value exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[formal S] texture declared but not embedded exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[formal S] texture sha ok but wrong index  exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[formal S] texture sha ok, url by-nc       exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[formal S] anachronism era [null,null]+disclosed exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same checks_passed=0
+[formal S] anachronism era reversed [1735,1700] exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same checks_passed=0
+[formal S] license url with query          exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->88d5e8d24c94 history=['bk03-adv-5561c2aea8d0', 'bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+[formal S] cross-period disclosed (should PASS) exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->6a0ecef0a88a history=['bk03-adv-1ee41bc4e5c8', 'bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+[formal S] embedded texture match (should PASS) exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->c9716e204b02 history=['bk03-adv-6fb593b91584', 'bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+## 測試演練模式（--allow-test-assets），CC BY 測試件為底；CC 授權連結變體才有意義
+[test B] NC only in license_url            exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE'] current=same history=same checks_passed=0
+[test B] author "Unknown Artist"           exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[test B] author "?"                        exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[test B] author "Anonymous Studio"         exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[test B] author "---"                      exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+[test B] texture count-match swap (no sha) exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[test B] texture declared sha, wrong value exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[test B] texture declared but not embedded exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[test B] texture sha ok but wrong index    exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[test B] texture sha ok, url by-nc         exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+[test B] anachronism era [null,null]+disclosed exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same checks_passed=0
+[test B] anachronism era reversed [1735,1700] exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same checks_passed=0
+[test B] license url with query            exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same checks_passed=0
+[test B] cross-period disclosed (should PASS) exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->1fa98c300825 history=['bk03-adv-8963dcfff873', 'bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+[test B] embedded texture match (should PASS) exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->cafeb3e2f899 history=['bk03-adv-9a987cbd2cc6', 'bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+## --clean
+[formal S] neg paid WITH --clean           exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same checks_passed=0
+[test B] neg paid WITH --clean             exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same checks_passed=0
+[formal S] qualified WITH --clean (should PASS) exit=0 status=approved codes=[] current=same history=same checks_passed=9
+## test_only 與 repo 內正例
+test_only formal release                   exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+test_only with --allow-test-assets         exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->20865507964c history=['bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+qualified-cross-period-disclosed           exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->799ad9fba8bc history=same checks_passed=9
+qualified-embedded-texture-match           exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->e606cf1134d6 history=['bk03-qualified-cross-period-disclosed-8f0866525f55', 'bk03-qualified-embedded-texture-match-a6f63a531650', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-procedural-153271a3f3fa'] checks_passed=9
+qualified-selfmade                         exit=0 status=approved codes=[] current=same history=same checks_passed=9
+substitute-procedural                      exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->2ceec55ee2c4 history=same checks_passed=9

@@ -1,0 +1,36 @@
+## 六種反例套在「自製陶罐」本身（Gemini 只套在 CC BY 測試件）
+self paid                                  exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same checks_passed=0
+self NC                                    exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE'] current=same history=same checks_passed=0
+self missing author                        exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same checks_passed=0
+self unknown license                       exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same checks_passed=0
+self unverified texture                    exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+self anachronism                           exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same checks_passed=0
+## 變體與繞過嘗試（CC BY 測試件為底）
+NC only in license_url (id=CC-BY-4.0)      exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+NC lowercase id cc-by-nc-4.0               exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+NC commercial_use null                     exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNKNOWN_RIGHTS_CLAUSE'] current=same history=same checks_passed=0
+paid cost "0" string                       exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+paid cost null                             exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+paid api true cost 0                       exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+author "Unknown Artist"                    exit=1 status=rejected codes=['ERR_MISSING_AUTHOR', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+author "?"                                 exit=1 status=rejected codes=['ERR_MISSING_AUTHOR', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+author "  unknown "                        exit=1 status=rejected codes=['ERR_MISSING_AUTHOR', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+license "Free"                             exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same checks_passed=0
+license CC-BY-4.0 version null             exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same checks_passed=0
+license CC-BY-4.0 url to random site       exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same checks_passed=0
+texture count-match swap (1 declared ok + 1 undeclared embedded) exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+texture field missing (no textures key → null) exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+texture from unlicensed photo              exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET', 'ERR_UNVERIFIED_TEXTURE'] current=same history=same checks_passed=0
+anachronism era null                       exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+anachronism era [null,null]+disclosed      exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+anachronism era strings                    exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+anachronism properly disclosed (should PASS) exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+SA                                         exit=1 status=rejected codes=['ERR_SHARE_ALIKE_QUARANTINED', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+ND                                         exit=1 status=rejected codes=['ERR_NO_DERIVATIVES_LICENSE', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+fallback missing                           exit=1 status=rejected codes=['ERR_MISSING_FALLBACK', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+## 保留前版：--clean 搭配退件
+neg paid WITH --clean                      exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API', 'ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+## 合格與替代
+qualified-selfmade                         exit=0 status=approved codes=[] current=same history=same checks_passed=9
+substitute-ccby                            exit=1 status=rejected codes=['ERR_TEST_ONLY_ASSET'] current=same history=same checks_passed=0
+substitute-procedural                      exit=0 status=approved codes=[] current=CHANGED 1d8162b1d36f->2ceec55ee2c4 history=same checks_passed=9

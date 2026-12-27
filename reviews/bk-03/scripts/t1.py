@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/bk03/scripts'); from adv import *
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from adv import *
 S='act1-prop-clay_pot-v1-lod0'
 print('## 六種反例套在「自製陶罐」本身（Gemini 只套在 CC BY 測試件）')
 run('self paid', neg(S,{"cost":{"acquisition_cost_twd":350}}))
