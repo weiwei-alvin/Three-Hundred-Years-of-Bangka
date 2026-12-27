@@ -86,3 +86,25 @@
 > 對已授權的 Codex 工作，直接調度子代理。由不同代理負責實作與審查，先核對遠端 SHA，再隔離複驗。Claude 或 Gemini 的部分交由使用者轉交，尚未送達時保留待交接狀態。首次盤點不得啟動新工單。
 
 管理文件收錄於 [PR #40](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/pull/40)。可從 [AGENTS.md](AGENTS.md) 及 [總主責規範](docs/bangka-3d/ORCHESTRATOR.md) 查閱完整的權限與交接條件。
+
+## 7. 從工具指南到可檢查的證據 · Evidence checks
+
+**使用者原文節錄**
+
+> 請你直接幫我建立強制工具使用與證據驗收機制，更新相關文件、腳本及 GitHub Actions，測試通過後連同 Prompt-Use.md 一起合併到 main。
+
+**後續要求**
+
+> 另外也要確保codex cloud會更新Prompt-Use
+
+[PR #41](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/pull/41) 加入 37 票的工具對照及取證流程。測試刻意修改輸出、移除工具、換掉受測版本，確認這些情況會被拒絕。實體裝置與人工判讀另由審查者核對。
+
+## 開發續記 · Development log
+
+後續交付在檔尾新增段落，每票每角色各一段。使用實際票號、角色 implementation 或 review，以及 manifest 的完整 source SHA。指令以單行公開摘要呈現，保留能重現問題的限制。結果寫明測了什麼、尚缺什麼。以下僅示範欄位。
+
+```text
+### BK-XX | implementation | <40 位受測 SHA>
+指令摘要：<本輪實際指令與驗收要求>
+執行結果：<觀察結果及未驗事項>
+```
