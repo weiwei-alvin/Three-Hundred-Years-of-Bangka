@@ -1,0 +1,17 @@
+{
+  "capturedUtc": "2026-12-27T18:51:14.522089+00:00",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "playwright": "1.62.0",
+  "pillow": "13.0.0",
+  "browser": "159.0.8154.6",
+  "flags": [
+    "--enable-unsafe-swiftshader",
+    "--use-angle=swiftshader"
+  ],
+  "sourceCommit": "061e09b0cf216d4431b24054bc99af10193d0552",
+  "indexSha256": "0ec1389bf1bb687e788b4ff086ef0080a20bc1fd18df117c74dcadf744517c87",
+  "servedIndexSha256": "ef6d8c3dd42d8c0664f50c4cf8d54889f6433289e31458afe81d16eea07da20d",
+  "url": "http://127.0.0.1:45039/",
+  "simulation": true
+}

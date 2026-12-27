@@ -1,0 +1,27 @@
+{
+  "ticket": "BK-01",
+  "role": "review",
+  "actor": "Antigravity",
+  "source": "061e09b0cf216d4431b24054bc99af10193d0552",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.56.1",
+      "source": "061e09b0cf216d4431b24054bc99af10193d0552",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "822d198b7abb9ef245f8d5d9f17c80a83e346a637b5e126eeae10ec94d9a8375"
+    },
+    {
+      "tool": "playwright",
+      "version": "Version 1.62.0",
+      "source": "061e09b0cf216d4431b24054bc99af10193d0552",
+      "status": "PASS",
+      "command": "node tests/bk01/check-entry.mjs",
+      "file": "playwright.json",
+      "sha256": "2196133ca1651fc8f208a3ca6578ce80cd43238b64ee344329461c2a176eac2f"
+    }
+  ],
+  "implementer": "Claude"
+}
