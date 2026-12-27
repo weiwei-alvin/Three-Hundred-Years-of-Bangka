@@ -1,0 +1,2998 @@
+[
+  {
+    "action": "Locate",
+    "id": "act1-sailboat",
+    "hint": "◆ 帆船　·　31 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-sailboat",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.9957238700223,
+      421.94192481234285,
+      0.9975606401699393
+    ],
+    "anchor": [
+      9.618812229393091,
+      0.07519781546826423,
+      -14.820770624825109
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.26009895442273745,
+    "pitch": -0.026876983345798616
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-sailboat",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "review",
+    "id": "act1-sailboat",
+    "actual": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act1-ferry",
+    "hint": "◆ 渡口　·　20 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-ferry",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.94105696706225,
+      0.9958554219864306
+    ],
+    "anchor": [
+      0,
+      0.21,
+      -4
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.07932040565035252,
+    "pitch": -0.11174198001776918
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-ferry",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-banyan",
+    "hint": "◆ 榕樹　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-banyan",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      421.65023882568426,
+      0.9943409366325757
+    ],
+    "anchor": [
+      -4.42,
+      0.12,
+      2.1500000000000004
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.4205155149055603,
+    "pitch": -0.14954776425280933
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-banyan",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-thatched-hut",
+    "hint": "◆ 茅草屋　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-thatched-hut",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.5781150977681,
+      0.9955472170167668
+    ],
+    "anchor": [
+      -11.040127237190397,
+      0.08,
+      2.2215904574089174
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.7587975109538849,
+    "pitch": -0.12569178956835503
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-thatched-hut",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-straw-shed",
+    "hint": "◆ 草寮　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-straw-shed",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.9663756817498,
+      0.9940699618316954
+    ],
+    "anchor": [
+      9.773891078695726,
+      0.08,
+      4.224962899044803
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.6301792264646545,
+    "pitch": -0.16891428821338295
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-straw-shed",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-fishing-net",
+    "hint": "◆ 漁網　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-fishing-net",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      422.0272288416961,
+      0.9952271575731204
+    ],
+    "anchor": [
+      -3.41684094349196,
+      0.08,
+      -0.9187386056850264
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.293758417700586,
+    "pitch": -0.13292302938367126
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-fishing-net",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-clay-pot",
+    "hint": "◆ 陶罐　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-clay-pot",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.4397051657685,
+      0.9927158403548169
+    ],
+    "anchor": [
+      -2.16,
+      0.06,
+      4.62
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.3286280250528738,
+    "pitch": -0.17280174466543172
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-clay-pot",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-canoe",
+    "hint": "◆ 獨木舟　·　19 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-canoe",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.22918587975045,
+      0.995616477982114
+    ],
+    "anchor": [
+      5.42422156851913,
+      0.07,
+      -2.654458645770603
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.21024951640667308,
+    "pitch": -0.1232280446254798
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-canoe",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-reeds",
+    "hint": "◆ 蘆葦　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-reeds",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.17225477519264,
+      0.9948882492810331
+    ],
+    "anchor": [
+      2.61,
+      0.06,
+      -0.62
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.06566229232798373,
+    "pitch": -0.10654286270459117
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-reeds",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-carrying-pole",
+    "hint": "◆ 扁擔　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-carrying-pole",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.38213683271925,
+      0.991795536279191
+    ],
+    "anchor": [
+      3.06,
+      0.06,
+      5.36
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.1478288377005115,
+    "pitch": -0.1826280073557484
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-carrying-pole",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-incense-pouch",
+    "hint": "◆ 香火袋　·　9 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-incense-pouch",
+    "hit": [
+      195,
+      421
+    ],
+    "badge": [
+      195,
+      421.3556009669166,
+      0.9905458258666008
+    ],
+    "anchor": [
+      -2.8699999999999997,
+      2.33,
+      5.800000000000001
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.428197930634908,
+    "pitch": 0.17993653910754648
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-incense-pouch",
+    "x": 195,
+    "y": 421,
+    "attempt": 1
+  },
+  {
+    "action": "review",
+    "id": "act2-incense-pouch",
+    "actual": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act2-temple",
+    "hint": "◆ 廟宇　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-temple",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.9461944103487,
+      0.995467454039695
+    ],
+    "anchor": [
+      0,
+      0.44,
+      -4.17
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.04687512951163851,
+    "pitch": -0.022905211281564888
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-temple",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-stone-lion",
+    "hint": "◆ 石獅　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-stone-lion",
+    "hit": [
+      204,
+      422
+    ],
+    "badge": [
+      195,
+      421.9506236607447,
+      0.9945299503865542
+    ],
+    "anchor": [
+      -2.5957396741138865,
+      0.07,
+      -0.9162571231041302
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.22776076218630256,
+    "pitch": -0.007990987532949766
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-stone-lion",
+    "x": 204,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-dragon-pillar",
+    "hint": "◆ 龍柱　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-dragon-pillar",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.0331260989491,
+      0.9951659447292863
+    ],
+    "anchor": [
+      3.45,
+      0.08,
+      -2.93
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": -0.15282739107144594,
+    "pitch": 0.055261577632173126
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-dragon-pillar",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-incense-burner",
+    "hint": "◆ 香爐　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-incense-burner",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.49807597746747,
+      0.9927682106120747
+    ],
+    "anchor": [
+      0,
+      0.07,
+      2.23
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.07239883644923545,
+    "pitch": -0.00692961364307525
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-incense-burner",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-fortune-sticks",
+    "hint": "◆ 籤　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-fortune-sticks",
+    "hit": [
+      195,
+      423
+    ],
+    "badge": [
+      195,
+      422.7272168598534,
+      0.9936433865229757
+    ],
+    "anchor": [
+      -2.36,
+      1.04,
+      1.09
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.2446126979098993,
+    "pitch": 0.04497697112518316
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-fortune-sticks",
+    "x": 195,
+    "y": 423,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-lantern",
+    "hint": "◆ 燈籠　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-lantern",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      422.1785407028896,
+      0.9934836067293454
+    ],
+    "anchor": [
+      5.17,
+      1.64,
+      1.73
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": -0.33980618112977,
+    "pitch": -0.0084058859075993
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-lantern",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-herb-stall",
+    "hint": "◆ 青草攤　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-herb-stall",
+    "hit": [
+      195,
+      421
+    ],
+    "badge": [
+      195.00000000000006,
+      421.49446445085414,
+      0.9950404815489434
+    ],
+    "anchor": [
+      -6.768259019656496,
+      0.08,
+      -0.8934491119937481
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.4741838032219437,
+    "pitch": -0.05324638421794297
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-herb-stall",
+    "x": 195,
+    "y": 421,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-stage",
+    "hint": "◆ 戲台　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-stage",
+    "hit": [
+      195,
+      421
+    ],
+    "badge": [
+      195.00000000000009,
+      421.48034113175174,
+      0.9937388281737208
+    ],
+    "anchor": [
+      8.548737203906194,
+      0.06,
+      2.9530008942736514
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": -0.6107770948670205,
+    "pitch": -0.07045909200377959
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-stage",
+    "x": 195,
+    "y": 421,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-altar-table",
+    "hint": "◆ 供桌　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-altar-table",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.16212259392086,
+      0.9911654408368044
+    ],
+    "anchor": [
+      3.38,
+      0.08,
+      4.62
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": -0.26480040800038396,
+    "pitch": -0.10205244245481322
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-altar-table",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 2
+  },
+  {
+    "action": "Locate",
+    "id": "act3-arcade",
+    "hint": "◆ 騎樓　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-arcade",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999994,
+      422.19558913450487,
+      0.9918447359400542
+    ],
+    "anchor": [
+      -4.58,
+      0.06,
+      6.500000000000001
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": 0.48206883264922296,
+    "pitch": -0.09447872445154844
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-arcade",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "review",
+    "id": "act3-arcade",
+    "actual": {
+      "en": "arcade",
+      "pos": "n.",
+      "ja": "アーケード",
+      "zh": "騎樓",
+      "def_en": "A covered walkway along the front of shops.",
+      "def_zh": "店面前的有頂走廊。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Arcades shelter shoppers from sun and rain — a Taiwan street signature."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act3-red-brick",
+    "hint": "◆ 紅磚　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-red-brick",
+    "hit": [
+      195,
+      423
+    ],
+    "badge": [
+      194.99999999999994,
+      422.78300599540324,
+      0.9936317593842456
+    ],
+    "anchor": [
+      4.42,
+      0.09,
+      3.210000000000001
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -0.32031446155909454,
+    "pitch": -0.06788723591043344
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-red-brick",
+    "x": 195,
+    "y": 423,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-shophouse",
+    "hint": "◆ 街屋　·　22 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-shophouse",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      422.15789046852365,
+      0.996360104030669
+    ],
+    "anchor": [
+      4.240000000000001,
+      0.08,
+      -5.999999999999999
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -0.18098613957349524,
+    "pitch": -0.035769873437895804
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-shophouse",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-tea-shop",
+    "hint": "◆ 茶行　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-tea-shop",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      422.2551365138975,
+      0.9950773467315679
+    ],
+    "anchor": [
+      -5.58,
+      0.07,
+      6.59472476627343e-16
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": 0.35507782195137116,
+    "pitch": -0.052870796444946515
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-tea-shop",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-rice-sack",
+    "hint": "◆ 米袋　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-rice-sack",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.8212125429822,
+      0.9954467393059442
+    ],
+    "anchor": [
+      5.0600000000000005,
+      0.09,
+      -1.6499999999999992
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -0.2691674927857005,
+    "pitch": -0.046584531123152466
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-rice-sack",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-abacus",
+    "hint": "◆ 算盤　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-abacus",
+    "hit": [
+      204,
+      422
+    ],
+    "badge": [
+      195.00000000000009,
+      421.78885848144944,
+      0.9946973334027228
+    ],
+    "anchor": [
+      5.870000000000001,
+      1.08,
+      1.0800000000000007
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -0.3652539239446029,
+    "pitch": 0.007056856594447141
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-abacus",
+    "x": 204,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-sedan-chair",
+    "hint": "◆ 轎子　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-sedan-chair",
+    "hit": [
+      195,
+      421
+    ],
+    "badge": [
+      195.0555518240772,
+      420.90760097447617,
+      0.9951662654003923
+    ],
+    "anchor": [
+      0.6288845687811339,
+      0.0742253352099102,
+      -1.3089037217955364
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -0.021490639746521434,
+    "pitch": 0.06861278485868144
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-sedan-chair",
+    "x": 195,
+    "y": 421,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-oil-lamp",
+    "hint": "◆ 油燈　·　6 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-oil-lamp",
+    "hit": [
+      204,
+      422
+    ],
+    "badge": [
+      195,
+      421.79952100049576,
+      0.9864811452256428
+    ],
+    "anchor": [
+      6.080000000000001,
+      1.03,
+      13
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": -1.129382718316141,
+    "pitch": 0.07244777381856492
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-oil-lamp",
+    "x": 204,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-well",
+    "hint": "◆ 水井　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-well",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      421.9822586611501,
+      0.9927124215259491
+    ],
+    "anchor": [
+      -2.74,
+      0.09,
+      4.48
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": 0.2601605248884985,
+    "pitch": -0.025404883429810503
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-well",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-signboard",
+    "hint": "◆ 招牌　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-signboard",
+    "hit": [
+      195,
+      423
+    ],
+    "badge": [
+      194.99999999999997,
+      422.9935597236704,
+      0.9929410137594159
+    ],
+    "anchor": [
+      -4.220000000000001,
+      1.95,
+      4.630000000000001
+    ],
+    "camera": [
+      0.26,
+      1.82,
+      15.75
+    ],
+    "look": 0.38298468678438363,
+    "pitch": 0.07740740521057378
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-signboard",
+    "x": 195,
+    "y": 423,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 3
+  },
+  {
+    "action": "Locate",
+    "id": "act4-red-house",
+    "hint": "◆ 八角樓　·　21 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-red-house",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.48208839306494,
+      0.9961029057807053
+    ],
+    "anchor": [
+      0,
+      0.14,
+      -2.1399999999999997
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": 0.015390800036086371,
+    "pitch": 0.04246760680515704
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-red-house",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "review",
+    "id": "act4-red-house",
+    "actual": {
+      "en": "octagonal tower",
+      "pos": "n.",
+      "ja": "八角塔（はっかくとう）",
+      "zh": "八角樓",
+      "def_en": "An eight-sided tower.",
+      "def_zh": "八邊形的樓塔。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "FACT: the Red House opened in 1908, designed by architect Kondo Juro."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act4-market",
+    "hint": "◆ 市場　·　33 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-market",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      422.10708724879197,
+      0.9977033404086411
+    ],
+    "anchor": [
+      10,
+      0.08,
+      -12.92
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": -0.297519260089651,
+    "pitch": -0.024290025705683768
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-market",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-rickshaw",
+    "hint": "◆ 人力車　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-rickshaw",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.04624527214435,
+      0.9941839904499216
+    ],
+    "anchor": [
+      -3.555413282839876,
+      0.1,
+      4.786972988880378
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": 0.2725916425846382,
+    "pitch": 0.05391491677172878
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-rickshaw",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-bicycle",
+    "hint": "◆ 腳踏車　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-bicycle",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.8619301553033,
+      0.9933460201717744
+    ],
+    "anchor": [
+      4.854562482359801,
+      0.08,
+      6.826661996826424
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": -0.36622485266984556,
+    "pitch": -0.08618722568725079
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-bicycle",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-cafe",
+    "hint": "◆ 喫茶店　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-cafe",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.77039338912004,
+      0.9947280295209284
+    ],
+    "anchor": [
+      -9.09,
+      0.09,
+      6.000000000000001
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": 0.6395686160620893,
+    "pitch": -0.05688492418917473
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-cafe",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-street-lamp",
+    "hint": "◆ 電燈　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-street-lamp",
+    "hit": [
+      181,
+      430
+    ],
+    "badge": [
+      195,
+      421.5940573618323,
+      0.9929191455160971
+    ],
+    "anchor": [
+      7.34,
+      0.08,
+      8.94
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": -0.6259736885238968,
+    "pitch": 0.02925964145806298
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-street-lamp",
+    "x": 181,
+    "y": 430,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-postbox",
+    "hint": "◆ 郵筒　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-postbox",
+    "hit": [
+      195,
+      421
+    ],
+    "badge": [
+      195.00000000000006,
+      421.35645969981243,
+      0.9916166562088337
+    ],
+    "anchor": [
+      -3.97,
+      0.08,
+      9.389999999999999
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": 0.43384494950577707,
+    "pitch": 0.042646095017748464
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-postbox",
+    "x": 195,
+    "y": 421,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-stall",
+    "hint": "◆ 攤位　·　23 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-stall",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.93330137974135,
+      0.9965956169635174
+    ],
+    "anchor": [
+      9.426504497926539,
+      0.08,
+      -2.9854519886431237
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": -0.398398396752115,
+    "pitch": -0.0310817088526262
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-stall",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-advertising-tower",
+    "hint": "◆ 廣告塔　·　9 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-advertising-tower",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.03065868911443,
+      0.9901162607665787
+    ],
+    "anchor": [
+      6,
+      0.08,
+      12.1
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": -0.7143812442487032,
+    "pitch": -0.11669777406297342
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-advertising-tower",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-tram-track",
+    "hint": "◆ 電車軌道　·　9 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-tram-track",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.19083115327476,
+      0.9906015494761318
+    ],
+    "anchor": [
+      0,
+      0.092,
+      9.55
+    ],
+    "camera": [
+      0.32,
+      1.82,
+      18.65
+    ],
+    "look": 0.03515035136720871,
+    "pitch": -0.10879189736585711
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-tram-track",
+    "x": 195,
+    "y": 422,
+    "attempt": 1
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-sailboat",
+    "source": {
+      "act": 1,
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "en": "sailboat",
+      "id": "act1-sailboat",
+      "ja": "帆船（はんせん）",
+      "note": "Chinese sailboats carried goods between Bangka and the mainland.",
+      "pos": "n.",
+      "zh": "帆船"
+    },
+    "actual": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "expected": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-ferry",
+    "source": {
+      "act": 1,
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "en": "ferry pier",
+      "id": "act1-ferry",
+      "ja": "渡し場（わたしば）",
+      "note": "Bangka began as a river crossing on the Tamsui River system.",
+      "pos": "n.",
+      "zh": "渡口"
+    },
+    "actual": {
+      "en": "ferry pier",
+      "pos": "n.",
+      "ja": "渡し場（わたしば）",
+      "zh": "渡口",
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bangka began as a river crossing on the Tamsui River system."
+    },
+    "expected": {
+      "en": "ferry pier",
+      "pos": "n.",
+      "ja": "渡し場（わたしば）",
+      "zh": "渡口",
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bangka began as a river crossing on the Tamsui River system."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-banyan",
+    "source": {
+      "act": 1,
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "en": "banyan tree",
+      "id": "act1-banyan",
+      "ja": "ガジュマル",
+      "note": "Remember this tree. In Act 2, a legend begins under it.",
+      "pos": "n.",
+      "zh": "榕樹"
+    },
+    "actual": {
+      "en": "banyan tree",
+      "pos": "n.",
+      "ja": "ガジュマル",
+      "zh": "榕樹",
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Remember this tree. In Act 2, a legend begins under it."
+    },
+    "expected": {
+      "en": "banyan tree",
+      "pos": "n.",
+      "ja": "ガジュマル",
+      "zh": "榕樹",
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Remember this tree. In Act 2, a legend begins under it."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-thatched-hut",
+    "source": {
+      "act": 1,
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "en": "thatched hut",
+      "id": "act1-thatched-hut",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "note": "Ketagalan indigenous families lived here before the town grew.",
+      "pos": "n.",
+      "zh": "茅草屋"
+    },
+    "actual": {
+      "en": "thatched hut",
+      "pos": "n.",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "zh": "茅草屋",
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Ketagalan indigenous families lived here before the town grew."
+    },
+    "expected": {
+      "en": "thatched hut",
+      "pos": "n.",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "zh": "茅草屋",
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Ketagalan indigenous families lived here before the town grew."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-straw-shed",
+    "source": {
+      "act": 1,
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "en": "straw shed",
+      "id": "act1-straw-shed",
+      "ja": "藁小屋（わらごや）",
+      "note": "Early Han immigrants lived in sheds like this.",
+      "pos": "n.",
+      "zh": "草寮"
+    },
+    "actual": {
+      "en": "straw shed",
+      "pos": "n.",
+      "ja": "藁小屋（わらごや）",
+      "zh": "草寮",
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Early Han immigrants lived in sheds like this."
+    },
+    "expected": {
+      "en": "straw shed",
+      "pos": "n.",
+      "ja": "藁小屋（わらごや）",
+      "zh": "草寮",
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Early Han immigrants lived in sheds like this."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-fishing-net",
+    "source": {
+      "act": 1,
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "en": "fishing net",
+      "id": "act1-fishing-net",
+      "ja": "漁網（ぎょもう）",
+      "note": "The river fed the first settlement.",
+      "pos": "n.",
+      "zh": "漁網"
+    },
+    "actual": {
+      "en": "fishing net",
+      "pos": "n.",
+      "ja": "漁網（ぎょもう）",
+      "zh": "漁網",
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The river fed the first settlement."
+    },
+    "expected": {
+      "en": "fishing net",
+      "pos": "n.",
+      "ja": "漁網（ぎょもう）",
+      "zh": "漁網",
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The river fed the first settlement."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-clay-pot",
+    "source": {
+      "act": 1,
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "en": "clay pot",
+      "id": "act1-clay-pot",
+      "ja": "土器（どき）",
+      "note": "Used for water, rice, and trade goods.",
+      "pos": "n.",
+      "zh": "陶罐"
+    },
+    "actual": {
+      "en": "clay pot",
+      "pos": "n.",
+      "ja": "土器（どき）",
+      "zh": "陶罐",
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Used for water, rice, and trade goods."
+    },
+    "expected": {
+      "en": "clay pot",
+      "pos": "n.",
+      "ja": "土器（どき）",
+      "zh": "陶罐",
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Used for water, rice, and trade goods."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-canoe",
+    "source": {
+      "act": 1,
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "en": "canoe",
+      "id": "act1-canoe",
+      "ja": "カヌー",
+      "note": "Indigenous boatmen knew every bend of the river.",
+      "pos": "n.",
+      "zh": "獨木舟"
+    },
+    "actual": {
+      "en": "canoe",
+      "pos": "n.",
+      "ja": "カヌー",
+      "zh": "獨木舟",
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Indigenous boatmen knew every bend of the river."
+    },
+    "expected": {
+      "en": "canoe",
+      "pos": "n.",
+      "ja": "カヌー",
+      "zh": "獨木舟",
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Indigenous boatmen knew every bend of the river."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-reeds",
+    "source": {
+      "act": 1,
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "en": "reeds",
+      "id": "act1-reeds",
+      "ja": "葦（あし）",
+      "note": "Reed beds marked the old riverbank.",
+      "pos": "n.",
+      "zh": "蘆葦"
+    },
+    "actual": {
+      "en": "reeds",
+      "pos": "n.",
+      "ja": "葦（あし）",
+      "zh": "蘆葦",
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Reed beds marked the old riverbank."
+    },
+    "expected": {
+      "en": "reeds",
+      "pos": "n.",
+      "ja": "葦（あし）",
+      "zh": "蘆葦",
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Reed beds marked the old riverbank."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act1-carrying-pole",
+    "source": {
+      "act": 1,
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "en": "carrying pole",
+      "id": "act1-carrying-pole",
+      "ja": "天秤棒（てんびんぼう）",
+      "note": "Everything moved on shoulders before carts and cars.",
+      "pos": "n.",
+      "zh": "扁擔"
+    },
+    "actual": {
+      "en": "carrying pole",
+      "pos": "n.",
+      "ja": "天秤棒（てんびんぼう）",
+      "zh": "扁擔",
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Everything moved on shoulders before carts and cars."
+    },
+    "expected": {
+      "en": "carrying pole",
+      "pos": "n.",
+      "ja": "天秤棒（てんびんぼう）",
+      "zh": "扁擔",
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Everything moved on shoulders before carts and cars."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-incense-pouch",
+    "source": {
+      "act": 2,
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "en": "incense pouch",
+      "id": "act2-incense-pouch",
+      "ja": "香り袋（かおりぶくろ）",
+      "note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.",
+      "pos": "n.",
+      "zh": "香火袋"
+    },
+    "actual": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "expected": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-temple",
+    "source": {
+      "act": 2,
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "en": "temple",
+      "id": "act2-temple",
+      "ja": "お寺（おてら）",
+      "note": "FACT: Lungshan Temple was built in 1738, funded by local residents.",
+      "pos": "n.",
+      "zh": "廟宇"
+    },
+    "actual": {
+      "en": "temple",
+      "pos": "n.",
+      "ja": "お寺（おてら）",
+      "zh": "廟宇",
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Work began in 1738. The main hall was completed in 1740. 龍山寺於 1738 年動工，1740 年正殿落成。"
+    },
+    "expected": {
+      "en": "temple",
+      "pos": "n.",
+      "ja": "お寺（おてら）",
+      "zh": "廟宇",
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Work began in 1738. The main hall was completed in 1740. 龍山寺於 1738 年動工，1740 年正殿落成。"
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-stone-lion",
+    "source": {
+      "act": 2,
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "en": "stone lion",
+      "id": "act2-stone-lion",
+      "ja": "石獅子（いしじし）",
+      "note": "Lions guard the entrance against evil spirits.",
+      "pos": "n.",
+      "zh": "石獅"
+    },
+    "actual": {
+      "en": "stone lion",
+      "pos": "n.",
+      "ja": "石獅子（いしじし）",
+      "zh": "石獅",
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lions guard the entrance against evil spirits."
+    },
+    "expected": {
+      "en": "stone lion",
+      "pos": "n.",
+      "ja": "石獅子（いしじし）",
+      "zh": "石獅",
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lions guard the entrance against evil spirits."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-dragon-pillar",
+    "source": {
+      "act": 2,
+      "def_en": "A stone pillar carved with a dragon.",
+      "def_zh": "刻有龍紋的石柱。",
+      "en": "dragon pillar",
+      "id": "act2-dragon-pillar",
+      "ja": "龍柱（りゅうばしら）",
+      "note": "Dragons bring rain and protection.",
+      "pos": "n.",
+      "zh": "龍柱"
+    },
+    "actual": {
+      "en": "dragon pillar",
+      "pos": "n.",
+      "ja": "龍柱（りゅうばしら）",
+      "zh": "龍柱",
+      "def_en": "A stone pillar carved with a dragon.",
+      "def_zh": "刻有龍紋的石柱。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Dragons bring rain and protection."
+    },
+    "expected": {
+      "en": "dragon pillar",
+      "pos": "n.",
+      "ja": "龍柱（りゅうばしら）",
+      "zh": "龍柱",
+      "def_en": "A stone pillar carved with a dragon.",
+      "def_zh": "刻有龍紋的石柱。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Dragons bring rain and protection."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-incense-burner",
+    "source": {
+      "act": 2,
+      "def_en": "A vessel where incense sticks are burned.",
+      "def_zh": "插香焚燒的爐具。",
+      "en": "incense burner",
+      "id": "act2-incense-burner",
+      "ja": "香炉（こうろ）",
+      "note": "Worshippers pray with incense in hand.",
+      "pos": "n.",
+      "zh": "香爐"
+    },
+    "actual": {
+      "en": "incense burner",
+      "pos": "n.",
+      "ja": "香炉（こうろ）",
+      "zh": "香爐",
+      "def_en": "A vessel where incense sticks are burned.",
+      "def_zh": "插香焚燒的爐具。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Worshippers pray with incense in hand."
+    },
+    "expected": {
+      "en": "incense burner",
+      "pos": "n.",
+      "ja": "香炉（こうろ）",
+      "zh": "香爐",
+      "def_en": "A vessel where incense sticks are burned.",
+      "def_zh": "插香焚燒的爐具。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Worshippers pray with incense in hand."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-fortune-sticks",
+    "source": {
+      "act": 2,
+      "def_en": "Bamboo sticks drawn to ask the gods for guidance.",
+      "def_zh": "抽取以請示神明的竹籤。",
+      "en": "fortune sticks",
+      "id": "act2-fortune-sticks",
+      "ja": "おみくじ",
+      "note": "Each stick matches a written fortune poem.",
+      "pos": "n.",
+      "zh": "籤"
+    },
+    "actual": {
+      "en": "fortune sticks",
+      "pos": "n.",
+      "ja": "おみくじ",
+      "zh": "籤",
+      "def_en": "Bamboo sticks drawn to ask the gods for guidance.",
+      "def_zh": "抽取以請示神明的竹籤。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Each stick matches a written fortune poem."
+    },
+    "expected": {
+      "en": "fortune sticks",
+      "pos": "n.",
+      "ja": "おみくじ",
+      "zh": "籤",
+      "def_en": "Bamboo sticks drawn to ask the gods for guidance.",
+      "def_zh": "抽取以請示神明的竹籤。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Each stick matches a written fortune poem."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-lantern",
+    "source": {
+      "act": 2,
+      "def_en": "A portable light in a paper or cloth cover.",
+      "def_zh": "紙或布罩著的可攜式燈。",
+      "en": "lantern",
+      "id": "act2-lantern",
+      "ja": "提灯（ちょうちん）",
+      "note": "Lanterns lit the temple front on festival nights.",
+      "pos": "n.",
+      "zh": "燈籠"
+    },
+    "actual": {
+      "en": "lantern",
+      "pos": "n.",
+      "ja": "提灯（ちょうちん）",
+      "zh": "燈籠",
+      "def_en": "A portable light in a paper or cloth cover.",
+      "def_zh": "紙或布罩著的可攜式燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lanterns lit the temple front on festival nights."
+    },
+    "expected": {
+      "en": "lantern",
+      "pos": "n.",
+      "ja": "提灯（ちょうちん）",
+      "zh": "燈籠",
+      "def_en": "A portable light in a paper or cloth cover.",
+      "def_zh": "紙或布罩著的可攜式燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lanterns lit the temple front on festival nights."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-herb-stall",
+    "source": {
+      "act": 2,
+      "def_en": "A stall selling medicinal herbs.",
+      "def_zh": "販售藥用青草的攤位。",
+      "en": "herb stall",
+      "id": "act2-herb-stall",
+      "ja": "薬草店（やくそうてん）",
+      "note": "Herb Lane beside the temple still sells traditional remedies.",
+      "pos": "n.",
+      "zh": "青草攤"
+    },
+    "actual": {
+      "en": "herb stall",
+      "pos": "n.",
+      "ja": "薬草店（やくそうてん）",
+      "zh": "青草攤",
+      "def_en": "A stall selling medicinal herbs.",
+      "def_zh": "販售藥用青草的攤位。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Herb Lane beside the temple still sells traditional remedies."
+    },
+    "expected": {
+      "en": "herb stall",
+      "pos": "n.",
+      "ja": "薬草店（やくそうてん）",
+      "zh": "青草攤",
+      "def_en": "A stall selling medicinal herbs.",
+      "def_zh": "販售藥用青草的攤位。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Herb Lane beside the temple still sells traditional remedies."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-stage",
+    "source": {
+      "act": 2,
+      "def_en": "An outdoor stage for opera performed for the gods.",
+      "def_zh": "為神明演戲的戶外戲台。",
+      "en": "temple stage",
+      "id": "act2-stage",
+      "ja": "野外舞台（やがいぶたい）",
+      "note": "Opera was entertainment for people and gods alike.",
+      "pos": "n.",
+      "zh": "戲台"
+    },
+    "actual": {
+      "en": "temple stage",
+      "pos": "n.",
+      "ja": "野外舞台（やがいぶたい）",
+      "zh": "戲台",
+      "def_en": "An outdoor stage for opera performed for the gods.",
+      "def_zh": "為神明演戲的戶外戲台。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Opera was entertainment for people and gods alike."
+    },
+    "expected": {
+      "en": "temple stage",
+      "pos": "n.",
+      "ja": "野外舞台（やがいぶたい）",
+      "zh": "戲台",
+      "def_en": "An outdoor stage for opera performed for the gods.",
+      "def_zh": "為神明演戲的戶外戲台。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Opera was entertainment for people and gods alike."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act2-altar-table",
+    "source": {
+      "act": 2,
+      "def_en": "A table holding food offerings for the gods.",
+      "def_zh": "擺放供品的桌子。",
+      "en": "offering table",
+      "id": "act2-altar-table",
+      "ja": "供物台（くもつだい）",
+      "note": "Fruit, cakes, and flowers express gratitude.",
+      "pos": "n.",
+      "zh": "供桌"
+    },
+    "actual": {
+      "en": "offering table",
+      "pos": "n.",
+      "ja": "供物台（くもつだい）",
+      "zh": "供桌",
+      "def_en": "A table holding food offerings for the gods.",
+      "def_zh": "擺放供品的桌子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Fruit, cakes, and flowers express gratitude."
+    },
+    "expected": {
+      "en": "offering table",
+      "pos": "n.",
+      "ja": "供物台（くもつだい）",
+      "zh": "供桌",
+      "def_en": "A table holding food offerings for the gods.",
+      "def_zh": "擺放供品的桌子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Fruit, cakes, and flowers express gratitude."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-arcade",
+    "source": {
+      "act": 3,
+      "def_en": "A covered walkway along the front of shops.",
+      "def_zh": "店面前的有頂走廊。",
+      "en": "arcade",
+      "id": "act3-arcade",
+      "ja": "アーケード",
+      "note": "Arcades shelter shoppers from sun and rain — a Taiwan street signature.",
+      "pos": "n.",
+      "zh": "騎樓"
+    },
+    "actual": {
+      "en": "arcade",
+      "pos": "n.",
+      "ja": "アーケード",
+      "zh": "騎樓",
+      "def_en": "A covered walkway along the front of shops.",
+      "def_zh": "店面前的有頂走廊。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Arcades shelter shoppers from sun and rain — a Taiwan street signature."
+    },
+    "expected": {
+      "en": "arcade",
+      "pos": "n.",
+      "ja": "アーケード",
+      "zh": "騎樓",
+      "def_en": "A covered walkway along the front of shops.",
+      "def_zh": "店面前的有頂走廊。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Arcades shelter shoppers from sun and rain — a Taiwan street signature."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-red-brick",
+    "source": {
+      "act": 3,
+      "def_en": "A building block of baked red clay.",
+      "def_zh": "紅色陶土燒製的建材。",
+      "en": "red brick",
+      "id": "act3-red-brick",
+      "ja": "赤レンガ（あかレンガ）",
+      "note": "Bopiliao's red-brick shophouses still stand today.",
+      "pos": "n.",
+      "zh": "紅磚"
+    },
+    "actual": {
+      "en": "red brick",
+      "pos": "n.",
+      "ja": "赤レンガ（あかレンガ）",
+      "zh": "紅磚",
+      "def_en": "A building block of baked red clay.",
+      "def_zh": "紅色陶土燒製的建材。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bopiliao's red-brick shophouses still stand today."
+    },
+    "expected": {
+      "en": "red brick",
+      "pos": "n.",
+      "ja": "赤レンガ（あかレンガ）",
+      "zh": "紅磚",
+      "def_en": "A building block of baked red clay.",
+      "def_zh": "紅色陶土燒製的建材。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bopiliao's red-brick shophouses still stand today."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-shophouse",
+    "source": {
+      "act": 3,
+      "def_en": "A building with a shop below and a home above.",
+      "def_zh": "樓下做生意、樓上住人的房子。",
+      "en": "shophouse",
+      "id": "act3-shophouse",
+      "ja": "店舗兼住宅（てんぽけんじゅうたく）",
+      "note": "Merchant families lived above their stores.",
+      "pos": "n.",
+      "zh": "街屋"
+    },
+    "actual": {
+      "en": "shophouse",
+      "pos": "n.",
+      "ja": "店舗兼住宅（てんぽけんじゅうたく）",
+      "zh": "街屋",
+      "def_en": "A building with a shop below and a home above.",
+      "def_zh": "樓下做生意、樓上住人的房子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Merchant families lived above their stores."
+    },
+    "expected": {
+      "en": "shophouse",
+      "pos": "n.",
+      "ja": "店舗兼住宅（てんぽけんじゅうたく）",
+      "zh": "街屋",
+      "def_en": "A building with a shop below and a home above.",
+      "def_zh": "樓下做生意、樓上住人的房子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Merchant families lived above their stores."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-tea-shop",
+    "source": {
+      "act": 3,
+      "def_en": "A shop selling tea leaves.",
+      "def_zh": "販售茶葉的商行。",
+      "en": "tea shop",
+      "id": "act3-tea-shop",
+      "ja": "茶屋（ちゃや）",
+      "note": "Tea made Bangka rich; it was shipped around the world.",
+      "pos": "n.",
+      "zh": "茶行"
+    },
+    "actual": {
+      "en": "tea shop",
+      "pos": "n.",
+      "ja": "茶屋（ちゃや）",
+      "zh": "茶行",
+      "def_en": "A shop selling tea leaves.",
+      "def_zh": "販售茶葉的商行。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Tea made Bangka rich; it was shipped around the world."
+    },
+    "expected": {
+      "en": "tea shop",
+      "pos": "n.",
+      "ja": "茶屋（ちゃや）",
+      "zh": "茶行",
+      "def_en": "A shop selling tea leaves.",
+      "def_zh": "販售茶葉的商行。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Tea made Bangka rich; it was shipped around the world."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-rice-sack",
+    "source": {
+      "act": 3,
+      "def_en": "A large bag for storing rice.",
+      "def_zh": "裝米的大袋子。",
+      "en": "rice sack",
+      "id": "act3-rice-sack",
+      "ja": "米袋（こめぶくろ）",
+      "note": "Rice and tea were the two pillars of Bangka trade.",
+      "pos": "n.",
+      "zh": "米袋"
+    },
+    "actual": {
+      "en": "rice sack",
+      "pos": "n.",
+      "ja": "米袋（こめぶくろ）",
+      "zh": "米袋",
+      "def_en": "A large bag for storing rice.",
+      "def_zh": "裝米的大袋子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Rice and tea were the two pillars of Bangka trade."
+    },
+    "expected": {
+      "en": "rice sack",
+      "pos": "n.",
+      "ja": "米袋（こめぶくろ）",
+      "zh": "米袋",
+      "def_en": "A large bag for storing rice.",
+      "def_zh": "裝米的大袋子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Rice and tea were the two pillars of Bangka trade."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-abacus",
+    "source": {
+      "act": 3,
+      "def_en": "A frame with beads used for counting.",
+      "def_zh": "撥動算珠計算的工具。",
+      "en": "abacus",
+      "id": "act3-abacus",
+      "ja": "そろばん",
+      "note": "Shopkeepers calculated faster than early calculators.",
+      "pos": "n.",
+      "zh": "算盤"
+    },
+    "actual": {
+      "en": "abacus",
+      "pos": "n.",
+      "ja": "そろばん",
+      "zh": "算盤",
+      "def_en": "A frame with beads used for counting.",
+      "def_zh": "撥動算珠計算的工具。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Shopkeepers calculated faster than early calculators."
+    },
+    "expected": {
+      "en": "abacus",
+      "pos": "n.",
+      "ja": "そろばん",
+      "zh": "算盤",
+      "def_en": "A frame with beads used for counting.",
+      "def_zh": "撥動算珠計算的工具。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Shopkeepers calculated faster than early calculators."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-sedan-chair",
+    "source": {
+      "act": 3,
+      "def_en": "A seat carried on poles by two bearers.",
+      "def_zh": "由轎夫抬著走的座椅。",
+      "en": "sedan chair",
+      "id": "act3-sedan-chair",
+      "ja": "駕籠（かご）",
+      "note": "Wealthy merchants rode; everyone else walked.",
+      "pos": "n.",
+      "zh": "轎子"
+    },
+    "actual": {
+      "en": "sedan chair",
+      "pos": "n.",
+      "ja": "駕籠（かご）",
+      "zh": "轎子",
+      "def_en": "A seat carried on poles by two bearers.",
+      "def_zh": "由轎夫抬著走的座椅。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Wealthy merchants rode; everyone else walked."
+    },
+    "expected": {
+      "en": "sedan chair",
+      "pos": "n.",
+      "ja": "駕籠（かご）",
+      "zh": "轎子",
+      "def_en": "A seat carried on poles by two bearers.",
+      "def_zh": "由轎夫抬著走的座椅。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Wealthy merchants rode; everyone else walked."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-oil-lamp",
+    "source": {
+      "act": 3,
+      "def_en": "A lamp that burns oil with a wick.",
+      "def_zh": "燃燒燈油的燈。",
+      "en": "oil lamp",
+      "id": "act3-oil-lamp",
+      "ja": "油灯（ゆとう）",
+      "note": "Before electricity, night streets glowed with oil lamps.",
+      "pos": "n.",
+      "zh": "油燈"
+    },
+    "actual": {
+      "en": "oil lamp",
+      "pos": "n.",
+      "ja": "油灯（ゆとう）",
+      "zh": "油燈",
+      "def_en": "A lamp that burns oil with a wick.",
+      "def_zh": "燃燒燈油的燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Before electricity, night streets glowed with oil lamps."
+    },
+    "expected": {
+      "en": "oil lamp",
+      "pos": "n.",
+      "ja": "油灯（ゆとう）",
+      "zh": "油燈",
+      "def_en": "A lamp that burns oil with a wick.",
+      "def_zh": "燃燒燈油的燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Before electricity, night streets glowed with oil lamps."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-well",
+    "source": {
+      "act": 3,
+      "def_en": "A deep hole dug to reach underground water.",
+      "def_zh": "挖深取地下水的洞。",
+      "en": "well",
+      "id": "act3-well",
+      "ja": "井戸（いど）",
+      "note": "Neighborhood wells were daily gathering points.",
+      "pos": "n.",
+      "zh": "水井"
+    },
+    "actual": {
+      "en": "well",
+      "pos": "n.",
+      "ja": "井戸（いど）",
+      "zh": "水井",
+      "def_en": "A deep hole dug to reach underground water.",
+      "def_zh": "挖深取地下水的洞。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Neighborhood wells were daily gathering points."
+    },
+    "expected": {
+      "en": "well",
+      "pos": "n.",
+      "ja": "井戸（いど）",
+      "zh": "水井",
+      "def_en": "A deep hole dug to reach underground water.",
+      "def_zh": "挖深取地下水的洞。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Neighborhood wells were daily gathering points."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act3-signboard",
+    "source": {
+      "act": 3,
+      "def_en": "A board showing a shop's name.",
+      "def_zh": "寫著店名的牌子。",
+      "en": "signboard",
+      "id": "act3-signboard",
+      "ja": "看板（かんばん）",
+      "note": "Bopiliao's name: peeling bark or peeling hides? Two theories, still debated.",
+      "pos": "n.",
+      "zh": "招牌"
+    },
+    "actual": {
+      "en": "signboard",
+      "pos": "n.",
+      "ja": "看板（かんばん）",
+      "zh": "招牌",
+      "def_en": "A board showing a shop's name.",
+      "def_zh": "寫著店名的牌子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bopiliao's name: peeling bark or peeling hides? Two theories, still debated."
+    },
+    "expected": {
+      "en": "signboard",
+      "pos": "n.",
+      "ja": "看板（かんばん）",
+      "zh": "招牌",
+      "def_en": "A board showing a shop's name.",
+      "def_zh": "寫著店名的牌子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bopiliao's name: peeling bark or peeling hides? Two theories, still debated."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-red-house",
+    "source": {
+      "act": 4,
+      "def_en": "An eight-sided tower.",
+      "def_zh": "八邊形的樓塔。",
+      "en": "octagonal tower",
+      "id": "act4-red-house",
+      "ja": "八角塔（はっかくとう）",
+      "note": "FACT: the Red House opened in 1908, designed by architect Kondo Juro.",
+      "pos": "n.",
+      "zh": "八角樓"
+    },
+    "actual": {
+      "en": "octagonal tower",
+      "pos": "n.",
+      "ja": "八角塔（はっかくとう）",
+      "zh": "八角樓",
+      "def_en": "An eight-sided tower.",
+      "def_zh": "八邊形的樓塔。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "FACT: the Red House opened in 1908, designed by architect Kondo Juro."
+    },
+    "expected": {
+      "en": "octagonal tower",
+      "pos": "n.",
+      "ja": "八角塔（はっかくとう）",
+      "zh": "八角樓",
+      "def_en": "An eight-sided tower.",
+      "def_zh": "八邊形的樓塔。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "FACT: the Red House opened in 1908, designed by architect Kondo Juro."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-market",
+    "source": {
+      "act": 4,
+      "def_en": "A place where people buy and sell goods.",
+      "def_zh": "買賣貨品的地方。",
+      "en": "market",
+      "id": "act4-market",
+      "ja": "市場（いちば）",
+      "note": "The Red House was Taipei's first official public market.",
+      "pos": "n.",
+      "zh": "市場"
+    },
+    "actual": {
+      "en": "market",
+      "pos": "n.",
+      "ja": "市場（いちば）",
+      "zh": "市場",
+      "def_en": "A place where people buy and sell goods.",
+      "def_zh": "買賣貨品的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The Red House was Taipei's first official public market."
+    },
+    "expected": {
+      "en": "market",
+      "pos": "n.",
+      "ja": "市場（いちば）",
+      "zh": "市場",
+      "def_en": "A place where people buy and sell goods.",
+      "def_zh": "買賣貨品的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The Red House was Taipei's first official public market."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-rickshaw",
+    "source": {
+      "act": 4,
+      "def_en": "A two-wheeled cart pulled by a person.",
+      "def_zh": "由人拉動的兩輪車。",
+      "en": "rickshaw",
+      "id": "act4-rickshaw",
+      "ja": "人力車（じんりきしゃ）",
+      "note": "Rickshaws were the taxis of Japanese-era Taipei.",
+      "pos": "n.",
+      "zh": "人力車"
+    },
+    "actual": {
+      "en": "rickshaw",
+      "pos": "n.",
+      "ja": "人力車（じんりきしゃ）",
+      "zh": "人力車",
+      "def_en": "A two-wheeled cart pulled by a person.",
+      "def_zh": "由人拉動的兩輪車。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Rickshaws were the taxis of Japanese-era Taipei."
+    },
+    "expected": {
+      "en": "rickshaw",
+      "pos": "n.",
+      "ja": "人力車（じんりきしゃ）",
+      "zh": "人力車",
+      "def_en": "A two-wheeled cart pulled by a person.",
+      "def_zh": "由人拉動的兩輪車。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Rickshaws were the taxis of Japanese-era Taipei."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-bicycle",
+    "source": {
+      "act": 4,
+      "def_en": "A two-wheeled vehicle moved by pedals.",
+      "def_zh": "踩踏板前進的兩輪車。",
+      "en": "bicycle",
+      "id": "act4-bicycle",
+      "ja": "自転車（じてんしゃ）",
+      "note": "Bicycles were modern status symbols in 1908.",
+      "pos": "n.",
+      "zh": "腳踏車"
+    },
+    "actual": {
+      "en": "bicycle",
+      "pos": "n.",
+      "ja": "自転車（じてんしゃ）",
+      "zh": "腳踏車",
+      "def_en": "A two-wheeled vehicle moved by pedals.",
+      "def_zh": "踩踏板前進的兩輪車。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bicycles were modern status symbols in 1908."
+    },
+    "expected": {
+      "en": "bicycle",
+      "pos": "n.",
+      "ja": "自転車（じてんしゃ）",
+      "zh": "腳踏車",
+      "def_en": "A two-wheeled vehicle moved by pedals.",
+      "def_zh": "踩踏板前進的兩輪車。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bicycles were modern status symbols in 1908."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-cafe",
+    "source": {
+      "act": 4,
+      "def_en": "A shop serving coffee and light meals.",
+      "def_zh": "供應咖啡與輕食的店。",
+      "en": "café",
+      "id": "act4-cafe",
+      "ja": "喫茶店（きっさてん）",
+      "note": "Cafés brought a new urban culture to Ximending.",
+      "pos": "n.",
+      "zh": "喫茶店"
+    },
+    "actual": {
+      "en": "café",
+      "pos": "n.",
+      "ja": "喫茶店（きっさてん）",
+      "zh": "喫茶店",
+      "def_en": "A shop serving coffee and light meals.",
+      "def_zh": "供應咖啡與輕食的店。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Cafés brought a new urban culture to Ximending."
+    },
+    "expected": {
+      "en": "café",
+      "pos": "n.",
+      "ja": "喫茶店（きっさてん）",
+      "zh": "喫茶店",
+      "def_en": "A shop serving coffee and light meals.",
+      "def_zh": "供應咖啡與輕食的店。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Cafés brought a new urban culture to Ximending."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-street-lamp",
+    "source": {
+      "act": 4,
+      "def_en": "A street light powered by electricity.",
+      "def_zh": "用電力的路燈。",
+      "en": "electric street lamp",
+      "id": "act4-street-lamp",
+      "ja": "電灯（でんとう）",
+      "note": "Electric light turned Ximending into a night district.",
+      "pos": "n.",
+      "zh": "電燈"
+    },
+    "actual": {
+      "en": "electric street lamp",
+      "pos": "n.",
+      "ja": "電灯（でんとう）",
+      "zh": "電燈",
+      "def_en": "A street light powered by electricity.",
+      "def_zh": "用電力的路燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Electric light turned Ximending into a night district."
+    },
+    "expected": {
+      "en": "electric street lamp",
+      "pos": "n.",
+      "ja": "電灯（でんとう）",
+      "zh": "電燈",
+      "def_en": "A street light powered by electricity.",
+      "def_zh": "用電力的路燈。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Electric light turned Ximending into a night district."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-postbox",
+    "source": {
+      "act": 4,
+      "def_en": "A box where letters are posted.",
+      "def_zh": "投寄信件的箱子。",
+      "en": "postbox",
+      "id": "act4-postbox",
+      "ja": "郵便ポスト（ゆうびんポスト）",
+      "note": "The round red postbox is a Japanese-era design.",
+      "pos": "n.",
+      "zh": "郵筒"
+    },
+    "actual": {
+      "en": "postbox",
+      "pos": "n.",
+      "ja": "郵便ポスト（ゆうびんポスト）",
+      "zh": "郵筒",
+      "def_en": "A box where letters are posted.",
+      "def_zh": "投寄信件的箱子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The round red postbox is a Japanese-era design."
+    },
+    "expected": {
+      "en": "postbox",
+      "pos": "n.",
+      "ja": "郵便ポスト（ゆうびんポスト）",
+      "zh": "郵筒",
+      "def_en": "A box where letters are posted.",
+      "def_zh": "投寄信件的箱子。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The round red postbox is a Japanese-era design."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-stall",
+    "source": {
+      "act": 4,
+      "def_en": "A small open shop in a market.",
+      "def_zh": "市場裡的小型攤販位置。",
+      "en": "market stall",
+      "id": "act4-stall",
+      "ja": "屋台（やたい）",
+      "note": "Vendors sold food, cloth, and daily goods.",
+      "pos": "n.",
+      "zh": "攤位"
+    },
+    "actual": {
+      "en": "market stall",
+      "pos": "n.",
+      "ja": "屋台（やたい）",
+      "zh": "攤位",
+      "def_en": "A small open shop in a market.",
+      "def_zh": "市場裡的小型攤販位置。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Vendors sold food, cloth, and daily goods."
+    },
+    "expected": {
+      "en": "market stall",
+      "pos": "n.",
+      "ja": "屋台（やたい）",
+      "zh": "攤位",
+      "def_en": "A small open shop in a market.",
+      "def_zh": "市場裡的小型攤販位置。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Vendors sold food, cloth, and daily goods."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-advertising-tower",
+    "source": {
+      "act": 4,
+      "def_en": "A tower covered with advertisements.",
+      "def_zh": "貼滿廣告的塔柱。",
+      "en": "advertising tower",
+      "id": "act4-advertising-tower",
+      "ja": "広告塔（こうこくとう）",
+      "note": "Advertising towers were the billboards of 1908.",
+      "pos": "n.",
+      "zh": "廣告塔"
+    },
+    "actual": {
+      "en": "advertising tower",
+      "pos": "n.",
+      "ja": "広告塔（こうこくとう）",
+      "zh": "廣告塔",
+      "def_en": "A tower covered with advertisements.",
+      "def_zh": "貼滿廣告的塔柱。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Advertising towers were the billboards of 1908."
+    },
+    "expected": {
+      "en": "advertising tower",
+      "pos": "n.",
+      "ja": "広告塔（こうこくとう）",
+      "zh": "廣告塔",
+      "def_en": "A tower covered with advertisements.",
+      "def_zh": "貼滿廣告的塔柱。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Advertising towers were the billboards of 1908."
+    },
+    "pass": true
+  },
+  {
+    "action": "settlement review",
+    "id": "act4-tram-track",
+    "source": {
+      "act": 4,
+      "def_en": "Rails for a street tram.",
+      "def_zh": "路面電車行駛的軌道。",
+      "en": "tram track",
+      "id": "act4-tram-track",
+      "ja": "路面電車の線路（ろめんでんしゃのせんろ）",
+      "note": "Trams soon connected Ximending to the whole city.",
+      "pos": "n.",
+      "zh": "電車軌道"
+    },
+    "actual": {
+      "en": "tram track",
+      "pos": "n.",
+      "ja": "路面電車の線路（ろめんでんしゃのせんろ）",
+      "zh": "電車軌道",
+      "def_en": "Rails for a street tram.",
+      "def_zh": "路面電車行駛的軌道。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Imagined scene. Taipei’s 1928 tram proposal was never built. 此處軌道為情境想像，臺北 1928 年市電計畫並未實現。"
+    },
+    "expected": {
+      "en": "tram track",
+      "pos": "n.",
+      "ja": "路面電車の線路（ろめんでんしゃのせんろ）",
+      "zh": "電車軌道",
+      "def_en": "Rails for a street tram.",
+      "def_zh": "路面電車行駛的軌道。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Imagined scene. Taipei’s 1928 tram proposal was never built. 此處軌道為情境想像，臺北 1928 年市電計畫並未實現。"
+    },
+    "pass": true
+  },
+  {
+    "action": "Restart",
+    "score": "0/10"
+  }
+]

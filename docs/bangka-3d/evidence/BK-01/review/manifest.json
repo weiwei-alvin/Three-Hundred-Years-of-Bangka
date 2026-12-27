@@ -1,0 +1,27 @@
+{
+  "ticket": "BK-01",
+  "role": "review",
+  "actor": "GPT-6 Luna",
+  "source": "bb7fee6326a2e41943e706b7c1e065fae8674fb6",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.56.1",
+      "source": "bb7fee6326a2e41943e706b7c1e065fae8674fb6",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "add83c5f5d6fff9670f1cc16753c804973938dd2d95efcce9e24dc70cbd06d47"
+    },
+    {
+      "tool": "playwright",
+      "version": "Version 1.62.0",
+      "source": "bb7fee6326a2e41943e706b7c1e065fae8674fb6",
+      "status": "PASS",
+      "command": "node tests/bk01/check-entry.mjs",
+      "file": "playwright.json",
+      "sha256": "ef713f03ac1fd52ccad3e6fa94b8a0580fb2903166af8a13e1c2da3bd3a0cd4a"
+    }
+  ],
+  "implementer": "GPT-6.2 Sol"
+}

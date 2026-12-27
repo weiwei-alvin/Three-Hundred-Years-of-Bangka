@@ -1,0 +1,5670 @@
+[
+  {
+    "now": 7201.7,
+    "ms": 4.000000000046384,
+    "act": 1,
+    "elapsed": 0.004000000000046384,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 4,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7218.4,
+    "ms": 16.699999999999818,
+    "act": 1,
+    "elapsed": 0.020700000000046202,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 5,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7335,
+    "ms": 116.60000000000036,
+    "act": 1,
+    "elapsed": 0.13730000000004658,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 6,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7451.7,
+    "ms": 116.69999999999982,
+    "act": 1,
+    "elapsed": 0.2540000000000464,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 7,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7618.3,
+    "ms": 166.60000000000036,
+    "act": 1,
+    "elapsed": 0.42060000000004677,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 8,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7768.3,
+    "ms": 150,
+    "act": 1,
+    "elapsed": 0.5706000000000467,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 9,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7801.6,
+    "ms": 33.30000000000018,
+    "act": 1,
+    "elapsed": 0.603900000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 10,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 7918.3,
+    "ms": 116.69999999999982,
+    "act": 1,
+    "elapsed": 0.7206000000000468,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 11,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 8201.6,
+    "ms": 283.3000000000002,
+    "act": 1,
+    "elapsed": 1.0039000000000469,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 12,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 8351.7,
+    "ms": 150.10000000000036,
+    "act": 1,
+    "elapsed": 1.1540000000000472,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 13,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 8618.3,
+    "ms": 266.59999999999854,
+    "act": 1,
+    "elapsed": 1.4206000000000458,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 14,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 8634.9,
+    "ms": 16.600000000000364,
+    "act": 1,
+    "elapsed": 1.4372000000000462,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 15,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 8734.9,
+    "ms": 100,
+    "act": 1,
+    "elapsed": 1.5372000000000463,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 16,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 9151.6,
+    "ms": 416.7000000000007,
+    "act": 1,
+    "elapsed": 1.8872000000000462,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 17,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 9168.3,
+    "ms": 16.69999999999891,
+    "act": 1,
+    "elapsed": 1.903900000000045,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 18,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 9434.9,
+    "ms": 266.60000000000036,
+    "act": 1,
+    "elapsed": 2.1705000000000454,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 19,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 9451.6,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 2.187200000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 20,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 9901.6,
+    "ms": 33.399999999999636,
+    "act": 1,
+    "elapsed": 2.2206000000000454,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 21,
+      "calls": 50,
+      "triangles": 62682,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 10434.9,
+    "ms": 116.60000000000036,
+    "act": 1,
+    "elapsed": 2.337200000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 22,
+      "calls": 47,
+      "triangles": 62488,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 10468.3,
+    "ms": 33.399999999999636,
+    "act": 1,
+    "elapsed": 2.3706000000000453,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 23,
+      "calls": 47,
+      "triangles": 62488,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11001.6,
+    "ms": 33.399999999999636,
+    "act": 1,
+    "elapsed": 2.4040000000000448,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 24,
+      "calls": 47,
+      "triangles": 62488,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11018.2,
+    "ms": 16.600000000000364,
+    "act": 1,
+    "elapsed": 2.420600000000045,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 25,
+      "calls": 47,
+      "triangles": 62488,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11251.5,
+    "ms": 116.60000000000036,
+    "act": 1,
+    "elapsed": 2.5372000000000456,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 26,
+      "calls": 48,
+      "triangles": 63674,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11268.2,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 2.5539000000000462,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 27,
+      "calls": 48,
+      "triangles": 63674,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11851.5,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 2.570600000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 28,
+      "calls": 45,
+      "triangles": 63480,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11868.2,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 2.5873000000000475,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 29,
+      "calls": 45,
+      "triangles": 63480,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 11884.9,
+    "ms": 16.69999999999891,
+    "act": 1,
+    "elapsed": 2.6040000000000463,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 30,
+      "calls": 45,
+      "triangles": 63480,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 12318.1,
+    "ms": 16.600000000000364,
+    "act": 1,
+    "elapsed": 2.6206000000000467,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 31,
+      "calls": 39,
+      "triangles": 61091,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 12368.2,
+    "ms": 50.100000000000364,
+    "act": 1,
+    "elapsed": 2.670700000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 32,
+      "calls": 39,
+      "triangles": 61091,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 12718.2,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 2.6874000000000478,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 33,
+      "calls": 36,
+      "triangles": 60897,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 12751.5,
+    "ms": 33.29999999999927,
+    "act": 1,
+    "elapsed": 2.720700000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 34,
+      "calls": 36,
+      "triangles": 60897,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13068.1,
+    "ms": 150,
+    "act": 1,
+    "elapsed": 2.870700000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 35,
+      "calls": 25,
+      "triangles": 57348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13118.1,
+    "ms": 50,
+    "act": 1,
+    "elapsed": 2.9207000000000467,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 36,
+      "calls": 25,
+      "triangles": 57348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13151.4,
+    "ms": 33.29999999999927,
+    "act": 1,
+    "elapsed": 2.954000000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 37,
+      "calls": 25,
+      "triangles": 57348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13601.4,
+    "ms": 150,
+    "act": 1,
+    "elapsed": 3.104000000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 38,
+      "calls": 22,
+      "triangles": 57154,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13634.7,
+    "ms": 33.30000000000109,
+    "act": 1,
+    "elapsed": 3.137300000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 39,
+      "calls": 22,
+      "triangles": 57154,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13951.4,
+    "ms": 133.29999999999927,
+    "act": 1,
+    "elapsed": 3.270600000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 40,
+      "calls": 29,
+      "triangles": 54542,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 844,
+    "backingHeight": 390
+  },
+  {
+    "now": 13968.1,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 3.2873000000000467,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 41,
+      "calls": 29,
+      "triangles": 54542,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 14118,
+    "ms": 149.89999999999964,
+    "act": 1,
+    "elapsed": 3.4372000000000464,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 42,
+      "calls": 29,
+      "triangles": 54542,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 14568.1,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 3.453900000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 43,
+      "calls": 26,
+      "triangles": 54348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 14601.4,
+    "ms": 33.29999999999927,
+    "act": 1,
+    "elapsed": 3.4872000000000463,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 44,
+      "calls": 26,
+      "triangles": 54348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 14634.7,
+    "ms": 33.30000000000109,
+    "act": 1,
+    "elapsed": 3.5205000000000473,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 45,
+      "calls": 26,
+      "triangles": 54348,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 15134.7,
+    "ms": 50,
+    "act": 1,
+    "elapsed": 3.570500000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 46,
+      "calls": 38,
+      "triangles": 62170,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 15151.4,
+    "ms": 16.69999999999891,
+    "act": 1,
+    "elapsed": 3.587200000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 47,
+      "calls": 38,
+      "triangles": 62170,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 15234.7,
+    "ms": 83.30000000000109,
+    "act": 1,
+    "elapsed": 3.670500000000047,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 48,
+      "calls": 38,
+      "triangles": 62170,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 15751.3,
+    "ms": 16.599999999998545,
+    "act": 1,
+    "elapsed": 3.687100000000046,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 49,
+      "calls": 35,
+      "triangles": 61976,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 15768,
+    "ms": 16.700000000000728,
+    "act": 1,
+    "elapsed": 3.7038000000000464,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 50,
+      "calls": 35,
+      "triangles": 61976,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 24,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 30,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 22567.7,
+    "ms": 3.900000000186992,
+    "act": 2,
+    "elapsed": 0.003900000000186992,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 53,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 22584.4,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 0.02060000000018772,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 54,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 22867.7,
+    "ms": 283.2999999999993,
+    "act": 2,
+    "elapsed": 0.303900000000187,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 55,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 22884.4,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 0.32060000000018773,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 56,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 22901,
+    "ms": 16.599999999998545,
+    "act": 2,
+    "elapsed": 0.3372000000001863,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 57,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23051.1,
+    "ms": 150.09999999999854,
+    "act": 2,
+    "elapsed": 0.4873000000001848,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 58,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23067.8,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 0.5040000000001855,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 59,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23501,
+    "ms": 433.2000000000007,
+    "act": 2,
+    "elapsed": 0.8540000000001855,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 60,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23667.7,
+    "ms": 166.70000000000073,
+    "act": 2,
+    "elapsed": 1.0207000000001862,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 61,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23851,
+    "ms": 183.29999999999927,
+    "act": 2,
+    "elapsed": 1.2040000000001856,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 62,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 23884.3,
+    "ms": 33.29999999999927,
+    "act": 2,
+    "elapsed": 1.2373000000001848,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 63,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24284.3,
+    "ms": 400,
+    "act": 2,
+    "elapsed": 1.5873000000001847,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 64,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24301,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 1.6040000000001855,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 65,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24434.3,
+    "ms": 133.29999999999927,
+    "act": 2,
+    "elapsed": 1.7373000000001848,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 66,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24617.6,
+    "ms": 183.29999999999927,
+    "act": 2,
+    "elapsed": 1.9206000000001842,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 67,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24767.7,
+    "ms": 150.10000000000218,
+    "act": 2,
+    "elapsed": 2.0707000000001865,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 68,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 24934.3,
+    "ms": 166.59999999999854,
+    "act": 2,
+    "elapsed": 2.237300000000185,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 69,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 25101,
+    "ms": 166.70000000000073,
+    "act": 2,
+    "elapsed": 2.4040000000001855,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 70,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 25234.3,
+    "ms": 133.29999999999927,
+    "act": 2,
+    "elapsed": 2.537300000000185,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 71,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 25400.9,
+    "ms": 166.60000000000218,
+    "act": 2,
+    "elapsed": 2.703900000000187,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 72,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 25567.6,
+    "ms": 166.6999999999971,
+    "act": 2,
+    "elapsed": 2.870600000000184,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 73,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 25867.6,
+    "ms": 300,
+    "act": 2,
+    "elapsed": 3.1706000000001837,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 74,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26034.3,
+    "ms": 166.70000000000073,
+    "act": 2,
+    "elapsed": 3.3373000000001847,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 75,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26050.9,
+    "ms": 16.600000000002183,
+    "act": 2,
+    "elapsed": 3.353900000000187,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 76,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26201,
+    "ms": 150.09999999999854,
+    "act": 2,
+    "elapsed": 3.504000000000185,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 77,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26517.6,
+    "ms": 316.59999999999854,
+    "act": 2,
+    "elapsed": 3.8206000000001836,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 78,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26650.9,
+    "ms": 133.3000000000029,
+    "act": 2,
+    "elapsed": 3.9539000000001865,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 79,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26817.5,
+    "ms": 166.59999999999854,
+    "act": 2,
+    "elapsed": 4.1205000000001855,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 80,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 26834.3,
+    "ms": 16.799999999999272,
+    "act": 2,
+    "elapsed": 4.1373000000001845,
+    "night": 1,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 81,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 22,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27150.9,
+    "ms": 316.6000000000022,
+    "act": 2,
+    "elapsed": 4.4539000000001865,
+    "night": 0.8563329999997151,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 82,
+      "calls": 50,
+      "triangles": 83578,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27300.9,
+    "ms": 150,
+    "act": 2,
+    "elapsed": 4.603900000000187,
+    "night": 0.6268329999997146,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 83,
+      "calls": 50,
+      "triangles": 83578,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27417.6,
+    "ms": 116.69999999999709,
+    "act": 2,
+    "elapsed": 4.720600000000184,
+    "night": 0.44828199999971896,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 84,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27450.9,
+    "ms": 33.30000000000291,
+    "act": 2,
+    "elapsed": 4.753900000000187,
+    "night": 0.39733299999971405,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 85,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27600.9,
+    "ms": 150,
+    "act": 2,
+    "elapsed": 4.9039000000001876,
+    "night": 0.16783299999971357,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 86,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27734.2,
+    "ms": 133.29999999999927,
+    "act": 2,
+    "elapsed": 5.037200000000187,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 87,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 27900.8,
+    "ms": 166.59999999999854,
+    "act": 2,
+    "elapsed": 5.203800000000186,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 88,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28034.2,
+    "ms": 133.40000000000146,
+    "act": 2,
+    "elapsed": 5.337200000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 89,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28200.9,
+    "ms": 166.70000000000073,
+    "act": 2,
+    "elapsed": 5.503900000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 90,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28350.8,
+    "ms": 149.89999999999782,
+    "act": 2,
+    "elapsed": 5.653800000000186,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 91,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28517.5,
+    "ms": 166.70000000000073,
+    "act": 2,
+    "elapsed": 5.8205000000001865,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 92,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28667.5,
+    "ms": 150,
+    "act": 2,
+    "elapsed": 5.970500000000187,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 93,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 28700.9,
+    "ms": 33.400000000001455,
+    "act": 2,
+    "elapsed": 6.003900000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 94,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 29000.9,
+    "ms": 300,
+    "act": 2,
+    "elapsed": 6.303900000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 95,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 29300.8,
+    "ms": 299.8999999999978,
+    "act": 2,
+    "elapsed": 6.603800000000186,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 96,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 29434.2,
+    "ms": 133.40000000000146,
+    "act": 2,
+    "elapsed": 6.737200000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 97,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 29600.8,
+    "ms": 166.59999999999854,
+    "act": 2,
+    "elapsed": 6.903800000000187,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 98,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 29617.4,
+    "ms": 16.600000000002183,
+    "act": 2,
+    "elapsed": 6.920400000000189,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 99,
+      "calls": 53,
+      "triangles": 83772,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 30067.5,
+    "ms": 133.40000000000146,
+    "act": 2,
+    "elapsed": 7.053800000000191,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 100,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 30117.4,
+    "ms": 49.900000000001455,
+    "act": 2,
+    "elapsed": 7.103700000000193,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 101,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 30167.4,
+    "ms": 50,
+    "act": 2,
+    "elapsed": 7.1537000000001925,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 102,
+      "calls": 49,
+      "triangles": 83418,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 30734,
+    "ms": 183.20000000000073,
+    "act": 2,
+    "elapsed": 7.336900000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 103,
+      "calls": 46,
+      "triangles": 83224,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 30767.4,
+    "ms": 33.400000000001455,
+    "act": 2,
+    "elapsed": 7.370300000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 104,
+      "calls": 46,
+      "triangles": 83224,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 31334,
+    "ms": 16.599999999998545,
+    "act": 2,
+    "elapsed": 7.386900000000193,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 105,
+      "calls": 46,
+      "triangles": 83224,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 31350.7,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 7.4036000000001945,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 106,
+      "calls": 46,
+      "triangles": 83224,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 31500.7,
+    "ms": 150,
+    "act": 2,
+    "elapsed": 7.553600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 107,
+      "calls": 46,
+      "triangles": 83224,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 32017.4,
+    "ms": 66.70000000000073,
+    "act": 2,
+    "elapsed": 7.620300000000196,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 108,
+      "calls": 50,
+      "triangles": 83578,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 32034,
+    "ms": 16.599999999998545,
+    "act": 2,
+    "elapsed": 7.636900000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 109,
+      "calls": 50,
+      "triangles": 83578,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 32067.3,
+    "ms": 33.29999999999927,
+    "act": 2,
+    "elapsed": 7.670200000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 110,
+      "calls": 50,
+      "triangles": 83578,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 32750.7,
+    "ms": 16.700000000000728,
+    "act": 2,
+    "elapsed": 7.686900000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 111,
+      "calls": 47,
+      "triangles": 83384,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 32767.3,
+    "ms": 16.599999999998545,
+    "act": 2,
+    "elapsed": 7.703500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 112,
+      "calls": 47,
+      "triangles": 83384,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 33250.7,
+    "ms": 33.39999999999418,
+    "act": 2,
+    "elapsed": 7.736900000000188,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 113,
+      "calls": 46,
+      "triangles": 83382,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 33317.3,
+    "ms": 66.60000000000582,
+    "act": 2,
+    "elapsed": 7.803500000000193,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 114,
+      "calls": 46,
+      "triangles": 83382,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 33334,
+    "ms": 16.69999999999709,
+    "act": 2,
+    "elapsed": 7.820200000000191,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 115,
+      "calls": 46,
+      "triangles": 83382,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 33717.3,
+    "ms": 116.60000000000582,
+    "act": 2,
+    "elapsed": 7.936800000000197,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 116,
+      "calls": 43,
+      "triangles": 83188,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 33750.6,
+    "ms": 33.299999999995634,
+    "act": 2,
+    "elapsed": 7.970100000000192,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 117,
+      "calls": 43,
+      "triangles": 83188,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34050.6,
+    "ms": 133.40000000000146,
+    "act": 2,
+    "elapsed": 8.103500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 118,
+      "calls": 44,
+      "triangles": 83190,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34067.3,
+    "ms": 16.700000000004366,
+    "act": 2,
+    "elapsed": 8.120200000000198,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 119,
+      "calls": 44,
+      "triangles": 83190,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34133.9,
+    "ms": 66.59999999999854,
+    "act": 2,
+    "elapsed": 8.186800000000197,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 120,
+      "calls": 44,
+      "triangles": 83190,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34417.3,
+    "ms": 100.10000000000582,
+    "act": 2,
+    "elapsed": 8.286900000000204,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 121,
+      "calls": 41,
+      "triangles": 82996,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34450.6,
+    "ms": 33.299999999995634,
+    "act": 2,
+    "elapsed": 8.320200000000199,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 122,
+      "calls": 41,
+      "triangles": 82996,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34683.9,
+    "ms": 116.59999999999854,
+    "act": 2,
+    "elapsed": 8.436800000000197,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 123,
+      "calls": 41,
+      "triangles": 82996,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34717.3,
+    "ms": 33.400000000001455,
+    "act": 2,
+    "elapsed": 8.4702000000002,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 124,
+      "calls": 41,
+      "triangles": 82996,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 34750.6,
+    "ms": 33.299999999995634,
+    "act": 2,
+    "elapsed": 8.503500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 125,
+      "calls": 41,
+      "triangles": 82996,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35050.6,
+    "ms": 100,
+    "act": 2,
+    "elapsed": 8.603500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 126,
+      "calls": 38,
+      "triangles": 82802,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35100.6,
+    "ms": 50,
+    "act": 2,
+    "elapsed": 8.653500000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 127,
+      "calls": 38,
+      "triangles": 82802,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35333.9,
+    "ms": 100,
+    "act": 2,
+    "elapsed": 8.753500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 128,
+      "calls": 35,
+      "triangles": 82608,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35367.2,
+    "ms": 33.299999999995634,
+    "act": 2,
+    "elapsed": 8.78680000000019,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 129,
+      "calls": 35,
+      "triangles": 82608,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35417.2,
+    "ms": 50,
+    "act": 2,
+    "elapsed": 8.83680000000019,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 130,
+      "calls": 35,
+      "triangles": 82608,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35800.6,
+    "ms": 133.40000000000146,
+    "act": 2,
+    "elapsed": 8.970200000000192,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 131,
+      "calls": 32,
+      "triangles": 82414,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 35833.9,
+    "ms": 33.30000000000291,
+    "act": 2,
+    "elapsed": 9.003500000000194,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 132,
+      "calls": 32,
+      "triangles": 82414,
+      "points": 32,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 5
+    },
+    "trackedResources": 52,
+    "geometryCache": 46,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42183.6,
+    "ms": 9.30000000018481,
+    "act": 3,
+    "elapsed": 0.00930000000018481,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 135,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42200.3,
+    "ms": 16.700000000004366,
+    "act": 3,
+    "elapsed": 0.026000000000189174,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 136,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42267,
+    "ms": 66.69999999999709,
+    "act": 3,
+    "elapsed": 0.09270000000018627,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 137,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42400.2,
+    "ms": 133.1999999999971,
+    "act": 3,
+    "elapsed": 0.22590000000018337,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 138,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42417,
+    "ms": 16.80000000000291,
+    "act": 3,
+    "elapsed": 0.24270000000018627,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 139,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42516.9,
+    "ms": 99.90000000000146,
+    "act": 3,
+    "elapsed": 0.34260000000018775,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 140,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42733.6,
+    "ms": 216.6999999999971,
+    "act": 3,
+    "elapsed": 0.5593000000001849,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 141,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42866.9,
+    "ms": 133.3000000000029,
+    "act": 3,
+    "elapsed": 0.6926000000001877,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 142,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 42883.6,
+    "ms": 16.69999999999709,
+    "act": 3,
+    "elapsed": 0.7093000000001848,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 143,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43250.2,
+    "ms": 116.59999999999854,
+    "act": 3,
+    "elapsed": 0.8259000000001833,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 144,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43333.6,
+    "ms": 83.40000000000146,
+    "act": 3,
+    "elapsed": 0.9093000000001847,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 145,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43400.2,
+    "ms": 66.59999999999854,
+    "act": 3,
+    "elapsed": 0.9759000000001833,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 146,
+      "calls": 49,
+      "triangles": 61268,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43766.9,
+    "ms": 16.700000000004366,
+    "act": 3,
+    "elapsed": 0.9926000000001877,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 147,
+      "calls": 46,
+      "triangles": 61074,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43800.2,
+    "ms": 33.299999999995634,
+    "act": 3,
+    "elapsed": 1.0259000000001832,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 148,
+      "calls": 46,
+      "triangles": 61074,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 43933.5,
+    "ms": 133.3000000000029,
+    "act": 3,
+    "elapsed": 1.159200000000186,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 149,
+      "calls": 46,
+      "triangles": 61074,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 44400.2,
+    "ms": 50,
+    "act": 3,
+    "elapsed": 1.2092000000001861,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 150,
+      "calls": 46,
+      "triangles": 61074,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 44416.9,
+    "ms": 16.700000000004366,
+    "act": 3,
+    "elapsed": 1.2259000000001905,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 151,
+      "calls": 46,
+      "triangles": 61074,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 23,
+      "textures": 7
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 44916.8,
+    "ms": 16.700000000004366,
+    "act": 3,
+    "elapsed": 1.2426000000001949,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 152,
+      "calls": 52,
+      "triangles": 61670,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 44933.5,
+    "ms": 16.69999999999709,
+    "act": 3,
+    "elapsed": 1.259300000000192,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 153,
+      "calls": 52,
+      "triangles": 61670,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 45033.5,
+    "ms": 100,
+    "act": 3,
+    "elapsed": 1.359300000000192,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 154,
+      "calls": 52,
+      "triangles": 61670,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 45550.2,
+    "ms": 16.69999999999709,
+    "act": 3,
+    "elapsed": 1.376000000000189,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 155,
+      "calls": 49,
+      "triangles": 61476,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 45566.8,
+    "ms": 16.60000000000582,
+    "act": 3,
+    "elapsed": 1.3926000000001948,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 156,
+      "calls": 49,
+      "triangles": 61476,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 45750.2,
+    "ms": 100.09999999999854,
+    "act": 3,
+    "elapsed": 1.4927000000001933,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 157,
+      "calls": 44,
+      "triangles": 60882,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 45783.4,
+    "ms": 33.200000000004366,
+    "act": 3,
+    "elapsed": 1.5259000000001977,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 158,
+      "calls": 44,
+      "triangles": 60882,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46066.8,
+    "ms": 100,
+    "act": 3,
+    "elapsed": 1.6259000000001977,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 159,
+      "calls": 41,
+      "triangles": 60688,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46100.1,
+    "ms": 33.299999999995634,
+    "act": 3,
+    "elapsed": 1.6592000000001934,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 160,
+      "calls": 41,
+      "triangles": 60688,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46383.5,
+    "ms": 16.69999999999709,
+    "act": 3,
+    "elapsed": 1.6759000000001905,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 161,
+      "calls": 40,
+      "triangles": 60686,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46433.5,
+    "ms": 50,
+    "act": 3,
+    "elapsed": 1.7259000000001905,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 162,
+      "calls": 40,
+      "triangles": 60686,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46666.8,
+    "ms": 66.70000000000437,
+    "act": 3,
+    "elapsed": 1.792600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 163,
+      "calls": 37,
+      "triangles": 60492,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46716.8,
+    "ms": 50,
+    "act": 3,
+    "elapsed": 1.842600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 164,
+      "calls": 37,
+      "triangles": 60492,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 46950.1,
+    "ms": 100,
+    "act": 3,
+    "elapsed": 1.942600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 165,
+      "calls": 39,
+      "triangles": 60814,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47000.1,
+    "ms": 50,
+    "act": 3,
+    "elapsed": 1.992600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 166,
+      "calls": 39,
+      "triangles": 60814,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47033.4,
+    "ms": 33.30000000000291,
+    "act": 3,
+    "elapsed": 2.025900000000198,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 167,
+      "calls": 39,
+      "triangles": 60814,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47350.1,
+    "ms": 116.69999999999709,
+    "act": 3,
+    "elapsed": 2.1426000000001952,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 168,
+      "calls": 36,
+      "triangles": 60620,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47400.1,
+    "ms": 50,
+    "act": 3,
+    "elapsed": 2.192600000000195,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 169,
+      "calls": 36,
+      "triangles": 60620,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47616.7,
+    "ms": 83.29999999999563,
+    "act": 3,
+    "elapsed": 2.2759000000001905,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 170,
+      "calls": 40,
+      "triangles": 60894,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47650.1,
+    "ms": 33.400000000001455,
+    "act": 3,
+    "elapsed": 2.309300000000192,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 171,
+      "calls": 40,
+      "triangles": 60894,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 47700,
+    "ms": 49.900000000001455,
+    "act": 3,
+    "elapsed": 2.3592000000001936,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 172,
+      "calls": 40,
+      "triangles": 60894,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 48250.1,
+    "ms": 16.799999999995634,
+    "act": 3,
+    "elapsed": 2.376000000000189,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 173,
+      "calls": 37,
+      "triangles": 60700,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 48266.7,
+    "ms": 16.599999999998545,
+    "act": 3,
+    "elapsed": 2.3926000000001877,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 174,
+      "calls": 37,
+      "triangles": 60700,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 8
+    },
+    "trackedResources": 59,
+    "geometryCache": 53,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54266.5,
+    "ms": 8.200000000186265,
+    "act": 4,
+    "elapsed": 0.008200000000186265,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 177,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54283.1,
+    "ms": 16.599999999998545,
+    "act": 4,
+    "elapsed": 0.024800000000184813,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 178,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54366.5,
+    "ms": 83.40000000000146,
+    "act": 4,
+    "elapsed": 0.10820000000018627,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 179,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54433.2,
+    "ms": 66.69999999999709,
+    "act": 4,
+    "elapsed": 0.17490000000018335,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 180,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54449.8,
+    "ms": 16.60000000000582,
+    "act": 4,
+    "elapsed": 0.19150000000018919,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 181,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54466.5,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 0.20820000000018626,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 182,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54549.8,
+    "ms": 83.30000000000291,
+    "act": 4,
+    "elapsed": 0.29150000000018916,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 183,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54566.5,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 0.30820000000018627,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 184,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54799.8,
+    "ms": 233.3000000000029,
+    "act": 4,
+    "elapsed": 0.5415000000001892,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 185,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54899.8,
+    "ms": 100,
+    "act": 4,
+    "elapsed": 0.6415000000001891,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 186,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 54983.1,
+    "ms": 83.29999999999563,
+    "act": 4,
+    "elapsed": 0.7248000000001847,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 187,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55049.7,
+    "ms": 66.59999999999854,
+    "act": 4,
+    "elapsed": 0.7914000000001833,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 188,
+      "calls": 58,
+      "triangles": 36474,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55216.5,
+    "ms": 66.69999999999709,
+    "act": 4,
+    "elapsed": 0.8581000000001804,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 189,
+      "calls": 63,
+      "triangles": 36750,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55266.4,
+    "ms": 49.900000000001455,
+    "act": 4,
+    "elapsed": 0.9080000000001819,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 190,
+      "calls": 63,
+      "triangles": 36750,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55316.5,
+    "ms": 50.099999999998545,
+    "act": 4,
+    "elapsed": 0.9581000000001805,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 191,
+      "calls": 63,
+      "triangles": 36750,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55533.1,
+    "ms": 83.40000000000146,
+    "act": 4,
+    "elapsed": 1.041500000000182,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 192,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55566.4,
+    "ms": 33.30000000000291,
+    "act": 4,
+    "elapsed": 1.074800000000185,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 193,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 55983.1,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 1.091500000000182,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 194,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56016.4,
+    "ms": 33.30000000000291,
+    "act": 4,
+    "elapsed": 1.124800000000185,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 195,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56099.7,
+    "ms": 83.29999999999563,
+    "act": 4,
+    "elapsed": 1.2081000000001807,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 196,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56116.4,
+    "ms": 16.700000000004366,
+    "act": 4,
+    "elapsed": 1.224800000000185,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 197,
+      "calls": 60,
+      "triangles": 36556,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56366.4,
+    "ms": 66.59999999999854,
+    "act": 4,
+    "elapsed": 1.2914000000001837,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 198,
+      "calls": 56,
+      "triangles": 36282,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56416.4,
+    "ms": 50,
+    "act": 4,
+    "elapsed": 1.3414000000001838,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 199,
+      "calls": 56,
+      "triangles": 36282,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56483.1,
+    "ms": 66.69999999999709,
+    "act": 4,
+    "elapsed": 1.4081000000001809,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 200,
+      "calls": 56,
+      "triangles": 36282,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56716.4,
+    "ms": 83.30000000000291,
+    "act": 4,
+    "elapsed": 1.4914000000001837,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 201,
+      "calls": 53,
+      "triangles": 36088,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56749.7,
+    "ms": 33.299999999995634,
+    "act": 4,
+    "elapsed": 1.5247000000001794,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 202,
+      "calls": 53,
+      "triangles": 36088,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56933.1,
+    "ms": 83.40000000000146,
+    "act": 4,
+    "elapsed": 1.6081000000001808,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 203,
+      "calls": 49,
+      "triangles": 35656,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 56949.7,
+    "ms": 16.599999999998545,
+    "act": 4,
+    "elapsed": 1.6247000000001794,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 204,
+      "calls": 52,
+      "triangles": 35740,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 57016.4,
+    "ms": 66.70000000000437,
+    "act": 4,
+    "elapsed": 1.6914000000001839,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 205,
+      "calls": 52,
+      "triangles": 35740,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 57516.3,
+    "ms": 16.60000000000582,
+    "act": 4,
+    "elapsed": 1.7080000000001896,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 206,
+      "calls": 49,
+      "triangles": 35546,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 57533,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 1.7247000000001866,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 207,
+      "calls": 49,
+      "triangles": 35546,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 57949.7,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 1.7414000000001837,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 208,
+      "calls": 46,
+      "triangles": 35688,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 57966.3,
+    "ms": 16.60000000000582,
+    "act": 4,
+    "elapsed": 1.7580000000001894,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 209,
+      "calls": 46,
+      "triangles": 35688,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58049.7,
+    "ms": 83.39999999999418,
+    "act": 4,
+    "elapsed": 1.8414000000001836,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 210,
+      "calls": 46,
+      "triangles": 35688,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58482.9,
+    "ms": 16.599999999998545,
+    "act": 4,
+    "elapsed": 1.8580000000001822,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 211,
+      "calls": 43,
+      "triangles": 35494,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58499.6,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 1.8747000000001792,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 212,
+      "calls": 43,
+      "triangles": 35494,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58599.6,
+    "ms": 50,
+    "act": 4,
+    "elapsed": 1.9247000000001793,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 213,
+      "calls": 35,
+      "triangles": 30578,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58632.9,
+    "ms": 33.30000000000291,
+    "act": 4,
+    "elapsed": 1.9580000000001823,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 214,
+      "calls": 35,
+      "triangles": 30578,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 58666.3,
+    "ms": 33.400000000001455,
+    "act": 4,
+    "elapsed": 1.9914000000001837,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 215,
+      "calls": 35,
+      "triangles": 30578,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59149.7,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 2.008100000000181,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 216,
+      "calls": 32,
+      "triangles": 30384,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59166.3,
+    "ms": 16.60000000000582,
+    "act": 4,
+    "elapsed": 2.0247000000001867,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 217,
+      "calls": 32,
+      "triangles": 30384,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59549.6,
+    "ms": 16.69999999999709,
+    "act": 4,
+    "elapsed": 2.0414000000001837,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 218,
+      "calls": 38,
+      "triangles": 33534,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59566.2,
+    "ms": 16.599999999998545,
+    "act": 4,
+    "elapsed": 2.0580000000001824,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 219,
+      "calls": 38,
+      "triangles": 33534,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59599.6,
+    "ms": 33.400000000001455,
+    "act": 4,
+    "elapsed": 2.091400000000184,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 220,
+      "calls": 38,
+      "triangles": 33534,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 59649.6,
+    "ms": 50,
+    "act": 4,
+    "elapsed": 2.141400000000184,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 221,
+      "calls": 38,
+      "triangles": 33534,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 60049.5,
+    "ms": 16.599999999998545,
+    "act": 4,
+    "elapsed": 2.1580000000001824,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 222,
+      "calls": 35,
+      "triangles": 33340,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 60066.3,
+    "ms": 16.80000000000291,
+    "act": 4,
+    "elapsed": 2.1748000000001855,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 223,
+      "calls": 35,
+      "triangles": 33340,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 30,
+      "textures": 7
+    },
+    "trackedResources": 77,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 69765.8,
+    "ms": 10.500000000189175,
+    "act": 1,
+    "elapsed": 0.010500000000189176,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 226,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 69782.5,
+    "ms": 16.69999999999709,
+    "act": 1,
+    "elapsed": 0.027200000000186263,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 227,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 69832.5,
+    "ms": 50,
+    "act": 1,
+    "elapsed": 0.07720000000018626,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 228,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  },
+  {
+    "now": 69915.8,
+    "ms": 83.30000000000291,
+    "act": 1,
+    "elapsed": 0.16050000000018916,
+    "night": 0,
+    "width": 844,
+    "height": 390,
+    "scale": 0.8,
+    "engine": "three.js r160",
+    "draw": {
+      "frame": 229,
+      "calls": 51,
+      "triangles": 63868,
+      "points": 0,
+      "lines": 0
+    },
+    "resources": {
+      "geometries": 25,
+      "textures": 3
+    },
+    "trackedResources": 50,
+    "geometryCache": 68,
+    "backingWidth": 675,
+    "backingHeight": 312
+  }
+]

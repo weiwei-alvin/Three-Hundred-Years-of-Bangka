@@ -1,0 +1,1140 @@
+{
+  "sourceCommit": "bb7fee6326a2e41943e706b7c1e065fae8674fb6",
+  "matrixManifest": "docs/bangka-3d/bk01/reference/matrix/matrix.json",
+  "screenshotCount": 60,
+  "screenshotsPass": true,
+  "maskCount": 12,
+  "masksPass": true,
+  "screenshots": [
+    {
+      "size": "320x850",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "f07a29c4f08a647a79b57ae02e9bd8c6d3885ad151941779c3c8074483a1898d",
+      "manifestSha256": "f07a29c4f08a647a79b57ae02e9bd8c6d3885ad151941779c3c8074483a1898d",
+      "dimensions": [
+        320,
+        850
+      ],
+      "expectedDimensions": [
+        320,
+        850
+      ],
+      "pass": true
+    },
+    {
+      "size": "320x850",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "a84b4be45d71d979200a4252588d74094297b851d542e588e9e8987dd808dd99",
+      "manifestSha256": "a84b4be45d71d979200a4252588d74094297b851d542e588e9e8987dd808dd99",
+      "dimensions": [
+        320,
+        850
+      ],
+      "expectedDimensions": [
+        320,
+        850
+      ],
+      "pass": true
+    },
+    {
+      "size": "320x850",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "071d97e15d366573dbd32544fc34c97f594c5bdd0fc057b5ac0b7226a2c09d40",
+      "manifestSha256": "071d97e15d366573dbd32544fc34c97f594c5bdd0fc057b5ac0b7226a2c09d40",
+      "dimensions": [
+        320,
+        850
+      ],
+      "expectedDimensions": [
+        320,
+        850
+      ],
+      "pass": true
+    },
+    {
+      "size": "320x850",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "2a520c4b4c68155973c164a48be7a45fea261e566ac2418df96122b70c2563a1",
+      "manifestSha256": "2a520c4b4c68155973c164a48be7a45fea261e566ac2418df96122b70c2563a1",
+      "dimensions": [
+        320,
+        850
+      ],
+      "expectedDimensions": [
+        320,
+        850
+      ],
+      "pass": true
+    },
+    {
+      "size": "320x850",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "30f511f0175baa9d66d9a2ffd6d3d0f7cf4960f7b1ff4a73c43868f98469fd8d",
+      "manifestSha256": "30f511f0175baa9d66d9a2ffd6d3d0f7cf4960f7b1ff4a73c43868f98469fd8d",
+      "dimensions": [
+        320,
+        850
+      ],
+      "expectedDimensions": [
+        320,
+        850
+      ],
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "60a3a71b7eabd264cc4ddb624669fc60833e63dc3c49c0d1ae3d48e3466e9126",
+      "manifestSha256": "60a3a71b7eabd264cc4ddb624669fc60833e63dc3c49c0d1ae3d48e3466e9126",
+      "dimensions": [
+        360,
+        800
+      ],
+      "expectedDimensions": [
+        360,
+        800
+      ],
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "e4463a8b2b55a6c743f25bab59d43438f565722bb02bb70f2fabd2af3a0437bf",
+      "manifestSha256": "e4463a8b2b55a6c743f25bab59d43438f565722bb02bb70f2fabd2af3a0437bf",
+      "dimensions": [
+        360,
+        800
+      ],
+      "expectedDimensions": [
+        360,
+        800
+      ],
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "e48f78217692e291614e29abfaee7e65f1ca8387e1f57614c379610dc5ff0cfa",
+      "manifestSha256": "e48f78217692e291614e29abfaee7e65f1ca8387e1f57614c379610dc5ff0cfa",
+      "dimensions": [
+        360,
+        800
+      ],
+      "expectedDimensions": [
+        360,
+        800
+      ],
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "c98e7c139ff6bf421c0a05571fe3e9e64b107a52bd4486bdd3770e20ec6f19ee",
+      "manifestSha256": "c98e7c139ff6bf421c0a05571fe3e9e64b107a52bd4486bdd3770e20ec6f19ee",
+      "dimensions": [
+        360,
+        800
+      ],
+      "expectedDimensions": [
+        360,
+        800
+      ],
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "c3714fa80312f4fee6312cdd765a45041c5aa32c3189c6954e2faf1387feb776",
+      "manifestSha256": "c3714fa80312f4fee6312cdd765a45041c5aa32c3189c6954e2faf1387feb776",
+      "dimensions": [
+        360,
+        800
+      ],
+      "expectedDimensions": [
+        360,
+        800
+      ],
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "abe35907cd18097ae3b6b3f071778182634d3ad5e7e8f0e388dabc2068144daa",
+      "manifestSha256": "abe35907cd18097ae3b6b3f071778182634d3ad5e7e8f0e388dabc2068144daa",
+      "dimensions": [
+        390,
+        844
+      ],
+      "expectedDimensions": [
+        390,
+        844
+      ],
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "a25bb81202aae8b3f464dfdbd3ba041eec73c31e8f0b616cf828dc4e4e8d7b05",
+      "manifestSha256": "a25bb81202aae8b3f464dfdbd3ba041eec73c31e8f0b616cf828dc4e4e8d7b05",
+      "dimensions": [
+        390,
+        844
+      ],
+      "expectedDimensions": [
+        390,
+        844
+      ],
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "c3d9a9d7f4def9838563db7c5cd0259fdd3947d4024b3ec9ff26c2185d6b438c",
+      "manifestSha256": "c3d9a9d7f4def9838563db7c5cd0259fdd3947d4024b3ec9ff26c2185d6b438c",
+      "dimensions": [
+        390,
+        844
+      ],
+      "expectedDimensions": [
+        390,
+        844
+      ],
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "edd420b001e9a42b743daf5a90a8a761e192296dad7462b69f859a3708cb6e66",
+      "manifestSha256": "edd420b001e9a42b743daf5a90a8a761e192296dad7462b69f859a3708cb6e66",
+      "dimensions": [
+        390,
+        844
+      ],
+      "expectedDimensions": [
+        390,
+        844
+      ],
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "807959a95acbd5fa375bc8d3accbc7813e97d9cafe6eb8dd640c2c31eb42982b",
+      "manifestSha256": "807959a95acbd5fa375bc8d3accbc7813e97d9cafe6eb8dd640c2c31eb42982b",
+      "dimensions": [
+        390,
+        844
+      ],
+      "expectedDimensions": [
+        390,
+        844
+      ],
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "4964bac30b7ed6eea2d39dae4e0a3a4cbe38348d35d2e589de1749a2cbf297fc",
+      "manifestSha256": "4964bac30b7ed6eea2d39dae4e0a3a4cbe38348d35d2e589de1749a2cbf297fc",
+      "dimensions": [
+        430,
+        932
+      ],
+      "expectedDimensions": [
+        430,
+        932
+      ],
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "ffe4b7ef563f5ea7a6fdb5a53867042560eefb7e9cadbf8a9945fce0d665c493",
+      "manifestSha256": "ffe4b7ef563f5ea7a6fdb5a53867042560eefb7e9cadbf8a9945fce0d665c493",
+      "dimensions": [
+        430,
+        932
+      ],
+      "expectedDimensions": [
+        430,
+        932
+      ],
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "cf93dbca8d12c0bce3b57a24b229860f91a31a8f3444deedda9a1829c0dbe72e",
+      "manifestSha256": "cf93dbca8d12c0bce3b57a24b229860f91a31a8f3444deedda9a1829c0dbe72e",
+      "dimensions": [
+        430,
+        932
+      ],
+      "expectedDimensions": [
+        430,
+        932
+      ],
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "22d7e44ee711dfd0f1e54f792cc243322612ced3a9d97fd1011f85e321a6227d",
+      "manifestSha256": "22d7e44ee711dfd0f1e54f792cc243322612ced3a9d97fd1011f85e321a6227d",
+      "dimensions": [
+        430,
+        932
+      ],
+      "expectedDimensions": [
+        430,
+        932
+      ],
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "93522761e79fb6da910ef37d0811ef00a6b451ae80753e3983ba25a69ce74810",
+      "manifestSha256": "93522761e79fb6da910ef37d0811ef00a6b451ae80753e3983ba25a69ce74810",
+      "dimensions": [
+        430,
+        932
+      ],
+      "expectedDimensions": [
+        430,
+        932
+      ],
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "eb867ffb6a6fe089fd2b702a91cc80b75ab096f4bdd2a34680f71c907bdd9e02",
+      "manifestSha256": "eb867ffb6a6fe089fd2b702a91cc80b75ab096f4bdd2a34680f71c907bdd9e02",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "expectedDimensions": [
+        768,
+        1024
+      ],
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "39bdb6236a1ed644fe130fb7012a767afbe1be594b4666c45928c1b9c94123e2",
+      "manifestSha256": "39bdb6236a1ed644fe130fb7012a767afbe1be594b4666c45928c1b9c94123e2",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "expectedDimensions": [
+        768,
+        1024
+      ],
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "6bf2b72546a23895fa0a5d3d284a76a5374e2b05f6b563fb5111b10ddb1bbd14",
+      "manifestSha256": "6bf2b72546a23895fa0a5d3d284a76a5374e2b05f6b563fb5111b10ddb1bbd14",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "expectedDimensions": [
+        768,
+        1024
+      ],
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "d8e59e0b000477f9689ba9ffbd25c8ce5ac5f04b400a0175aac38a396bdb1acc",
+      "manifestSha256": "d8e59e0b000477f9689ba9ffbd25c8ce5ac5f04b400a0175aac38a396bdb1acc",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "expectedDimensions": [
+        768,
+        1024
+      ],
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "a5ff61cd7231373ec8024d3154ba979357549a13e502cc8ef96fe7ccb427e76f",
+      "manifestSha256": "a5ff61cd7231373ec8024d3154ba979357549a13e502cc8ef96fe7ccb427e76f",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "expectedDimensions": [
+        768,
+        1024
+      ],
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "70909ef0d0990ee72bf6e25eeb36c57f5d99d3f3524ae98bff2fcd7f30510ea9",
+      "manifestSha256": "70909ef0d0990ee72bf6e25eeb36c57f5d99d3f3524ae98bff2fcd7f30510ea9",
+      "dimensions": [
+        850,
+        320
+      ],
+      "expectedDimensions": [
+        850,
+        320
+      ],
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "e12cd648f00de3d9fe37ad0378d977261c7b61eefed9adb752da19ed9446a460",
+      "manifestSha256": "e12cd648f00de3d9fe37ad0378d977261c7b61eefed9adb752da19ed9446a460",
+      "dimensions": [
+        850,
+        320
+      ],
+      "expectedDimensions": [
+        850,
+        320
+      ],
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "b38427032db9e183eff4182387b51494c684267f003182a121a42225e9b26eb1",
+      "manifestSha256": "b38427032db9e183eff4182387b51494c684267f003182a121a42225e9b26eb1",
+      "dimensions": [
+        850,
+        320
+      ],
+      "expectedDimensions": [
+        850,
+        320
+      ],
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "53f26ca7c580cd945f8dcf140ca7f4691a002e7dcef09de889117bde588c71c6",
+      "manifestSha256": "53f26ca7c580cd945f8dcf140ca7f4691a002e7dcef09de889117bde588c71c6",
+      "dimensions": [
+        850,
+        320
+      ],
+      "expectedDimensions": [
+        850,
+        320
+      ],
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "0389120e0b3b8c41d4ca1abbf47e291567ab740d0667eee8b54ba1a02ce80d13",
+      "manifestSha256": "0389120e0b3b8c41d4ca1abbf47e291567ab740d0667eee8b54ba1a02ce80d13",
+      "dimensions": [
+        850,
+        320
+      ],
+      "expectedDimensions": [
+        850,
+        320
+      ],
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "264dec11a70d853232e2f785cd9f52f71a78bd2d3bdebf9e53b627698e7d5619",
+      "manifestSha256": "264dec11a70d853232e2f785cd9f52f71a78bd2d3bdebf9e53b627698e7d5619",
+      "dimensions": [
+        800,
+        360
+      ],
+      "expectedDimensions": [
+        800,
+        360
+      ],
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "da0c54b77e3c7c666132d255ac0ed777735685d6fb99f9d155945aaa03f52146",
+      "manifestSha256": "da0c54b77e3c7c666132d255ac0ed777735685d6fb99f9d155945aaa03f52146",
+      "dimensions": [
+        800,
+        360
+      ],
+      "expectedDimensions": [
+        800,
+        360
+      ],
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "05b6d89b4e277d8c45e1b56c71c91affdb570d88f2f945e2e04d71aae23abb00",
+      "manifestSha256": "05b6d89b4e277d8c45e1b56c71c91affdb570d88f2f945e2e04d71aae23abb00",
+      "dimensions": [
+        800,
+        360
+      ],
+      "expectedDimensions": [
+        800,
+        360
+      ],
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "5798395642c4576752f962546e8060491cccb036f05d778f38a2fa3732d2f963",
+      "manifestSha256": "5798395642c4576752f962546e8060491cccb036f05d778f38a2fa3732d2f963",
+      "dimensions": [
+        800,
+        360
+      ],
+      "expectedDimensions": [
+        800,
+        360
+      ],
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "f533ef7f8caf0eee7b820e7e8a1ad87818f25dea094635875790979248ecb986",
+      "manifestSha256": "f533ef7f8caf0eee7b820e7e8a1ad87818f25dea094635875790979248ecb986",
+      "dimensions": [
+        800,
+        360
+      ],
+      "expectedDimensions": [
+        800,
+        360
+      ],
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "820d934cbc2304f08a6ac11881a42aec296924f621b481d1c0d9b63e2c30da72",
+      "manifestSha256": "820d934cbc2304f08a6ac11881a42aec296924f621b481d1c0d9b63e2c30da72",
+      "dimensions": [
+        844,
+        390
+      ],
+      "expectedDimensions": [
+        844,
+        390
+      ],
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "d3b3bccac2196b27b886dff4f27bd83aa12b752014c0a81eb5e11c298e252a49",
+      "manifestSha256": "d3b3bccac2196b27b886dff4f27bd83aa12b752014c0a81eb5e11c298e252a49",
+      "dimensions": [
+        844,
+        390
+      ],
+      "expectedDimensions": [
+        844,
+        390
+      ],
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "4877fe3e3a5e67d1356ce404382121b4dd7360ade4cc985c3556762bbb2c1f47",
+      "manifestSha256": "4877fe3e3a5e67d1356ce404382121b4dd7360ade4cc985c3556762bbb2c1f47",
+      "dimensions": [
+        844,
+        390
+      ],
+      "expectedDimensions": [
+        844,
+        390
+      ],
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "7d0baee1c26f6ad0595f72335f388b1bc4d89b1ebb5c11cd2645aa62abd67f7d",
+      "manifestSha256": "7d0baee1c26f6ad0595f72335f388b1bc4d89b1ebb5c11cd2645aa62abd67f7d",
+      "dimensions": [
+        844,
+        390
+      ],
+      "expectedDimensions": [
+        844,
+        390
+      ],
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "4b969d157c440a92f94ea5aa4e69803b38ee42238e8195eb2adbbae21c2ee48d",
+      "manifestSha256": "4b969d157c440a92f94ea5aa4e69803b38ee42238e8195eb2adbbae21c2ee48d",
+      "dimensions": [
+        844,
+        390
+      ],
+      "expectedDimensions": [
+        844,
+        390
+      ],
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "a4a5f435a78ee6fe14a026407ef1d4b0d45d8c21b67683df2b567eb160c721cf",
+      "manifestSha256": "a4a5f435a78ee6fe14a026407ef1d4b0d45d8c21b67683df2b567eb160c721cf",
+      "dimensions": [
+        932,
+        430
+      ],
+      "expectedDimensions": [
+        932,
+        430
+      ],
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "4eaf733072dc7498d1a873d8ebbea7a5274d65682fb0e7e1babbd906e84084ea",
+      "manifestSha256": "4eaf733072dc7498d1a873d8ebbea7a5274d65682fb0e7e1babbd906e84084ea",
+      "dimensions": [
+        932,
+        430
+      ],
+      "expectedDimensions": [
+        932,
+        430
+      ],
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "f5dabe3d325f9ff4a069e15948b3ade184a1aee398dcb6d2e2b031348a7d1f97",
+      "manifestSha256": "f5dabe3d325f9ff4a069e15948b3ade184a1aee398dcb6d2e2b031348a7d1f97",
+      "dimensions": [
+        932,
+        430
+      ],
+      "expectedDimensions": [
+        932,
+        430
+      ],
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "0474819887761eddea71d4bcffb2a94a2b3a60dc1974f16b6629cecf416823a5",
+      "manifestSha256": "0474819887761eddea71d4bcffb2a94a2b3a60dc1974f16b6629cecf416823a5",
+      "dimensions": [
+        932,
+        430
+      ],
+      "expectedDimensions": [
+        932,
+        430
+      ],
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "5acda70a515161b2ad28ca66df9436c9df967f7f0f78437ffc6074898e7ebbaf",
+      "manifestSha256": "5acda70a515161b2ad28ca66df9436c9df967f7f0f78437ffc6074898e7ebbaf",
+      "dimensions": [
+        932,
+        430
+      ],
+      "expectedDimensions": [
+        932,
+        430
+      ],
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "a404661e0e6adbae0fb5088e77efb88e619dcefa36fbd497412a6cd4c44bf500",
+      "manifestSha256": "a404661e0e6adbae0fb5088e77efb88e619dcefa36fbd497412a6cd4c44bf500",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "expectedDimensions": [
+        1024,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "4d0cc8fdf6d7b1999a2adf725ca4167f24b935a93a30d28e3a08d11b8929c13b",
+      "manifestSha256": "4d0cc8fdf6d7b1999a2adf725ca4167f24b935a93a30d28e3a08d11b8929c13b",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "expectedDimensions": [
+        1024,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "89ce9f7d79628ef98f508de32f3596cb34016a0ca2e6de540ccf22e7e307022a",
+      "manifestSha256": "89ce9f7d79628ef98f508de32f3596cb34016a0ca2e6de540ccf22e7e307022a",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "expectedDimensions": [
+        1024,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "fccc7a6bdd0822ee51090a0bb6873968cf28270dda161cbe7704e1eb2df872ef",
+      "manifestSha256": "fccc7a6bdd0822ee51090a0bb6873968cf28270dda161cbe7704e1eb2df872ef",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "expectedDimensions": [
+        1024,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "6ad9f098fa9bbb0c41a9fa122543e21aec17b8c6ddf9ec2e4b7fc02fac97c4a0",
+      "manifestSha256": "6ad9f098fa9bbb0c41a9fa122543e21aec17b8c6ddf9ec2e4b7fc02fac97c4a0",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "expectedDimensions": [
+        1024,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "921f30f784798333d1c6a4cb97070abd99f8ff497189f41aee67774ea3cca385",
+      "manifestSha256": "921f30f784798333d1c6a4cb97070abd99f8ff497189f41aee67774ea3cca385",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "expectedDimensions": [
+        1366,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "1264ecdf9b685b9001e45be4cebc8f919627508f3d02c9d91aef030199c322b2",
+      "manifestSha256": "1264ecdf9b685b9001e45be4cebc8f919627508f3d02c9d91aef030199c322b2",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "expectedDimensions": [
+        1366,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "f27d56811e85829ba05db11467ae8bb4ba80b516fe82190e2b3ebce9220257d2",
+      "manifestSha256": "f27d56811e85829ba05db11467ae8bb4ba80b516fe82190e2b3ebce9220257d2",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "expectedDimensions": [
+        1366,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "28079deaa850509142b7a9393086450491565bb26224e7e5b853692886329ad3",
+      "manifestSha256": "28079deaa850509142b7a9393086450491565bb26224e7e5b853692886329ad3",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "expectedDimensions": [
+        1366,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "c077940a063ec76c20a85a7c54805fd2e0cc7746fba38643a1728bb4493418dc",
+      "manifestSha256": "c077940a063ec76c20a85a7c54805fd2e0cc7746fba38643a1728bb4493418dc",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "expectedDimensions": [
+        1366,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "opening": "act1-opening",
+      "file": "act1-opening.png",
+      "sha256": "17cd26c945f41b36e2927a96ba901a5d91e7f375369e46d86a27e82181eff112",
+      "manifestSha256": "17cd26c945f41b36e2927a96ba901a5d91e7f375369e46d86a27e82181eff112",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "expectedDimensions": [
+        1440,
+        900
+      ],
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "opening": "act2-opening",
+      "file": "act2-opening.png",
+      "sha256": "5ab01aced0c22aea34f161a0a74803ae30895485c2f4b1cf7363c2d5beb3ef61",
+      "manifestSha256": "5ab01aced0c22aea34f161a0a74803ae30895485c2f4b1cf7363c2d5beb3ef61",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "expectedDimensions": [
+        1440,
+        900
+      ],
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "opening": "act2-day",
+      "file": "act2-day.png",
+      "sha256": "4de987b6c56dd81406a9b55c53dcca318fcfbbbcb6f78d0e19035ba0456fe41e",
+      "manifestSha256": "4de987b6c56dd81406a9b55c53dcca318fcfbbbcb6f78d0e19035ba0456fe41e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "expectedDimensions": [
+        1440,
+        900
+      ],
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "opening": "act3-opening",
+      "file": "act3-opening.png",
+      "sha256": "8ea8806f4f7f95b7cc556c409dd67a88f278844961ebf4e1ba895456e84722b6",
+      "manifestSha256": "8ea8806f4f7f95b7cc556c409dd67a88f278844961ebf4e1ba895456e84722b6",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "expectedDimensions": [
+        1440,
+        900
+      ],
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "opening": "act4-opening",
+      "file": "act4-opening.png",
+      "sha256": "ea8cbaecbd29f0d2e6f2ce062a5d590dcb32f5795414d1718a35e2ca6bf7dd08",
+      "manifestSha256": "ea8cbaecbd29f0d2e6f2ce062a5d590dcb32f5795414d1718a35e2ca6bf7dd08",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "expectedDimensions": [
+        1440,
+        900
+      ],
+      "pass": true
+    }
+  ],
+  "treeMasks": [
+    {
+      "size": "320x850",
+      "file": "tree-normal.png",
+      "sha256": "48d2d4b33ee71d141be105baa0cb0997d63d0d016676523d765645bd12b0134d",
+      "dimensions": [
+        320,
+        850
+      ],
+      "fullRatio": 0.11366176470588235,
+      "recordedFullRatio": 0.11366176470588235,
+      "centerRatio": 0.23674172794117648,
+      "recordedCenterRatio": 0.23674172794117648,
+      "pass": true
+    },
+    {
+      "size": "360x800",
+      "file": "tree-normal.png",
+      "sha256": "a441ad60dcfd9ecc200b7b7978d8be1cb6772f0fdcc401658db00a3542922b6c",
+      "dimensions": [
+        360,
+        800
+      ],
+      "fullRatio": 0.13588541666666668,
+      "recordedFullRatio": 0.13588541666666668,
+      "centerRatio": 0.27198350694444445,
+      "recordedCenterRatio": 0.27198350694444445,
+      "pass": true
+    },
+    {
+      "size": "390x844",
+      "file": "tree-normal.png",
+      "sha256": "fa1d0361d6cf0b4e676aa7d40e70ee0a80980826c7eb197455aaae5dadb5ac43",
+      "dimensions": [
+        390,
+        844
+      ],
+      "fullRatio": 0.13949447077409163,
+      "recordedFullRatio": 0.13949447077409163,
+      "centerRatio": 0.27187476223084533,
+      "recordedCenterRatio": 0.27187476223084533,
+      "pass": true
+    },
+    {
+      "size": "430x932",
+      "file": "tree-normal.png",
+      "sha256": "f00f4d94d0dd3861a8fb9d3295bbd1299b48fdd6ede8c4877c1605c7cb53d556",
+      "dimensions": [
+        430,
+        932
+      ],
+      "fullRatio": 0.13930032937418904,
+      "recordedFullRatio": 0.13930032937418904,
+      "centerRatio": 0.2718685703597481,
+      "recordedCenterRatio": 0.2718685703597481,
+      "pass": true
+    },
+    {
+      "size": "768x1024",
+      "file": "tree-normal.png",
+      "sha256": "a1a4c65204dbabf0cfc64818585363754af81b31c690dc0ab85792937d217857",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "fullRatio": 0.2300084431966146,
+      "recordedFullRatio": 0.2300084431966146,
+      "centerRatio": 0.2233380852639711,
+      "recordedCenterRatio": 0.2233380852639711,
+      "pass": true
+    },
+    {
+      "size": "850x320",
+      "file": "tree-normal.png",
+      "sha256": "c9133462ec4a4ca80be4ab76ade0666682408dafaa3ca87baffa0cbd962182b5",
+      "dimensions": [
+        850,
+        320
+      ],
+      "fullRatio": 0.23536764705882354,
+      "recordedFullRatio": 0.23536764705882354,
+      "centerRatio": 0.20091911764705883,
+      "recordedCenterRatio": 0.20091911764705883,
+      "pass": true
+    },
+    {
+      "size": "800x360",
+      "file": "tree-normal.png",
+      "sha256": "964f6a0372a1471f592af9f3402226c808bdbe8415abfc696d39bf1bb789ae02",
+      "dimensions": [
+        800,
+        360
+      ],
+      "fullRatio": 0.25532638888888887,
+      "recordedFullRatio": 0.25532638888888887,
+      "centerRatio": 0.15557725694444444,
+      "recordedCenterRatio": 0.15557725694444444,
+      "pass": true
+    },
+    {
+      "size": "844x390",
+      "file": "tree-normal.png",
+      "sha256": "990096d6d3640b7952fe589c79700cf55f8ad0e17ee44b1b9723a78ee34e4ff2",
+      "dimensions": [
+        844,
+        390
+      ],
+      "fullRatio": 0.25875865840320816,
+      "recordedFullRatio": 0.25875865840320816,
+      "centerRatio": 0.14939511527048618,
+      "recordedCenterRatio": 0.14939511527048618,
+      "pass": true
+    },
+    {
+      "size": "932x430",
+      "file": "tree-normal.png",
+      "sha256": "29690717cf92747bd16a9b2630d05b2dd7094791f0cd66cdad5c9c1dba23e1e6",
+      "dimensions": [
+        932,
+        430
+      ],
+      "fullRatio": 0.2586086435772033,
+      "recordedFullRatio": 0.2586086435772033,
+      "centerRatio": 0.1504769624041399,
+      "recordedCenterRatio": 0.1504769624041399,
+      "pass": true
+    },
+    {
+      "size": "1024x768",
+      "file": "tree-normal.png",
+      "sha256": "d0481849d4806437a5295560b2a52e4f7d4bf05b16acc175a94db713f505dc97",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "fullRatio": 0.28618621826171875,
+      "recordedFullRatio": 0.28618621826171875,
+      "centerRatio": 0.07326999195622914,
+      "recordedCenterRatio": 0.07326999195622914,
+      "pass": true
+    },
+    {
+      "size": "1366x768",
+      "file": "tree-normal.png",
+      "sha256": "12dfed622ce27a7eddc6256c2ca37162f33b8310153980c27ca7de2ed33be57b",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "fullRatio": 0.28208501098096633,
+      "recordedFullRatio": 0.28208501098096633,
+      "centerRatio": 0.09870242781175377,
+      "recordedCenterRatio": 0.09870242781175377,
+      "pass": true
+    },
+    {
+      "size": "1440x900",
+      "file": "tree-normal.png",
+      "sha256": "b94d7bf2832e7fc983a62d87c50e6ba8ca85787a9e08d26bfa4ead0157b65d97",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "fullRatio": 0.2856273148148148,
+      "recordedFullRatio": 0.2856273148148148,
+      "centerRatio": 0.07941261574074074,
+      "recordedCenterRatio": 0.07941261574074074,
+      "pass": true
+    }
+  ]
+}
