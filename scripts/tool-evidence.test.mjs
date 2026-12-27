@@ -43,6 +43,7 @@ function scenario(base,role='implementation'){
   writeFileSync('unused.mjs',"console.log('not a test')")
   writeFileSync('index.html','game')
   const source=commit()
+  writeFileSync('Prompt-Use.md','### BK-02 | '+role+' | '+source+'\n指令摘要：測試隔離的工具紀錄功能\n執行結果：這是測試資料\n')
   const dir='docs/bangka-3d/evidence/BK-02/'+role+'/'
   function run(...args){
     execFileSync(process.execPath,[cli,'--record','BK-02',role,'tester',...args],
@@ -61,7 +62,7 @@ function scenario(base,role='implementation'){
   assert.match(verify(compare),/verified/)
   return {dir,compare}
 }
-for(const kind of ['missing tool','FAIL','BLOCKED','NOT RUN','N/A','hash','stale','symlink','traversal','revision','self review','device missing','extra ticket']){
+for(const kind of ['missing prompt','wrong prompt','missing tool','FAIL','BLOCKED','NOT RUN','N/A','hash','stale','symlink','traversal','revision','self review','device missing','extra ticket']){
   test(kind,()=>repo(base=>{
     const {dir,compare}=scenario(base,kind==='self review'?'review':'implementation')
     const file=dir+'manifest.json',m=JSON.parse(readFileSync(file)),row=m.runs[1]
@@ -69,7 +70,9 @@ for(const kind of ['missing tool','FAIL','BLOCKED','NOT RUN','N/A','hash','stale
       assert.throws(()=>verify(compare,kind==='extra ticket'?'BK-03':'BK-07'),/missing new/)
       return
     }
-    if(kind==='missing tool')m.runs.pop()
+    if(kind==='missing prompt')rmSync('Prompt-Use.md')
+    else if(kind==='wrong prompt')writeFileSync('Prompt-Use.md','### BK-01 | implementation | '+m.source)
+    else if(kind==='missing tool')m.runs.pop()
     else if(kind==='self review')m.implementer=m.actor
     else if(kind==='stale')writeFileSync('index.html','new')
     else if(kind==='hash')writeFileSync(dir+row.file,'tampered')
