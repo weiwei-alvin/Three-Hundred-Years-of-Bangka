@@ -4,16 +4,16 @@
 
 [父規格 #1](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/1) 另計。37 張均 open，GitHub assignee 皆空。主責兼單票整合，審查欄沿用既定分工，未因此派工。前置以 BK 號表示，須全部驗收，再取得使用者開工授權。
 
-待補正 1、等待放行 1、未開工 35，共 37。已驗收、實作中、待審查、僅待真機及無法確認各 0。按遠端可核實的實作歸類，前檢不計開工，無法觀測私人工作區。01、03 另有真機待驗，不重複計票。未開工列未列出的分支、SHA、實作及測試證據均未取得。
+已驗收 1（限定樣本）、補正中 1、未開工 35，共 37。待審查、僅待真機及無法確認各 0。按遠端可核實的實作歸類，前檢不計開工，無法觀測私人工作區。01、03 另有真機待驗，不重複計票。未開工列未列出的分支、SHA、實作及測試證據均未取得。
 
 | 工單 | Phase | 主責 | 審查 | 直接前置 | 狀態、阻礙與證據 |
 |---|---:|---|---|---|---|
-| [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 鎖定四幕教學與開場基線 | 0 | GPT-6.2 Sol | GPT-6 Luna | 無 | 待補正 · 缺實作 SHA、同尺寸重跑與矩陣，A4 超標。[兩份報告](audit-20261228/README.md#bk-01) |
+| [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 鎖定四幕教學與開場基線 | 0 | GPT-6.2 Sol | GPT-6 Luna | 無 | 補正中 · 已派 Sol，bk-01-baseline 待推送。Luna 等遠端 SHA。[兩份報告](audit-20261228/README.md#bk-01) |
 | [BK-02](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/3) 用渡口證明換外觀仍能點對詞卡 | 0 | Claude | GPT-6.1 Terra | 01 | 未開工 · 前檢暫停，缺 01 驗收與可用基底。[分支紀錄](audit-20261228/README.md#bk-02) |
-| [BK-03](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/4) 讓一件自製陶罐通過零元審核與署名 | 0 | Gemini | Claude | 無 | 等待放行 · #39 已合併，Claude 建議接受，仍有真機與來源待查。[版本及限制](audit-20261228/README.md#bk-03) |
+| [BK-03](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/4) 讓一件自製陶罐通過零元審核與署名 | 0 | Gemini | Claude | 無 | 已驗收 · 使用者裁決 B 限定陶罐最小樣本。#4 仍 open。[保留事項](DECISIONS.md)。[版本及限制](audit-20261228/README.md#bk-03) |
 | [BK-04](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/5) 讓單檔輕量版離線走完四幕 | 0 | Claude | GPT-6.2 Sol | 01 | 未開工 · 等前置驗收 |
 | [BK-05](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/6) 同站載入渡口樣本並在故障時繼續探索 | 1 | GPT-6.3 Astra | Claude | 02 | 未開工 · 等前置驗收 |
-| [BK-06](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/7) 重建一座能走到底的木棧道 | 1 | GPT-6.3 Astra | GPT-6.2 Astra | 03、05 | 未開工 · 等前置驗收 |
+| [BK-06](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/7) 重建一座能走到底的木棧道 | 1 | GPT-6.3 Astra | GPT-6.2 Astra | 03、05 | 未開工 · 03 已限定放行，待 05 驗收與使用者授權 |
 | [BK-07](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/8) G1 在手機上驗證可授課的渡口 | 1 | GPT-6.1 Terra | GPT-6.2 Sol | 04、06 | 未開工 · 等前置驗收 |
 | [BK-08](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/9) 讓左側榕樹能近看又不擋河景 | 2 | GPT-6.3 Astra | GPT-6.1 Terra | 07 | 未開工 · 等前置驗收 |
 | [BK-09](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/10) 從棧道辨別帆船與獨木舟 | 2 | GPT-6.3 Astra | Gemini | 07 | 未開工 · 等前置驗收 |
