@@ -23,6 +23,17 @@ python3 -m venv /tmp/bk01-venv
 
 矩陣每個尺寸獨立開啟全新的瀏覽器頁面，從同一入口完成四幕，每幕前 6 張。幕卡與霧退後拍下第一幕、第二幕夜、第二幕日、第三幕、第四幕各一張。路線另外用同一 390×844 尺寸各跑 24 和 40 分兩輪，核對順序、各幕計分、地標、錨點及結算。24 分末幕按 Finish journey；40 分關閉最後一張卡後自動結算。交互證據由 `events.json` 保留，含 Locate、座標、重試、複習與重玩。
 
+### Node Playwright 工具取證
+
+此入口以原始 `index.html` 供應網站，啟動系統 Chromium，依 390×844 基線的指標座標完整重播 24 分路線。用瀏覽器 DOM 核對 ID 順序、24 張卡的八欄、各幕地標與分數、六張後開放換幕、24/40 結算與重玩清零。現有 Python 證據保留兩輪 24／40、12 視窗和 A4 判定。Node 結果是這條 Chromium 模擬路線的工具取證，正常河岸 A4 超標、離線製品與真機項目仍依偏差表處理。 [工具紀錄](../evidence/BK-01/implementation/manifest.json) · [驗收與偏差](FINDINGS.md)
+
+```bash
+npm ci --prefix tests/bk01
+node tests/bk01/check-entry.mjs
+```
+
+預設瀏覽器為 `/usr/bin/chromium`，可用 `BK01_CHROMIUM` 指定其他系統 Chromium 路徑。
+
 ## 證據解讀
 
 - `result.json` 留存每幕地標及分數、ID 順序、場景錨點與結算。 `compare.json` 跨輪比較上述欄位；移動的帆船與轎子保留錨點距離，靜態錨點逐項比較。
