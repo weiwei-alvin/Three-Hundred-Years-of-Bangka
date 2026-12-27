@@ -5,7 +5,7 @@
 ## 恢復順序
 
 1. 先查最新使用者裁決與其他工作階段是否仍有人執行，核對遠端分支、#1–38 及留言、全部 PR、審查分支與受審 SHA。若有後續管理提交，先對照差異。首次唯讀稽核已結束。依[裁決 A、B](DECISIONS.md)更新。
-2. 已派 /root/sol（gpt-6.2-sol，獨立工作區 /tmp/sol，分支 bk-01-baseline，基底同上）恢復 [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 補正及獨立複驗。GPT-6.2 Sol 找回原始 patch 或重建，限基線測試、清冊、證據與說明。不得修改遊戲、放寬 A4 或移除失敗。用獨立分支提交、推送、核對遠端後由 GPT-6 Luna 在隔離工作區鎖定新 SHA 重驗。先查舊分支是否已出現，不覆寫。
+2. 已派 /root/sol（gpt-6.2-sol，獨立工作區 /tmp/sol，分支 bk-01-baseline，基底同上）恢復 [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 補正及獨立複驗。GPT-6.2 Sol 找回原始 patch 或重建，限基線測試、清冊、證據與說明。不得修改遊戲、放寬 A4 或移除失敗。用獨立分支提交、推送、核對遠端後由 GPT-6 Luna 在隔離工作區鎖定新 SHA 重驗。已核對遠端 bk-01-baseline 首批 9fa2887aa7455b9b5f1de8384bce656398b0fcff，含重建工具、重跑方式與首次失敗。查最新 head 再判斷證據是否齊備，勿重派。
 3. 24、40 各同尺寸跑兩輪，核對 ID 順序、地標、結算、40 張 DOM 八欄與兩處史實覆寫。現行入口 12 視窗 × 5 開場，保存遮罩、正常夜景、過近負例、幀、資源、事件、請求及 compare 原始輸出。缺測逐項交代。單檔本體由 04 交付，屆時另跑，避免前置倒置。A4 如重現，請使用者裁決基線偏差與 G1 前修正範圍，不能等 G1 之後的 08。
 4. 使用者已限定放行 [BK-03](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/4) 的陶罐最小樣本，保留直接開檔、裝置與外部查證。[Gemini 與 Claude 指令](BK-03-acceptance.md)供使用者轉交，尚未確認送達，本輪無須補正或新複驗。
 5. 01 通過且使用者指定可用基底並授權後，優先 02（Claude／GPT-6.1 Terra），04（Claude／GPT-6.2 Sol）可分工作區並行。02→05，03 與 05→06，06 驗雙版時須協調 04 製品。04、06→07。詳見[平行交接](06-parallel.md)。

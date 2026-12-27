@@ -8,7 +8,7 @@
 
 | 工單 | Phase | 主責 | 審查 | 直接前置 | 狀態、阻礙與證據 |
 |---|---:|---|---|---|---|
-| [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 鎖定四幕教學與開場基線 | 0 | GPT-6.2 Sol | GPT-6 Luna | 無 | 補正中 · 已派 Sol，bk-01-baseline 待推送。Luna 等遠端 SHA。[兩份報告](audit-20261228/README.md#bk-01) |
+| [BK-01](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/2) 鎖定四幕教學與開場基線 | 0 | GPT-6.2 Sol | GPT-6 Luna | 無 | 補正中 · Sol 已推送 [bk-01-baseline 首批](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/commit/9fa2887aa7455b9b5f1de8384bce656398b0fcff)，完整矩陣待交。Luna 等最終 SHA。[兩份報告](audit-20261228/README.md#bk-01) |
 | [BK-02](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/3) 用渡口證明換外觀仍能點對詞卡 | 0 | Claude | GPT-6.1 Terra | 01 | 未開工 · 前檢暫停，缺 01 驗收與可用基底。[分支紀錄](audit-20261228/README.md#bk-02) |
 | [BK-03](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/4) 讓一件自製陶罐通過零元審核與署名 | 0 | Gemini | Claude | 無 | 已驗收 · 使用者裁決 B 限定陶罐最小樣本。#4 仍 open。[保留事項](DECISIONS.md)。[版本及限制](audit-20261228/README.md#bk-03) |
 | [BK-04](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/5) 讓單檔輕量版離線走完四幕 | 0 | Claude | GPT-6.2 Sol | 01 | 未開工 · 等前置驗收 |
