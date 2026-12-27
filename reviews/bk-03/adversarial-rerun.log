@@ -1,0 +1,36 @@
+## 六種反例套在「自製陶罐」本身（Gemini 只套在 CC BY 測試件）
+self paid                                  exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same
+self NC                                    exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE'] current=same history=same
+self missing author                        exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same
+self unknown license                       exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same
+self unverified texture                    exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same
+self anachronism                           exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same
+## 變體與繞過嘗試（CC BY 測試件為底）
+NC only in license_url (id=CC-BY-4.0)      exit=0 status=approved codes=[] current=CHANGED aafce36a374f->7bb212a783ba history=['bk03-adv-4819ebe747fc', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+NC lowercase id cc-by-nc-4.0               exit=1 status=rejected codes=['ERR_NON_COMMERCIAL_LICENSE'] current=same history=same
+NC commercial_use null                     exit=1 status=rejected codes=['ERR_UNKNOWN_RIGHTS_CLAUSE'] current=same history=same
+paid cost "0" string                       exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same
+paid cost null                             exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same
+paid api true cost 0                       exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=same history=same
+author "Unknown Artist"                    exit=0 status=approved codes=[] current=CHANGED aafce36a374f->e5f4ec711ce9 history=['bk03-adv-80748ea16637', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+author "?"                                 exit=0 status=approved codes=[] current=CHANGED aafce36a374f->81cfde0934ca history=['bk03-adv-c722d9656b82', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+author "  unknown "                        exit=1 status=rejected codes=['ERR_MISSING_AUTHOR'] current=same history=same
+license "Free"                             exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same
+license CC-BY-4.0 version null             exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same
+license CC-BY-4.0 url to random site       exit=1 status=rejected codes=['ERR_UNKNOWN_OR_UNVERIFIED_LICENSE'] current=same history=same
+texture count-match swap (1 declared ok + 1 undeclared embedded) exit=0 status=approved codes=[] current=CHANGED aafce36a374f->b7ec616c23a1 history=['bk03-adv-7d59b3c61fab', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+texture field missing (no textures key → null) exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same
+texture from unlicensed photo              exit=1 status=rejected codes=['ERR_UNVERIFIED_TEXTURE'] current=same history=same
+anachronism era null                       exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same
+anachronism era [null,null]+disclosed      exit=0 status=approved codes=[] current=CHANGED aafce36a374f->42c1633b8969 history=['bk03-adv-93623049b99b', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+anachronism era strings                    exit=1 status=rejected codes=['ERR_ANACHRONISM_UNMARKED'] current=same history=same
+anachronism properly disclosed (should PASS) exit=0 status=approved codes=[] current=CHANGED aafce36a374f->a2878e7d6d2f history=['bk03-adv-c3508bb63210', 'bk03-qualified-selfmade-e66853c930b4', 'bk03-substitute-ccby-test-b9cecd277180', 'bk03-substitute-procedural-153271a3f3fa']
+SA                                         exit=1 status=rejected codes=['ERR_SHARE_ALIKE_QUARANTINED'] current=same history=same
+ND                                         exit=1 status=rejected codes=['ERR_NO_DERIVATIVES_LICENSE'] current=same history=same
+fallback missing                           exit=1 status=rejected codes=['ERR_MISSING_FALLBACK'] current=same history=same
+## 保留前版：--clean 搭配退件
+neg paid WITH --clean                      exit=1 status=rejected codes=['ERR_PAID_ASSET_OR_API'] current=CHANGED aafce36a374f->MISSING history=[]
+## 合格與替代
+qualified-selfmade                         exit=0 status=approved codes=[] current=same history=same
+substitute-ccby                            exit=0 status=approved codes=[] current=CHANGED aafce36a374f->fc07d2930016 history=same
+substitute-procedural                      exit=0 status=approved codes=[] current=CHANGED aafce36a374f->76c56107521e history=same
