@@ -1,0 +1,14 @@
+Captured UTC: 2026-12-27T15:55:43Z
+git version 2.43.0
+Linux x86_64
+3c62bf79be85e90b606ec8af0dc960229198811c	refs/heads/bk-03-rights-clay-pot
+165724ea394aa14d67501df61a4ba2aa7782e23b	refs/heads/main
+4cdb341075135db5fef0d5a249ff4d98f142476a	refs/heads/review/bk-01-luna
+d44845aabd9bb7d5b39384d578923d3ffb87cf05	refs/heads/review/bk-01-recheck
+76c44c3c801e5b267715db3a37f4262537dbc98f	refs/heads/review/bk-03
+--- issue #2 state
+state=open labels=ready-for-agent comments=2
+--- open PRs
+#39 bk-03-rights-clay-pot BK-03｜讓一件自製陶罐通過零元審核與署名 (#4)
+--- main tree tests/ docs/bangka-3d/bk01 present?
+none
