@@ -1,0 +1,310 @@
+{
+  "openingCount": 60,
+  "matrix": {
+    "320x850": {
+      "tree": {
+        "fullRatio": 0.05797426470588235,
+        "centerRatio": 0.04970128676470588,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9464285714285714,
+        "warmPixels": 302,
+        "pass": true
+      }
+    },
+    "360x800": {
+      "tree": {
+        "fullRatio": 0.06940972222222222,
+        "centerRatio": 0.05952690972222222,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9486081370449678,
+        "warmPixels": 366,
+        "pass": true
+      }
+    },
+    "390x844": {
+      "tree": {
+        "fullRatio": 0.07126929152995504,
+        "centerRatio": 0.061192269649242945,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9477351916376306,
+        "warmPixels": 448,
+        "pass": true
+      }
+    },
+    "430x932": {
+      "tree": {
+        "fullRatio": 0.07113983431480188,
+        "centerRatio": 0.060914022071201446,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9210134128166915,
+        "warmPixels": 520,
+        "pass": true
+      }
+    },
+    "768x1024": {
+      "tree": {
+        "fullRatio": 0.13007990519205728,
+        "centerRatio": 0.058026647977509296,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9311377245508982,
+        "warmPixels": 1231,
+        "pass": true
+      }
+    },
+    "850x320": {
+      "tree": {
+        "fullRatio": 0.22916911764705883,
+        "centerRatio": 0.05815716911764706,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9377224199288257,
+        "warmPixels": 391,
+        "pass": true
+      }
+    },
+    "800x360": {
+      "tree": {
+        "fullRatio": 0.24223958333333334,
+        "centerRatio": 0.04748263888888889,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9572649572649573,
+        "warmPixels": 482,
+        "pass": true
+      }
+    },
+    "844x390": {
+      "tree": {
+        "fullRatio": 0.23966156276582817,
+        "centerRatio": 0.04589895762002587,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9485714285714286,
+        "warmPixels": 615,
+        "pass": true
+      }
+    },
+    "932x430": {
+      "tree": {
+        "fullRatio": 0.23991416309012875,
+        "centerRatio": 0.046121952740195774,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9323671497584541,
+        "warmPixels": 691,
+        "pass": true
+      }
+    },
+    "1024x768": {
+      "tree": {
+        "fullRatio": 0.18584442138671875,
+        "centerRatio": 0.00847383385232911,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9382005452893063,
+        "warmPixels": 2232,
+        "pass": true
+      }
+    },
+    "1366x768": {
+      "tree": {
+        "fullRatio": 0.22600868563933627,
+        "centerRatio": 0.03025087983612122,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9382005452893063,
+        "warmPixels": 2251,
+        "pass": true
+      }
+    },
+    "1440x900": {
+      "tree": {
+        "fullRatio": 0.21117746913580246,
+        "centerRatio": 0.022545331790123458,
+        "pass": true
+      },
+      "night": {
+        "visibleFraction": 0.9382222222222222,
+        "warmPixels": 3066,
+        "pass": true
+      }
+    }
+  },
+  "matrixReplayErrors": {},
+  "nearTree": {
+    "fullRatio": 1.0,
+    "centerRatio": 1.0,
+    "pass": false
+  },
+  "routeFrameSamples": {
+    "390x844-24-1": {
+      "1": {
+        "samples": 42,
+        "medianFrameMs": 16.700000000000728,
+        "p95FrameMs": 100,
+        "drawCallsPeak": 47,
+        "trianglesPeak": 62488,
+        "geometriesPeak": 24,
+        "texturesPeak": 3
+      },
+      "2": {
+        "samples": 75,
+        "medianFrameMs": 133.29999999999927,
+        "p95FrameMs": 249.89999999999782,
+        "drawCallsPeak": 50,
+        "trianglesPeak": 83578,
+        "geometriesPeak": 23,
+        "texturesPeak": 5
+      },
+      "3": {
+        "samples": 37,
+        "medianFrameMs": 33.39999999999418,
+        "p95FrameMs": 100,
+        "drawCallsPeak": 49,
+        "trianglesPeak": 61268,
+        "geometriesPeak": 23,
+        "texturesPeak": 7
+      },
+      "4": {
+        "samples": 42,
+        "medianFrameMs": 33.30000000000291,
+        "p95FrameMs": 83.30000000000291,
+        "drawCallsPeak": 48,
+        "trianglesPeak": 35764,
+        "geometriesPeak": 30,
+        "texturesPeak": 7
+      }
+    },
+    "390x844-24-2": {
+      "1": {
+        "samples": 43,
+        "medianFrameMs": 16.700000000000728,
+        "p95FrameMs": 100,
+        "drawCallsPeak": 47,
+        "trianglesPeak": 62488,
+        "geometriesPeak": 24,
+        "texturesPeak": 3
+      },
+      "2": {
+        "samples": 75,
+        "medianFrameMs": 116.59999999999854,
+        "p95FrameMs": 183.29999999999927,
+        "drawCallsPeak": 50,
+        "trianglesPeak": 83578,
+        "geometriesPeak": 23,
+        "texturesPeak": 5
+      },
+      "3": {
+        "samples": 37,
+        "medianFrameMs": 33.299999999995634,
+        "p95FrameMs": 83.29999999999563,
+        "drawCallsPeak": 49,
+        "trianglesPeak": 61268,
+        "geometriesPeak": 23,
+        "texturesPeak": 7
+      },
+      "4": {
+        "samples": 40,
+        "medianFrameMs": 33.299999999995634,
+        "p95FrameMs": 66.69999999999709,
+        "drawCallsPeak": 48,
+        "trianglesPeak": 35764,
+        "geometriesPeak": 30,
+        "texturesPeak": 7
+      }
+    },
+    "390x844-40-1": {
+      "1": {
+        "samples": 75,
+        "medianFrameMs": 16.800000000000182,
+        "p95FrameMs": 116.60000000000036,
+        "drawCallsPeak": 47,
+        "trianglesPeak": 62488,
+        "geometriesPeak": 24,
+        "texturesPeak": 3
+      },
+      "2": {
+        "samples": 104,
+        "medianFrameMs": 58.349999999998545,
+        "p95FrameMs": 249.89999999999782,
+        "drawCallsPeak": 50,
+        "trianglesPeak": 83578,
+        "geometriesPeak": 23,
+        "texturesPeak": 5
+      },
+      "3": {
+        "samples": 62,
+        "medianFrameMs": 33.30000000000291,
+        "p95FrameMs": 83.30000000000291,
+        "drawCallsPeak": 49,
+        "trianglesPeak": 61268,
+        "geometriesPeak": 25,
+        "texturesPeak": 8
+      },
+      "4": {
+        "samples": 63,
+        "medianFrameMs": 33.30000000000291,
+        "p95FrameMs": 66.70000000000437,
+        "drawCallsPeak": 48,
+        "trianglesPeak": 35764,
+        "geometriesPeak": 30,
+        "texturesPeak": 7
+      }
+    },
+    "390x844-40-2": {
+      "1": {
+        "samples": 63,
+        "medianFrameMs": 33.399999999999636,
+        "p95FrameMs": 100.10000000000036,
+        "drawCallsPeak": 47,
+        "trianglesPeak": 62488,
+        "geometriesPeak": 24,
+        "texturesPeak": 3
+      },
+      "2": {
+        "samples": 102,
+        "medianFrameMs": 99.95000000000073,
+        "p95FrameMs": 216.59999999999854,
+        "drawCallsPeak": 50,
+        "trianglesPeak": 83578,
+        "geometriesPeak": 23,
+        "texturesPeak": 5
+      },
+      "3": {
+        "samples": 62,
+        "medianFrameMs": 16.700000000004366,
+        "p95FrameMs": 83.30000000000291,
+        "drawCallsPeak": 49,
+        "trianglesPeak": 61268,
+        "geometriesPeak": 25,
+        "texturesPeak": 8
+      },
+      "4": {
+        "samples": 60,
+        "medianFrameMs": 33.30000000000291,
+        "p95FrameMs": 66.69999999999709,
+        "drawCallsPeak": 48,
+        "trianglesPeak": 35764,
+        "geometriesPeak": 30,
+        "texturesPeak": 7
+      }
+    }
+  },
+  "performanceScope": "Interactive software-rendered samples, not the calibrated T1 30-second device rounds"
+}

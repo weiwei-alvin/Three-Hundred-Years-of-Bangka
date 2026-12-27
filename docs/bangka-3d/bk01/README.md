@@ -4,6 +4,8 @@ GPT-6.2 Sol 補正，交 GPT-6 Luna 獨立複驗。遊戲來源為 main `7b2ac29
 
 [驗收與偏差](FINDINGS.md) · [同尺寸四輪比對](reference/routes/compare.json) · [開場矩陣摘要](reference/summary.json)
 
+**2026-12-28 第一幕 A4 補正：** 開場鏡位已調整，補正後證據、重跑指令與前後對照見 [act1-fix/README.md](act1-fix/README.md)。`check-entry.mjs` 預設改讀補正後路線，`reference/` 保留補正前基線。
+
 ## 重跑
 
 在要複驗的完整 SHA 上執行。環境使用 Python 3.12、Playwright 1.62.0、Pillow 13.0.0、系統 Chromium 156.0.8078.79、DPR 1、Noto Serif CJK TC 及 SwiftShader。下列指令需要可啟動 Chromium 的環境、本機 loopback 連線，以及遊戲入口原用 CDN 的連線。遊戲既有 Three.js r160 CDN 檔案在本輪抽查的 SHA-256 為 `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa`（669,884 B，未壓縮檔案）。Chromium 路徑可用 `--chromium` 自訂。

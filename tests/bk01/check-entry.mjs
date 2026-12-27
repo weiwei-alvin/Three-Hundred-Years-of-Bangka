@@ -8,7 +8,9 @@ import { chromium } from 'playwright'
 const require = createRequire(import.meta.url)
 const { version: playwrightVersion } = require('playwright/package.json')
 const root = new URL('../../', import.meta.url)
-const evidence = new URL('docs/bangka-3d/bk01/reference/routes/', root)
+// Default: routes recorded after the BK-01 Act 1 opening fix. Set BK01_EVIDENCE to
+// docs/bangka-3d/bk01/reference/routes/ to replay the original baseline on its own SHA.
+const evidence = new URL((process.env.BK01_EVIDENCE || 'docs/bangka-3d/bk01/act1-fix/routes/').replace(/\/?$/, '/'), root)
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, evidence), 'utf8'))
 const knownRun = readJson('390x844-24-1/result.json')
 const inventory = new Map(readJson('observed-inventory.json').cards.map(card => [card.id, card.actual]))
@@ -63,6 +65,15 @@ try {
   })
   const [width, height] = knownRun.viewport
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, locale: 'zh-TW' })
+  if (process.env.BK01_THREE_JS) {
+    // Offline sandbox only: answer the two Three.js r160 CDN URLs with a byte-identical local copy.
+    const three = readFileSync(process.env.BK01_THREE_JS)
+    assert.equal(sha256(three), '170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa', 'three.min.js differs from the CDN file')
+    for (const url of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js']) {
+      await page.route(url, route => route.fulfill({ status: 200, body: three, contentType: 'application/javascript; charset=utf-8' }))
+    }
+  }
   page.setDefaultTimeout(25000)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
