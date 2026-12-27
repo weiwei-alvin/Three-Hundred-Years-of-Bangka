@@ -11,8 +11,9 @@ python3 -m venv /tmp/bk01-venv
 /tmp/bk01-venv/bin/python -m pip install -r tests/bk01/requirements.txt
 /tmp/bk01-venv/bin/python tests/bk01/run.py --mode routes --out /tmp/bk01-routes-recheck
 /tmp/bk01-venv/bin/python tests/bk01/run.py --mode matrix --out /tmp/bk01-matrix-recheck
-/tmp/bk01-venv/bin/python tests/bk01/report.py \
+/tmp/bk01-venv/bin/python -B tests/bk01/report.py \
   --routes /tmp/bk01-routes-recheck --matrix /tmp/bk01-matrix-recheck \
+  --reference-inventory docs/bangka-3d/bk01/reference/routes/observed-inventory.json \
   --out /tmp/bk01-report-recheck.json
 ```
 
@@ -26,7 +27,7 @@ python3 -m venv /tmp/bk01-venv
 - `cards.json` 遊玩開卡時讀取 DOM 八欄。 `observed-inventory.json` 保留四幕各 10 項、原教學資料、實際顯示值及兩筆史實覆寫。寺廟卡標明 1738 年動工、1740 年正殿落成；軌道卡標明 1928 市電計畫未實現。結算後複習再比對八欄。
 - `openings.json` 附畫面尺寸、相機狀態、HUD 區域與對應 PNG 雜湊。河岸遮罩在獨立渲染器中，以同視點白色像素統計合批後的榕樹網格全輪廓（含樹冠、氣根與樹幹）。負例只改獨立遮罩相機，使用同一 30%／10% 門檻。夜景比對香火袋全輪廓與通過深度遮擋的輪廓，並在原截圖相同區域計數暖色像素。暖色與輪廓測值只反映香火袋這一項。
 - `frames.json` 記每次遊戲活動繪圖的時間戳、幀間隔、draw calls、三角形、幾何及紋理等資源計數。 `network.json` 記瀏覽器實際請求及 Resource Timing。 `console.json` 保留警告與例外。Git 證據中的大型 JSON 以 gzip 保留原資料。
-- [初版失敗](reference/initial-attempt/) 保留 390×844 首輪 13 張後未開出龍柱卡的原始輸出。初版等待固定時間後仍可能用到上一個相機投影。重建版等待 Locate 的 yaw/pitch 已套用到相機，再查有效像素。Issue 留言中原附件另記載一次固定 150 ms 造成籤筒誤點的觀察，來源可由 #2 查閱。
+- [初版失敗](reference/initial-attempt/) 保留未提交的測試初版在 390×844 首輪 13 張後未開出龍柱卡的原始輸出。初版等待固定時間後仍可能用到上一個相機投影。重建版等待 Locate 的 yaw/pitch 已套用到相機，再查有效像素。Issue 留言中原附件另記載一次固定 150 ms 造成籤筒誤點的觀察，來源可由 #2 查閱。
 
 ## 驗收範圍
 

@@ -59,6 +59,7 @@ def main():
     parser.add_argument('--routes', required=True, type=Path)
     parser.add_argument('--matrix', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--reference-inventory', type=Path, help='previous observed-inventory.json for a DOM regression check')
     args = parser.parse_args()
     comparison = load(args.routes / 'compare.json')
     route_names = [f'390x844-{score}-{iteration}' for score in (24, 40) for iteration in (1, 2)]
@@ -67,24 +68,33 @@ def main():
             'Routes failed or did not match')
     require(comparison['sameFortyDomCards'] and comparison['extraPerAct'] == [4, 4, 4, 4],
             'DOM inventory or score delta mismatch')
+    if args.reference_inventory:
+        actual = load(args.routes / 'observed-inventory.json')
+        baseline = load(args.reference_inventory)
+        current_cards = {card['id']: card['actual'] for card in actual['cards']}
+        previous_cards = {card['id']: card['actual'] for card in baseline['cards']}
+        require(current_cards == previous_cards, 'Eight-field DOM card values differ from the reference inventory')
     baseline_guard = load(args.routes / '390x844-40-1' / 'openings.json')
     near = baseline_guard['act1-opening']['nearTree']
     require(not near['pass'] and near['fullRatio'] > near['limits']['full']
             and near['centerRatio'] > near['limits']['center'], 'Tree negative control missed')
     require(baseline_guard['act2-opening']['pouch']['pass'], 'Normal night guard failed at 390x844')
-    matrix = {}
+    matrix, replay_errors = {}, {}
     for size in MATRIX:
         name = viewport_key(size)
         directory = args.matrix / name
         result = load(directory / 'result.json')
-        require(result['error'] is None and result['settlement'] == '24 / 40 found', f'Matrix replay failed at {name}')
+        if result['error'] or result['settlement'] != '24 / 40 found':
+            replay_errors[name] = result['error'] or f'Unexpected settlement: {result["settlement"]}'
         records = load(directory / 'openings.json')
         matrix[name] = summarize_openings(directory, size, records)
     save(args.out, {'openingCount': len(matrix) * len(ACT_NAMES), 'matrix': matrix,
+                    'matrixReplayErrors': replay_errors,
                     'nearTree': {key: near[key] for key in ('fullRatio', 'centerRatio', 'pass')},
                     'routeFrameSamples': routes,
                     'performanceScope': 'Interactive software-rendered samples, not the calibrated T1 30-second device rounds'})
     print(f'Verified {len(routes)} routes and {len(matrix) * len(ACT_NAMES)} opening screenshots')
+    require(not replay_errors, f'Matrix replay errors: {replay_errors}')
 
 
 if __name__ == '__main__':
