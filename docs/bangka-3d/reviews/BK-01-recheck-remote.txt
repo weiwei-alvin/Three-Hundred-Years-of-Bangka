@@ -1,0 +1,7 @@
+Captured UTC: 2026-12-27T15:40:41Z
+git version 2.56.1
+Linux x86_64
+e45cfaaafa3ef7c43d32b836e1339db6e993de24	refs/heads/bk-03-rights-clay-pot
+165724ea394aa14d67501df61a4ba2aa7782e23b	refs/heads/main
+4cdb341075135db5fef0d5a249ff4d98f142476a	refs/heads/review/bk-01-luna
+391a19777c966601ae4bf1aab954bceb911aa1fb	refs/heads/review/bk-03
