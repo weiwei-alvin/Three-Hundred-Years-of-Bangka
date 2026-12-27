@@ -25,3 +25,7 @@
 ## 總主責派工方式
 
 使用者已明確要求總主責以子代理執行已指派的 Codex 工作，含實作、獨立審查、補正及複驗。Claude、Gemini 角色個別外部交接。遵循 [調度規範](docs/bangka-3d/ORCHESTRATOR.md)，這項授權不包含自行開下一票。內部派工回報實際結果，外部角色或受阻時才提供可轉貼指令。
+
+## 工具驗收
+
+所有代理開工前執行 `bash scripts/verify-environment.sh BK-XX`（代入實際票號）。依 [工具證據規範](docs/bangka-3d/TOOL-EVIDENCE.md) 逐項執行、提交實作或審查證據，並核對 PR 的 Bangka tool evidence。未通過不得宣告完成。
