@@ -40,7 +40,7 @@ const admin=p=>/^(AGENTS|README|Prompt-Use|LICENSE|CONTRIBUTING)\.md$/.test(p)||
  /^docs\/bangka-3d\/[^/]+\.md$/.test(p)||
  /^scripts\/(verify-environment\.sh|tool-requirements\.json|verify-tool-evidence\.mjs|tool-evidence\.test\.mjs)$/.test(p)||
  p==='.github/workflows/tool-evidence.yml'
-const isRecord=p=>p.startsWith(root)||review.test(p)
+const isRecord=p=>p==="Prompt-Use.md"||p.startsWith(root)||review.test(p)
 function blob(p){
   assert(/^[\w./-]+$/.test(p)&&!p.split('/').some(s=>!s||s==='.'||s==='..'),'unsafe path '+p)
   assert(/^100(644|755) blob /.test(git('ls-tree','HEAD','--',p).toString()),'missing or nonregular '+p)
@@ -68,6 +68,11 @@ export function verify(base,label=''){
   assert(text(base)&&!base.startsWith('-'),'provide base ref')
   const start=git('merge-base',base,'HEAD').toString().trim()
   const paths=changes(start,'HEAD')
+  const prompt='Prompt-Use.md'
+  const prior=lines('ls-tree','--name-only','-z',start,'--',prompt).length?git('show',start+':'+prompt).toString():''
+  const current=paths.includes(prompt)?blob(prompt).toString():prior
+  assert(current.startsWith(prior.trimEnd()),'preserve existing Prompt-Use.md entries')
+  const additions=current.slice(prior.trimEnd().length).split(/^### /m).slice(1)
   const work=paths.filter(p=>!admin(p)&&!isRecord(p))
   const ids=new Set(label.toUpperCase().match(/BK-\d{2}(?!\d)/g)||[])
   const roles=new Map()
@@ -94,6 +99,11 @@ export function verify(base,label=''){
       assert(paths.includes(path),'missing new '+path)
       const m=JSON.parse(blob(path))
       assert(m.ticket===id&&m.role===role&&full.test(m.source)&&text(m.actor),'invalid manifest '+path)
+      const header=[id,role,m.source].join(' | ')
+      assert(additions.some(block=>{
+        const [title,request,result]=block.trim().split(/\r?\n/)
+        return title===header && /^指令摘要：[^<\s].{7,}$/u.test(request)&&/^執行結果：[^<\s].{4,}$/u.test(result)
+      }),'missing new Prompt-Use.md entry for '+header)
       git('merge-base','--is-ancestor',m.source,'HEAD')
       assert(!changes(m.source,'HEAD').some(p=>!isRecord(p)),'stale evidence '+id)
       assert(Array.isArray(m.runs),'runs required')
