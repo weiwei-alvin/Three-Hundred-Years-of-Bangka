@@ -1,0 +1,23 @@
+{
+  "scenario_id": "neg-05-unverified-texture",
+  "title": "負例 5（BK-03 必填）：貼圖權利不明",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_UNVERIFIED_TEXTURE"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "textures": [
+      {
+        "id": "tex_clay_albedo_unverified",
+        "rights_verified": false,
+        "author": null,
+        "license_id": "UNKNOWN",
+        "license_url": null,
+        "commercial_use": null,
+        "from_unlicensed_photo": false
+      }
+    ]
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

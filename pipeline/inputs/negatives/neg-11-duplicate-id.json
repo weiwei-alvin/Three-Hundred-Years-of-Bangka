@@ -1,0 +1,13 @@
+{
+  "scenario_id": "neg-11-duplicate-id",
+  "title": "負例 11（T2 延伸）：重複的資產與詞卡識別名",
+  "category": "t2-extended",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_DUPLICATE_ID"],
+  "active_asset_ids": [
+    "act1-prop-clay_pot-v1-lod0",
+    "act1-prop-clay_pot-v1-lod0"
+  ],
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

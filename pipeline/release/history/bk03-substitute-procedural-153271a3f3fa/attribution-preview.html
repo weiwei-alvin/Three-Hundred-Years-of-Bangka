@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《艋舺三百年》公開署名與史料來源預覽 · bk03-substitute-procedural-153271a3f3fa</title>
+<style>
+  :root{--bg:#f5f0e6;--paper:#fffdf8;--ink:#2b211a;--muted:#68574a;--line:#ddd2c2;--accent:#8a3b20;--ok:#1f6f4a;--okbg:#e6f4ec;--warn:#8f5600;--warnbg:#fff3db}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.58}
+  main{max-width:920px;margin:0 auto}
+  header{border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+  h1{margin:0 0 6px;font-size:1.55rem}
+  h2{margin:0 0 4px;font-size:1.2rem;color:var(--accent)}
+  .sub{margin:0;color:var(--muted);font-size:.92rem}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.9rem}
+  .policy{background:#efe5d5;border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:.92rem;margin:14px 0 20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px rgba(43,33,26,.06)}
+  .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+  dl.grid{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;margin:0}
+  dt{font-weight:700;color:var(--muted);font-size:.9rem}
+  dd{margin:0;font-size:.94rem;word-break:break-word}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:600}
+  .badge-ok{background:var(--okbg);color:var(--ok)}
+  .badge-warn{background:var(--warnbg);color:var(--warn)}
+  .badge-era{background:#efe2d1;color:#6e321a}
+  .refs{margin:6px 0 0;padding-left:18px}
+  .refs li{margin-bottom:8px}
+  .meta,.muted{color:var(--muted);font-size:.86rem}
+  .notice{margin:12px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:6px;font-size:.86rem;color:var(--muted)}
+  code{background:#f0e8da;padding:1px 4px;border-radius:4px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  a{color:var(--accent)}
+  .twoclick{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+  button{min-height:44px;min-width:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:.92rem;font-weight:600;cursor:pointer;margin-right:8px}
+  button.ghost{background:transparent;color:var(--accent)}
+  dialog{max-width:640px;width:92vw;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--paper);color:var(--ink)}
+  dialog::backdrop{background:rgba(43,33,26,.45)}
+  @media (max-width:640px){dl.grid{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>《艋舺三百年》公開署名與史料來源預覽</h1>
+    <p class="sub">BK-03 離線可開啟樣本｜Release <code>bk03-substitute-procedural-153271a3f3fa</code>｜前版 <code>bk03-substitute-ccby-test-b9cecd277180</code></p>
+  </header>
+
+  <section class="stats" aria-label="發布摘要">
+    <div class="stat">場景組態：<code>substitute-procedural</code></div>
+    <div class="stat">實際發布資產：<strong>1</strong></div>
+    <div class="stat">新增素材成本：<strong>NT$0</strong></div>
+    <div class="stat">離線狀態：無 CDN、無外部追蹤</div>
+  </section>
+
+  <div class="policy">公開署名僅由實際發布清單產生，所有退件與未核准候選素材已排除於本檔之外。</div>
+
+  <section class="twoclick" aria-label="兩次操作內開啟署名示範">
+    <div class="meta" style="margin-bottom:8px">B3 介面契約演練（兩次操作內開啟署名）：</div>
+    <button id="step1Btn" type="button">1. 開啟「關於與授權」選單</button>
+    <button id="step2Btn" type="button" hidden>2. 查看公開署名與變更紀錄</button>
+    <dialog id="creditDialog" aria-labelledby="creditDialogTitle">
+      <h2 id="creditDialogTitle">公開署名（由發布清單即時產生）</h2>
+      <ul><li><strong>河岸陶罐組（既有程序化簡模基線）</strong> — Three-Hundred-Years-of-Bangka Project Contributors｜SELF-OWNED-PROJECT (internal-v1)｜詞卡 <code>act1-clay-pot</code>｜證據：推定</li></ul>
+      <p class="meta">版號：<code>bk03-substitute-procedural-153271a3f3fa</code>｜退件未納入此清單。</p>
+      <button id="closeDialogBtn" class="ghost" type="button">關閉</button>
+    </dialog>
+  </section>
+
+  <section aria-label="已發布資產詳細署名">
+      <article class="card" data-asset-id="act1-prop-clay_pot-v0-procedural">
+        <div class="card-head">
+          <div>
+            <h2>河岸陶罐組（既有程序化簡模基線）</h2>
+            <p class="sub"><code>act1-prop-clay_pot-v0-procedural</code> · 詞卡 <code>act1-clay-pot</code>（clay pot / 土器（どき） / 陶罐）</p>
+          </div>
+          <span class="badge badge-era">推定 · 18 世紀初（c. early 1700s）</span>
+        </div>
+
+        <dl class="grid">
+          <dt>作者與來源</dt>
+          <dd>Three-Hundred-Years-of-Bangka Project Contributors<br><code>index.html#L611-L656</code>（版本：<code>165724ea394aa14d67501df61a4ba2aa7782e23b</code>）</dd>
+
+          <dt>新增成本</dt>
+          <dd><strong>NT$0</strong>（零素材費）</dd>
+
+          <dt>授權與查核</dt>
+          <dd>
+            <strong>SELF-OWNED-PROJECT</strong>（版本：<code>internal-v1</code> · 查核日：2026-12-27）<br>
+            條款連結：<code>docs/bangka-3d/02-spec.md#b-零素材費與商用資格</code>
+            <div class="badges"><span class="badge badge-ok">✓ 商用</span><span class="badge badge-ok">✓ 改作</span><span class="badge badge-ok">✓ 公開網頁再散布</span><span class="badge badge-ok">✓ 材質／字體已核清</span><span class="badge badge-ok">✓ AI 輔助處理</span><span class="badge badge-ok">✓ 平台條款相容</span></div>
+          </dd>
+
+          <dt>修改紀錄</dt>
+          <dd>
+            類型：<code>original</code>｜父版本：<code>無（原始基準）</code>（<code>—</code>）<br>
+            工具：index.html procedural geometry｜參數：<code>pot(-2.15,4.42,1.14), pot(-2.93,4.84,0.69), pot(-2.95,3.96,0.93)</code><br>
+            修改者：Three-Hundred-Years-of-Bangka Project Contributors｜檢驗日：2026-12-27<br>
+            變更摘要：原始程序化簡模基線（未改動 index.html）。
+          </dd>
+
+          <dt>交付製品</dt>
+          <dd>程序化基線（<code>index.html#L611-L656</code>）<br>回退替代：<code>act1-prop-clay_pot-v0-procedural</code></dd>
+
+          <dt>史料與情境</dt>
+          <dd>
+            <p>推定：18 世紀初淡水河岸交易碼頭脈絡下之日用／儲物陶罐示意，確切器型、紋飾與擺放數量非實測原貌。</p>
+            <p class="muted">異說／限制：目前未見艋舺渡口該位置出土同期完整陶罐之測繪圖；北臺灣陶瓷貿易文獻亦指出十七世紀以來同時流通原住民陶器與外來輸入陶瓷，故僅作教學示意。</p>
+            <ul class="refs">
+          <li>
+            <strong>艋舺龍山寺保存計畫說明書（頁 20）</strong>（文化部文化資產局／臺北市政府（引自 docs/bangka-3d/01-audit.md），2022）
+            
+            <div class="meta">連結：<a href="https://data.boch.gov.tw/upload/file/2022-08-11/e30ed413-5d09-494a-85a6-6fafb54cd620/艋舺龍山寺保存計畫說明書.pdf#page=20" target="_blank" rel="noopener noreferrer">https://data.boch.gov.tw/upload/file/2022-08-11/e30ed413-5d09-494a-85a6-6fafb54cd620/艋舺龍山寺保存計畫說明書.pdf#page=20</a></div>
+            <div class="meta">描繪年代：18 世紀初艋舺河岸交易脈絡 [1700–1735]｜引用權：政府公開檔案（限史料引用與文字判讀，不含無權照片貼圖）</div>
+            <div class="meta">可支持：支持 18 世紀初河岸存在交易碼頭與日常往來物資脈絡。</div>
+            <div class="meta">不可支持：不能支持本模型之確切罐體尺寸、胎色、雙帶紋飾或三只並列擺放位置。</div>
+            
+          </li>
+          <li>
+            <strong>盧泰康〈十七世紀前半西班牙人在北臺灣的陶瓷貿易〉</strong>（盧泰康（國立臺南藝術大學藝術史學系），2013）
+            <span class="badge badge-warn">跨期參考</span>
+            <div class="meta">連結：<a href="https://arthistory.tnnua.edu.tw/var/file/46/1046/img/770/119532063.pdf" target="_blank" rel="noopener noreferrer">https://arthistory.tnnua.edu.tw/var/file/46/1046/img/770/119532063.pdf</a></div>
+            <div class="meta">描繪年代：17 世紀前半（西班牙據北臺灣時期 1626–1642） [1626–1642]｜引用權：學術公開論文（僅書目與文字論述引用，未擷取圖檔作貼圖）</div>
+            <div class="meta">可支持：跨期背景參考：說明北臺灣早於 18 世紀即透過水路貿易流通裝盛物資之陶瓷容器。</div>
+            <div class="meta">不可支持：年代較本幕早約數十年且地點含雞籠，不能直接證明 18 世紀初艋舺河岸即使用同款西班牙運補陶甕。</div>
+            <div class="meta">跨期說明：本論文涵蓋 1626–1642 年，早於第一幕 1700–1735 年，僅作為北臺灣水路陶瓷容器貿易之跨期背景對照，不作直接同期器型佐證。</div>
+          </li></ul>
+          </dd>
+        </dl>
+        <p class="notice">自製專案資產（BK-01/BK-03 基線程序化簡模），沿用作為離線與失敗回退之最終替代件。</p>
+      </article></section>
+</main>
+<script>
+  const s1=document.getElementById('step1Btn'),s2=document.getElementById('step2Btn'),dlg=document.getElementById('creditDialog'),cls=document.getElementById('closeDialogBtn');
+  s1.addEventListener('click',()=>{s2.hidden=false;s2.focus()});
+  s2.addEventListener('click',()=>{if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')});
+  cls.addEventListener('click',()=>{if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')});
+</script>
+</body>
+</html>

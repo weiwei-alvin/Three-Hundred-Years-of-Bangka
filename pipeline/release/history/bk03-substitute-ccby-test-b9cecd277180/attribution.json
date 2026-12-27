@@ -1,0 +1,85 @@
+{
+  "assets": [
+    {
+      "acquisition_cost_twd": 0,
+      "asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+      "author": "Bangka 3D Test Fixtures Team",
+      "b2_clauses": {
+        "ai_assisted_processing_allowed": true,
+        "commercial_use": true,
+        "derivatives_allowed": true,
+        "embedded_materials_and_fonts_cleared": true,
+        "platform_terms_compatible": true,
+        "public_web_redistribution": true
+      },
+      "delivery": {
+        "bytes": 93056,
+        "format": "glb",
+        "materials": 3,
+        "path": "assets/act1-prop-clay_pot_ccby_test-v1-lod0.glb",
+        "sha256": "f2a5f0c9bed0f59aa17bc2ad81108c018a421e7eeabc7b75d945a0b4e28f07f1",
+        "triangles": 1680
+      },
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "historical": {
+        "card_short_note_zh": "推定：18 世紀初淡水河岸交易碼頭脈絡下之日用／儲物陶罐示意（CC BY 4.0 替代流程測試件），確切器型與位置非實測原貌。",
+        "conflicting_views_note": "僅作 T2.1 合法可改作測試件演練替代切換，正式場景仍採自製主版或程序化基線。",
+        "depicted_era_range": [
+          1700,
+          1735
+        ],
+        "disclosed_before_interaction": true,
+        "evidence_level": "推定",
+        "references": [
+          {
+            "author_or_institution": "文化部文化資產局／臺北市政府（引自 docs/bangka-3d/01-audit.md）",
+            "citation_rights": "政府公開檔案（限史料引用與文字判讀，不含無權照片貼圖）",
+            "cross_period_comparison_note": null,
+            "cross_period_reference": false,
+            "depicted_era": "18 世紀初艋舺河岸交易脈絡",
+            "depicted_era_range": [
+              1700,
+              1735
+            ],
+            "source_url": "https://data.boch.gov.tw/upload/file/2022-08-11/e30ed413-5d09-494a-85a6-6fafb54cd620/艋舺龍山寺保存計畫說明書.pdf#page=20",
+            "supported_details": "支持 18 世紀初河岸存在交易碼頭與日常往來物資脈絡。",
+            "title": "艋舺龍山寺保存計畫說明書（頁 20）",
+            "unsupported_details": "不能支持本測試件之確切罐體尺寸、胎色或擺放位置。",
+            "work_year": "2022"
+          }
+        ],
+        "scene_era": "18 世紀初（c. early 1700s）"
+      },
+      "license_checked_date": "2026-12-27",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_version": "4.0",
+      "modification_history": {
+        "changes_summary": "由自有授權測試件（v0）將徑向分段由 16 提升至 20 並微調暖陶色調，保留相同錨點與地面樞紐以驗證替代輸入切換。",
+        "inspected_date": "2026-12-27",
+        "kind": "derivative",
+        "modifier": "BK-03 主責（Gemini）",
+        "parent_asset_id": "act1-prop-clay_pot_ccby_test-v0-raw",
+        "parent_version": "fixture-v0",
+        "processing_params": "variant=ccby-test-v1, radialSegments=20, pivot=ground_y0_local, anchor_world=[-2.16,0.06,4.62]",
+        "processing_tool": "node pipeline/lib/glb-builder.mjs (pure Node.js v22, zero external deps)"
+      },
+      "retained_notice": "Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes were made: increased radial segments from 16 to 20 and adjusted terracotta tint for pipeline substitution verification.",
+      "source_url": "pipeline/lib/glb-builder.mjs",
+      "source_version": "1.0.0-ccby-test-v1",
+      "vocab_en": "clay pot",
+      "vocab_id": "act1-clay-pot",
+      "vocab_ja": "土器（どき）",
+      "vocab_zh": "陶罐",
+      "work_title": "河岸陶罐組（自有授權 CC BY 4.0 替代測試件）"
+    }
+  ],
+  "policy_note": "公開署名僅由實際發布清單產生，所有退件與未核准候選素材已排除於本檔之外。",
+  "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
+  "published_asset_count": 1,
+  "rejected_candidates_included": false,
+  "release_id": "bk03-substitute-ccby-test-b9cecd277180",
+  "scenario_id": "substitute-ccby-test",
+  "schema_version": "bk03-attribution/1.0",
+  "total_acquisition_cost_twd": 0
+}

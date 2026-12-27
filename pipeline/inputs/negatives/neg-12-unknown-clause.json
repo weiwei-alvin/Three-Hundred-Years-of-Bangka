@@ -1,0 +1,15 @@
+{
+  "scenario_id": "neg-12-unknown-clause",
+  "title": "負例 12（AC1 未知資訊不自動放行）：AI 輔助處理條款為 null",
+  "category": "t2-extended",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_UNKNOWN_RIGHTS_CLAUSE"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "rights": {
+      "ai_assisted_processing_allowed": null
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

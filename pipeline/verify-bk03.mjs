@@ -1,0 +1,421 @@
+#!/usr/bin/env node
+// End-to-end BK-03 verification suite:
+// 1. Guards BK-01 website baseline (index.html unchanged vs 165724e, 40 cards, 6-card unlock).
+// 2. Proves C3 / T2.1 double-rebuild byte-identical determinism from clean directories.
+// 3. Switches qualified -> CC BY 4.0 substitute -> procedural fallback -> qualified self-made.
+// 4. Runs all 6 mandatory single-fault negative tests + neg-05b + neg-07..neg-12 and proves
+//    non-zero exit, exact error codes, zero leakage, and byte-identical release preservation.
+// 5. Generates JSON/Markdown reports and Claude review packet.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  readJson,
+  removeDirSafe,
+  sha256Buffer,
+  sha256File,
+  snapshotDirectory,
+  writeCanonicalJson,
+} from './lib/fs-utils.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+const PIPELINE_CLI = path.join(REPO_ROOT, 'pipeline/bk03-pipeline.mjs');
+const RELEASE_DIR = path.join(REPO_ROOT, 'pipeline/release');
+const REPORTS_DIR = path.join(REPO_ROOT, 'pipeline/reports');
+const REJECTIONS_DIR = path.join(REPORTS_DIR, 'rejections');
+
+const BASELINE_COMMIT = '165724ea394aa14d67501df61a4ba2aa7782e23b';
+
+function runCli(args) {
+  return spawnSync(process.execPath, [PIPELINE_CLI, ...args], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  });
+}
+
+function assert(cond, msg) {
+  if (!cond) {
+    throw new Error(`ASSERTION FAILED: ${msg}`);
+  }
+}
+
+function main() {
+  const checks = [];
+  fs.mkdirSync(REJECTIONS_DIR, { recursive: true });
+  // Clear old rejection reports before run.
+  for (const f of fs.readdirSync(REJECTIONS_DIR)) {
+    fs.unlinkSync(path.join(REJECTIONS_DIR, f));
+  }
+
+  // --- 1. BK-01 Baseline Guard ---
+  const indexPath = path.join(REPO_ROOT, 'index.html');
+  const indexBuf = fs.readFileSync(indexPath);
+  const indexSha = sha256Buffer(indexBuf);
+  const baselineIndexBuf = execFileSync('git', ['show', `${BASELINE_COMMIT}:index.html`], {
+    cwd: REPO_ROOT,
+    maxBuffer: 10 * 1024 * 1024,
+  });
+  const baselineIndexSha = sha256Buffer(baselineIndexBuf);
+  assert(indexSha === baselineIndexSha, `index.html hash changed vs ${BASELINE_COMMIT}`);
+
+  const indexText = indexBuf.toString('utf8');
+  const dataMatch = indexText.match(/const DATA=(\{.*?\});\s*\n/);
+  assert(Boolean(dataMatch), 'Could not parse DATA from index.html');
+  const data = JSON.parse(dataMatch[1]);
+  assert(data.acts.length === 4, `Expected 4 acts, got ${data.acts.length}`);
+  assert(data.cards.length === 40, `Expected 40 cards, got ${data.cards.length}`);
+  assert(Boolean(data.cards.find((c) => c.id === 'act1-clay-pot')), 'Missing act1-clay-pot');
+  assert(indexText.includes('next.hidden=n<6;') && indexText.includes('count()>=6'), '6-card unlock logic missing');
+
+  const baselineGuard = {
+    passed: true,
+    baseline_commit: BASELINE_COMMIT,
+    index_html_sha256: indexSha,
+    matches_baseline: true,
+    acts_count: data.acts.length,
+    cards_count: data.cards.length,
+    clay_pot_card: data.cards.find((c) => c.id === 'act1-clay-pot'),
+    six_card_unlock_present: true,
+  };
+  checks.push({ id: 'baseline-guard', name: 'BK-01 網站基線未改動且詞卡契約完整', passed: true, detail: `index.html SHA-256 = ${indexSha.slice(0, 16)}…, 4 幕 × 10 = 40 張三語詞卡, 6 張解鎖完整` });
+
+  // --- 2. C3 / T2.1 Clean Double-Rebuild Determinism ---
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'bk03-determinism-'));
+  const runADir = path.join(tmpBase, 'runA');
+  const runBDir = path.join(tmpBase, 'runB');
+  const qualifiedInput = path.join(REPO_ROOT, 'pipeline/inputs/scenarios/qualified-selfmade.json');
+  let determinism;
+  try {
+    const resA = runCli(['--input', qualifiedInput, '--release-dir', runADir, '--clean']);
+    const resB = runCli(['--input', qualifiedInput, '--release-dir', runBDir, '--clean']);
+    assert(resA.status === 0, `runA failed: ${resA.stderr}`);
+    assert(resB.status === 0, `runB failed: ${resB.stderr}`);
+
+    const snapA = snapshotDirectory(path.join(runADir, 'current'));
+    const snapB = snapshotDirectory(path.join(runBDir, 'current'));
+    assert(snapA.digest_sha256 === snapB.digest_sha256, `Determinism mismatch: ${snapA.digest_sha256} vs ${snapB.digest_sha256}`);
+    determinism = {
+      passed: true,
+      file_count: snapA.file_count,
+      digest_sha256_run_a: snapA.digest_sha256,
+      digest_sha256_run_b: snapB.digest_sha256,
+      byte_identical: true,
+      files: snapA.files,
+    };
+    checks.push({
+      id: 'c3-double-rebuild',
+      name: 'C3 / T2.1 乾淨環境連建兩次位元組一致',
+      passed: true,
+      detail: `${snapA.file_count} 檔完全相同，digest=${snapA.digest_sha256.slice(0, 16)}…`,
+    });
+  } finally {
+    removeDirSafe(tmpBase);
+  }
+
+  // --- 3. Input Switching (qualified -> substitute-ccby-test -> substitute-procedural -> qualified) ---
+  removeDirSafe(RELEASE_DIR);
+  const switchPlan = [
+    { file: 'qualified-selfmade.json', expectedAsset: 'act1-prop-clay_pot-v1-lod0', expectedLicense: 'SELF-OWNED-PROJECT', clean: true },
+    { file: 'substitute-ccby-test.json', expectedAsset: 'act1-prop-clay_pot_ccby_test-v1-lod0', expectedLicense: 'CC-BY-4.0', clean: false },
+    { file: 'substitute-procedural.json', expectedAsset: 'act1-prop-clay_pot-v0-procedural', expectedLicense: 'SELF-OWNED-PROJECT', clean: false },
+    { file: 'qualified-selfmade.json', expectedAsset: 'act1-prop-clay_pot-v1-lod0', expectedLicense: 'SELF-OWNED-PROJECT', clean: false },
+  ];
+
+  const switchResults = [];
+  let lastReleaseId = null;
+  for (const step of switchPlan) {
+    const inputPath = path.join(REPO_ROOT, 'pipeline/inputs/scenarios', step.file);
+    const cliArgs = ['--input', inputPath, '--release-dir', RELEASE_DIR];
+    if (step.clean) cliArgs.push('--clean');
+    const res = runCli(cliArgs);
+    assert(res.status === 0, `Switch ${step.file} failed: ${res.stderr}`);
+
+    const ptr = readJson(path.join(RELEASE_DIR, 'release-pointer.json'));
+    const attr = readJson(path.join(RELEASE_DIR, 'current/attribution.json'));
+    const html = fs.readFileSync(path.join(RELEASE_DIR, 'current/attribution-preview.html'), 'utf8');
+
+    assert(attr.assets.length === 1 && attr.assets[0].asset_id === step.expectedAsset, `Expected active asset ${step.expectedAsset}`);
+    assert(attr.assets[0].license_id === step.expectedLicense, `Expected license ${step.expectedLicense}`);
+    assert(!html.includes('Tanit XR') && !html.includes('Patrick Molen') && !html.includes('4f9ec8b90be94c0491f2494fdb9f8061'), `Rejected candidate leaked into HTML on ${step.file}`);
+    assert(html.includes(step.expectedAsset), `Active asset missing from HTML on ${step.file}`);
+    if (lastReleaseId && lastReleaseId !== ptr.release_id) {
+      assert(ptr.previous_release_id === lastReleaseId, `Expected previous_release_id=${lastReleaseId}, got ${ptr.previous_release_id}`);
+      assert(fs.existsSync(path.join(RELEASE_DIR, 'history', lastReleaseId)), `History snapshot missing for ${lastReleaseId}`);
+    }
+
+    switchResults.push({
+      scenario: step.file,
+      release_id: ptr.release_id,
+      previous_release_id: ptr.previous_release_id,
+      active_asset_id: attr.assets[0].asset_id,
+      license_id: attr.assets[0].license_id,
+      digest_sha256: ptr.digest_sha256,
+      html_sha256: sha256File(path.join(RELEASE_DIR, 'current/attribution-preview.html')),
+      rejected_absent_from_preview: true,
+    });
+    lastReleaseId = ptr.release_id;
+  }
+
+  checks.push({
+    id: 'input-switching',
+    name: '合格 / CC BY 替代 / 程序化簡模 切換與舊版保留',
+    passed: true,
+    detail: `完成 4 次切換並保留 ${fs.readdirSync(path.join(RELEASE_DIR, 'history')).length} 份歷史快照，退件均未出現於預覽`,
+  });
+
+  // --- 4. Negative Rejection Tests against Live pipeline/release/current ---
+  const preNegSnapshot = snapshotDirectory(path.join(RELEASE_DIR, 'current'));
+  const preNegPointer = readJson(path.join(RELEASE_DIR, 'release-pointer.json'));
+  const preNegHistoryCount = fs.readdirSync(path.join(RELEASE_DIR, 'history')).length;
+
+  const negFiles = fs
+    .readdirSync(path.join(REPO_ROOT, 'pipeline/inputs/negatives'))
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  const rejectionResults = [];
+  for (const negFile of negFiles) {
+    const negPath = path.join(REPO_ROOT, 'pipeline/inputs/negatives', negFile);
+    const negSpec = readJson(negPath);
+    const reportOut = path.join(REJECTIONS_DIR, `${negSpec.scenario_id}.json`);
+
+    const res = runCli(['--input', negPath, '--release-dir', RELEASE_DIR, '--report-out', reportOut]);
+    assert(res.status !== 0, `Negative test ${negSpec.scenario_id} unexpectedly exited 0`);
+    assert(fs.existsSync(reportOut), `Rejection report missing for ${negSpec.scenario_id}`);
+
+    const rep = readJson(reportOut);
+    assert(rep.status === 'rejected', `Expected rejected status for ${negSpec.scenario_id}`);
+    assert(rep.preserved_previous_release.unchanged_byte_for_byte === true, `Previous release not preserved for ${negSpec.scenario_id}`);
+
+    const actualCodes = [...rep.unique_error_codes].sort();
+    const expectedCodes = [...negSpec.expected_error_codes].sort();
+    assert(
+      JSON.stringify(actualCodes) === JSON.stringify(expectedCodes),
+      `${negSpec.scenario_id} error codes mismatch: actual=${JSON.stringify(actualCodes)} vs expected=${JSON.stringify(expectedCodes)}`,
+    );
+    if (negSpec.single_fault) {
+      assert(actualCodes.length === 1, `${negSpec.scenario_id} expected strict single fault, got ${actualCodes.length}`);
+    }
+
+    const postSnapshot = snapshotDirectory(path.join(RELEASE_DIR, 'current'));
+    assert(postSnapshot.digest_sha256 === preNegSnapshot.digest_sha256, `release/current mutated by ${negSpec.scenario_id}!`);
+
+    const postHistoryCount = fs.readdirSync(path.join(RELEASE_DIR, 'history')).length;
+    assert(postHistoryCount === preNegHistoryCount, `release/history mutated by ${negSpec.scenario_id}!`);
+
+    rejectionResults.push({
+      scenario_id: negSpec.scenario_id,
+      title: negSpec.title,
+      category: negSpec.category,
+      single_fault: negSpec.single_fault === true,
+      exit_code: res.status,
+      expected_error_codes: expectedCodes,
+      actual_error_codes: actualCodes,
+      violation_count: rep.error_count,
+      violating_asset_ids: [...new Set(rep.violations.map((v) => v.asset_id))],
+      reasons: rep.violations.map((v) => `${v.code}: ${v.reason}`),
+      fallback_asset_ids: [...new Set(rep.violations.map((v) => v.fallback_asset_id))],
+      pre_digest_sha256: preNegSnapshot.digest_sha256,
+      post_digest_sha256: postSnapshot.digest_sha256,
+      preserved_byte_for_byte: true,
+      report_path: `pipeline/reports/rejections/${negSpec.scenario_id}.json`,
+      passed: true,
+    });
+  }
+
+  // Ensure transient pipeline/processed/ has no leftover staging folders.
+  const leftoverStaging = fs
+    .readdirSync(path.join(REPO_ROOT, 'pipeline/processed'))
+    .filter((f) => f !== '.gitkeep');
+  assert(leftoverStaging.length === 0, `Leftover staging files in pipeline/processed/: ${leftoverStaging.join(', ')}`);
+
+  checks.push({
+    id: 'negative-rejections',
+    name: '6 種必填單一缺陷 + 二進位貼圖 + 真實外部退件 + T2 延伸阻擋',
+    passed: true,
+    detail: `${rejectionResults.length}/${rejectionResults.length} 負例全數 exit≠0、精準對應錯誤碼、release/current 前後 SHA-256 完全相同`,
+  });
+
+  // Final read-only assertions on current/ preview
+  const finalAttr = readJson(path.join(RELEASE_DIR, 'current/attribution.json'));
+  const finalAudit = readJson(path.join(RELEASE_DIR, 'current/registry-audit.json'));
+  const finalHtml = fs.readFileSync(path.join(RELEASE_DIR, 'current/attribution-preview.html'), 'utf8');
+  const finalGlbStats = readJson(path.join(RELEASE_DIR, 'current/budget-report.json'));
+  assert(!finalHtml.includes('Tanit XR') && !finalHtml.includes('Patrick Molen'), 'Final HTML leaked rejected candidate');
+  assert(finalAudit.muse_agent_status.received === false, 'Muse agent status must remain received:false');
+  checks.push({
+    id: 'final-release-clean',
+    name: '最終發布包與離線署名預覽乾淨無退件混入',
+    passed: true,
+    detail: `release=${preNegPointer.release_id}, cost=NT$${finalAttr.total_acquisition_cost_twd}, tris=${finalGlbStats.assets[0].triangles}, mats=${finalGlbStats.assets[0].materials}`,
+  });
+
+  // --- 5. Write Consolidated Reports & Claude Review Packet ---
+  const verificationReport = {
+    schema_version: 'bk03-verification-report/1.0',
+    ticket: 'BK-03 (#4)',
+    parent_spec: 'BKG-3D (#1)',
+    node_version: process.version,
+    baseline_guard: baselineGuard,
+    determinism,
+    input_switching: switchResults,
+    negative_tests_summary: {
+      total: rejectionResults.length,
+      passed: rejectionResults.length,
+      pre_digest_sha256: preNegSnapshot.digest_sha256,
+      post_digest_sha256: snapshotDirectory(path.join(RELEASE_DIR, 'current')).digest_sha256,
+      preserved_byte_for_byte: true,
+    },
+    final_release: {
+      release_id: preNegPointer.release_id,
+      previous_release_id: preNegPointer.previous_release_id,
+      digest_sha256: preNegPointer.digest_sha256,
+      files: preNegPointer.files,
+      budget: finalGlbStats.assets[0],
+      muse_agent_received: finalAudit.muse_agent_status.received,
+    },
+    checks,
+    overall_passed: true,
+  };
+  writeCanonicalJson(path.join(REPORTS_DIR, 'bk03-verification-report.json'), verificationReport);
+
+  const rejectionBundle = {
+    schema_version: 'bk03-rejection-bundle/1.0',
+    ticket: 'BK-03 (#4)',
+    release_protected: preNegPointer.release_id,
+    pre_digest_sha256: preNegSnapshot.digest_sha256,
+    post_digest_sha256: snapshotDirectory(path.join(RELEASE_DIR, 'current')).digest_sha256,
+    all_preserved_byte_for_byte: true,
+    external_candidate_registry_audit: finalAudit.candidate_audit,
+    cases: rejectionResults,
+  };
+  writeCanonicalJson(path.join(REPORTS_DIR, 'rejection-report.json'), rejectionBundle);
+
+  // Markdown: rejection-report.md
+  const rejRows = rejectionResults
+    .map(
+      (r) =>
+        `| \`${r.scenario_id}\` | ${r.title} | ${r.single_fault ? '是' : '多缺陷'} | \`${r.exit_code}\` | \`${r.actual_error_codes.join(', ')}\` | \`${r.fallback_asset_ids.join(', ')}\` | ${r.preserved_byte_for_byte ? '相同' : '異動'} | [JSON](rejections/${r.scenario_id}.json) |`,
+    )
+    .join('\n');
+  const rejMd = `# BK-03 拒絕報告（Rejection Report）
+
+- 受保護現行發布包：\`${preNegPointer.release_id}\`
+- 負例執行前 \`release/current\` SHA-256：\`${preNegSnapshot.digest_sha256}\`
+- 全部負例執行後 \`release/current\` SHA-256：\`${rejectionBundle.post_digest_sha256}\`
+- 位元組完全未變動：**${rejectionBundle.all_preserved_byte_for_byte ? '是（100% 相同）' : '否'}**
+- 暫存區殘留（\`pipeline/processed/\`）：無（失敗即立即清空）
+
+| 測例 | 說明 | 單一缺陷 | Exit | 實際阻擋錯誤碼 | 替代 ID | 前版摘要 | 原始報告 |
+|---|---|---|---:|---|---|---|---|
+${rejRows}
+
+## 真實外部候選稽核（未下載原檔）
+
+- 識別名：\`act1-prop-clay_pot_ext_tanitxr-v1-raw\`
+- 作品：Large clay pot (Tanit XR building kit)
+- 來源：https://sketchfab.com/3d-models/large-clay-pot-tanit-xr-building-kit-4f9ec8b90be94c0491f2494fdb9f8061
+- 作者：Patrick Molen (uploaded by Tanit XR / @TanitXR)
+- 頁面顯示授權：\`CC-BY-NC-SA\`（頁面未載明版本號與 deed URL，故 \`license_version=null\`、\`license_url=null\`）
+- 是否下載原檔：否（頁面條款階段即退件，\`sha256=null\`）
+- 替代資產：\`act1-prop-clay_pot-v1-lod0\`
+- 是否出現在發布包或署名預覽：**否**
+`;
+  fs.writeFileSync(path.join(REPORTS_DIR, 'rejection-report.md'), rejMd, 'utf8');
+
+  // Markdown: bk03-verification-report.md
+  const switchRows = switchResults
+    .map(
+      (s, idx) =>
+        `| ${idx + 1} | \`${s.scenario}\` | \`${s.active_asset_id}\` | \`${s.license_id}\` | \`${s.release_id}\` | \`${s.previous_release_id || '無'}\` | \`${s.digest_sha256.slice(0, 12)}…\` |`,
+    )
+    .join('\n');
+  const checkRows = checks
+    .map((c) => `| \`${c.id}\` | ${c.name} | ${c.passed ? '通過' : '失敗'} | ${c.detail} |`)
+    .join('\n');
+  const verMd = `# BK-03 驗證報告（Verification Report）
+
+- 工單：BK-03（#4）｜父規格：BKG-3D（#1）
+- 執行環境：Node.js ${process.version}（零外部 npm 套件、零付費 API、零付費模型下載）
+- BK-01 基線檢查：\`index.html\` SHA-256 = \`${indexSha}\`（與 \`${BASELINE_COMMIT}\` 完全相同）
+- Muse Agent 狀態：\`received: false\`（未收到資料，未確認欄位留空，無虛報）
+
+## 檢查總覽
+
+| 項目 | 說明 | 結果 | 證據摘要 |
+|---|---|---|---|
+${checkRows}
+
+## 輸入切換紀錄
+
+| 順序 | 情境檔 | 啟用資產 | 授權 | Release ID | 前版 Release ID | 摘要前綴 |
+|---:|---|---|---|---|---|---|
+${switchRows}
+
+## 最終現行發布包（\`pipeline/release/current/\`）
+
+- Release ID：\`${preNegPointer.release_id}\`
+- 整體摘要 SHA-256：\`${preNegPointer.digest_sha256}\`
+- GLB 統計：${finalGlbStats.assets[0].triangles} tris / ${finalGlbStats.assets[0].vertices} verts / ${finalGlbStats.assets[0].materials} materials / ${finalGlbStats.assets[0].bytes} bytes / 0 embedded images / 0 external URIs
+- 拒絕報告：[rejection-report.md](rejection-report.md)
+- Claude 複核包：[claude-review-packet.md](claude-review-packet.md)
+`;
+  fs.writeFileSync(path.join(REPORTS_DIR, 'bk03-verification-report.md'), verMd, 'utf8');
+
+  // Markdown: claude-review-packet.md
+  const sixOnly = rejectionResults.filter((r) => r.category === 'bk03-six-required' || r.scenario_id === 'neg-05b-glb-embedded-undeclared-image');
+  const sixRows = sixOnly
+    .map(
+      (r) =>
+        `| \`${r.scenario_id}\` | ${r.title} | \`${r.actual_error_codes.join(', ')}\` | \`${r.exit_code}\` | ${r.single_fault ? '單一缺陷純淨' : '否'} | ${r.preserved_byte_for_byte ? '未動搖前版' : '異動'} | [證據](rejections/${r.scenario_id}.json) |`,
+    )
+    .join('\n');
+  const claudeMd = `# Claude 複核材料｜BK-03（#4）
+
+**複核重點（依工單要求）**：「審查六種拒絕案例，確認不合格檔案進不了發布包。」
+
+## 1. 核心防線與審查路徑
+
+| 元件 | 路徑 | 審查重點 |
+|---|---|---|
+| 權利與史料閘門 | \`pipeline/lib/rights-validator.mjs\` | fail-closed（\`null\` / \`undefined\` / 空字串一律擋下）、6 項 B2 條款須全為 \`true\`、CC/NC/SA/ND/Editorial 阻擋、貼圖與 GLB 影像數量交叉比對、A3 跨期未標阻擋 |
+| 二進位 GLB 檢驗器 | \`pipeline/lib/glb-validator.mjs\` | magic/version/alignment/JSON 解析、\`POSITION/NORMAL/TEXCOORD_0\`、退化三角形、外部 URI 偵測、內嵌 \`images[]\` 清點 |
+| 單一入口發布管線 | \`pipeline/bk03-pipeline.mjs\` | staging 隔離（\`pipeline/processed/staging-*\`）→ 驗證失敗立即刪除 staging 並 exit 1 → 成功後執行 \`assertStagingClean\` 防禦性關鍵字與資產清單核對 → 才寫入 \`release/history/\` 與 \`release/current/\` |
+| 署名產生器 | \`pipeline/lib/attribution-generator.mjs\` | 僅接收通過審核之 \`activeRecords\`，結構上排除退件候選；輸出全離線 HTML 並執行跳脫與 URL 協定檢查 |
+
+## 2. 六種必填拒絕案例＋二進位內嵌貼圖測試結果
+
+受保護版本：\`${preNegPointer.release_id}\`（SHA-256：\`${preNegSnapshot.digest_sha256}\`）
+
+| 測例 | 違規情境 | 實際阻擋錯誤碼 | Exit | 隔離純度 | 前版狀態 | 原始報告 |
+|---|---|---|---:|---|---|---|
+${sixRows}
+
+其餘延伸測試（\`neg-07-real-external-tanitxr\`、\`neg-08-missing-fallback\`、\`neg-09-corrupt-glb\`、\`neg-10-over-budget\`、\`neg-11-duplicate-id\`、\`neg-12-unknown-clause\`）亦全數 exit ≠ 0 且未更動 \`release/current/\`，詳見 [rejection-report.md](rejection-report.md)。
+
+## 3. 已辨識限制與建議複核事項
+
+1. **未安裝 Blender / glTF Transform / Khronos glTF-Validator**：因本機環境無預裝 Blender 且新增預算 NT$0，本票採純 Node.js 實作 glTF 2.0 產生器與檢驗器；尚未經官方 Khronos \`gltf-validator\` 交叉驗證。
+2. **尚未接入 \`index.html\` 正式載入**：本票依指示獨立建立樣本與檢查流程，不改動 BK-01 基線（\`index.html\` SHA-256 未變）。實際網站載入與三視點美術／命中測試屬 BK-02 / BK-05 / BK-06 / BK-12 範圍。
+3. **Muse Agent 支援資料未收到**：\`registry.json\` 已明確記錄 \`received: false\`；外部候選 Tanit XR 之未驗證條款與授權版本號均留空（\`null\`）。
+4. **風險複核問題建議**：
+   - \`rights-validator.mjs\` 是否存在把 \`null\`、空白或大小寫變體（例如 \`cc-by-nc\`、\`By-Sa\`、\`Unknown\`）誤放行的漏洞？
+   - \`assertStagingClean\` 對於退件名稱的字串偵測是否足夠，或是否另有間接欄位可能混入 \`attribution-preview.html\`？
+   - \`glb-validator.mjs\` 對未壓縮 GLB 之結構檢查是否足以擋下惡意或損毀緩衝區？
+   - 本票中 \`act1-prop-clay_pot_ccby_test-v1-lod0\` 的 \`parent_asset_id\` 指向虛擬測試源 ID（\`act1-prop-clay_pot_ccby_test-v0-raw\`），正式專案資產進入 BK-06 / BK-36 時應確認父版本檔案是否需同步留存摘要。
+`;
+  fs.writeFileSync(path.join(REPORTS_DIR, 'claude-review-packet.md'), claudeMd, 'utf8');
+
+  console.log('\n=== BK-03 VERIFICATION SUMMARY ===');
+  for (const c of checks) {
+    console.log(`[PASS] ${c.id}: ${c.name} — ${c.detail}`);
+  }
+  console.log('All BK-03 checks passed.');
+}
+
+main();

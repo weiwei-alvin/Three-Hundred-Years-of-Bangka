@@ -1,0 +1,13 @@
+{
+  "scenario_id": "neg-08-missing-fallback",
+  "title": "負例 8（T2 延伸）：缺少替代／回退素材 ID",
+  "category": "t2-extended",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_MISSING_FALLBACK"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "fallback_asset_id": ""
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

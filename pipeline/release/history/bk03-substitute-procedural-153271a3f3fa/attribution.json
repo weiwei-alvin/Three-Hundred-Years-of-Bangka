@@ -1,0 +1,97 @@
+{
+  "assets": [
+    {
+      "acquisition_cost_twd": 0,
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+      "b2_clauses": {
+        "ai_assisted_processing_allowed": true,
+        "commercial_use": true,
+        "derivatives_allowed": true,
+        "embedded_materials_and_fonts_cleared": true,
+        "platform_terms_compatible": true,
+        "public_web_redistribution": true
+      },
+      "delivery": {
+        "format": "procedural",
+        "source_ref": "index.html#L611-L656"
+      },
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "historical": {
+        "card_short_note_zh": "推定：18 世紀初淡水河岸交易碼頭脈絡下之日用／儲物陶罐示意，確切器型、紋飾與擺放數量非實測原貌。",
+        "conflicting_views_note": "目前未見艋舺渡口該位置出土同期完整陶罐之測繪圖；北臺灣陶瓷貿易文獻亦指出十七世紀以來同時流通原住民陶器與外來輸入陶瓷，故僅作教學示意。",
+        "depicted_era_range": [
+          1700,
+          1735
+        ],
+        "disclosed_before_interaction": true,
+        "evidence_level": "推定",
+        "references": [
+          {
+            "author_or_institution": "文化部文化資產局／臺北市政府（引自 docs/bangka-3d/01-audit.md）",
+            "citation_rights": "政府公開檔案（限史料引用與文字判讀，不含無權照片貼圖）",
+            "cross_period_comparison_note": null,
+            "cross_period_reference": false,
+            "depicted_era": "18 世紀初艋舺河岸交易脈絡",
+            "depicted_era_range": [
+              1700,
+              1735
+            ],
+            "source_url": "https://data.boch.gov.tw/upload/file/2022-08-11/e30ed413-5d09-494a-85a6-6fafb54cd620/艋舺龍山寺保存計畫說明書.pdf#page=20",
+            "supported_details": "支持 18 世紀初河岸存在交易碼頭與日常往來物資脈絡。",
+            "title": "艋舺龍山寺保存計畫說明書（頁 20）",
+            "unsupported_details": "不能支持本模型之確切罐體尺寸、胎色、雙帶紋飾或三只並列擺放位置。",
+            "work_year": "2022"
+          },
+          {
+            "author_or_institution": "盧泰康（國立臺南藝術大學藝術史學系）",
+            "citation_rights": "學術公開論文（僅書目與文字論述引用，未擷取圖檔作貼圖）",
+            "cross_period_comparison_note": "本論文涵蓋 1626–1642 年，早於第一幕 1700–1735 年，僅作為北臺灣水路陶瓷容器貿易之跨期背景對照，不作直接同期器型佐證。",
+            "cross_period_reference": true,
+            "depicted_era": "17 世紀前半（西班牙據北臺灣時期 1626–1642）",
+            "depicted_era_range": [
+              1626,
+              1642
+            ],
+            "source_url": "https://arthistory.tnnua.edu.tw/var/file/46/1046/img/770/119532063.pdf",
+            "supported_details": "跨期背景參考：說明北臺灣早於 18 世紀即透過水路貿易流通裝盛物資之陶瓷容器。",
+            "title": "盧泰康〈十七世紀前半西班牙人在北臺灣的陶瓷貿易〉",
+            "unsupported_details": "年代較本幕早約數十年且地點含雞籠，不能直接證明 18 世紀初艋舺河岸即使用同款西班牙運補陶甕。",
+            "work_year": "2013"
+          }
+        ],
+        "scene_era": "18 世紀初（c. early 1700s）"
+      },
+      "license_checked_date": "2026-12-27",
+      "license_id": "SELF-OWNED-PROJECT",
+      "license_url": "docs/bangka-3d/02-spec.md#b-零素材費與商用資格",
+      "license_version": "internal-v1",
+      "modification_history": {
+        "changes_summary": "原始程序化簡模基線（未改動 index.html）。",
+        "inspected_date": "2026-12-27",
+        "kind": "original",
+        "modifier": "Three-Hundred-Years-of-Bangka Project Contributors",
+        "parent_asset_id": null,
+        "parent_version": null,
+        "processing_params": "pot(-2.15,4.42,1.14), pot(-2.93,4.84,0.69), pot(-2.95,3.96,0.93)",
+        "processing_tool": "index.html procedural geometry"
+      },
+      "retained_notice": "自製專案資產（BK-01/BK-03 基線程序化簡模），沿用作為離線與失敗回退之最終替代件。",
+      "source_url": "index.html#L611-L656",
+      "source_version": "165724ea394aa14d67501df61a4ba2aa7782e23b",
+      "vocab_en": "clay pot",
+      "vocab_id": "act1-clay-pot",
+      "vocab_ja": "土器（どき）",
+      "vocab_zh": "陶罐",
+      "work_title": "河岸陶罐組（既有程序化簡模基線）"
+    }
+  ],
+  "policy_note": "公開署名僅由實際發布清單產生，所有退件與未核准候選素材已排除於本檔之外。",
+  "previous_release_id": "bk03-substitute-ccby-test-b9cecd277180",
+  "published_asset_count": 1,
+  "rejected_candidates_included": false,
+  "release_id": "bk03-substitute-procedural-153271a3f3fa",
+  "scenario_id": "substitute-procedural",
+  "schema_version": "bk03-attribution/1.0",
+  "total_acquisition_cost_twd": 0
+}

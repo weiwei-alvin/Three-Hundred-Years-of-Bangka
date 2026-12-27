@@ -1,0 +1,17 @@
+{
+  "scenario_id": "neg-02-nc",
+  "title": "負例 2（BK-03 必填）：NC 非商用授權",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_NON_COMMERCIAL_LICENSE"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "rights": {
+      "license_id": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "commercial_use": false
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

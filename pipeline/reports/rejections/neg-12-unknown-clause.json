@@ -1,0 +1,130 @@
+{
+  "candidate_audit": [
+    {
+      "acquisition_cost_twd": 0,
+      "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+      "author": "Patrick Molen (uploaded by Tanit XR / @TanitXR)",
+      "decision": "rejected",
+      "downloaded": false,
+      "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+      "included_in_release": false,
+      "license_id": "CC-BY-NC-SA",
+      "license_url": null,
+      "license_version": null,
+      "not_downloaded_reason": "於頁面條款檢查階段即因 CC BY-NC-SA 不可商用與地域年代不符退件，未下載原檔。",
+      "reasons": [
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_STAGE_NOT_PUBLISHABLE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "pipeline_stage/approval_status",
+          "reason": "資產狀態為 stage=\"退件\", approval=\"rejected\"，未達「可發布／approved」。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_NON_COMMERCIAL_LICENSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.license_id/commercial_use",
+          "reason": "授權「CC-BY-NC-SA」禁止商用或 commercial_use=false，依 B2 不得進入發布包。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_SHARE_ALIKE_QUARANTINED",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.license_id",
+          "reason": "授權「CC-BY-NC-SA」含相同方式分享（SA），依 B2 暫行隔離待相容審查，不得直接發布。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.derivatives_allowed",
+          "reason": "B2 權利條款「derivatives_allowed」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.public_web_redistribution",
+          "reason": "B2 權利條款「public_web_redistribution」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.embedded_materials_and_fonts_cleared",
+          "reason": "B2 權利條款「embedded_materials_and_fonts_cleared」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.ai_assisted_processing_allowed",
+          "reason": "B2 權利條款「ai_assisted_processing_allowed」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "rights.platform_terms_compatible",
+          "reason": "B2 權利條款「platform_terms_compatible」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_HISTORICAL_INVALID",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "historical.disclosed_before_interaction",
+          "reason": "證據等級為「推定」，必須於接觸前可辨識（disclosed_before_interaction=true）。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_HISTORICAL_INVALID",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "historical.card_short_note_zh",
+          "reason": "證據等級為「推定」，必須附卡片短註。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_ANACHRONISM_UNMARKED",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "historical.depicted_era_range/cross_period",
+          "reason": "物件描繪年代 [2026–2026] 與第 1 幕目標年代 [1700–1735] 跨期或未重疊，但未明確標示跨期對照與接觸前提醒。"
+        },
+        {
+          "asset_id": "act1-prop-clay_pot_ext_tanitxr-v1-raw",
+          "code": "ERR_ANACHRONISM_UNMARKED",
+          "fallback_asset_id": "act1-prop-clay_pot-v1-lod0",
+          "field": "historical.references[0].depicted_era_range",
+          "reason": "參考資料「Sketchfab 模型頁：Large clay pot (Tanit XR building kit)」年代 [2026,2026] 跨出第 1 幕範圍，未標記 cross_period_reference 與跨期說明。"
+        }
+      ],
+      "source_url": "https://sketchfab.com/3d-models/large-clay-pot-tanit-xr-building-kit-4f9ec8b90be94c0491f2494fdb9f8061",
+      "work_title": "Large clay pot (Tanit XR building kit)"
+    }
+  ],
+  "error_count": 1,
+  "exit_code": 1,
+  "input_path": "pipeline/inputs/negatives/neg-12-unknown-clause.json",
+  "preserved_previous_release": {
+    "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
+    "unchanged_byte_for_byte": true
+  },
+  "scenario_id": "neg-12-unknown-clause",
+  "scenario_title": "負例 12（AC1 未知資訊不自動放行）：AI 輔助處理條款為 null",
+  "schema_version": "bk03-run-report/1.0",
+  "status": "rejected",
+  "unique_error_codes": [
+    "ERR_UNKNOWN_RIGHTS_CLAUSE"
+  ],
+  "violations": [
+    {
+      "asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+      "code": "ERR_UNKNOWN_RIGHTS_CLAUSE",
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "field": "rights.ai_assisted_processing_allowed",
+      "reason": "B2 權利條款「ai_assisted_processing_allowed」未明確確認為 true（目前為 null），未知資訊不自動放行。"
+    }
+  ]
+}

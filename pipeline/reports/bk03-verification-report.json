@@ -1,0 +1,201 @@
+{
+  "baseline_guard": {
+    "acts_count": 4,
+    "baseline_commit": "165724ea394aa14d67501df61a4ba2aa7782e23b",
+    "cards_count": 40,
+    "clay_pot_card": {
+      "act": 1,
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "en": "clay pot",
+      "id": "act1-clay-pot",
+      "ja": "土器（どき）",
+      "note": "Used for water, rice, and trade goods.",
+      "pos": "n.",
+      "zh": "陶罐"
+    },
+    "index_html_sha256": "20b601bd2107a33dd9b2de900d412dfb1e8f604a66c0a39faa3511afbb32b555",
+    "matches_baseline": true,
+    "passed": true,
+    "six_card_unlock_present": true
+  },
+  "checks": [
+    {
+      "detail": "index.html SHA-256 = 20b601bd2107a33d…, 4 幕 × 10 = 40 張三語詞卡, 6 張解鎖完整",
+      "id": "baseline-guard",
+      "name": "BK-01 網站基線未改動且詞卡契約完整",
+      "passed": true
+    },
+    {
+      "detail": "6 檔完全相同，digest=7489e28c35d13a86…",
+      "id": "c3-double-rebuild",
+      "name": "C3 / T2.1 乾淨環境連建兩次位元組一致",
+      "passed": true
+    },
+    {
+      "detail": "完成 4 次切換並保留 3 份歷史快照，退件均未出現於預覽",
+      "id": "input-switching",
+      "name": "合格 / CC BY 替代 / 程序化簡模 切換與舊版保留",
+      "passed": true
+    },
+    {
+      "detail": "13/13 負例全數 exit≠0、精準對應錯誤碼、release/current 前後 SHA-256 完全相同",
+      "id": "negative-rejections",
+      "name": "6 種必填單一缺陷 + 二進位貼圖 + 真實外部退件 + T2 延伸阻擋",
+      "passed": true
+    },
+    {
+      "detail": "release=bk03-qualified-selfmade-e66853c930b4, cost=NT$0, tris=1344, mats=3",
+      "id": "final-release-clean",
+      "name": "最終發布包與離線署名預覽乾淨無退件混入",
+      "passed": true
+    }
+  ],
+  "determinism": {
+    "byte_identical": true,
+    "digest_sha256_run_a": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
+    "digest_sha256_run_b": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
+    "file_count": 6,
+    "files": {
+      "assets/act1-prop-clay_pot-v1-lod0.glb": {
+        "bytes": 76240,
+        "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59"
+      },
+      "attribution-preview.html": {
+        "bytes": 10939,
+        "sha256": "014b431f523270765fe5259836e533b502113d296c054a706face40478f267e0"
+      },
+      "attribution.json": {
+        "bytes": 5581,
+        "sha256": "13ece65b7e801dca53204db2d139d053ee490798ef3eddc4457c923aeb203d2d"
+      },
+      "budget-report.json": {
+        "bytes": 786,
+        "sha256": "447e4ac2371a6fa7a76bb8c027eb5a017774f2ddecc0a73cc962f6de2612b4eb"
+      },
+      "registry-audit.json": {
+        "bytes": 5800,
+        "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
+      },
+      "scene-manifest.json": {
+        "bytes": 2062,
+        "sha256": "694d7e6216500bc46996b92d08c37c96bd40732c150515ad698d1aca8e812807"
+      }
+    },
+    "passed": true
+  },
+  "final_release": {
+    "budget": {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "bbox": {
+        "max": [
+          0.56632,
+          1.1799,
+          0.55672
+        ],
+        "min": [
+          -1.24384,
+          0,
+          -1.11384
+        ],
+        "size": [
+          1.81016,
+          1.1799,
+          1.67056
+        ]
+      },
+      "bytes": 76240,
+      "embedded_images": 0,
+      "external_uris": [],
+      "format": "glb",
+      "materials": 3,
+      "triangles": 1344,
+      "vertices": 1470,
+      "within_e1_low_end_budget": true
+    },
+    "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "files": {
+      "assets/act1-prop-clay_pot-v1-lod0.glb": {
+        "bytes": 76240,
+        "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59"
+      },
+      "attribution-preview.html": {
+        "bytes": 10957,
+        "sha256": "cef492936d962a0378523fc9f88dde4f038a94c9d3876176cfd81e06ed503117"
+      },
+      "attribution.json": {
+        "bytes": 5618,
+        "sha256": "123acf4efec8f7eb49485831d61dcb1c85303da0a39de5448a77439c432acd92"
+      },
+      "budget-report.json": {
+        "bytes": 786,
+        "sha256": "447e4ac2371a6fa7a76bb8c027eb5a017774f2ddecc0a73cc962f6de2612b4eb"
+      },
+      "registry-audit.json": {
+        "bytes": 5800,
+        "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
+      },
+      "scene-manifest.json": {
+        "bytes": 2099,
+        "sha256": "8882f0b2d546f5fabe51a6d660da61fe2a06eef8ae6c4cd4cd7c165e4b75a4c0"
+      }
+    },
+    "muse_agent_received": false,
+    "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",
+    "release_id": "bk03-qualified-selfmade-e66853c930b4"
+  },
+  "input_switching": [
+    {
+      "active_asset_id": "act1-prop-clay_pot-v1-lod0",
+      "digest_sha256": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
+      "html_sha256": "014b431f523270765fe5259836e533b502113d296c054a706face40478f267e0",
+      "license_id": "SELF-OWNED-PROJECT",
+      "previous_release_id": null,
+      "rejected_absent_from_preview": true,
+      "release_id": "bk03-qualified-selfmade-e66853c930b4",
+      "scenario": "qualified-selfmade.json"
+    },
+    {
+      "active_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+      "digest_sha256": "37be34526a5428451e2e388d55222089d774ac5cade2e51b7e608ff6e6ee83d1",
+      "html_sha256": "88d72a2ed0c06768a482168eacd37ded42cb8bd36fe598ab694309b650f4d65a",
+      "license_id": "CC-BY-4.0",
+      "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
+      "rejected_absent_from_preview": true,
+      "release_id": "bk03-substitute-ccby-test-b9cecd277180",
+      "scenario": "substitute-ccby-test.json"
+    },
+    {
+      "active_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "digest_sha256": "3b618b78208dc3128bc94b0808efbbf58ac9e3681aefa47fe817471f34446b17",
+      "html_sha256": "19e46259c846f483a79dc6a4ef691bb9fd275a92f6fac527703bd99796285956",
+      "license_id": "SELF-OWNED-PROJECT",
+      "previous_release_id": "bk03-substitute-ccby-test-b9cecd277180",
+      "rejected_absent_from_preview": true,
+      "release_id": "bk03-substitute-procedural-153271a3f3fa",
+      "scenario": "substitute-procedural.json"
+    },
+    {
+      "active_asset_id": "act1-prop-clay_pot-v1-lod0",
+      "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "html_sha256": "cef492936d962a0378523fc9f88dde4f038a94c9d3876176cfd81e06ed503117",
+      "license_id": "SELF-OWNED-PROJECT",
+      "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",
+      "rejected_absent_from_preview": true,
+      "release_id": "bk03-qualified-selfmade-e66853c930b4",
+      "scenario": "qualified-selfmade.json"
+    }
+  ],
+  "negative_tests_summary": {
+    "passed": 13,
+    "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "preserved_byte_for_byte": true,
+    "total": 13
+  },
+  "node_version": "v22.23.5",
+  "overall_passed": true,
+  "parent_spec": "BKG-3D (#1)",
+  "schema_version": "bk03-verification-report/1.0",
+  "ticket": "BK-03 (#4)"
+}

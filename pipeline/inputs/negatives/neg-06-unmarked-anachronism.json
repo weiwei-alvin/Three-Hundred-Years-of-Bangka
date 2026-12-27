@@ -1,0 +1,18 @@
+{
+  "scenario_id": "neg-06-unmarked-anachronism",
+  "title": "負例 6（BK-03 必填）：跨期未標（1915–1930 器物放入第 1 幕 1700–1735）",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_ANACHRONISM_UNMARKED"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "historical": {
+      "depicted_era_range": [1915, 1930],
+      "cross_period": false,
+      "cross_period_disclosed": false,
+      "cross_period_comparison_note": ""
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

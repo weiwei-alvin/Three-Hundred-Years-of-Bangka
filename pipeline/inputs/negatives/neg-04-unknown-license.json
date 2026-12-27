@@ -1,0 +1,17 @@
+{
+  "scenario_id": "neg-04-unknown-license",
+  "title": "負例 4（BK-03 必填）：未知授權（僅標免費標籤）",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_UNKNOWN_OR_UNVERIFIED_LICENSE"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "rights": {
+      "license_id": "FREE-TAG-ONLY",
+      "license_version": null,
+      "license_url": null
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

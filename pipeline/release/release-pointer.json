@@ -1,0 +1,33 @@
+{
+  "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+  "files": {
+    "assets/act1-prop-clay_pot-v1-lod0.glb": {
+      "bytes": 76240,
+      "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59"
+    },
+    "attribution-preview.html": {
+      "bytes": 10957,
+      "sha256": "cef492936d962a0378523fc9f88dde4f038a94c9d3876176cfd81e06ed503117"
+    },
+    "attribution.json": {
+      "bytes": 5618,
+      "sha256": "123acf4efec8f7eb49485831d61dcb1c85303da0a39de5448a77439c432acd92"
+    },
+    "budget-report.json": {
+      "bytes": 786,
+      "sha256": "447e4ac2371a6fa7a76bb8c027eb5a017774f2ddecc0a73cc962f6de2612b4eb"
+    },
+    "registry-audit.json": {
+      "bytes": 5800,
+      "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
+    },
+    "scene-manifest.json": {
+      "bytes": 2099,
+      "sha256": "8882f0b2d546f5fabe51a6d660da61fe2a06eef8ae6c4cd4cd7c165e4b75a4c0"
+    }
+  },
+  "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",
+  "release_id": "bk03-qualified-selfmade-e66853c930b4",
+  "scenario_id": "qualified-selfmade",
+  "schema_version": "bk03-release-pointer/1.0"
+}

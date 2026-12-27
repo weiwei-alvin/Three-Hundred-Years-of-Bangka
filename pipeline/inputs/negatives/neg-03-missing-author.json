@@ -1,0 +1,15 @@
+{
+  "scenario_id": "neg-03-missing-author",
+  "title": "負例 3（BK-03 必填）：缺作者署名",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_MISSING_AUTHOR"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "rights": {
+      "author": ""
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

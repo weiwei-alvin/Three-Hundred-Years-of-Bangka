@@ -1,0 +1,15 @@
+{
+  "scenario_id": "neg-09-corrupt-glb",
+  "title": "負例 9（T2 延伸）：損毀的 GLB 檔案",
+  "category": "t2-extended",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_CORRUPT_GLB"],
+  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "patch": {
+    "delivery": {
+      "corrupt_mode": true
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

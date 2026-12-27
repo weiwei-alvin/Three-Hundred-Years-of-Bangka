@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "bbox": {
+        "max": [
+          0.56632,
+          1.1799,
+          0.55672
+        ],
+        "min": [
+          -1.24384,
+          0,
+          -1.11384
+        ],
+        "size": [
+          1.81016,
+          1.1799,
+          1.67056
+        ]
+      },
+      "bytes": 76240,
+      "embedded_images": 0,
+      "external_uris": [],
+      "format": "glb",
+      "materials": 3,
+      "triangles": 1344,
+      "vertices": 1470,
+      "within_e1_low_end_budget": true
+    }
+  ],
+  "limits_e1_low_end_single_object": {
+    "max_bytes": 4000000,
+    "max_materials": 3,
+    "max_triangles": 12000
+  },
+  "release_id": "bk03-qualified-selfmade-e66853c930b4",
+  "schema_version": "bk03-budget-report/1.0"
+}
