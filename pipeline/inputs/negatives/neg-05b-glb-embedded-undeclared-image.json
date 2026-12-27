@@ -4,12 +4,16 @@
   "category": "binary-defense",
   "single_fault": true,
   "expect_pass": false,
-  "expected_error_codes": ["ERR_UNVERIFIED_TEXTURE"],
-  "base_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+  "expected_error_codes": [
+    "ERR_UNVERIFIED_TEXTURE"
+  ],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
   "patch": {
     "delivery": {
       "inject_undeclared_image": true
     }
   },
-  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
 }

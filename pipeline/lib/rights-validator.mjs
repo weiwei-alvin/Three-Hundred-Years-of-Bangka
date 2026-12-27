@@ -8,6 +8,12 @@ export const ALLOWED_LICENSES = new Set([
   'CC-BY-3.0',
 ]);
 
+export const CANONICAL_CC_DEED_PREFIXES = {
+  'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0',
+  'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0',
+  'CC-BY-3.0': 'https://creativecommons.org/licenses/by/3.0',
+};
+
 export const B2_REQUIRED_TRUE_CLAUSES = [
   'commercial_use',
   'derivatives_allowed',
@@ -26,7 +32,10 @@ export const ACT_ERA_RANGES = {
 
 export const VALID_EVIDENCE_LEVELS = new Set(['有據', '推定', '傳說', '未實現計畫']);
 
-const UNKNOWN_AUTHORS = new Set(['', 'unknown', 'anonymous', 'n/a', 'tbd', 'none', '待補', '未知']);
+const UNKNOWN_AUTHOR_EXACT = new Set(['', 'n/a', 'na', 'tbd', 'none', 'null', '待補', '無']);
+const UNKNOWN_AUTHOR_SUBSTRINGS = ['unknown', 'anonymous', '未知', '不明', '佚名'];
+const HAS_LETTER_OR_CJK_RE = /[A-Za-z\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/i;
 
 const ASSET_ID_RE = /^(act[1-4]|shared)-(arch|prop|nat|veh|sign|env)-[a-z0-9_]+-v[0-9]+-(lod[0-2]|procedural|raw)$/;
 
@@ -40,34 +49,97 @@ function nonEmptyString(v) {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+function isValidEraRange(r) {
+  return (
+    Array.isArray(r) &&
+    r.length === 2 &&
+    typeof r[0] === 'number' &&
+    typeof r[1] === 'number' &&
+    Number.isFinite(r[0]) &&
+    Number.isFinite(r[1]) &&
+    r[0] <= r[1]
+  );
+}
+
 function rangesOverlap(a, b) {
-  if (!Array.isArray(a) || a.length !== 2 || !Array.isArray(b) || b.length !== 2) return false;
-  if (!Number.isFinite(a[0]) || !Number.isFinite(a[1]) || !Number.isFinite(b[0]) || !Number.isFinite(b[1])) return false;
+  if (!isValidEraRange(a) || !isValidEraRange(b)) return false;
   return a[0] <= b[1] && b[0] <= a[1];
 }
 
 function isKnownAuthor(author) {
   if (!nonEmptyString(author)) return false;
-  return !UNKNOWN_AUTHORS.has(author.trim().toLowerCase());
+  const trimmed = author.trim();
+  const lower = trimmed.toLowerCase();
+  if (UNKNOWN_AUTHOR_EXACT.has(lower)) return false;
+  if (!HAS_LETTER_OR_CJK_RE.test(trimmed)) return false;
+  if (UNKNOWN_AUTHOR_SUBSTRINGS.some((sub) => lower.includes(sub))) return false;
+  return true;
+}
+
+export function analyzeLicenseUrl(licenseUrl) {
+  const result = {
+    validUrl: false,
+    hasNC: false,
+    hasSA: false,
+    hasND: false,
+    isCreativeCommons: false,
+    parsed: null,
+  };
+  if (!nonEmptyString(licenseUrl)) return result;
+  const trimmed = licenseUrl.trim();
+  if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+    return result;
+  }
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return result;
+  }
+  result.validUrl = true;
+  result.parsed = parsed;
+  if (parsed.hostname.toLowerCase() === 'creativecommons.org') {
+    result.isCreativeCommons = true;
+    const m = parsed.pathname.match(/^\/licenses\/([a-z-]+)\/[^/]+/i);
+    if (m) {
+      const tokens = m[1].toLowerCase().split('-').filter(Boolean);
+      if (tokens.includes('nc')) result.hasNC = true;
+      if (tokens.includes('sa')) result.hasSA = true;
+      if (tokens.includes('nd')) result.hasND = true;
+    }
+  }
+  return result;
 }
 
 function isValidLicenseUrl(licenseId, licenseUrl) {
   if (!nonEmptyString(licenseUrl)) return false;
-  if (licenseId && licenseId.startsWith('CC-')) {
-    return licenseUrl.startsWith('https://creativecommons.org/');
+  const trimmed = licenseUrl.trim();
+  if (Object.prototype.hasOwnProperty.call(CANONICAL_CC_DEED_PREFIXES, licenseId)) {
+    const info = analyzeLicenseUrl(trimmed);
+    if (!info.validUrl || !info.parsed || !info.isCreativeCommons) return false;
+    if (info.parsed.protocol !== 'https:') return false;
+    if (info.parsed.search || info.parsed.hash) return false;
+    if (info.hasNC || info.hasSA || info.hasND) return false;
+    const base = CANONICAL_CC_DEED_PREFIXES[licenseId];
+    const allowedExact = new RegExp(
+      `^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|/(?:legalcode|deed)(?:\\.[a-zA-Z0-9_-]+)?/?)?$`,
+    );
+    return allowedExact.test(trimmed);
   }
-  return (
-    licenseUrl.startsWith('https://') ||
-    licenseUrl.startsWith('http://') ||
-    licenseUrl.startsWith('docs/')
-  );
+  if (licenseId === 'SELF-OWNED-PROJECT') {
+    if (trimmed.startsWith('docs/')) return true;
+    const info = analyzeLicenseUrl(trimmed);
+    if (!info.validUrl) return false;
+    return !(info.hasNC || info.hasSA || info.hasND);
+  }
+  return false;
 }
 
 /**
  * Audit a single asset entry. Returns array of blocking error objects.
  */
 export function auditAsset(asset, context) {
-  const { registryIds, glbResult, vocabMap, isCandidateOnly = false } = context;
+  const { registryIds, glbResult, vocabMap, isCandidateOnly = false, allowTestAssets = false } = context;
   const errors = [];
   const assetId = asset?.asset_id || '(missing-asset-id)';
   const fallbackId = asset?.fallback_asset_id ?? null;
@@ -81,6 +153,15 @@ export function auditAsset(asset, context) {
       fallback_asset_id: fallbackId,
     });
   };
+
+  // 0. Test-only fixture gate (P3-B): reject test_only assets in formal release mode.
+  if (!isCandidateOnly && asset?.test_only === true && !allowTestAssets) {
+    push(
+      'ERR_TEST_ONLY_ASSET',
+      'test_only',
+      `資產「${assetId}」標記為 test_only=true，僅供測試模式演練（--allow-test-assets），不得進入正式發布包。`,
+    );
+  }
 
   // 1. Naming convention (B3)
   if (!nonEmptyString(asset?.asset_id) || !ASSET_ID_RE.test(asset.asset_id)) {
@@ -123,31 +204,44 @@ export function auditAsset(asset, context) {
   // 4. Rights checks (B2)
   const rights = asset?.rights || {};
   const licenseId = typeof rights.license_id === 'string' ? rights.license_id.trim() : '';
+  const urlInfo = analyzeLicenseUrl(rights.license_url);
 
-  const isNC = /NC/i.test(licenseId) || rights.commercial_use === false;
-  const isSA = /(^|[-_\s])SA($|[-_\s])/i.test(licenseId) || /BY-SA/i.test(licenseId);
-  const isND = /(^|[-_\s])ND($|[-_\s])/i.test(licenseId) || /BY-ND/i.test(licenseId) || rights.derivatives_allowed === false;
+  const isNC = /NC/i.test(licenseId) || rights.commercial_use === false || urlInfo.hasNC;
+  const isSA = /(^|[-_\s])SA($|[-_\s])/i.test(licenseId) || /BY-SA/i.test(licenseId) || urlInfo.hasSA;
+  const isND = /(^|[-_\s])ND($|[-_\s])/i.test(licenseId) || /BY-ND/i.test(licenseId) || rights.derivatives_allowed === false || urlInfo.hasND;
   const isEditorial = /EDITORIAL/i.test(licenseId);
 
   if (isNC) {
     push(
       'ERR_NON_COMMERCIAL_LICENSE',
-      'rights.license_id/commercial_use',
-      `授權「${licenseId || '未指定'}」禁止商用或 commercial_use=false，依 B2 不得進入發布包。`,
+      urlInfo.hasNC && !/NC/i.test(licenseId) && rights.commercial_use !== false
+        ? 'rights.license_url'
+        : 'rights.license_id/commercial_use',
+      urlInfo.hasNC && !/NC/i.test(licenseId) && rights.commercial_use !== false
+        ? `授權連結「${rights.license_url}」含非商用（nc）條款，與授權識別「${licenseId}」矛盾，依 B2 阻擋。`
+        : `授權「${licenseId || '未指定'}」禁止商用或 commercial_use=false，依 B2 不得進入發布包。`,
     );
   }
   if (isSA) {
     push(
       'ERR_SHARE_ALIKE_QUARANTINED',
-      'rights.license_id',
-      `授權「${licenseId}」含相同方式分享（SA），依 B2 暫行隔離待相容審查，不得直接發布。`,
+      urlInfo.hasSA && !/(^|[-_\s])SA($|[-_\s])/i.test(licenseId) && !/BY-SA/i.test(licenseId)
+        ? 'rights.license_url'
+        : 'rights.license_id',
+      urlInfo.hasSA && !/(^|[-_\s])SA($|[-_\s])/i.test(licenseId) && !/BY-SA/i.test(licenseId)
+        ? `授權連結「${rights.license_url}」含相同方式分享（sa）條款，與授權識別「${licenseId}」矛盾，依 B2 隔離。`
+        : `授權「${licenseId}」含相同方式分享（SA），依 B2 暫行隔離待相容審查，不得直接發布。`,
     );
   }
   if (isND) {
     push(
       'ERR_NO_DERIVATIVES_LICENSE',
-      'rights.license_id/derivatives_allowed',
-      `授權「${licenseId || '未指定'}」禁止改作（ND），依 B2 不得進入發布包。`,
+      urlInfo.hasND && !/(^|[-_\s])ND($|[-_\s])/i.test(licenseId) && !/BY-ND/i.test(licenseId) && rights.derivatives_allowed !== false
+        ? 'rights.license_url'
+        : 'rights.license_id/derivatives_allowed',
+      urlInfo.hasND && !/(^|[-_\s])ND($|[-_\s])/i.test(licenseId) && !/BY-ND/i.test(licenseId) && rights.derivatives_allowed !== false
+        ? `授權連結「${rights.license_url}」含禁止改作（nd）條款，與授權識別「${licenseId}」矛盾，依 B2 阻擋。`
+        : `授權「${licenseId || '未指定'}」禁止改作（ND），依 B2 不得進入發布包。`,
     );
   }
   if (isEditorial) {
@@ -162,11 +256,12 @@ export function auditAsset(asset, context) {
     push(
       'ERR_MISSING_AUTHOR',
       'rights.author',
-      `缺少可核對作者署名（目前為 ${JSON.stringify(rights.author)}），未知或匿名作者不自動放行。`,
+      `缺少可核對作者署名（目前為 ${JSON.stringify(rights.author)}），未知、匿名、佔位或無字母／中日文字之作者不自動放行。`,
     );
   }
 
   const hasSpecificLicenseBlock = isNC || isSA || isND || isEditorial;
+  const hasUrlRestrictionBlock = urlInfo.hasNC || urlInfo.hasSA || urlInfo.hasND;
   if (!ALLOWED_LICENSES.has(licenseId)) {
     if (!hasSpecificLicenseBlock) {
       push(
@@ -183,11 +278,11 @@ export function auditAsset(asset, context) {
         `授權「${licenseId}」缺少明確授權版本（license_version）。`,
       );
     }
-    if (!isValidLicenseUrl(licenseId, rights.license_url)) {
+    if (!isValidLicenseUrl(licenseId, rights.license_url) && !hasUrlRestrictionBlock) {
       push(
         'ERR_UNKNOWN_OR_UNVERIFIED_LICENSE',
         'rights.license_url',
-        `授權「${licenseId}」缺少有效授權條款連結（${JSON.stringify(rights.license_url)}）。`,
+        `授權「${licenseId}」的條款連結不符標準 deed 網址對照表或無效（${JSON.stringify(rights.license_url)}）。`,
       );
     }
     if (!nonEmptyString(rights.license_evidence_note) || !nonEmptyString(rights.license_checked_date)) {
@@ -214,30 +309,48 @@ export function auditAsset(asset, context) {
     }
   }
 
-  // 5. Texture rights & binary GLB image/URI cross-check (B2 / T2)
+  // 5. Texture rights & binary GLB image/URI cross-check (B2 / T2 / P1-2)
   const textures = Array.isArray(asset?.textures) ? asset.textures : null;
+  const validDeclaredTextures = [];
   if (!textures) {
     push('ERR_UNVERIFIED_TEXTURE', 'textures', 'textures 欄位必須為陣列（無貼圖亦須明確登記為 []）。');
   } else {
     for (const [idx, tex] of textures.entries()) {
+      const texUrlInfo = analyzeLicenseUrl(tex?.license_url);
+      const texShaValid = typeof tex?.sha256 === 'string' && SHA256_HEX_RE.test(tex.sha256.trim());
+      const texIndexValid =
+        tex?.glb_image_index === undefined ||
+        tex?.glb_image_index === null ||
+        (Number.isInteger(tex.glb_image_index) && tex.glb_image_index >= 0);
       const texOk =
         tex?.rights_verified === true &&
         isKnownAuthor(tex?.author) &&
         ALLOWED_LICENSES.has(tex?.license_id) &&
         isValidLicenseUrl(tex?.license_id, tex?.license_url) &&
+        !(texUrlInfo.hasNC || texUrlInfo.hasSA || texUrlInfo.hasND) &&
         tex?.commercial_use === true &&
-        tex?.from_unlicensed_photo === false;
+        tex?.from_unlicensed_photo === false &&
+        texShaValid &&
+        texIndexValid;
       if (!texOk) {
         push(
           'ERR_UNVERIFIED_TEXTURE',
           `textures[${idx}]`,
-          `貼圖「${tex?.id || idx}」權利未核清（rights_verified=${JSON.stringify(tex?.rights_verified)}, author=${JSON.stringify(tex?.author)}, license_id=${JSON.stringify(tex?.license_id)}, from_unlicensed_photo=${JSON.stringify(tex?.from_unlicensed_photo)}）。`,
+          `貼圖「${tex?.id || idx}」權利或雜湊未核清（rights_verified=${JSON.stringify(tex?.rights_verified)}, author=${JSON.stringify(tex?.author)}, license_id=${JSON.stringify(tex?.license_id)}, sha256=${JSON.stringify(tex?.sha256 ?? null)}, from_unlicensed_photo=${JSON.stringify(tex?.from_unlicensed_photo)}）。`,
         );
+      } else {
+        validDeclaredTextures.push({
+          idx,
+          id: tex.id || `textures[${idx}]`,
+          sha256: tex.sha256.trim().toLowerCase(),
+          glb_image_index: tex.glb_image_index ?? null,
+          matched: false,
+        });
       }
     }
   }
 
-  // 6. Historical provenance & cross-period / anachronism check (A3)
+  // 6. Historical provenance & cross-period / anachronism check (A3 / P3-A)
   const hist = asset?.historical || {};
   const actRange = ACT_ERA_RANGES[asset?.act];
   if (!actRange) {
@@ -273,28 +386,30 @@ export function auditAsset(asset, context) {
     push('ERR_HISTORICAL_INVALID', 'historical.reviewer/reviewed_date', '缺少史料判讀者或判讀日期。');
   }
 
-  // Asset-level cross-period check
+  // Asset-level cross-period check: validate finite ordered era numbers FIRST (P3-A).
   const eraRange = hist.depicted_era_range;
-  const assetOverlapsAct = actRange ? rangesOverlap(eraRange, actRange) : false;
-  if (!Array.isArray(eraRange) || eraRange.length !== 2) {
+  if (!isValidEraRange(eraRange)) {
     push(
       'ERR_ANACHRONISM_UNMARKED',
       'historical.depicted_era_range',
-      `缺少可核對的描繪年代區間（depicted_era_range）。`,
+      `描繪年代區間無效或未知（目前為 ${JSON.stringify(eraRange)}），需為兩個有限數字且起年不晚於迄年；不得以跨期標示繞過。`,
     );
-  } else if (!assetOverlapsAct || hist.cross_period === true) {
-    const properlyDisclosed =
-      hist.cross_period === true &&
-      hist.cross_period_disclosed === true &&
-      nonEmptyString(hist.cross_period_comparison_note) &&
-      hist.disclosed_before_interaction === true &&
-      hist.evidence_level !== '有據';
-    if (!properlyDisclosed) {
-      push(
-        'ERR_ANACHRONISM_UNMARKED',
-        'historical.depicted_era_range/cross_period',
-        `物件描繪年代 [${eraRange[0]}–${eraRange[1]}] 與第 ${asset?.act} 幕目標年代 [${actRange ? actRange.join('–') : '?'}] 跨期或未重疊，但未明確標示跨期對照與接觸前提醒。`,
-      );
+  } else {
+    const assetOverlapsAct = actRange ? rangesOverlap(eraRange, actRange) : false;
+    if (!assetOverlapsAct || hist.cross_period === true) {
+      const properlyDisclosed =
+        hist.cross_period === true &&
+        hist.cross_period_disclosed === true &&
+        nonEmptyString(hist.cross_period_comparison_note) &&
+        hist.disclosed_before_interaction === true &&
+        hist.evidence_level !== '有據';
+      if (!properlyDisclosed) {
+        push(
+          'ERR_ANACHRONISM_UNMARKED',
+          'historical.depicted_era_range/cross_period',
+          `物件描繪年代 [${eraRange[0]}–${eraRange[1]}] 與第 ${asset?.act} 幕目標年代 [${actRange ? actRange.join('–') : '?'}] 跨期或未重疊，但未明確標示跨期對照與接觸前提醒。`,
+        );
+      }
     }
   }
 
@@ -324,14 +439,22 @@ export function auditAsset(asset, context) {
           `違反 A3 禁忌：無權照片不得貼圖或輸入外部生成服務，且 AI 畫面不得作為史證。`,
         );
       }
-      const refOverlaps = actRange ? rangesOverlap(ref?.depicted_era_range, actRange) : false;
-      if (!refOverlaps) {
-        if (ref?.cross_period_reference !== true || !nonEmptyString(ref?.cross_period_comparison_note)) {
-          push(
-            'ERR_ANACHRONISM_UNMARKED',
-            `historical.references[${rIdx}].depicted_era_range`,
-            `參考資料「${ref?.title || rIdx + 1}」年代 ${JSON.stringify(ref?.depicted_era_range)} 跨出第 ${asset?.act} 幕範圍，未標記 cross_period_reference 與跨期說明。`,
-          );
+      if (!isValidEraRange(ref?.depicted_era_range)) {
+        push(
+          'ERR_ANACHRONISM_UNMARKED',
+          `historical.references[${rIdx}].depicted_era_range`,
+          `參考資料「${ref?.title || rIdx + 1}」年代區間無效（${JSON.stringify(ref?.depicted_era_range)}），需為有限數字且起年不晚於迄年。`,
+        );
+      } else {
+        const refOverlaps = actRange ? rangesOverlap(ref.depicted_era_range, actRange) : false;
+        if (!refOverlaps) {
+          if (ref?.cross_period_reference !== true || !nonEmptyString(ref?.cross_period_comparison_note)) {
+            push(
+              'ERR_ANACHRONISM_UNMARKED',
+              `historical.references[${rIdx}].depicted_era_range`,
+              `參考資料「${ref?.title || rIdx + 1}」年代 ${JSON.stringify(ref.depicted_era_range)} 跨出第 ${asset?.act} 幕範圍，未標記 cross_period_reference 與跨期說明。`,
+            );
+          }
         }
       }
     }
@@ -377,7 +500,7 @@ export function auditAsset(asset, context) {
     }
   }
 
-  // 10. GLB binary validation, embedded-image audit & E1 budget (only when GLB-backed and not candidate-only metadata audit)
+  // 10. GLB binary validation, per-image SHA-256 1-to-1 audit & E1 budget (P1-2)
   if (!isCandidateOnly && asset?.delivery?.format === 'glb') {
     if (!glbResult || glbResult.valid !== true) {
       push(
@@ -387,7 +510,6 @@ export function auditAsset(asset, context) {
       );
     } else {
       const stats = glbResult.stats;
-      const declaredTexCount = Array.isArray(textures) ? textures.length : 0;
       if (stats.externalUris.length > 0) {
         push(
           'ERR_UNVERIFIED_TEXTURE',
@@ -395,13 +517,44 @@ export function auditAsset(asset, context) {
           `GLB 內含外部未封裝相依 URI：${stats.externalUris.join(', ')}`,
         );
       }
-      if (stats.images.length > declaredTexCount) {
-        push(
-          'ERR_UNVERIFIED_TEXTURE',
-          'delivery.glb.images',
-          `GLB 實際內嵌 ${stats.images.length} 張貼圖影像，但權利清單僅登記 ${declaredTexCount} 張（偵測到未登記貼圖）。`,
+
+      // 1-to-1 SHA-256 (+ optional glb_image_index) verification for every embedded image.
+      for (const img of stats.images) {
+        if (!img.sha256) {
+          push(
+            'ERR_UNVERIFIED_TEXTURE',
+            `delivery.glb.images[${img.index}]`,
+            `GLB 內嵌影像 #${img.index}（${img.name || 'unnamed'}）無法計算 SHA-256，拒絕放行。`,
+          );
+          continue;
+        }
+        const match = validDeclaredTextures.find(
+          (t) =>
+            !t.matched &&
+            t.sha256 === img.sha256 &&
+            (t.glb_image_index === null || t.glb_image_index === img.index),
         );
+        if (!match) {
+          push(
+            'ERR_UNVERIFIED_TEXTURE',
+            `delivery.glb.images[${img.index}]`,
+            `GLB 內嵌影像 #${img.index}（${img.name || 'unnamed'}, sha256=${img.sha256}）找不到雜湊與索引相符的已核清宣告貼圖。`,
+          );
+        } else {
+          match.matched = true;
+        }
       }
+
+      for (const declared of validDeclaredTextures) {
+        if (!declared.matched) {
+          push(
+            'ERR_UNVERIFIED_TEXTURE',
+            `textures[${declared.idx}]`,
+            `權利清單宣告的貼圖「${declared.id}」（sha256=${declared.sha256}）未對應到任何實際內嵌於 GLB 之影像。`,
+          );
+        }
+      }
+
       if (
         stats.triangles > E1_LOW_END_LIMITS.max_triangles ||
         stats.materials > E1_LOW_END_LIMITS.max_materials ||
@@ -419,7 +572,88 @@ export function auditAsset(asset, context) {
   return errors;
 }
 
-export function validateScenarioBundle({ scenario, registry, glbResultsByIndex, vocabCards }) {
+export function buildChecksPassed(activeRecords, { allowTestAssets = false } = {}) {
+  const checks = [];
+  for (const { asset, glbInfo } of activeRecords) {
+    const hist = asset.historical || {};
+    const rights = asset.rights || {};
+    const textures = Array.isArray(asset.textures) ? asset.textures : [];
+    const eraStr = Array.isArray(hist.depicted_era_range) ? hist.depicted_era_range.join('–') : '?';
+
+    checks.push(
+      {
+        asset_id: asset.asset_id,
+        check: 'cost',
+        result: 'pass',
+        detail: `新增成本 NT$${asset.cost.acquisition_cost_twd}，無付費 API、試用訂閱或付費軟體相依。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'license',
+        result: 'pass',
+        detail: `授權 ${rights.license_id}（${rights.license_version}），條款連結符合標準對照表且 6 項 B2 條款皆為 true。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'author',
+        result: 'pass',
+        detail: `作者「${rights.author}」通過格式與禁用佔位字檢查。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'textures',
+        result: 'pass',
+        detail:
+          textures.length === 0
+            ? '無宣告貼圖，且 GLB 內嵌影像為 0 張、外部 URI 為 0 筆。'
+            : `已核清 ${textures.length} 張貼圖，且與 GLB 內嵌影像逐張 SHA-256 一對一相符。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'historical',
+        result: 'pass',
+        detail:
+          hist.cross_period === true
+            ? `證據等級「${hist.evidence_level}」，年代 [${eraStr}] 為跨期對照並已完成接觸前揭露與說明。`
+            : `證據等級「${hist.evidence_level}」，年代 [${eraStr}] 與第 ${asset.act} 幕範圍重疊且已附參考資料。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'fallback',
+        result: 'pass',
+        detail: `已登記有效回退替代資產 ${asset.fallback_asset_id}。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'glb',
+        result: 'pass',
+        detail: glbInfo
+          ? `glTF 2.0 結構、法線、UV、索引與邊界檢驗通過（sha256=${glbInfo.sha256.slice(0, 16)}…）。`
+          : `程序化基線資產（${asset.delivery?.source_ref || 'index.html'}），無外部 GLB 檔案相依。`,
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'budget',
+        result: 'pass',
+        detail: glbInfo
+          ? `符合 E1 低階單件上限（${glbInfo.stats.triangles}/${E1_LOW_END_LIMITS.max_triangles} tris, ${glbInfo.stats.materials}/${E1_LOW_END_LIMITS.max_materials} mats, ${glbInfo.stats.bytes}/${E1_LOW_END_LIMITS.max_bytes} bytes）。`
+          : '程序化基線不增加額外模型傳輸量。',
+      },
+      {
+        asset_id: asset.asset_id,
+        check: 'release_eligibility',
+        result: 'pass',
+        detail:
+          asset.test_only === true && allowTestAssets
+            ? 'test_only 測試件僅於 --allow-test-assets 測試演練模式通過。'
+            : '正式可發布資產（test_only=false，pipeline_stage=可發布，approval_status=approved）。',
+      },
+    );
+  }
+  return checks;
+}
+
+export function validateScenarioBundle({ scenario, registry, glbResultsByIndex, vocabCards, allowTestAssets = false }) {
   const vocabMap = new Map(vocabCards.map((c) => [c.id, c]));
   const registryById = new Map(registry.assets.map((a) => [a.asset_id, a]));
   const registryIds = new Set(registryById.keys());
@@ -466,6 +700,7 @@ export function validateScenarioBundle({ scenario, registry, glbResultsByIndex, 
       glbResult,
       vocabMap,
       isCandidateOnly: false,
+      allowTestAssets,
     });
     errors.push(...assetErrors);
   }
@@ -491,6 +726,7 @@ export function validateScenarioBundle({ scenario, registry, glbResultsByIndex, 
       glbResult: null,
       vocabMap,
       isCandidateOnly: true,
+      allowTestAssets,
     });
     candidateAudit.push({
       asset_id: cand.asset_id,

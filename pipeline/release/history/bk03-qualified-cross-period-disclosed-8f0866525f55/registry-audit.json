@@ -1,6 +1,6 @@
 {
   "active_asset_ids": [
-    "act1-prop-clay_pot_ccby_test-v1-lod0"
+    "act1-prop-clay_pot-v1-lod0"
   ],
   "candidate_audit": [
     {
@@ -109,6 +109,6 @@
     "note": "未收到 Muse Agent 提交資料，由本票主責直接查核公開頁面並將未確認欄位留空（null），未虛報。",
     "received": false
   },
-  "release_id": "bk03-substitute-ccby-test-b9cecd277180",
+  "release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
   "schema_version": "bk03-registry-audit/1.0"
 }

@@ -1,4 +1,5 @@
 {
+  "all_history_unchanged": true,
   "all_preserved_byte_for_byte": true,
   "cases": [
     {
@@ -13,9 +14,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_PAID_ASSET_OR_API: 素材成本必須為 NT$0（目前為 350），禁止付費採購或未知成本放行。"
@@ -25,7 +29,7 @@
       "single_fault": true,
       "title": "負例 1（BK-03 必填）：付費素材",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -41,9 +45,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_NON_COMMERCIAL_LICENSE: 授權「CC-BY-NC-4.0」禁止商用或 commercial_use=false，依 B2 不得進入發布包。"
@@ -53,7 +60,7 @@
       "single_fault": true,
       "title": "負例 2（BK-03 必填）：NC 非商用授權",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -69,19 +76,22 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
-        "ERR_MISSING_AUTHOR: 缺少可核對作者署名（目前為 \"\"），未知或匿名作者不自動放行。"
+        "ERR_MISSING_AUTHOR: 缺少可核對作者署名（目前為 \"\"），未知、匿名、佔位或無字母／中日文字之作者不自動放行。"
       ],
       "report_path": "pipeline/reports/rejections/neg-03-missing-author.json",
       "scenario_id": "neg-03-missing-author",
       "single_fault": true,
       "title": "負例 3（BK-03 必填）：缺作者署名",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -97,9 +107,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_UNKNOWN_OR_UNVERIFIED_LICENSE: 授權識別「FREE-TAG-ONLY」未知或未列入允許商用清單（不可單憑免費標籤放行）。"
@@ -109,7 +122,7 @@
       "single_fault": true,
       "title": "負例 4（BK-03 必填）：未知授權（僅標免費標籤）",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -125,19 +138,22 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
-        "ERR_UNVERIFIED_TEXTURE: 貼圖「tex_clay_albedo_unverified」權利未核清（rights_verified=false, author=null, license_id=\"UNKNOWN\", from_unlicensed_photo=false）。"
+        "ERR_UNVERIFIED_TEXTURE: 貼圖「tex_clay_albedo_unverified」權利或雜湊未核清（rights_verified=false, author=null, license_id=\"UNKNOWN\", sha256=null, from_unlicensed_photo=false）。"
       ],
       "report_path": "pipeline/reports/rejections/neg-05-unverified-texture.json",
       "scenario_id": "neg-05-unverified-texture",
       "single_fault": true,
       "title": "負例 5（BK-03 必填）：貼圖權利不明",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -153,21 +169,56 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
-        "ERR_UNVERIFIED_TEXTURE: GLB 實際內嵌 1 張貼圖影像，但權利清單僅登記 0 張（偵測到未登記貼圖）。"
+        "ERR_UNVERIFIED_TEXTURE: GLB 內嵌影像 #0（undeclared_embedded_texture, sha256=c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77）找不到雜湊與索引相符的已核清宣告貼圖。"
       ],
       "report_path": "pipeline/reports/rejections/neg-05b-glb-embedded-undeclared-image.json",
       "scenario_id": "neg-05b-glb-embedded-undeclared-image",
       "single_fault": true,
       "title": "負例 5b（二進位防線）：GLB 偷塞未登記內嵌 PNG 貼圖",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_UNVERIFIED_TEXTURE"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_UNVERIFIED_TEXTURE"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_UNVERIFIED_TEXTURE: GLB 內嵌影像 #0（undeclared_embedded_texture, sha256=c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77）找不到雜湊與索引相符的已核清宣告貼圖。",
+        "ERR_UNVERIFIED_TEXTURE: 權利清單宣告的貼圖「tex_declared_cc0_different_image」（sha256=1111111111111111111111111111111111111111111111111111111111111111）未對應到任何實際內嵌於 GLB 之影像。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-05c-texture-swap.json",
+      "scenario_id": "neg-05c-texture-swap",
+      "single_fault": true,
+      "title": "負例 5c（P1-2 貼圖換圖）：宣告 1 張 CC0 貼圖，但 GLB 實際內嵌另一張雜湊不符之圖片",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 2
     },
     {
       "actual_error_codes": [
@@ -181,9 +232,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_ANACHRONISM_UNMARKED: 物件描繪年代 [1915–1930] 與第 1 幕目標年代 [1700–1735] 跨期或未重疊，但未明確標示跨期對照與接觸前提醒。"
@@ -193,7 +247,7 @@
       "single_fault": true,
       "title": "負例 6（BK-03 必填）：跨期未標（1915–1930 器物放入第 1 幕 1700–1735）",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -219,9 +273,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v1-lod0"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_STAGE_NOT_PUBLISHABLE: 資產狀態為 stage=\"退件\", approval=\"rejected\"，未達「可發布／approved」。",
@@ -258,9 +315,12 @@
       "fallback_asset_ids": [
         ""
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_MISSING_FALLBACK: 缺少替代／回退素材 ID（fallback_asset_id）。"
@@ -270,7 +330,7 @@
       "single_fault": true,
       "title": "負例 8（T2 延伸）：缺少替代／回退素材 ID",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -286,9 +346,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_CORRUPT_GLB: GLB 檔案驗證失敗：Declared GLB length (255) does not match actual byte length (37)；GLB length (37) is not 4-byte aligned"
@@ -298,7 +361,7 @@
       "single_fault": true,
       "title": "負例 9（T2 延伸）：損毀的 GLB 檔案",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -314,19 +377,22 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
-        "ERR_BUDGET_EXCEEDED: 超過 E1 低階單件預算：tris=16128/12000, materials=3/3, bytes=815500/4000000"
+        "ERR_BUDGET_EXCEEDED: 超過 E1 低階單件預算：tris=16128/12000, materials=3/3, bytes=815492/4000000"
       ],
       "report_path": "pipeline/reports/rejections/neg-10-over-budget.json",
       "scenario_id": "neg-10-over-budget",
       "single_fault": true,
       "title": "負例 10（T2 延伸）：超過 E1 低階單件三角形上限（> 12,000 tris）",
       "violating_asset_ids": [
-        "act1-prop-clay_pot_ccby_test-v1-lod0"
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     },
@@ -342,9 +408,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_DUPLICATE_ID: 發布清單中出現重複的資產識別名「act1-prop-clay_pot-v1-lod0」。",
@@ -371,9 +440,12 @@
       "fallback_asset_ids": [
         "act1-prop-clay_pot-v0-procedural"
       ],
+      "history_unchanged": true,
       "passed": true,
-      "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-      "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
       "preserved_byte_for_byte": true,
       "reasons": [
         "ERR_UNKNOWN_RIGHTS_CLAUSE: B2 權利條款「ai_assisted_processing_allowed」未明確確認為 true（目前為 null），未知資訊不自動放行。"
@@ -383,7 +455,193 @@
       "single_fault": true,
       "title": "負例 12（AC1 未知資訊不自動放行）：AI 輔助處理條款為 null",
       "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_NON_COMMERCIAL_LICENSE"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_NON_COMMERCIAL_LICENSE"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_NON_COMMERCIAL_LICENSE: 授權連結「https://creativecommons.org/licenses/by-nc/4.0/」含非商用（nc）條款，與授權識別「CC-BY-4.0」矛盾，依 B2 阻擋。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-13-ccby-url-nc-mismatch.json",
+      "scenario_id": "neg-13-ccby-url-nc-mismatch",
+      "single_fault": true,
+      "title": "負例 13（P2-1）：license_id 為 CC-BY-4.0 但 license_url 指向 by-nc 條款",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_MISSING_AUTHOR"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_MISSING_AUTHOR"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_MISSING_AUTHOR: 缺少可核對作者署名（目前為 \"Unknown Artist\"），未知、匿名、佔位或無字母／中日文字之作者不自動放行。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-14-author-unknown-artist.json",
+      "scenario_id": "neg-14-author-unknown-artist",
+      "single_fault": true,
+      "title": "負例 14（P2-2）：佔位作者名「Unknown Artist」",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_MISSING_AUTHOR"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_MISSING_AUTHOR"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_MISSING_AUTHOR: 缺少可核對作者署名（目前為 \"?\"），未知、匿名、佔位或無字母／中日文字之作者不自動放行。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-15-author-question-mark.json",
+      "scenario_id": "neg-15-author-question-mark",
+      "single_fault": true,
+      "title": "負例 15（P2-2）：無字母／中日文字之佔位作者「?」",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_ANACHRONISM_UNMARKED"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_ANACHRONISM_UNMARKED"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_ANACHRONISM_UNMARKED: 描繪年代區間無效或未知（目前為 [null,null]），需為兩個有限數字且起年不晚於迄年；不得以跨期標示繞過。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-16-era-null-disclosed.json",
+      "scenario_id": "neg-16-era-null-disclosed",
+      "single_fault": true,
+      "title": "負例 16（P3-A）：年代為 [null, null] 但嘗試以跨期揭露繞過",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_TEST_ONLY_ASSET"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_TEST_ONLY_ASSET"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_TEST_ONLY_ASSET: 資產「act1-prop-clay_pot_ccby_test-v1-lod0」標記為 test_only=true，僅供測試模式演練（--allow-test-assets），不得進入正式發布包。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-17-test-only-formal-release.json",
+      "scenario_id": "neg-17-test-only-formal-release",
+      "single_fault": true,
+      "title": "負例 17（P3-B）：test_only 測試件（CC BY 4.0 虛擬署名）於正式發布模式遭拒收",
+      "violating_asset_ids": [
         "act1-prop-clay_pot_ccby_test-v1-lod0"
+      ],
+      "violation_count": 1
+    },
+    {
+      "actual_error_codes": [
+        "ERR_PAID_ASSET_OR_API"
+      ],
+      "category": "bk03-review-fix",
+      "exit_code": 1,
+      "expected_error_codes": [
+        "ERR_PAID_ASSET_OR_API"
+      ],
+      "fallback_asset_ids": [
+        "act1-prop-clay_pot-v0-procedural"
+      ],
+      "history_unchanged": true,
+      "passed": true,
+      "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "post_history_count": 3,
+      "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+      "pre_history_count": 3,
+      "preserved_byte_for_byte": true,
+      "reasons": [
+        "ERR_PAID_ASSET_OR_API: 素材成本必須為 NT$0（目前為 350），禁止付費採購或未知成本放行。"
+      ],
+      "report_path": "pipeline/reports/rejections/neg-01-paid-with-clean.json",
+      "scenario_id": "neg-01-paid-with-clean",
+      "single_fault": true,
+      "title": "負例 1 + --clean（P1-1）：退件搭配 --clean 不得刪除 current/ 或 history/",
+      "violating_asset_ids": [
+        "act1-prop-clay_pot-v1-lod0"
       ],
       "violation_count": 1
     }
@@ -491,9 +749,12 @@
       "work_title": "Large clay pot (Tanit XR building kit)"
     }
   ],
-  "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-  "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+  "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+  "post_history_count": 3,
+  "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+  "pre_history_count": 3,
   "release_protected": "bk03-qualified-selfmade-e66853c930b4",
-  "schema_version": "bk03-rejection-bundle/1.0",
+  "review_ref": "review/bk-03 @ 391a197",
+  "schema_version": "bk03-rejection-bundle/1.1",
   "ticket": "BK-03 (#4)"
 }

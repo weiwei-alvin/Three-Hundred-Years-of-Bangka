@@ -106,8 +106,11 @@
   "exit_code": 1,
   "input_path": "pipeline/inputs/negatives/neg-05-unverified-texture.json",
   "preserved_previous_release": {
-    "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-    "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "history_unchanged": true,
+    "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+    "post_history_count": 3,
+    "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+    "pre_history_count": 3,
     "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
     "unchanged_byte_for_byte": true
   },
@@ -120,11 +123,11 @@
   ],
   "violations": [
     {
-      "asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
       "code": "ERR_UNVERIFIED_TEXTURE",
       "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
       "field": "textures[0]",
-      "reason": "貼圖「tex_clay_albedo_unverified」權利未核清（rights_verified=false, author=null, license_id=\"UNKNOWN\", from_unlicensed_photo=false）。"
+      "reason": "貼圖「tex_clay_albedo_unverified」權利或雜湊未核清（rights_verified=false, author=null, license_id=\"UNKNOWN\", sha256=null, from_unlicensed_photo=false）。"
     }
   ]
 }

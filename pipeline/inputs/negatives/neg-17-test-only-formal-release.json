@@ -1,0 +1,10 @@
+{
+  "scenario_id": "neg-17-test-only-formal-release",
+  "title": "負例 17（P3-B）：test_only 測試件（CC BY 4.0 虛擬署名）於正式發布模式遭拒收",
+  "category": "bk03-review-fix",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_TEST_ONLY_ASSET"],
+  "active_asset_ids": ["act1-prop-clay_pot_ccby_test-v1-lod0"],
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

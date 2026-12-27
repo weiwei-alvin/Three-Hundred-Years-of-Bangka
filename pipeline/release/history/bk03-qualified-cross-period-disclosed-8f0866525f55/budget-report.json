@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
       "bbox": {
         "max": [
           0.56632,
@@ -19,13 +19,13 @@
           1.67056
         ]
       },
-      "bytes": 93056,
+      "bytes": 76240,
       "embedded_images": 0,
       "external_uris": [],
       "format": "glb",
       "materials": 3,
-      "triangles": 1680,
-      "vertices": 1806,
+      "triangles": 1344,
+      "vertices": 1470,
       "within_e1_low_end_budget": true
     }
   ],
@@ -34,6 +34,6 @@
     "max_materials": 3,
     "max_triangles": 12000
   },
-  "release_id": "bk03-substitute-ccby-test-b9cecd277180",
+  "release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
   "schema_version": "bk03-budget-report/1.0"
 }

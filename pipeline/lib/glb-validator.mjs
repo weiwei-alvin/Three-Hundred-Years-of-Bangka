@@ -1,5 +1,7 @@
 // Pure Node.js glTF 2.0 binary (.glb) integrity, geometry, URI, and image validator.
 
+import { sha256Buffer } from './fs-utils.mjs';
+
 const MAGIC_GLTF = 0x46546c67;
 const CHUNK_JSON = 0x4e4f534a;
 const CHUNK_BIN = 0x004e4942;
@@ -189,19 +191,38 @@ export function validateGlbBuffer(buffer) {
     if (buf.uri) externalUris.push(`buffers[${idx}]:${buf.uri}`);
   }
 
+  const bufferViews = jsonChunk.bufferViews || [];
+
   const images = [];
   for (const [idx, img] of (jsonChunk.images || []).entries()) {
     if (img.uri) externalUris.push(`images[${idx}]:${img.uri}`);
+    let byteLength = null;
+    let imgSha256 = null;
+    if (img.bufferView !== undefined && img.bufferView !== null) {
+      const bv = bufferViews[img.bufferView];
+      const bvOffset = bv?.byteOffset || 0;
+      const bvLength = bv?.byteLength;
+      if (!bv || !Number.isInteger(bvOffset) || !Number.isInteger(bvLength) || bvOffset < 0 || bvLength < 0 || bvOffset + bvLength > binChunk.length) {
+        errors.push(`images[${idx}]: bufferView ${img.bufferView} out of BIN bounds`);
+      } else {
+        const imgBytes = binChunk.subarray(bvOffset, bvOffset + bvLength);
+        byteLength = imgBytes.length;
+        imgSha256 = sha256Buffer(imgBytes);
+      }
+    } else if (!img.uri) {
+      errors.push(`images[${idx}]: image has neither bufferView nor uri`);
+    }
     images.push({
       index: idx,
       name: img.name || null,
       mimeType: img.mimeType || null,
       bufferView: img.bufferView ?? null,
+      byteLength,
+      sha256: imgSha256,
       uri: img.uri || null,
     });
   }
 
-  const bufferViews = jsonChunk.bufferViews || [];
   const accessors = jsonChunk.accessors || [];
   const materials = jsonChunk.materials || [];
   const meshes = jsonChunk.meshes || [];

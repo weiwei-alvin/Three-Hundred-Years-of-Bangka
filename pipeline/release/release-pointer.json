@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+  "digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
   "files": {
     "assets/act1-prop-clay_pot-v1-lod0.glb": {
       "bytes": 76240,
@@ -22,8 +22,8 @@
       "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
     },
     "scene-manifest.json": {
-      "bytes": 2099,
-      "sha256": "8882f0b2d546f5fabe51a6d660da61fe2a06eef8ae6c4cd4cd7c165e4b75a4c0"
+      "bytes": 4100,
+      "sha256": "6c07bc0906d74ee6ecf40550dd6cb85d595e27ceda3e80afda78ba58e20e69d6"
     }
   },
   "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",

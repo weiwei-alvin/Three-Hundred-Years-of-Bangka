@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Single-entry reproducible BK-03 build, audit, attribution, and fail-closed release gate.
-// Usage: node pipeline/bk03-pipeline.mjs --input <scenario.json> [--release-dir <dir>] [--report-out <file.json>] [--clean]
+// Usage: node pipeline/bk03-pipeline.mjs --input <scenario.json> [--release-dir <dir>] [--report-out <file.json>] [--clean] [--allow-test-assets]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ import {
 } from './lib/fs-utils.mjs';
 import { buildClayPotGlb } from './lib/glb-builder.mjs';
 import { validateGlbBuffer } from './lib/glb-validator.mjs';
-import { E1_LOW_END_LIMITS, validateScenarioBundle } from './lib/rights-validator.mjs';
+import { E1_LOW_END_LIMITS, buildChecksPassed, validateScenarioBundle } from './lib/rights-validator.mjs';
 import { buildAttributionJson, buildAttributionPreviewHtml } from './lib/attribution-generator.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +32,7 @@ function parseArgs(argv) {
     releaseDir: path.join(REPO_ROOT, 'pipeline/release'),
     reportOut: null,
     clean: false,
+    allowTestAssets: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -45,9 +46,11 @@ function parseArgs(argv) {
       args.reportOut = path.resolve(argv[++i]);
     } else if (a === '--clean') {
       args.clean = true;
+    } else if (a === '--allow-test-assets') {
+      args.allowTestAssets = true;
     } else if (a === '--help' || a === '-h') {
       console.log(
-        'Usage: node pipeline/bk03-pipeline.mjs --input <scenario.json> [--registry <registry.json>] [--release-dir <dir>] [--report-out <file.json>] [--clean]',
+        'Usage: node pipeline/bk03-pipeline.mjs --input <scenario.json> [--registry <registry.json>] [--release-dir <dir>] [--report-out <file.json>] [--clean] [--allow-test-assets]',
       );
       process.exit(0);
     } else {
@@ -152,7 +155,7 @@ function assertStagingClean({ stagingDir, activeAssetFiles, candidateAudit }) {
 }
 
 export function runPipeline(options) {
-  const { input, registry: registryPath, releaseDir, reportOut, clean } = options;
+  const { input, registry: registryPath, releaseDir, reportOut, clean, allowTestAssets = false } = options;
   const scenarioInput = readJson(input);
   const registry = readJson(registryPath);
   const vocabData = loadVocabFromIndexHtml();
@@ -162,14 +165,10 @@ export function runPipeline(options) {
   const historyDir = path.join(releaseDir, 'history');
   const pointerPath = path.join(releaseDir, 'release-pointer.json');
 
-  if (clean && fs.existsSync(releaseDir)) {
-    removeDirSafe(releaseDir);
-  }
-  fs.mkdirSync(releaseDir, { recursive: true });
-  fs.mkdirSync(historyDir, { recursive: true });
-
+  // Snapshot previous release & history BEFORE any mutation (P1-1: never delete releaseDir before audit).
   const previousPointer = fs.existsSync(pointerPath) ? readJson(pointerPath) : null;
   const previousSnapshot = snapshotDirectory(currentDir);
+  const previousHistory = fs.existsSync(historyDir) ? fs.readdirSync(historyDir).sort() : [];
 
   const scenario = resolveScenarioAssets(scenarioInput, registry);
 
@@ -195,6 +194,7 @@ export function runPipeline(options) {
           assetId: asset.asset_id,
           vocabId: asset.vocab_id,
           injectUndeclaredImage: asset.delivery.inject_undeclared_image === true,
+          embedTestImage: asset.delivery.embed_test_image === true,
           corruptMode: asset.delivery.corrupt_mode === true,
         });
         const filename = asset.delivery.filename || `${asset.asset_id}.glb`;
@@ -218,12 +218,15 @@ export function runPipeline(options) {
       registry,
       glbResultsByIndex,
       vocabCards: vocabData.cards,
+      allowTestAssets,
     });
 
     if (!auditResult.passed) {
-      // Fail-closed: delete staging immediately and keep releaseDir/current untouched.
+      // Fail-closed: delete staging only and keep releaseDir/current and releaseDir/history completely untouched.
       removeDirSafe(stagingDir);
       const afterSnapshot = snapshotDirectory(currentDir);
+      const afterHistory = fs.existsSync(historyDir) ? fs.readdirSync(historyDir).sort() : [];
+      const historyUnchanged = JSON.stringify(previousHistory) === JSON.stringify(afterHistory);
       const report = {
         schema_version: 'bk03-run-report/1.0',
         status: 'rejected',
@@ -240,6 +243,9 @@ export function runPipeline(options) {
           pre_digest_sha256: previousSnapshot.digest_sha256,
           post_digest_sha256: afterSnapshot.digest_sha256,
           unchanged_byte_for_byte: previousSnapshot.digest_sha256 === afterSnapshot.digest_sha256,
+          pre_history_count: previousHistory.length,
+          post_history_count: afterHistory.length,
+          history_unchanged: historyUnchanged,
         },
       };
       if (reportOut) {
@@ -312,10 +318,13 @@ export function runPipeline(options) {
         ? previousPointer.release_id
         : previousPointer?.previous_release_id || null;
 
+    const checksPassed = buildChecksPassed(activeRecords, { allowTestAssets });
+
     const sceneManifest = {
       ...manifestCore,
       release_id: releaseId,
       previous_release_id: prevReleaseId,
+      checks_passed: checksPassed,
     };
 
     const budgetReport = {
@@ -366,12 +375,21 @@ export function runPipeline(options) {
       candidateAudit: auditResult.candidate_audit,
     });
 
-    // Archive immutable snapshot under history/<releaseId> and atomically replace current/.
+    // Only after audit & defense-in-depth pass: ensure release directories exist.
+    // P1-1: NEVER delete historyDir even when --clean is passed; only cleanly replace current/.
+    fs.mkdirSync(releaseDir, { recursive: true });
+    fs.mkdirSync(historyDir, { recursive: true });
+
     const historyTarget = path.join(historyDir, releaseId);
     ensureCleanDir(historyTarget);
     copyDirRecursive(stagingDir, historyTarget);
 
-    ensureCleanDir(currentDir);
+    // Explicitly replace current/ cleanly (same behavior whether --clean is set or not, preserving history/).
+    if (clean || fs.existsSync(currentDir)) {
+      ensureCleanDir(currentDir);
+    } else {
+      fs.mkdirSync(currentDir, { recursive: true });
+    }
     copyDirRecursive(stagingDir, currentDir);
 
     const releaseSnapshot = snapshotDirectory(currentDir);
@@ -398,6 +416,7 @@ export function runPipeline(options) {
       previous_release_id: prevReleaseId,
       release_digest_sha256: releaseSnapshot.digest_sha256,
       active_asset_ids: activeRecords.map((r) => r.asset.asset_id),
+      checks_passed: checksPassed,
       candidate_audit: auditResult.candidate_audit,
       files: releaseSnapshot.files,
     };
@@ -418,12 +437,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
     const report = runPipeline(args);
     if (report.status === 'approved') {
       console.log(
-        `[PASS] ${report.scenario_id} -> release ${report.release_id} (digest ${report.release_digest_sha256.slice(0, 12)}…, prev=${report.previous_release_id || 'none'})`,
+        `[PASS] ${report.scenario_id} -> release ${report.release_id} (digest ${report.release_digest_sha256.slice(0, 12)}…, prev=${report.previous_release_id || 'none'}, checks_passed=${report.checks_passed.length})`,
       );
       process.exitCode = 0;
     } else {
       console.error(
-        `[REJECTED] ${report.scenario_id} -> ${report.error_count} violation(s) [${report.unique_error_codes.join(', ')}]; previous release preserved=${report.preserved_previous_release.unchanged_byte_for_byte}`,
+        `[REJECTED] ${report.scenario_id} -> ${report.error_count} violation(s) [${report.unique_error_codes.join(', ')}]; previous release preserved=${report.preserved_previous_release.unchanged_byte_for_byte} (history=${report.preserved_previous_release.post_history_count}, unchanged=${report.preserved_previous_release.history_unchanged})`,
       );
       for (const v of report.violations) {
         console.error(`  - ${v.code} (${v.asset_id} :: ${v.field}): ${v.reason} [fallback=${v.fallback_asset_id ?? 'none'}]`);

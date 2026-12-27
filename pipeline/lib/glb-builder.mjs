@@ -1,9 +1,13 @@
 // Pure Node.js deterministic glTF 2.0 binary (.glb) builder derived directly from
 // index.html lines 611-614 (pot) and line 656 (mark('clay-pot', model, -2.16, 0.06, 4.62, 0.66, ...)).
 
-// Standard 1x1 opaque terracotta PNG (used ONLY for negative test neg-05b binary undeclared image detection).
+import { sha256Buffer } from './fs-utils.mjs';
+
+// Standard 1x1 opaque terracotta PNG (used for embedded-texture positive match & neg-05b/neg-05c tests).
 const TINY_PNG_BASE64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+export const TINY_PNG_SHA256 = sha256Buffer(Buffer.from(TINY_PNG_BASE64, 'base64'));
 
 function srgbChannelToLinear(c) {
   return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -143,6 +147,7 @@ export function buildClayPotGlb(options = {}) {
     assetId = 'act1-prop-clay_pot-v1-lod0',
     vocabId = 'act1-clay-pot',
     injectUndeclaredImage = false,
+    embedTestImage = false,
     corruptMode = false,
   } = options;
 
@@ -329,12 +334,12 @@ export function buildClayPotGlb(options = {}) {
   }
 
   let images;
-  if (injectUndeclaredImage) {
+  if (injectUndeclaredImage || embedTestImage) {
     const pngBuf = Buffer.from(TINY_PNG_BASE64, 'base64');
     const imgView = addBufferView(pngBuf);
     images = [
       {
-        name: 'undeclared_embedded_texture',
+        name: embedTestImage && !injectUndeclaredImage ? 'embedded_test_texture' : 'undeclared_embedded_texture',
         bufferView: imgView,
         mimeType: 'image/png',
       },

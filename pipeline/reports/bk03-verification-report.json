@@ -27,34 +27,40 @@
       "passed": true
     },
     {
-      "detail": "6 檔完全相同，digest=7489e28c35d13a86…",
+      "detail": "6 檔完全相同，digest=cd6f002963bc87c2…",
       "id": "c3-double-rebuild",
       "name": "C3 / T2.1 乾淨環境連建兩次位元組一致",
       "passed": true
     },
     {
-      "detail": "完成 4 次切換並保留 3 份歷史快照，退件均未出現於預覽",
+      "detail": "完成 4 次正式切換並保留 3 份正式歷史快照（零 test_only 混入），每筆通過報告皆含 9 項 checks_passed",
       "id": "input-switching",
-      "name": "合格 / CC BY 替代 / 程序化簡模 切換與舊版保留",
+      "name": "正式模式切換（自製 / 跨期完整揭露 / 程序化簡模）與 checks_passed",
       "passed": true
     },
     {
-      "detail": "13/13 負例全數 exit≠0、精準對應錯誤碼、release/current 前後 SHA-256 完全相同",
+      "detail": "qualified-cross-period-disclosed、qualified-embedded-texture-match（正式）及 substitute-ccby-test（--allow-test-assets）皆 exit 0 且附 checks_passed",
+      "id": "isolated-positives",
+      "name": "額外正例（GLB 貼圖 SHA-256 相符＋跨期完整揭露＋測試模式演練）",
+      "passed": true
+    },
+    {
+      "detail": "20/20 負例全數 exit≠0、精準對應錯誤碼、current SHA-256 與 3 份 history 快照完全不變",
       "id": "negative-rejections",
-      "name": "6 種必填單一缺陷 + 二進位貼圖 + 真實外部退件 + T2 延伸阻擋",
+      "name": "6 種必填反例 + Claude 複核修補負例（含 --clean、換圖、by-nc 網址、佔位作者、空年代、test_only）",
       "passed": true
     },
     {
       "detail": "release=bk03-qualified-selfmade-e66853c930b4, cost=NT$0, tris=1344, mats=3",
       "id": "final-release-clean",
-      "name": "最終發布包與離線署名預覽乾淨無退件混入",
+      "name": "最終發布包與離線署名預覽乾淨無退件／測試件混入",
       "passed": true
     }
   ],
   "determinism": {
     "byte_identical": true,
-    "digest_sha256_run_a": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
-    "digest_sha256_run_b": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
+    "digest_sha256_run_a": "cd6f002963bc87c2364949f16bc679ba252a9b997d6ea8ec18f556c770163286",
+    "digest_sha256_run_b": "cd6f002963bc87c2364949f16bc679ba252a9b997d6ea8ec18f556c770163286",
     "file_count": 6,
     "files": {
       "assets/act1-prop-clay_pot-v1-lod0.glb": {
@@ -78,8 +84,8 @@
         "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
       },
       "scene-manifest.json": {
-        "bytes": 2062,
-        "sha256": "694d7e6216500bc46996b92d08c37c96bd40732c150515ad698d1aca8e812807"
+        "bytes": 4063,
+        "sha256": "f92fbb69806c10883dfda8a3ae082b66aecbb91cf994d1cc8ead2f932fff747a"
       }
     },
     "passed": true
@@ -113,7 +119,7 @@
       "vertices": 1470,
       "within_e1_low_end_budget": true
     },
-    "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
     "files": {
       "assets/act1-prop-clay_pot-v1-lod0.glb": {
         "bytes": 76240,
@@ -136,8 +142,8 @@
         "sha256": "0875a9c02a43fc1fb191a455c9cbd9596d0fdbf154e053c2e921885800896c92"
       },
       "scene-manifest.json": {
-        "bytes": 2099,
-        "sha256": "8882f0b2d546f5fabe51a6d660da61fe2a06eef8ae6c4cd4cd7c165e4b75a4c0"
+        "bytes": 4100,
+        "sha256": "6c07bc0906d74ee6ecf40550dd6cb85d595e27ceda3e80afda78ba58e20e69d6"
       }
     },
     "muse_agent_received": false,
@@ -147,7 +153,8 @@
   "input_switching": [
     {
       "active_asset_id": "act1-prop-clay_pot-v1-lod0",
-      "digest_sha256": "7489e28c35d13a8604e03266fed5305d174eb26312ffa06b2bf95b484aff2797",
+      "checks_passed_count": 9,
+      "digest_sha256": "cd6f002963bc87c2364949f16bc679ba252a9b997d6ea8ec18f556c770163286",
       "html_sha256": "014b431f523270765fe5259836e533b502113d296c054a706face40478f267e0",
       "license_id": "SELF-OWNED-PROJECT",
       "previous_release_id": null,
@@ -156,28 +163,31 @@
       "scenario": "qualified-selfmade.json"
     },
     {
-      "active_asset_id": "act1-prop-clay_pot_ccby_test-v1-lod0",
-      "digest_sha256": "37be34526a5428451e2e388d55222089d774ac5cade2e51b7e608ff6e6ee83d1",
-      "html_sha256": "88d72a2ed0c06768a482168eacd37ded42cb8bd36fe598ab694309b650f4d65a",
-      "license_id": "CC-BY-4.0",
+      "active_asset_id": "act1-prop-clay_pot-v1-lod0",
+      "checks_passed_count": 9,
+      "digest_sha256": "0d6d716775f90715da647a24a9e6a59dbc484db9166023654130b28c56197dc3",
+      "html_sha256": "9dd6de066f90be70aa80d352648792fa82d578cb812b47c5b5c8946f7af07b1c",
+      "license_id": "SELF-OWNED-PROJECT",
       "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
       "rejected_absent_from_preview": true,
-      "release_id": "bk03-substitute-ccby-test-b9cecd277180",
-      "scenario": "substitute-ccby-test.json"
+      "release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
+      "scenario": "qualified-cross-period-disclosed.json"
     },
     {
       "active_asset_id": "act1-prop-clay_pot-v0-procedural",
-      "digest_sha256": "3b618b78208dc3128bc94b0808efbbf58ac9e3681aefa47fe817471f34446b17",
-      "html_sha256": "19e46259c846f483a79dc6a4ef691bb9fd275a92f6fac527703bd99796285956",
+      "checks_passed_count": 9,
+      "digest_sha256": "0d75abaf36ecfe30b72c45db2d59811241fc4e451034bb16fdb486876306c498",
+      "html_sha256": "811b974ebebe04dce4bea9cddb0bdd65d31c67fe31e137a8ff7d9c3e4c74cfcf",
       "license_id": "SELF-OWNED-PROJECT",
-      "previous_release_id": "bk03-substitute-ccby-test-b9cecd277180",
+      "previous_release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
       "rejected_absent_from_preview": true,
       "release_id": "bk03-substitute-procedural-153271a3f3fa",
       "scenario": "substitute-procedural.json"
     },
     {
       "active_asset_id": "act1-prop-clay_pot-v1-lod0",
-      "digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+      "checks_passed_count": 9,
+      "digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
       "html_sha256": "cef492936d962a0378523fc9f88dde4f038a94c9d3876176cfd81e06ed503117",
       "license_id": "SELF-OWNED-PROJECT",
       "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",
@@ -186,16 +196,36 @@
       "scenario": "qualified-selfmade.json"
     }
   ],
+  "isolated_positives": [
+    {
+      "checks_passed_count": 9,
+      "exit_code": 0,
+      "mode": "formal",
+      "release_id": "bk03-qualified-embedded-texture-match-a6f63a531650",
+      "scenario_id": "qualified-embedded-texture-match"
+    },
+    {
+      "checks_passed_count": 9,
+      "exit_code": 0,
+      "mode": "test-only (--allow-test-assets)",
+      "release_id": "bk03-substitute-ccby-test-b9cecd277180",
+      "scenario_id": "substitute-ccby-test"
+    }
+  ],
   "negative_tests_summary": {
-    "passed": 13,
-    "post_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
-    "pre_digest_sha256": "fe73875a094beec217318192b24172dc97322365904cb0f58dda40e86c98b007",
+    "history_unchanged": true,
+    "passed": 20,
+    "post_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+    "post_history_count": 3,
+    "pre_digest_sha256": "f7405f2189929292342c23663040b2fd584c8b584bc18ed3de87119d814482d2",
+    "pre_history_count": 3,
     "preserved_byte_for_byte": true,
-    "total": 13
+    "total": 20
   },
   "node_version": "v22.23.5",
   "overall_passed": true,
   "parent_spec": "BKG-3D (#1)",
-  "schema_version": "bk03-verification-report/1.0",
+  "review_ref": "review/bk-03 @ 391a197",
+  "schema_version": "bk03-verification-report/1.1",
   "ticket": "BK-03 (#4)"
 }

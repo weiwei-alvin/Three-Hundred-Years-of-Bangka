@@ -1,0 +1,19 @@
+{
+  "scenario_id": "qualified-cross-period-disclosed",
+  "title": "正例：跨期完整揭露（1915–1930 對照 18 世紀初並於接觸前明示）",
+  "expect_pass": true,
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "historical": {
+      "depicted_era_range": [1915, 1930],
+      "cross_period": true,
+      "cross_period_disclosed": true,
+      "cross_period_comparison_note": "跨期比較示意：以 1915–1930 器物對照 18 世紀初艋舺河岸陶罐形制差異，於接觸前明示推定與跨期對照，不主張為同期實物。",
+      "disclosed_before_interaction": true,
+      "evidence_level": "推定"
+    }
+  },
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}
