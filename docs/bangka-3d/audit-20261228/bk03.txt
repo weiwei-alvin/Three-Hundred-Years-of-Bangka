@@ -1,0 +1,9 @@
+
+=== BK-03 VERIFICATION SUMMARY ===
+[PASS] baseline-guard: BK-01 網站基線未改動且詞卡契約完整 — index.html SHA-256 = 20b601bd2107a33d…, 4 幕 × 10 = 40 張三語詞卡, 6 張解鎖完整
+[PASS] c3-double-rebuild: C3 / T2.1 乾淨環境連建兩次位元組一致 — 6 檔完全相同，digest=cd6f002963bc87c2…
+[PASS] input-switching: 正式模式切換（自製 / 跨期完整揭露 / 程序化簡模）與 checks_passed — 完成 4 次正式切換並保留 3 份正式歷史快照（零 test_only 混入），每筆通過報告皆含 9 項 checks_passed
+[PASS] isolated-positives: 額外正例（GLB 貼圖 SHA-256 相符＋跨期完整揭露＋測試模式演練） — qualified-cross-period-disclosed、qualified-embedded-texture-match（正式）及 substitute-ccby-test（--allow-test-assets）皆 exit 0 且附 checks_passed
+[PASS] negative-rejections: 6 種必填反例 + Claude 複核修補負例（含 --clean、換圖、by-nc 網址、佔位作者、空年代、test_only） — 20/20 負例全數 exit≠0、精準對應錯誤碼、current SHA-256 與 3 份 history 快照完全不變
+[PASS] final-release-clean: 最終發布包與離線署名預覽乾淨無退件／測試件混入 — release=bk03-qualified-selfmade-e66853c930b4, cost=NT$0, tris=1344, mats=3
+All BK-03 checks passed.

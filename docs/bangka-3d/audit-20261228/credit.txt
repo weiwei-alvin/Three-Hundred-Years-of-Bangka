@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+ print(b.version)
+ for w,h in [(1366,768),(390,844),(844,390)]:
+  p=b.new_page(offline=True,viewport={'width':w,'height':h})
+  errors=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.set_content(Path('pipeline/release/current/attribution-preview.html').read_text())
+  p.click('#step1Btn')
+  p.click('#step2Btn')
+  d=p.locator('dialog')
+  assert d.is_visible() and 'act1-clay-pot' in d.inner_text()
+  p.screenshot(path=f'/tmp/credit-{w}.png')
+  print(w,h,d.bounding_box(),p.evaluate('document.documentElement.scrollWidth'),errors)
+  p.click('#closeDialogBtn')
+  assert not d.is_visible()
+  p.close()
+
+--- output ---
+156.0.8078.79
+1366 768 {'x': 363, 'y': 256.1875, 'width': 640, 'height': 255.609375} 1366 []
+390 844 {'x': 15.59375, 'y': 258.0625, 'width': 358.796875, 'height': 327.875} 390 []
+844 390 {'x': 102, 'y': 67.1875, 'width': 640, 'height': 255.609375} 844 []

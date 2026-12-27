@@ -1,0 +1,189 @@
+Run from repository root on the recorded SHA. OS socket access required. Unchanged index.html served on loopback only.
+
+cat > /tmp/bangka-smoke.py <<'PY'
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright, Error
+import hashlib
+payload=Path('index.html').read_bytes()
+class Web(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path not in ('/', '/index.html'):
+            self.send_response(204)
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header('Content-Type','text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(payload)
+with ThreadingHTTPServer(('127.0.0.1',0),Web) as server, sync_playwright() as pw:
+    Thread(target=server.serve_forever, daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/'
+    print(url)
+    for engine in [pw.chromium,pw.firefox,pw.webkit]:
+        print(engine.name,engine.executable_path,Path(engine.executable_path).is_file())
+        try:
+            b=engine.launch(headless=True)
+            print(engine.name,b.version)
+            b.close()
+        except Error as error: print(str(error).splitlines()[0])
+    with pw.chromium.launch(executable_path='/usr/bin/chromium', headless=True) as b:
+        print('system Chromium',b.version)
+        p=b.new_page(viewport={'width':1024,'height':640}, locale='zh-TW')
+        p.set_content('<html lang="zh-TW"><p style="font:36px serif">艋舺三百年　河岸渡口　龍山寺　剝皮寮　西門紅樓</p></html>')
+        p.screenshot(path='/tmp/bangka-chinese.png',clip={'x':0,'y':0,'width':1024,'height':120})
+        for context in ['webgl','webgl2']:
+            print(context,p.evaluate("""kind=>{
+                const gl=document.createElement('canvas').getContext(kind);
+                if(!gl)return null;
+                const ext=gl.getExtension('WEBGL_debug_renderer_info');
+                gl.clearColor(0,1,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+                let px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+                return [gl.getParameter(gl.VERSION),ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),Array.from(px),gl.getError()];
+            }""",context))
+        errors=[]
+        p.on('response',lambda r:print('response',r.status,r.url))
+        p.on('requestfailed',lambda r:print('failed',r.failure,r.url))
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.on('console',lambda e:print(e.type,e.text[:160]) if e.type in ('error','warning') else None)
+        r=p.goto(url, wait_until='domcontentloaded')
+        print('entry SHA256',hashlib.sha256(r.body()).hexdigest())
+        try:p.wait_for_function('document.querySelector("#curtain").hidden || document.querySelector("#curtain button")',timeout=25000)
+        except Error as err:print(str(err).splitlines()[0])
+        p.wait_for_timeout(1000)
+        print(p.evaluate("""()=>[document.title, window.THREE?.REVISION,document.querySelector('#curtain').hidden,document.querySelector('canvas').getAttribute('data-engine'), document.body.innerText]"""))
+        print('page errors',errors)
+        p.screenshot(path='/tmp/bangka-entry.png', timeout=25000)
+    server.shutdown()
+PY
+cat > /tmp/bangka-tools.sh <<'SH'
+set -x
+date -u
+uname -sm
+git rev-parse HEAD
+git ls-remote https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka.git refs/heads/main
+git version
+node --version
+npm --version
+python3 --version
+playwright --version
+chromium --version
+for name in playwright-cli firefox gltf-transform gltf_validator blender; do command -v "$name" || echo "missing on PATH: $name"; done
+XDG_CACHE_HOME=/tmp/bangka-tmp-cache fc-match 'serif:lang=zh-tw'
+XDG_CACHE_HOME=/tmp/bangka-tmp-cache fc-list ':lang=zh-tw' family | sort -u | head
+node -e "for(const p of ['playwright','@playwright/test','gltf-validator','@gltf-transform/cli','three','spectorjs']) {try{console.log(p,require.resolve(p))}catch(e){console.log(p,e.code)}}"
+sha256sum index.html
+head -n 9 pipeline/lib/glb-validator.mjs
+blender --version | head -3
+node --input-type=module -e "import {validateGlbBuffer} from './pipeline/lib/glb-validator.mjs'; import fs from 'node:fs'; let result=validateGlbBuffer(fs.readFileSync('pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb')); let {valid,errors,warnings,stats}=result; console.log(JSON.stringify({valid,errors,warnings,stats}));"
+python3 -u /tmp/bangka-smoke.py
+sha256sum /tmp/bangka-{entry,chinese}.png
+SH
+bash /tmp/bangka-tools.sh
+
+Raw output
++ date -u
+Sun Dec 27 16:33:09 UTC 2026
++ uname -sm
+Linux x86_64
++ git rev-parse HEAD
+7b2ac2951ec797c1854b21041e5d7915aacb6bdf
++ git ls-remote https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka.git refs/heads/main
+7b2ac2951ec797c1854b21041e5d7915aacb6bdf	refs/heads/main
++ git version
+git version 2.56.1
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ python3 --version
+Python 3.12.14
++ playwright --version
+Version 1.62.0
++ chromium --version
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
++ for name in playwright-cli firefox gltf-transform gltf_validator blender
++ command -v playwright-cli
++ echo 'missing on PATH: playwright-cli'
+missing on PATH: playwright-cli
++ for name in playwright-cli firefox gltf-transform gltf_validator blender
++ command -v firefox
++ echo 'missing on PATH: firefox'
+missing on PATH: firefox
++ for name in playwright-cli firefox gltf-transform gltf_validator blender
++ command -v gltf-transform
++ echo 'missing on PATH: gltf-transform'
+missing on PATH: gltf-transform
++ for name in playwright-cli firefox gltf-transform gltf_validator blender
++ command -v gltf_validator
++ echo 'missing on PATH: gltf_validator'
+missing on PATH: gltf_validator
++ for name in playwright-cli firefox gltf-transform gltf_validator blender
++ command -v blender
+/usr/bin/blender
++ XDG_CACHE_HOME=/tmp/bangka-tmp-cache
++ fc-match serif:lang=zh-tw
+NotoSerifCJK-Regular.ttc: "Noto Serif CJK TC" "Regular"
++ XDG_CACHE_HOME=/tmp/bangka-tmp-cache
++ fc-list :lang=zh-tw family
++ sort -u
++ head
+Noto Sans CJK HK
+Noto Sans CJK JP
+Noto Sans CJK KR
+Noto Sans CJK SC
+Noto Sans CJK TC
+Noto Sans Mono CJK HK
+Noto Sans Mono CJK JP
+Noto Sans Mono CJK KR
+Noto Sans Mono CJK SC
+Noto Sans Mono CJK TC
++ node -e 'for(const p of ['\''playwright'\'','\''@playwright/test'\'','\''gltf-validator'\'','\''@gltf-transform/cli'\'','\''three'\'','\''spectorjs'\'']) {try{console.log(p,require.resolve(p))}catch(e){console.log(p,e.code)}}'
+playwright /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js
+@playwright/test MODULE_NOT_FOUND
+gltf-validator MODULE_NOT_FOUND
+@gltf-transform/cli MODULE_NOT_FOUND
+three MODULE_NOT_FOUND
+spectorjs MODULE_NOT_FOUND
++ sha256sum index.html
+20b601bd2107a33dd9b2de900d412dfb1e8f604a66c0a39faa3511afbb32b555  index.html
++ head -n 9 pipeline/lib/glb-validator.mjs
+// Pure Node.js glTF 2.0 binary (.glb) integrity, geometry, URI, and image validator.
+
+import { sha256Buffer } from './fs-utils.mjs';
+
+const MAGIC_GLTF = 0x46546c67;
+const CHUNK_JSON = 0x4e4f534a;
+const CHUNK_BIN = 0x004e4942;
+
+const COMPONENT_SIZES = {
++ blender --version
++ head -3
+Blender 4.3.2
++ node --input-type=module -e 'import {validateGlbBuffer} from '\''./pipeline/lib/glb-validator.mjs'\''; import fs from '\''node:fs'\''; let result=validateGlbBuffer(fs.readFileSync('\''pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb'\'')); let {valid,errors,warnings,stats}=result; console.log(JSON.stringify({valid,errors,warnings,stats}));'
+{"valid":true,"errors":[],"warnings":[],"stats":{"bytes":76240,"triangles":1344,"vertices":1470,"materials":3,"images":[],"externalUris":[],"bbox":{"min":[-1.24384,0,-1.11384],"max":[0.56632,1.1799,0.55672],"size":[1.81016,1.1799,1.67056]}}}
++ python3 -u /tmp/bangka-smoke.py
+http://127.0.0.1:43459/
+chromium /home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome False
+BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+firefox /home/agent/.cache/ms-playwright/firefox-1538/firefox/firefox False
+BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/firefox-1538/firefox/firefox
+webkit /home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh False
+BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh
+system Chromium 156.0.8078.79
+webgl ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', [0, 255, 0, 255], 0]
+webgl2 ['WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', [0, 255, 0, 255], 0]
+127.0.0.1 - - [27/Dec/2026 16:33:12] "GET / HTTP/1.1" 200 -
+response 200 http://127.0.0.1:43459/
+entry SHA256 20b601bd2107a33dd9b2de900d412dfb1e8f604a66c0a39faa3511afbb32b555
+response 200 https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js
+warning Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://three
+warning [.WebGL-0x23d4001f2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x23d4001f2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+127.0.0.1 - - [27/Dec/2026 16:33:15] "GET /favicon.ico HTTP/1.1" 204 -
+['300 Years of Bangka · 艋舺三百年', '160', True, 'three.js r160', 'ACT 1 · C. EARLY 1700S\nThe Riverbank河岸渡口\n0/10 found\nW\nA\nS\nD\nMove\nDrag to look\nClick to discover']
+page errors []
++ sha256sum /tmp/bangka-entry.png /tmp/bangka-chinese.png
+8c7be2da2bc7d65c23638726c85ccac81158a40171c6f91c9301e511b32fffed  /tmp/bangka-entry.png
+ae91e4478bd34b589c9adfb45af4f934fa5a45db246c17a694940306a3ec1187  /tmp/bangka-chinese.png
