@@ -29,7 +29,7 @@
 ```bash
 python - <<'PY'
 import hashlib, json, pathlib
-b = pathlib.Path("BK-01-Baseline-Handoff")
+b = pathlib.Path(".")
 r24 = json.load(open(b/"raw-landscape/844x390-24-1/result.json"))
 r40a = json.load(open(b/"raw-revised/390x844-40-1/result.json"))
 r40b = json.load(open(b/"raw-revised/390x844-40-2/result.json"))
@@ -48,6 +48,17 @@ assert all(all(a["actual"][k] == c["actual"][k] for k in fields)
 print("24/40 sets and score delta verified; 40 DOM card records match inventory")
 PY
 ```
+
+## 40 個 ID 與兩路線差異
+
+以下以完整 ID 列示。每幕 24 分路線取前 6 個；40 分路線再收後 4 個。
+
+| 幕 | 24 分路線 ID | 40 分額外 ID |
+|---|---|---|
+| Act 1 | `act1-sailboat`, `act1-ferry`, `act1-banyan`, `act1-thatched-hut`, `act1-straw-shed`, `act1-fishing-net` | `act1-clay-pot`, `act1-canoe`, `act1-reeds`, `act1-carrying-pole` |
+| Act 2 | `act2-incense-pouch`, `act2-temple`, `act2-stone-lion`, `act2-dragon-pillar`, `act2-incense-burner`, `act2-fortune-sticks` | `act2-lantern`, `act2-herb-stall`, `act2-stage`, `act2-altar-table` |
+| Act 3 | `act3-arcade`, `act3-red-brick`, `act3-shophouse`, `act3-tea-shop`, `act3-rice-sack`, `act3-abacus` | `act3-sedan-chair`, `act3-oil-lamp`, `act3-well`, `act3-signboard` |
+| Act 4 | `act4-red-house`, `act4-market`, `act4-rickshaw`, `act4-bicycle`, `act4-cafe`, `act4-street-lamp` | `act4-postbox`, `act4-stall`, `act4-advertising-tower`, `act4-tram-track` |
 
 附件環境紀錄為 Linux、Python 3.12.16、Chromium 131.0.6778.0、SwiftShader、DPR 1、Three.js r160。環境及輸入 hash 在 `raw-revised/environment.json`。交接 ZIP 內 SHA256SUMS 共 127 項，本次全部比對相符。
 
