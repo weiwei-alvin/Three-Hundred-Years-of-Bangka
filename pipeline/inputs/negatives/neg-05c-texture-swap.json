@@ -1,0 +1,28 @@
+{
+  "scenario_id": "neg-05c-texture-swap",
+  "title": "負例 5c（P1-2 貼圖換圖）：宣告 1 張 CC0 貼圖，但 GLB 實際內嵌另一張雜湊不符之圖片",
+  "category": "bk03-review-fix",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_UNVERIFIED_TEXTURE"],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "delivery": {
+      "inject_undeclared_image": true
+    },
+    "textures": [
+      {
+        "id": "tex_declared_cc0_different_image",
+        "glb_image_index": 0,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rights_verified": true,
+        "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial_use": true,
+        "from_unlicensed_photo": false
+      }
+    ]
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

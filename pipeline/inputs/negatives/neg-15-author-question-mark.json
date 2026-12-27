@@ -1,0 +1,15 @@
+{
+  "scenario_id": "neg-15-author-question-mark",
+  "title": "負例 15（P2-2）：無字母／中日文字之佔位作者「?」",
+  "category": "bk03-review-fix",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_MISSING_AUTHOR"],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "rights": {
+      "author": "?"
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

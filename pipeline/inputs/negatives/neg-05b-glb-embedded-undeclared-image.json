@@ -1,0 +1,19 @@
+{
+  "scenario_id": "neg-05b-glb-embedded-undeclared-image",
+  "title": "負例 5b（二進位防線）：GLB 偷塞未登記內嵌 PNG 貼圖",
+  "category": "binary-defense",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": [
+    "ERR_UNVERIFIED_TEXTURE"
+  ],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "delivery": {
+      "inject_undeclared_image": true
+    }
+  },
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scenario_id": "neg-01-paid",
+  "title": "負例 1（BK-03 必填）：付費素材",
+  "category": "bk03-six-required",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": [
+    "ERR_PAID_ASSET_OR_API"
+  ],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "cost": {
+      "acquisition_cost_twd": 350
+    }
+  },
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

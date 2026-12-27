@@ -1,0 +1,106 @@
+{
+  "active_assets": [
+    {
+      "acquisition_cost_twd": 0,
+      "act": 1,
+      "anchor": {
+        "badge_bump": 1.23,
+        "pivot": "ground_y0_local",
+        "ring_radius": 0.66,
+        "world": [
+          -2.16,
+          0.06,
+          4.62
+        ]
+      },
+      "approval_status": "approved",
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+      "delivery": {
+        "format": "procedural",
+        "source_ref": "index.html#L611-L656"
+      },
+      "depicted_era_range": [
+        1700,
+        1735
+      ],
+      "disclosed_before_interaction": true,
+      "evidence_level": "推定",
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "historical_id": "hist-act1-clay_pot-v1",
+      "kind": "original",
+      "license_id": "SELF-OWNED-PROJECT",
+      "license_url": "docs/bangka-3d/02-spec.md#b-零素材費與商用資格",
+      "license_version": "internal-v1",
+      "pipeline_stage": "可發布",
+      "rights_id": "rights-act1-clay_pot-v0",
+      "scene_era": "18 世紀初（c. early 1700s）",
+      "vocab_id": "act1-clay-pot",
+      "work_title": "河岸陶罐組（既有程序化簡模基線）"
+    }
+  ],
+  "baseline_commit": "165724ea394aa14d67501df61a4ba2aa7782e23b",
+  "checks_passed": [
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "cost",
+      "detail": "新增成本 NT$0，無付費 API、試用訂閱或付費軟體相依。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "license",
+      "detail": "授權 SELF-OWNED-PROJECT（internal-v1），條款連結符合標準對照表且 6 項 B2 條款皆為 true。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "author",
+      "detail": "作者「Three-Hundred-Years-of-Bangka Project Contributors」通過格式與禁用佔位字檢查。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "textures",
+      "detail": "無宣告貼圖，且 GLB 內嵌影像為 0 張、外部 URI 為 0 筆。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "historical",
+      "detail": "證據等級「推定」，年代 [1700–1735] 與第 1 幕範圍重疊且已附參考資料。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "fallback",
+      "detail": "已登記有效回退替代資產 act1-prop-clay_pot-v0-procedural。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "glb",
+      "detail": "程序化基線資產（index.html#L611-L656），無外部 GLB 檔案相依。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "budget",
+      "detail": "程序化基線不增加額外模型傳輸量。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "check": "release_eligibility",
+      "detail": "正式可發布資產（test_only=false，pipeline_stage=可發布，approval_status=approved）。",
+      "result": "pass"
+    }
+  ],
+  "parent_spec": "BKG-3D (#1)",
+  "previous_release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
+  "release_id": "bk03-substitute-procedural-153271a3f3fa",
+  "scenario_id": "substitute-procedural",
+  "schema_version": "bk03-scene-manifest/1.0",
+  "ticket": "BK-03 (#4)",
+  "total_acquisition_cost_twd": 0
+}

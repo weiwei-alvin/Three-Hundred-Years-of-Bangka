@@ -1,0 +1,17 @@
+{
+  "scenario_id": "neg-07-real-external-tanitxr",
+  "title": "負例 7（真實外部退件候選）：強行將 Tanit XR CC BY-NC-SA 列入發布清單",
+  "category": "real-external-candidate",
+  "single_fault": false,
+  "expect_pass": false,
+  "expected_error_codes": [
+    "ERR_ANACHRONISM_UNMARKED",
+    "ERR_HISTORICAL_INVALID",
+    "ERR_NON_COMMERCIAL_LICENSE",
+    "ERR_SHARE_ALIKE_QUARANTINED",
+    "ERR_STAGE_NOT_PUBLISHABLE",
+    "ERR_UNKNOWN_RIGHTS_CLAUSE"
+  ],
+  "active_asset_ids": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"],
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

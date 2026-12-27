@@ -1,0 +1,11 @@
+{
+  "scenario_id": "substitute-procedural",
+  "title": "替代輸入 2：退回既有程序化簡模基線",
+  "expect_pass": true,
+  "active_asset_ids": [
+    "act1-prop-clay_pot-v0-procedural"
+  ],
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

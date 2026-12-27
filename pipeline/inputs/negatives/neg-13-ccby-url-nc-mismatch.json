@@ -1,0 +1,17 @@
+{
+  "scenario_id": "neg-13-ccby-url-nc-mismatch",
+  "title": "負例 13（P2-1）：license_id 為 CC-BY-4.0 但 license_url 指向 by-nc 條款",
+  "category": "bk03-review-fix",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_NON_COMMERCIAL_LICENSE"],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "rights": {
+      "license_id": "CC-BY-4.0",
+      "license_version": "4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}
