@@ -1,0 +1,122 @@
+{
+  "requests": [
+    {
+      "url": "http://127.0.0.1:44069/",
+      "type": "document",
+      "status": 200,
+      "sizes": {
+        "requestBodySize": 0,
+        "requestHeadersSize": 634,
+        "responseBodySize": 91444,
+        "responseHeadersSize": 156
+      },
+      "timing": {
+        "startTime": 1798389622461.289,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 0.535,
+        "responseStart": 2.839,
+        "responseEnd": 5.479
+      }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+      "type": "script",
+      "status": 200,
+      "sizes": {
+        "requestBodySize": 0,
+        "requestHeadersSize": 606,
+        "responseBodySize": 135934,
+        "responseHeadersSize": 0
+      },
+      "timing": {
+        "startTime": 1798389622519.269,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": 0.322,
+        "secureConnectionStart": 26.987,
+        "connectEnd": 64.179,
+        "requestStart": 64.973,
+        "responseStart": 294.639,
+        "responseEnd": 480.862
+      }
+    }
+  ],
+  "resourceTiming": [
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+      "entryType": "resource",
+      "startTime": 53,
+      "duration": 476.10000000009313,
+      "navigationId": 9068,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h2",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 53,
+      "domainLookupStart": 53,
+      "domainLookupEnd": 53,
+      "connectStart": 57.10000000009313,
+      "secureConnectionStart": 83.70000000006985,
+      "connectEnd": 120.90000000002328,
+      "requestStart": 121.70000000006985,
+      "responseStart": 351,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 351,
+      "responseEnd": 529.1000000000931,
+      "transferSize": 135655,
+      "encodedBodySize": 135355,
+      "decodedBodySize": 669884,
+      "responseStatus": 0,
+      "serverTiming": []
+    },
+    {
+      "name": "http://127.0.0.1:44069/favicon.ico",
+      "entryType": "resource",
+      "startTime": 5355.300000000047,
+      "duration": 5.199999999953434,
+      "navigationId": 9068,
+      "initiatorType": "other",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 5355.300000000047,
+      "domainLookupStart": 5356.5,
+      "domainLookupEnd": 5356.800000000047,
+      "connectStart": 5356.800000000047,
+      "secureConnectionStart": 0,
+      "connectEnd": 5357.300000000047,
+      "requestStart": 5357.5,
+      "responseStart": 5359.900000000023,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 5359.900000000023,
+      "responseEnd": 5360.5,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 204,
+      "serverTiming": []
+    }
+  ]
+}
