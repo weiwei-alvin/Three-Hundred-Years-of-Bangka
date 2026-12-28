@@ -1,0 +1,590 @@
+{
+  "act1-opening": {
+    "file": "act1-opening.png",
+    "sha256": "2ccdde25968a0e9177b72fe15966c53264a3d0834ca4df897d1424d0881352be",
+    "state": {
+      "act": 1,
+      "elapsed": 0.3443999999999069,
+      "night": 0,
+      "lock": false,
+      "moved": false,
+      "ended": false,
+      "engine": "three.js r160",
+      "camera": [
+        1.5,
+        2.15,
+        10.1
+      ],
+      "look": -0.05,
+      "pitch": -0.053,
+      "fov": 58,
+      "width": 850,
+      "height": 320,
+      "scale": 1,
+      "count": 0,
+      "hud": {
+        "#era": {
+          "rect": {
+            "x": 20.390625,
+            "y": 20.390625,
+            "width": 257.5625,
+            "height": 63,
+            "top": 20.390625,
+            "right": 277.953125,
+            "bottom": 83.390625,
+            "left": 20.390625
+          },
+          "visible": true
+        },
+        ".tools": {
+          "rect": {
+            "x": 531.609375,
+            "y": 20.390625,
+            "width": 298,
+            "height": 55,
+            "top": 20.390625,
+            "right": 829.609375,
+            "bottom": 75.390625,
+            "left": 531.609375
+          },
+          "visible": true
+        },
+        "#stick": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        },
+        "#tip": {
+          "rect": {
+            "x": 194.234375,
+            "y": 252.609375,
+            "width": 461.53125,
+            "height": 47,
+            "top": 252.609375,
+            "right": 655.765625,
+            "bottom": 299.609375,
+            "left": 194.234375
+          },
+          "visible": true
+        },
+        "#next": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        }
+      }
+    },
+    "tree": {
+      "camera": [
+        1.5,
+        2.15,
+        10.1
+      ],
+      "quaternion": [
+        -0.026488618655209496,
+        -0.024988619217709434,
+        -0.0006623534624348497,
+        0.9993365215377761
+      ],
+      "fov": 58,
+      "near": 0.045,
+      "meshes": 1,
+      "anchor": [
+        189.71391466914324,
+        220.48879698623392,
+        0.9887997571714954
+      ],
+      "limits": {
+        "full": 0.3,
+        "center": 0.1
+      },
+      "mask": "tree-normal.png",
+      "size": [
+        850,
+        320
+      ],
+      "whitePixels": 62334,
+      "centerRect": [
+        255,
+        96,
+        595,
+        224
+      ],
+      "centerWhitePixels": 2531,
+      "fullRatio": 0.22916911764705883,
+      "centerRatio": 0.05815716911764706,
+      "pass": true
+    }
+  },
+  "act2-opening": {
+    "file": "act2-opening.png",
+    "sha256": "945fff2f0dfb3f9895fc4717915688210c41fa912399c5965a5deec075575e05",
+    "state": {
+      "act": 2,
+      "elapsed": 0.2437999999999083,
+      "night": 1,
+      "lock": false,
+      "moved": false,
+      "ended": false,
+      "engine": "three.js r160",
+      "camera": [
+        -0.4,
+        1.82,
+        11.8
+      ],
+      "look": 0.32,
+      "pitch": 0.145,
+      "fov": 58,
+      "width": 850,
+      "height": 320,
+      "scale": 0.8,
+      "count": 0,
+      "hud": {
+        "#era": {
+          "rect": {
+            "x": 20.390625,
+            "y": 20.390625,
+            "width": 352.9375,
+            "height": 63,
+            "top": 20.390625,
+            "right": 373.328125,
+            "bottom": 83.390625,
+            "left": 20.390625
+          },
+          "visible": true
+        },
+        ".tools": {
+          "rect": {
+            "x": 531.609375,
+            "y": 20.390625,
+            "width": 298,
+            "height": 55,
+            "top": 20.390625,
+            "right": 829.609375,
+            "bottom": 75.390625,
+            "left": 531.609375
+          },
+          "visible": true
+        },
+        "#stick": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        },
+        "#tip": {
+          "rect": {
+            "x": 194.234375,
+            "y": 252.609375,
+            "width": 461.53125,
+            "height": 47,
+            "top": 252.609375,
+            "right": 655.765625,
+            "bottom": 299.609375,
+            "left": 194.234375
+          },
+          "visible": true
+        },
+        "#next": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        }
+      }
+    },
+    "pouch": {
+      "silhouette": {
+        "camera": [
+          -0.4,
+          1.82,
+          11.8
+        ],
+        "quaternion": [
+          0.07151129273446792,
+          0.15889968182325515,
+          -0.011540453857966242,
+          0.9846338629422947
+        ],
+        "fov": 58,
+        "near": 0.045,
+        "meshes": 2,
+        "anchor": [
+          404.6279845165324,
+          179.18463750557675,
+          0.9865328543368737
+        ],
+        "limits": {
+          "full": 0.3,
+          "center": 0.1
+        },
+        "mask": "night-pouch-silhouette.png",
+        "size": [
+          850,
+          320
+        ],
+        "whitePixels": 562,
+        "centerRect": [
+          255,
+          96,
+          595,
+          224
+        ],
+        "centerWhitePixels": 562,
+        "fullRatio": 0.0020661764705882353,
+        "centerRatio": 0.01291360294117647,
+        "pass": true
+      },
+      "visible": {
+        "camera": [
+          -0.4,
+          1.82,
+          11.8
+        ],
+        "quaternion": [
+          0.07151129273446792,
+          0.15889968182325515,
+          -0.011540453857966242,
+          0.9846338629422947
+        ],
+        "fov": 58,
+        "near": 0.045,
+        "meshes": 2,
+        "anchor": [
+          404.6279845165324,
+          179.18463750557675,
+          0.9865328543368737
+        ],
+        "limits": {
+          "full": 0.3,
+          "center": 0.1
+        },
+        "mask": "night-pouch-visible.png",
+        "size": [
+          850,
+          320
+        ],
+        "whitePixels": 527,
+        "centerRect": [
+          255,
+          96,
+          595,
+          224
+        ],
+        "centerWhitePixels": 527,
+        "fullRatio": 0.0019375,
+        "centerRatio": 0.012109375,
+        "pass": true
+      },
+      "visibleFraction": 0.9377224199288257,
+      "warmPixels": 391,
+      "pass": true
+    }
+  },
+  "act2-day": {
+    "file": "act2-day.png",
+    "sha256": "1b2f9722150b8599f56426dff479f6a6ed56b335fc58c8979640680191d0404b",
+    "state": {
+      "act": 2,
+      "elapsed": 5.926899999999907,
+      "night": 0,
+      "lock": false,
+      "moved": false,
+      "ended": false,
+      "engine": "three.js r160",
+      "camera": [
+        -0.4,
+        1.82,
+        11.8
+      ],
+      "look": 0,
+      "pitch": 0.108,
+      "fov": 58,
+      "width": 850,
+      "height": 320,
+      "scale": 0.8,
+      "count": 0,
+      "hud": {
+        "#era": {
+          "rect": {
+            "x": 20.390625,
+            "y": 20.390625,
+            "width": 352.9375,
+            "height": 63,
+            "top": 20.390625,
+            "right": 373.328125,
+            "bottom": 83.390625,
+            "left": 20.390625
+          },
+          "visible": true
+        },
+        ".tools": {
+          "rect": {
+            "x": 531.609375,
+            "y": 20.390625,
+            "width": 298,
+            "height": 55,
+            "top": 20.390625,
+            "right": 829.609375,
+            "bottom": 75.390625,
+            "left": 531.609375
+          },
+          "visible": true
+        },
+        "#stick": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        },
+        "#tip": {
+          "rect": {
+            "x": 194.234375,
+            "y": 252.609375,
+            "width": 461.53125,
+            "height": 47,
+            "top": 252.609375,
+            "right": 655.765625,
+            "bottom": 299.609375,
+            "left": 194.234375
+          },
+          "visible": true
+        },
+        "#next": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        }
+      }
+    }
+  },
+  "act3-opening": {
+    "file": "act3-opening.png",
+    "sha256": "5a50adaac2fe0c19d8d069efe9d8c06e1b15c17edab1695502bc90164fe21379",
+    "state": {
+      "act": 3,
+      "elapsed": 0.1926999999999534,
+      "night": 0,
+      "lock": false,
+      "moved": false,
+      "ended": false,
+      "engine": "three.js r160",
+      "camera": [
+        0.55,
+        1.81,
+        15
+      ],
+      "look": 0.045,
+      "pitch": 0.028,
+      "fov": 58,
+      "width": 850,
+      "height": 320,
+      "scale": 0.8,
+      "count": 0,
+      "hud": {
+        "#era": {
+          "rect": {
+            "x": 20.390625,
+            "y": 20.390625,
+            "width": 289.171875,
+            "height": 63,
+            "top": 20.390625,
+            "right": 309.5625,
+            "bottom": 83.390625,
+            "left": 20.390625
+          },
+          "visible": true
+        },
+        ".tools": {
+          "rect": {
+            "x": 531.609375,
+            "y": 20.390625,
+            "width": 298,
+            "height": 55,
+            "top": 20.390625,
+            "right": 829.609375,
+            "bottom": 75.390625,
+            "left": 531.609375
+          },
+          "visible": true
+        },
+        "#stick": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        },
+        "#tip": {
+          "rect": {
+            "x": 194.234375,
+            "y": 252.609375,
+            "width": 461.53125,
+            "height": 47,
+            "top": 252.609375,
+            "right": 655.765625,
+            "bottom": 299.609375,
+            "left": 194.234375
+          },
+          "visible": false
+        },
+        "#next": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        }
+      }
+    }
+  },
+  "act4-opening": {
+    "file": "act4-opening.png",
+    "sha256": "b9aa30674c1d110515bd1d61115243805cc38e874b1707f55a71e9cd3d4458f5",
+    "state": {
+      "act": 4,
+      "elapsed": 0.18,
+      "night": 0,
+      "lock": false,
+      "moved": false,
+      "ended": false,
+      "engine": "three.js r160",
+      "camera": [
+        0,
+        1.82,
+        16.2
+      ],
+      "look": 0,
+      "pitch": 0.16,
+      "fov": 58,
+      "width": 850,
+      "height": 320,
+      "scale": 0.8,
+      "count": 0,
+      "hud": {
+        "#era": {
+          "rect": {
+            "x": 20.390625,
+            "y": 20.390625,
+            "width": 211.421875,
+            "height": 63,
+            "top": 20.390625,
+            "right": 231.8125,
+            "bottom": 83.390625,
+            "left": 20.390625
+          },
+          "visible": true
+        },
+        ".tools": {
+          "rect": {
+            "x": 531.609375,
+            "y": 20.390625,
+            "width": 298,
+            "height": 55,
+            "top": 20.390625,
+            "right": 829.609375,
+            "bottom": 75.390625,
+            "left": 531.609375
+          },
+          "visible": true
+        },
+        "#stick": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        },
+        "#tip": {
+          "rect": {
+            "x": 194.234375,
+            "y": 252.609375,
+            "width": 461.53125,
+            "height": 47,
+            "top": 252.609375,
+            "right": 655.765625,
+            "bottom": 299.609375,
+            "left": 194.234375
+          },
+          "visible": false
+        },
+        "#next": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false
+        }
+      }
+    }
+  }
+}

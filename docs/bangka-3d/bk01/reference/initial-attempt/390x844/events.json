@@ -1,0 +1,540 @@
+[
+  {
+    "action": "Locate",
+    "id": "act1-sailboat",
+    "hint": "◆ 帆船　·　31 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-sailboat",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.9972094356269,
+      421.9468315786656,
+      0.9975606382789359
+    ],
+    "anchor": [
+      9.61878533065283,
+      0.07622510397486015,
+      -14.8207760774697
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.26009402909745666,
+    "pitch": -0.02684081110446847
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-sailboat",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "review",
+    "id": "act1-sailboat",
+    "actual": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act1-ferry",
+    "hint": "◆ 渡口　·　20 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-ferry",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.92973890231855,
+      0.9958553098950581
+    ],
+    "anchor": [
+      0,
+      0.21,
+      -4
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.07932040565035252,
+    "pitch": -0.11155392524917979
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-ferry",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-banyan",
+    "hint": "◆ 榕樹　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-banyan",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.8700872273385,
+      0.9943408615676848
+    ],
+    "anchor": [
+      -4.42,
+      0.12,
+      2.1500000000000004
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.4205155149055603,
+    "pitch": -0.14886328794724676
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-banyan",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-thatched-hut",
+    "hint": "◆ 茅草屋　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-thatched-hut",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.7303425363377,
+      0.9955478126443448
+    ],
+    "anchor": [
+      -11.040127237190397,
+      0.08,
+      2.2215904574089174
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.7587975109538849,
+    "pitch": -0.1262445155632327
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-thatched-hut",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-straw-shed",
+    "hint": "◆ 草寮　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-straw-shed",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.73003359634413,
+      0.9940713834798949
+    ],
+    "anchor": [
+      9.773891078695726,
+      0.08,
+      4.224962899044803
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.6301792264646545,
+    "pitch": -0.17086698477902912
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-straw-shed",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-fishing-net",
+    "hint": "◆ 漁網　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-fishing-net",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.8308917858872,
+      0.9952274291981034
+    ],
+    "anchor": [
+      -3.41684094349196,
+      0.08,
+      -0.9187386056850264
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.293758417700586,
+    "pitch": -0.1338489138007747
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-fishing-net",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-clay-pot",
+    "hint": "◆ 陶罐　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-clay-pot",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      421.9749678644918,
+      0.9927129578405782
+    ],
+    "anchor": [
+      -2.16,
+      0.06,
+      4.62
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": 0.3286280250528738,
+    "pitch": -0.17192565936237988
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-clay-pot",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-canoe",
+    "hint": "◆ 獨木舟　·　19 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-canoe",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.0897642281724,
+      0.9956152355119241
+    ],
+    "anchor": [
+      5.42422156851913,
+      0.07,
+      -2.654458645770603
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.21024951640667308,
+    "pitch": -0.12151528556088789
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-canoe",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-reeds",
+    "hint": "◆ 蘆葦　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-reeds",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      422.1975640858261,
+      0.9948871050151421
+    ],
+    "anchor": [
+      2.61,
+      0.06,
+      -0.62
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.06566229232798373,
+    "pitch": -0.10453406558714273
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-reeds",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act1-carrying-pole",
+    "hint": "◆ 扁擔　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-carrying-pole",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999997,
+      422.3410072103335,
+      0.991788776788655
+    ],
+    "anchor": [
+      3.06,
+      0.06,
+      5.36
+    ],
+    "camera": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "look": -0.1478288377005115,
+    "pitch": -0.17847571947475988
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-carrying-pole",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Next Era",
+    "act": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-incense-pouch",
+    "hint": "◆ 香火袋　·　9 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-incense-pouch",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      194.99999999999994,
+      421.80729885830067,
+      0.9905354194861866
+    ],
+    "anchor": [
+      -2.8699999999999997,
+      2.33,
+      5.800000000000001
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.428197930634908,
+    "pitch": 0.17528329782216648
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-incense-pouch",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "review",
+    "id": "act2-incense-pouch",
+    "actual": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "score": "1/10"
+  },
+  {
+    "action": "Locate",
+    "id": "act2-temple",
+    "hint": "◆ 廟宇　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-temple",
+    "hit": [
+      195,
+      422
+    ],
+    "badge": [
+      195,
+      421.8328649511976,
+      0.9954676788473421
+    ],
+    "anchor": [
+      0,
+      0.44,
+      -4.17
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.04687512951163851,
+    "pitch": -0.02511484401219437
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-temple",
+    "x": 195,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act2-stone-lion",
+    "hint": "◆ 石獅　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-stone-lion",
+    "hit": [
+      204,
+      422
+    ],
+    "badge": [
+      195.00000000000006,
+      421.66524247765767,
+      0.9945300198771869
+    ],
+    "anchor": [
+      -2.5957396741138865,
+      0.07,
+      -0.9162571231041302
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": 0.22776076218630256,
+    "pitch": -0.01015478316360213
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-stone-lion",
+    "x": 204,
+    "y": 422
+  },
+  {
+    "action": "Locate",
+    "id": "act2-dragon-pillar",
+    "hint": "◆ 龍柱　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-dragon-pillar",
+    "hit": [
+      348,
+      395
+    ],
+    "badge": [
+      348.21972571482337,
+      395.49222727593514,
+      0.9947480174555792
+    ],
+    "anchor": [
+      3.45,
+      0.08,
+      -2.93
+    ],
+    "camera": [
+      0.85,
+      1.82,
+      13.95
+    ],
+    "look": -0.15282739107144594,
+    "pitch": 0.05478550582451411
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-dragon-pillar",
+    "x": 348,
+    "y": 395
+  }
+]

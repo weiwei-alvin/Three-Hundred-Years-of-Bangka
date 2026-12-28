@@ -1,0 +1,8 @@
+{
+  "tool": "git",
+  "source": "228ff3bd7ff16b7622472af27db59b2c3d139ac6",
+  "version": "git version 2.43.0",
+  "command": "git rev-parse HEAD",
+  "exitCode": 0,
+  "output": "228ff3bd7ff16b7622472af27db59b2c3d139ac6\n"
+}

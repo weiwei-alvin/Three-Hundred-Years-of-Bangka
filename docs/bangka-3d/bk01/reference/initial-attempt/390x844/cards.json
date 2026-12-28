@@ -1,0 +1,457 @@
+[
+  {
+    "id": "act1-sailboat",
+    "source": {
+      "act": 1,
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "en": "sailboat",
+      "id": "act1-sailboat",
+      "ja": "帆船（はんせん）",
+      "note": "Chinese sailboats carried goods between Bangka and the mainland.",
+      "pos": "n.",
+      "zh": "帆船"
+    },
+    "actual": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "expected": {
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Chinese sailboats carried goods between Bangka and the mainland."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-ferry",
+    "source": {
+      "act": 1,
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "en": "ferry pier",
+      "id": "act1-ferry",
+      "ja": "渡し場（わたしば）",
+      "note": "Bangka began as a river crossing on the Tamsui River system.",
+      "pos": "n.",
+      "zh": "渡口"
+    },
+    "actual": {
+      "en": "ferry pier",
+      "pos": "n.",
+      "ja": "渡し場（わたしば）",
+      "zh": "渡口",
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bangka began as a river crossing on the Tamsui River system."
+    },
+    "expected": {
+      "en": "ferry pier",
+      "pos": "n.",
+      "ja": "渡し場（わたしば）",
+      "zh": "渡口",
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Bangka began as a river crossing on the Tamsui River system."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-banyan",
+    "source": {
+      "act": 1,
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "en": "banyan tree",
+      "id": "act1-banyan",
+      "ja": "ガジュマル",
+      "note": "Remember this tree. In Act 2, a legend begins under it.",
+      "pos": "n.",
+      "zh": "榕樹"
+    },
+    "actual": {
+      "en": "banyan tree",
+      "pos": "n.",
+      "ja": "ガジュマル",
+      "zh": "榕樹",
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Remember this tree. In Act 2, a legend begins under it."
+    },
+    "expected": {
+      "en": "banyan tree",
+      "pos": "n.",
+      "ja": "ガジュマル",
+      "zh": "榕樹",
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Remember this tree. In Act 2, a legend begins under it."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-thatched-hut",
+    "source": {
+      "act": 1,
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "en": "thatched hut",
+      "id": "act1-thatched-hut",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "note": "Ketagalan indigenous families lived here before the town grew.",
+      "pos": "n.",
+      "zh": "茅草屋"
+    },
+    "actual": {
+      "en": "thatched hut",
+      "pos": "n.",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "zh": "茅草屋",
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Ketagalan indigenous families lived here before the town grew."
+    },
+    "expected": {
+      "en": "thatched hut",
+      "pos": "n.",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "zh": "茅草屋",
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Ketagalan indigenous families lived here before the town grew."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-straw-shed",
+    "source": {
+      "act": 1,
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "en": "straw shed",
+      "id": "act1-straw-shed",
+      "ja": "藁小屋（わらごや）",
+      "note": "Early Han immigrants lived in sheds like this.",
+      "pos": "n.",
+      "zh": "草寮"
+    },
+    "actual": {
+      "en": "straw shed",
+      "pos": "n.",
+      "ja": "藁小屋（わらごや）",
+      "zh": "草寮",
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Early Han immigrants lived in sheds like this."
+    },
+    "expected": {
+      "en": "straw shed",
+      "pos": "n.",
+      "ja": "藁小屋（わらごや）",
+      "zh": "草寮",
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Early Han immigrants lived in sheds like this."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-fishing-net",
+    "source": {
+      "act": 1,
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "en": "fishing net",
+      "id": "act1-fishing-net",
+      "ja": "漁網（ぎょもう）",
+      "note": "The river fed the first settlement.",
+      "pos": "n.",
+      "zh": "漁網"
+    },
+    "actual": {
+      "en": "fishing net",
+      "pos": "n.",
+      "ja": "漁網（ぎょもう）",
+      "zh": "漁網",
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The river fed the first settlement."
+    },
+    "expected": {
+      "en": "fishing net",
+      "pos": "n.",
+      "ja": "漁網（ぎょもう）",
+      "zh": "漁網",
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "The river fed the first settlement."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-clay-pot",
+    "source": {
+      "act": 1,
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "en": "clay pot",
+      "id": "act1-clay-pot",
+      "ja": "土器（どき）",
+      "note": "Used for water, rice, and trade goods.",
+      "pos": "n.",
+      "zh": "陶罐"
+    },
+    "actual": {
+      "en": "clay pot",
+      "pos": "n.",
+      "ja": "土器（どき）",
+      "zh": "陶罐",
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Used for water, rice, and trade goods."
+    },
+    "expected": {
+      "en": "clay pot",
+      "pos": "n.",
+      "ja": "土器（どき）",
+      "zh": "陶罐",
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Used for water, rice, and trade goods."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-canoe",
+    "source": {
+      "act": 1,
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "en": "canoe",
+      "id": "act1-canoe",
+      "ja": "カヌー",
+      "note": "Indigenous boatmen knew every bend of the river.",
+      "pos": "n.",
+      "zh": "獨木舟"
+    },
+    "actual": {
+      "en": "canoe",
+      "pos": "n.",
+      "ja": "カヌー",
+      "zh": "獨木舟",
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Indigenous boatmen knew every bend of the river."
+    },
+    "expected": {
+      "en": "canoe",
+      "pos": "n.",
+      "ja": "カヌー",
+      "zh": "獨木舟",
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Indigenous boatmen knew every bend of the river."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-reeds",
+    "source": {
+      "act": 1,
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "en": "reeds",
+      "id": "act1-reeds",
+      "ja": "葦（あし）",
+      "note": "Reed beds marked the old riverbank.",
+      "pos": "n.",
+      "zh": "蘆葦"
+    },
+    "actual": {
+      "en": "reeds",
+      "pos": "n.",
+      "ja": "葦（あし）",
+      "zh": "蘆葦",
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Reed beds marked the old riverbank."
+    },
+    "expected": {
+      "en": "reeds",
+      "pos": "n.",
+      "ja": "葦（あし）",
+      "zh": "蘆葦",
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Reed beds marked the old riverbank."
+    },
+    "pass": true
+  },
+  {
+    "id": "act1-carrying-pole",
+    "source": {
+      "act": 1,
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "en": "carrying pole",
+      "id": "act1-carrying-pole",
+      "ja": "天秤棒（てんびんぼう）",
+      "note": "Everything moved on shoulders before carts and cars.",
+      "pos": "n.",
+      "zh": "扁擔"
+    },
+    "actual": {
+      "en": "carrying pole",
+      "pos": "n.",
+      "ja": "天秤棒（てんびんぼう）",
+      "zh": "扁擔",
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Everything moved on shoulders before carts and cars."
+    },
+    "expected": {
+      "en": "carrying pole",
+      "pos": "n.",
+      "ja": "天秤棒（てんびんぼう）",
+      "zh": "扁擔",
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Everything moved on shoulders before carts and cars."
+    },
+    "pass": true
+  },
+  {
+    "id": "act2-incense-pouch",
+    "source": {
+      "act": 2,
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "en": "incense pouch",
+      "id": "act2-incense-pouch",
+      "ja": "香り袋（かおりぶくろ）",
+      "note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.",
+      "pos": "n.",
+      "zh": "香火袋"
+    },
+    "actual": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "expected": {
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "display_label": "LEGEND · 傳說",
+      "display_note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night."
+    },
+    "pass": true
+  },
+  {
+    "id": "act2-temple",
+    "source": {
+      "act": 2,
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "en": "temple",
+      "id": "act2-temple",
+      "ja": "お寺（おてら）",
+      "note": "FACT: Lungshan Temple was built in 1738, funded by local residents.",
+      "pos": "n.",
+      "zh": "廟宇"
+    },
+    "actual": {
+      "en": "temple",
+      "pos": "n.",
+      "ja": "お寺（おてら）",
+      "zh": "廟宇",
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Work began in 1738. The main hall was completed in 1740. 龍山寺於 1738 年動工，1740 年正殿落成。"
+    },
+    "expected": {
+      "en": "temple",
+      "pos": "n.",
+      "ja": "お寺（おてら）",
+      "zh": "廟宇",
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "display_label": "HISTORICAL CONTEXT · 史實補充",
+      "display_note": "Work began in 1738. The main hall was completed in 1740. 龍山寺於 1738 年動工，1740 年正殿落成。"
+    },
+    "pass": true
+  },
+  {
+    "id": "act2-stone-lion",
+    "source": {
+      "act": 2,
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "en": "stone lion",
+      "id": "act2-stone-lion",
+      "ja": "石獅子（いしじし）",
+      "note": "Lions guard the entrance against evil spirits.",
+      "pos": "n.",
+      "zh": "石獅"
+    },
+    "actual": {
+      "en": "stone lion",
+      "pos": "n.",
+      "ja": "石獅子（いしじし）",
+      "zh": "石獅",
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lions guard the entrance against evil spirits."
+    },
+    "expected": {
+      "en": "stone lion",
+      "pos": "n.",
+      "ja": "石獅子（いしじし）",
+      "zh": "石獅",
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "display_label": "FIELD NOTE · 艋舺小記",
+      "display_note": "Lions guard the entrance against evil spirits."
+    },
+    "pass": true
+  }
+]
