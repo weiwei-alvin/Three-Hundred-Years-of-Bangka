@@ -1,0 +1,175 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "thresholds": {
+    "fullFrameRatioMax": 0.3,
+    "center40RatioMax": 0.1
+  },
+  "act1Normal": {
+    "width": 390,
+    "height": 844,
+    "totalWhite": 45383,
+    "totalPixels": 329160,
+    "centerWhite": 14374,
+    "centerTotal": 52728,
+    "fullFrameRatio": 0.137875,
+    "center40Ratio": 0.272607,
+    "thresholdFullFrame": 0.3,
+    "thresholdCenter40": 0.1,
+    "passA4": false,
+    "nearCounterexample": false,
+    "banyanMeshCount": 1,
+    "cameraPos": [
+      1.55,
+      3.33,
+      15.5
+    ],
+    "cameraRot": [
+      -0.05,
+      0.018,
+      0
+    ],
+    "cameraFov": 98.015,
+    "screenshot": "act1-tree-normal.png",
+    "maskPng": "act1-tree-normal-mask.png"
+  },
+  "act1NearCounterexample": {
+    "width": 390,
+    "height": 844,
+    "totalWhite": 245803,
+    "totalPixels": 329160,
+    "centerWhite": 52171,
+    "centerTotal": 52728,
+    "fullFrameRatio": 0.746758,
+    "center40Ratio": 0.989436,
+    "thresholdFullFrame": 0.3,
+    "thresholdCenter40": 0.1,
+    "passA4": false,
+    "nearCounterexample": true,
+    "banyanMeshCount": 1,
+    "caughtByDetector": true,
+    "screenshot": "act1-tree-near-counterexample.png",
+    "maskPng": "act1-tree-near-counterexample-mask.png"
+  },
+  "act2NightPouch": {
+    "act": 2,
+    "pouchFoundInScene": true,
+    "pouchInViewport": true,
+    "pouchScreen": {
+      "x": 135.5,
+      "y": 388.02,
+      "ndcX": -0.3051,
+      "ndcY": 0.0805,
+      "ndcZ": 0.9904,
+      "inFront": true,
+      "inViewport": true
+    },
+    "pouchDistance": 9.107,
+    "webglActive": true,
+    "softwareFallback": false,
+    "nonBlank": true,
+    "noFalseFallback": true,
+    "samples": {
+      "drawingBuffer": {
+        "width": 312,
+        "height": 675
+      },
+      "contextLost": false,
+      "indexHtmlDarkFrameCheckPassed": true,
+      "centerSamples": [
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "rgb": [
+            61,
+            42,
+            52
+          ],
+          "max": 61
+        },
+        {
+          "u": 0.4,
+          "v": 0.54,
+          "rgb": [
+            60,
+            47,
+            44
+          ],
+          "max": 60
+        },
+        {
+          "u": 0.6,
+          "v": 0.46,
+          "rgb": [
+            19,
+            30,
+            48
+          ],
+          "max": 48
+        },
+        {
+          "u": 0.5,
+          "v": 0.65,
+          "rgb": [
+            26,
+            28,
+            33
+          ],
+          "max": 33
+        },
+        {
+          "u": 0.5,
+          "v": 0.35,
+          "rgb": [
+            98,
+            63,
+            52
+          ],
+          "max": 98
+        }
+      ],
+      "extraSamples": [
+        {
+          "u": 0.3474,
+          "v": 0.5403,
+          "rgb": [
+            255,
+            255,
+            205
+          ],
+          "max": 255
+        }
+      ],
+      "gridStats": {
+        "samples": 256,
+        "pixelsAbove10": 238,
+        "meanLuminance": 33.07,
+        "maxChannel": 207
+      }
+    },
+    "pass": true,
+    "screenshot": "act2-night-normal.png"
+  },
+  "firstCardId": "act1-ferry",
+  "scoreAfterFirstCard": "1/10",
+  "reclickCheck": {
+    "tested": true,
+    "id": "act1-ferry",
+    "openedCard": true,
+    "scoreBefore": "1/10",
+    "scoreAfter": "1/10"
+  },
+  "deviations": [
+    {
+      "rule": "A4",
+      "target": "act1-banyan (unmodified index.html opening at 390x844)",
+      "actualFullFrameRatio": 0.137875,
+      "thresholdFullFrameRatio": 0.3,
+      "actualCenter40Ratio": 0.272607,
+      "thresholdCenter40Ratio": 0.1,
+      "note": "Measured honestly against unmodified index.html; thresholds were NOT weakened."
+    }
+  ]
+}

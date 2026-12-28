@@ -1,0 +1,1696 @@
+{
+  "simulated": true,
+  "is_physical_device": false,
+  "totalViewports": 12,
+  "openingsPerViewport": 5,
+  "totalScreenshots": 60,
+  "openingNames": [
+    "act1-opening",
+    "act2-night",
+    "act2-day",
+    "act3-opening",
+    "act4-opening"
+  ],
+  "viewports": [
+    {
+      "viewport": "320x850",
+      "width": 320,
+      "height": 850,
+      "orientation": "portrait",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            1.55,
+            3.33,
+            15.5
+          ],
+          "cameraRot": [
+            -0.05,
+            0.018,
+            0
+          ],
+          "cameraFov": 109.4,
+          "calls": 47,
+          "triangles": 62488,
+          "geometries": 23,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/320x850/act1-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.094,
+            0.272,
+            0
+          ],
+          "cameraFov": 107.081,
+          "calls": 43,
+          "triangles": 69048,
+          "geometries": 19,
+          "textures": 5,
+          "software": false,
+          "medianFps": 16.21,
+          "p95FrameMs": 61.7,
+          "meanFrameMs": 61.7,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/320x850/act2-night.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.115,
+            0.042,
+            0
+          ],
+          "cameraFov": 107.081,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": 114.94,
+          "p95FrameMs": 8.7,
+          "meanFrameMs": 8.7,
+          "sampleCount": 1,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/320x850/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.26,
+            1.82,
+            15.75
+          ],
+          "cameraRot": [
+            0.038,
+            0.017,
+            0
+          ],
+          "cameraFov": 100.881,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 1.46,
+          "p95FrameMs": 684.8,
+          "meanFrameMs": 684.8,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/320x850/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0.32,
+            1.82,
+            18.65
+          ],
+          "cameraRot": [
+            0.132,
+            0.012,
+            0
+          ],
+          "cameraFov": 109.4,
+          "calls": 53,
+          "triangles": 35852,
+          "geometries": 27,
+          "textures": 6,
+          "software": false,
+          "medianFps": 1.66,
+          "p95FrameMs": 601.9,
+          "meanFrameMs": 601.9,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/320x850/act4-opening.png"
+        }
+      }
+    },
+    {
+      "viewport": "850x320",
+      "width": 850,
+      "height": 320,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 54,
+          "triangles": 64062,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/850x320/act1-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": 3333.33,
+          "p95FrameMs": 0.3,
+          "meanFrameMs": 0.3,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/850x320/act2-night.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 53,
+          "triangles": 83772,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/850x320/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/850x320/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 79,
+          "triangles": 37172,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/850x320/act4-opening.png"
+        }
+      }
+    },
+    {
+      "viewport": "360x800",
+      "width": 360,
+      "height": 800,
+      "orientation": "portrait",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            1.55,
+            3.33,
+            15.5
+          ],
+          "cameraRot": [
+            -0.05,
+            0.018,
+            0
+          ],
+          "cameraFov": 99.516,
+          "calls": 47,
+          "triangles": 62488,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": 2.45,
+          "p95FrameMs": 408.5,
+          "meanFrameMs": 408.5,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/360x800/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.115,
+            0.042,
+            0
+          ],
+          "cameraFov": 97.1,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/360x800/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.26,
+            1.82,
+            15.75
+          ],
+          "cameraRot": [
+            0.038,
+            0.017,
+            0
+          ],
+          "cameraFov": 90.724,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 1.66,
+          "p95FrameMs": 601.2,
+          "meanFrameMs": 601.2,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/360x800/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0.32,
+            1.82,
+            18.65
+          ],
+          "cameraRot": [
+            0.132,
+            0.012,
+            0
+          ],
+          "cameraFov": 99.516,
+          "calls": 68,
+          "triangles": 36272,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/360x800/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.094,
+            0.272,
+            0
+          ],
+          "cameraFov": 97.1,
+          "calls": 43,
+          "triangles": 69048,
+          "geometries": 19,
+          "textures": 5,
+          "software": false,
+          "medianFps": 16.08,
+          "p95FrameMs": 62.2,
+          "meanFrameMs": 62.2,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/360x800/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "800x360",
+      "width": 800,
+      "height": 360,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 51,
+          "triangles": 63868,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": 243.9,
+          "p95FrameMs": 4.1,
+          "meanFrameMs": 4.1,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/800x360/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 53,
+          "triangles": 83772,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/800x360/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 15.31,
+          "p95FrameMs": 65.3,
+          "meanFrameMs": 65.3,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/800x360/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 81,
+          "triangles": 37254,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/800x360/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/800x360/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "orientation": "portrait",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            1.55,
+            3.33,
+            15.5
+          ],
+          "cameraRot": [
+            -0.05,
+            0.018,
+            0
+          ],
+          "cameraFov": 98.015,
+          "calls": 47,
+          "triangles": 62488,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/390x844/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.115,
+            0.042,
+            0
+          ],
+          "cameraFov": 95.591,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/390x844/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.26,
+            1.82,
+            15.75
+          ],
+          "cameraRot": [
+            0.038,
+            0.017,
+            0
+          ],
+          "cameraFov": 89.206,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 100,
+          "p95FrameMs": 10,
+          "meanFrameMs": 10,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/390x844/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0.32,
+            1.82,
+            18.65
+          ],
+          "cameraRot": [
+            0.132,
+            0.012,
+            0
+          ],
+          "cameraFov": 98.015,
+          "calls": 68,
+          "triangles": 36272,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": 2.64,
+          "p95FrameMs": 378.4,
+          "meanFrameMs": 378.4,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/390x844/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.094,
+            0.272,
+            0
+          ],
+          "cameraFov": 95.591,
+          "calls": 43,
+          "triangles": 69048,
+          "geometries": 19,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/390x844/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "844x390",
+      "width": 844,
+      "height": 390,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 51,
+          "triangles": 63868,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/844x390/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 53,
+          "triangles": 83772,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/844x390/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/844x390/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 79,
+          "triangles": 37062,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/844x390/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 83418,
+          "geometries": 22,
+          "textures": 5,
+          "software": false,
+          "medianFps": 104.17,
+          "p95FrameMs": 9.6,
+          "meanFrameMs": 9.6,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/844x390/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "430x932",
+      "width": 430,
+      "height": 932,
+      "orientation": "portrait",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            1.55,
+            3.33,
+            15.5
+          ],
+          "cameraRot": [
+            -0.05,
+            0.018,
+            0
+          ],
+          "cameraFov": 98.103,
+          "calls": 47,
+          "triangles": 62488,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/430x932/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.115,
+            0.042,
+            0
+          ],
+          "cameraFov": 95.679,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/430x932/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.26,
+            1.82,
+            15.75
+          ],
+          "cameraRot": [
+            0.038,
+            0.017,
+            0
+          ],
+          "cameraFov": 89.294,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 1.93,
+          "p95FrameMs": 517.5,
+          "meanFrameMs": 517.5,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/430x932/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0.32,
+            1.82,
+            18.65
+          ],
+          "cameraRot": [
+            0.132,
+            0.012,
+            0
+          ],
+          "cameraFov": 98.103,
+          "calls": 68,
+          "triangles": 36272,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": 5000,
+          "p95FrameMs": 0.2,
+          "meanFrameMs": 0.2,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/430x932/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            0.85,
+            1.82,
+            13.95
+          ],
+          "cameraRot": [
+            0.094,
+            0.272,
+            0
+          ],
+          "cameraFov": 95.679,
+          "calls": 42,
+          "triangles": 69046,
+          "geometries": 19,
+          "textures": 5,
+          "software": false,
+          "medianFps": 129.87,
+          "p95FrameMs": 7.7,
+          "meanFrameMs": 7.7,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/430x932/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "932x430",
+      "width": 932,
+      "height": 430,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 51,
+          "triangles": 63868,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/932x430/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 53,
+          "triangles": 83772,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/932x430/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/932x430/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 79,
+          "triangles": 37062,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": 3.05,
+          "p95FrameMs": 327.8,
+          "meanFrameMs": 327.8,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/932x430/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 83418,
+          "geometries": 22,
+          "textures": 5,
+          "software": false,
+          "medianFps": 1428.57,
+          "p95FrameMs": 0.7,
+          "meanFrameMs": 0.7,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/932x430/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "orientation": "portrait",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            1.3431,
+            3.1725,
+            14.7792
+          ],
+          "cameraRot": [
+            -0.0504,
+            0.0156,
+            0
+          ],
+          "cameraFov": 77.063,
+          "calls": 48,
+          "triangles": 63674,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/768x1024/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            0.6831,
+            1.82,
+            13.663
+          ],
+          "cameraRot": [
+            0.1141,
+            0.0364,
+            0
+          ],
+          "cameraFov": 77.063,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/768x1024/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.2987,
+            1.8187,
+            15.6499
+          ],
+          "cameraRot": [
+            0.0367,
+            0.0207,
+            0
+          ],
+          "cameraFov": 77.063,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 833.33,
+          "p95FrameMs": 1.2,
+          "meanFrameMs": 1.2,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/768x1024/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0.2773,
+            1.82,
+            18.323
+          ],
+          "cameraRot": [
+            0.1357,
+            0.0104,
+            0
+          ],
+          "cameraFov": 77.063,
+          "calls": 69,
+          "triangles": 36392,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": 2.46,
+          "p95FrameMs": 405.9,
+          "meanFrameMs": 405.9,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/768x1024/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            0.6831,
+            1.82,
+            13.663
+          ],
+          "cameraRot": [
+            0.1008,
+            0.2784,
+            0
+          ],
+          "cameraFov": 77.063,
+          "calls": 44,
+          "triangles": 70300,
+          "geometries": 20,
+          "textures": 5,
+          "software": false,
+          "medianFps": 714.29,
+          "p95FrameMs": 1.4,
+          "meanFrameMs": 1.4,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/768x1024/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 47,
+          "triangles": 62752,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1024x768/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 50,
+          "triangles": 83578,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/1024x768/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": 40.82,
+          "p95FrameMs": 24.5,
+          "meanFrameMs": 24.5,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/1024x768/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 70,
+          "triangles": 36394,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1024x768/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 40,
+          "triangles": 68854,
+          "geometries": 19,
+          "textures": 5,
+          "software": false,
+          "medianFps": 14.86,
+          "p95FrameMs": 67.3,
+          "meanFrameMs": 67.3,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/1024x768/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "width": 1366,
+      "height": 768,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 48,
+          "triangles": 63674,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1366x768/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 53,
+          "triangles": 83772,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/1366x768/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1366x768/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 78,
+          "triangles": 36942,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": 188.68,
+          "p95FrameMs": 5.3,
+          "meanFrameMs": 5.3,
+          "sampleCount": 1,
+          "simulated": true,
+          "screenshot": "matrix/1366x768/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 45,
+          "triangles": 83222,
+          "geometries": 22,
+          "textures": 5,
+          "software": false,
+          "medianFps": 625,
+          "p95FrameMs": 1.6,
+          "meanFrameMs": 1.6,
+          "sampleCount": 1,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/1366x768/act2-night.png"
+        }
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "orientation": "landscape",
+      "simulated": true,
+      "is_physical_device": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "openings": {
+        "act1-opening": {
+          "cameraPos": [
+            0,
+            2.15,
+            10.1
+          ],
+          "cameraRot": [
+            -0.053,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 48,
+          "triangles": 63674,
+          "geometries": 24,
+          "textures": 3,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1440x900/act1-opening.png"
+        },
+        "act2-day": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.108,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 52,
+          "triangles": 83770,
+          "geometries": 23,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "dayTransition": {
+            "nightVal": 0,
+            "mistVisibility": "hidden",
+            "mistOpacity": 0
+          },
+          "screenshot": "matrix/1440x900/act2-day.png"
+        },
+        "act3-opening": {
+          "cameraPos": [
+            0.55,
+            1.81,
+            15
+          ],
+          "cameraRot": [
+            0.028,
+            0.045,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 49,
+          "triangles": 61268,
+          "geometries": 23,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1440x900/act3-opening.png"
+        },
+        "act4-opening": {
+          "cameraPos": [
+            0,
+            1.82,
+            16.2
+          ],
+          "cameraRot": [
+            0.16,
+            0,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 75,
+          "triangles": 36748,
+          "geometries": 30,
+          "textures": 7,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "screenshot": "matrix/1440x900/act4-opening.png"
+        },
+        "act2-night": {
+          "cameraPos": [
+            -0.4,
+            1.82,
+            11.8
+          ],
+          "cameraRot": [
+            0.145,
+            0.32,
+            0
+          ],
+          "cameraFov": 58,
+          "calls": 43,
+          "triangles": 70298,
+          "geometries": 20,
+          "textures": 5,
+          "software": false,
+          "medianFps": null,
+          "p95FrameMs": null,
+          "meanFrameMs": null,
+          "sampleCount": 0,
+          "simulated": true,
+          "nightVal": 1,
+          "nightPouchPass": true,
+          "pouchInViewport": true,
+          "screenshot": "matrix/1440x900/act2-night.png"
+        }
+      }
+    }
+  ]
+}

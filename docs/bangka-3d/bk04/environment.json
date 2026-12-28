@@ -1,0 +1,22 @@
+{
+  "ticket": "BK-04",
+  "branch": "swarm-bk04-worker-da66a76a",
+  "commit": "fca16f2acb8100499cc2109358021f67dbd8a2f8",
+  "nodeVersion": "v24.22.1",
+  "os": "linux 7.0.0-58-generic (x64)",
+  "cpu": "AMD EPYC 9D25 126-Core Processor",
+  "browser": "Google Chrome 159.0.8154.58",
+  "browserPath": "/home/hatch/workspace/tools/chrome/extracted/opt/google/chrome/chrome",
+  "webglMode": "angle/swiftshader (headless software emulation, NOT physical device)",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "offlineMode": "Playwright context.setOffline(true) + route abort http(s)://",
+  "openMethod": "file:// direct local single-file open",
+  "physicalDeviceTested": false,
+  "physicalDeviceStatus": "PENDING (待驗：手機真機離線開啟與觸控)",
+  "phase": "Phase 2",
+  "bk01BaselineCommit": "b74852a972f2015015aa1106412abdac91734ce1",
+  "mergedHeadCommit": "c3911f6d6e612cdccc8cbdd4e27413f5ad7595f6"
+}

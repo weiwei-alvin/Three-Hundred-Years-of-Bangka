@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "baselinePath": "docs/bangka-3d/bk01/inventory-40-cards.json",
+  "baselineCommit": "b74852a972f2015015aa1106412abdac91734ce1",
+  "baselineSha256": "5eeedb2749c32acf6d3e299d39c5e0cbaa0635dcecf5b8f91525678a32305574",
+  "liteHtmlSha256": "b6574e0ff08d2e8558428196c0ebb1249755ec1d7be57a9fed4f618b94f5f927",
+  "liteScrapedSha256": "78168b5485f20878ca541c41d41b92e068c1e70b2e42568919d2f8042e970d59",
+  "baselineCardCount": 40,
+  "liteCardCount": 40,
+  "baselineOverrideIds": [
+    "act2-temple",
+    "act4-tram-track"
+  ],
+  "liteOverrideIds": [
+    "act2-temple",
+    "act4-tram-track"
+  ],
+  "historicalOverridesMatch": true,
+  "fieldsChecked": [
+    "act",
+    "en",
+    "pos",
+    "ja",
+    "zh",
+    "def_en",
+    "def_zh",
+    "note_heading",
+    "dom_note_body"
+  ],
+  "diffCount": 0,
+  "diffs": [],
+  "verificationMethod": "40 cards scraped via real offline UI in Phase 1 (byte-identical dist/bangka-lite.html) + live Phase 2 --check smoke & full parity assertion against merged BK-01 baseline."
+}

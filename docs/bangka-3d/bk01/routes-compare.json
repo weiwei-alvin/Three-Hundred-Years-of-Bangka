@@ -1,0 +1,337 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "route24": {
+    "idOrderMatch": true,
+    "scoreSequenceMatch": true,
+    "finishTextMatch": true,
+    "domFieldsMatch": true,
+    "landmarksExactMatch": false,
+    "landmarkDiffs": [
+      {
+        "id": "act1-sailboat",
+        "r1": [
+          9.62,
+          0.039,
+          -14.82
+        ],
+        "r2": [
+          9.62,
+          0.037,
+          -14.82
+        ]
+      },
+      {
+        "id": "act3-sedan-chair",
+        "r1": [
+          0.629,
+          0.116,
+          -2.749
+        ],
+        "r2": [
+          0.629,
+          0.084,
+          -2.892
+        ]
+      }
+    ],
+    "count": 24,
+    "r1Finish": "24 / 40 found",
+    "r2Finish": "24 / 40 found",
+    "checkpoints": [
+      {
+        "act": 1,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 1,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 2,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 2,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 3,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 3,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 4,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 4,
+        "count": 6,
+        "nextHidden": false
+      }
+    ],
+    "r1Order": [
+      "act1-ferry",
+      "act1-sailboat",
+      "act1-reeds",
+      "act1-canoe",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-incense-burner",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-fortune-sticks",
+      "act3-well",
+      "act3-sedan-chair",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-shophouse",
+      "act4-red-house",
+      "act4-tram-track",
+      "act4-postbox",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-advertising-tower"
+    ],
+    "r2Order": [
+      "act1-ferry",
+      "act1-sailboat",
+      "act1-reeds",
+      "act1-canoe",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-incense-burner",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-fortune-sticks",
+      "act3-well",
+      "act3-sedan-chair",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-shophouse",
+      "act4-red-house",
+      "act4-tram-track",
+      "act4-postbox",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-advertising-tower"
+    ]
+  },
+  "route40": {
+    "idOrderMatch": true,
+    "scoreSequenceMatch": true,
+    "finishTextMatch": true,
+    "domFieldsMatch": true,
+    "landmarksExactMatch": false,
+    "landmarkDiffs": [
+      {
+        "id": "act1-sailboat",
+        "r1": [
+          9.62,
+          0.038,
+          -14.82
+        ],
+        "r2": [
+          9.62,
+          0.044,
+          -14.821
+        ]
+      },
+      {
+        "id": "act3-sedan-chair",
+        "r1": [
+          0.629,
+          0.063,
+          -2.967
+        ],
+        "r2": [
+          0.629,
+          0.052,
+          -3.211
+        ]
+      }
+    ],
+    "count": 40,
+    "r1Finish": "40 / 40 found",
+    "r2Finish": "40 / 40 found",
+    "checkpoints": [
+      {
+        "act": 1,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 1,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 2,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 2,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 3,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 3,
+        "count": 6,
+        "nextHidden": false
+      },
+      {
+        "act": 4,
+        "count": 5,
+        "nextHidden": true
+      },
+      {
+        "act": 4,
+        "count": 6,
+        "nextHidden": false
+      }
+    ],
+    "reclickCheck": {
+      "tested": true,
+      "id": "act1-ferry",
+      "openedCard": true,
+      "scoreBefore": "1/10",
+      "scoreAfter": "1/10"
+    },
+    "reviewCheck": {
+      "tabs": [
+        {
+          "act": 1,
+          "rows": 10,
+          "disabledCount": 0
+        },
+        {
+          "act": 2,
+          "rows": 10,
+          "disabledCount": 0
+        },
+        {
+          "act": 3,
+          "rows": 10,
+          "disabledCount": 0
+        },
+        {
+          "act": 4,
+          "rows": 10,
+          "disabledCount": 0
+        }
+      ]
+    },
+    "restartCheck": {
+      "act": 1,
+      "score": "0/10"
+    },
+    "r1Order": [
+      "act1-ferry",
+      "act1-sailboat",
+      "act1-reeds",
+      "act1-canoe",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act1-carrying-pole",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-incense-burner",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-fortune-sticks",
+      "act2-lantern",
+      "act2-herb-stall",
+      "act2-altar-table",
+      "act2-stage",
+      "act3-well",
+      "act3-sedan-chair",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-shophouse",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-signboard",
+      "act3-oil-lamp",
+      "act4-red-house",
+      "act4-tram-track",
+      "act4-postbox",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-advertising-tower",
+      "act4-cafe",
+      "act4-street-lamp",
+      "act4-stall",
+      "act4-market"
+    ],
+    "r2Order": [
+      "act1-ferry",
+      "act1-sailboat",
+      "act1-reeds",
+      "act1-canoe",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act1-carrying-pole",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-incense-burner",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-fortune-sticks",
+      "act2-lantern",
+      "act2-herb-stall",
+      "act2-altar-table",
+      "act2-stage",
+      "act3-well",
+      "act3-sedan-chair",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-shophouse",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-signboard",
+      "act3-oil-lamp",
+      "act4-red-house",
+      "act4-tram-track",
+      "act4-postbox",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-advertising-tower",
+      "act4-cafe",
+      "act4-street-lamp",
+      "act4-stall",
+      "act4-market"
+    ]
+  }
+}

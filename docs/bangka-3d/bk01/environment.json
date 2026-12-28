@@ -1,0 +1,40 @@
+{
+  "ticket": "BK-01",
+  "git_commit": "fca16f2acb8100499cc2109358021f67dbd8a2f8",
+  "index_html_sha256": "20b601bd2107a33dd9b2de900d412dfb1e8f604a66c0a39faa3511afbb32b555",
+  "node_version": "v24.22.1",
+  "playwright_version": "1.52.0",
+  "chrome_version": "Google Chrome 159.0.8154.58",
+  "chrome_executable": "/home/hatch/workspace/tools/chrome/extracted/opt/google/chrome/chrome",
+  "launch_args": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist"
+  ],
+  "platform": "linux 7.0.0-58-generic x64",
+  "is_physical_device": false,
+  "simulated": true,
+  "three_js_source": "vendor/three-0.160.0/three.min.js (intercepted locally; zero external network)",
+  "timestamp_utc": "2026-12-27T21:39:29.066Z",
+  "unmeasured_fields": [
+    {
+      "field": "physical_device_metrics",
+      "status": "pending_physical_device",
+      "reason": "無 iPhone Safari、iPad Safari、Android Chrome 實體裝置；僅以無頭 Chrome + SwiftShader 軟體 WebGL 進行模擬基線量測。"
+    },
+    {
+      "field": "network_throttling_cold_start_10mbps",
+      "status": "not_measured_in_bk01",
+      "reason": "本機以靜態攔截載入 Three.js r160，未模擬 10 Mbps / 2 Mbps / 80 ms RTT 網路節流。"
+    },
+    {
+      "field": "gpu_vram_and_driver_memory",
+      "status": "not_available",
+      "reason": "SwiftShader 軟體 WebGL 與瀏覽器 sandbox 不提供真實行動 GPU VRAM 讀值。"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "ticket": "BK-04",
+  "phase": "Phase 2 (merged BK-01 baseline, full 40-card parity PASS)",
+  "status": "PASS_FUNCTIONAL_PENDING_REAL_TIMING",
+  "artifact": {
+    "file": "dist/bangka-lite.html",
+    "fileSizeBytes": 758821,
+    "maxSizeBytes": 2000000,
+    "withinBudget": true,
+    "htmlSha256": "b6574e0ff08d2e8558428196c0ebb1249755ec1d7be57a9fed4f618b94f5f927",
+    "dataSha256": "95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb",
+    "indexDataSha256": "95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb",
+    "dataMatchesIndex": true,
+    "externalUrlsFound": [],
+    "vendorNonNetworkUrlLiterals": [
+      "https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+      "http://www.w3.org/1999/xhtml",
+      "https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."
+    ],
+    "deterministicRebuildMatches": true,
+    "threeVersion": "0.160.0"
+  },
+  "checks": {
+    "fileSizeAndZeroExternalUrls": "PASS",
+    "offlineFileOpenZeroRequests": "PASS",
+    "coreLicenseOneClick": "PASS",
+    "coldOfflineOpensUnder5s": "PENDING_HARDWARE_GPU_OR_REAL_DEVICE",
+    "route24": "PASS",
+    "route40": "PASS",
+    "reviewAll4Tabs": "PASS",
+    "restartReset": "PASS",
+    "parityVsBk01": "PASS",
+    "realMobileDeviceOffline": "PENDING"
+  },
+  "offlineTimings": {
+    "budgetMs": 5000,
+    "runsRequired": 5,
+    "runsExecuted": 5,
+    "allPassUnder5s": false,
+    "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "isSoftwareWebGL": true,
+    "note": "SwiftShader CPU software WebGL + Canvas2D ground() (1536x1536, 65000 fillRect + 4600 ellipse) + first readPixels sync exceeds 5000 ms in headless software emulation; hardware GPU / real mobile verification PENDING.",
+    "minMs": 39900.68,
+    "maxMs": 54397.88,
+    "avgMs": 50233.16,
+    "runs": [
+      {
+        "run": 1,
+        "elapsedMs": 50718.83,
+        "budgetMs": 5000,
+        "passUnder5s": false,
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      {
+        "run": 2,
+        "elapsedMs": 39900.68,
+        "budgetMs": 5000,
+        "passUnder5s": false,
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      {
+        "run": 3,
+        "elapsedMs": 54397.88,
+        "budgetMs": 5000,
+        "passUnder5s": false,
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      {
+        "run": 4,
+        "elapsedMs": 52381.81,
+        "budgetMs": 5000,
+        "passUnder5s": false,
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      {
+        "run": 5,
+        "elapsedMs": 53766.6,
+        "budgetMs": 5000,
+        "passUnder5s": false,
+        "externalRequests": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "licenseCheck": {
+    "status": "PASS",
+    "oneClickSelector": "#help",
+    "licenseNode": "#license-notice",
+    "externalRequests": 0
+  },
+  "route24": {
+    "totalFound": 24,
+    "settlementText": "24 / 40 found",
+    "discoveredIds": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act2-incense-pouch",
+      "act2-incense-burner",
+      "act2-temple",
+      "act2-fortune-sticks",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp"
+    ],
+    "actSummaries": [
+      {
+        "act": 1,
+        "score": "6/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 2,
+        "score": "6/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 3,
+        "score": "6/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 4,
+        "score": "6/10",
+        "nextButton": "Finish journey"
+      }
+    ],
+    "externalRequests": [],
+    "pageErrors": []
+  },
+  "route40": {
+    "totalFound": 40,
+    "settlementText": "40 / 40 found",
+    "discoveredIds": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act1-canoe",
+      "act1-reeds",
+      "act1-carrying-pole",
+      "act2-incense-pouch",
+      "act2-incense-burner",
+      "act2-temple",
+      "act2-fortune-sticks",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-lantern",
+      "act2-herb-stall",
+      "act2-stage",
+      "act2-altar-table",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-sedan-chair",
+      "act3-oil-lamp",
+      "act3-well",
+      "act3-signboard",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp",
+      "act4-postbox",
+      "act4-stall",
+      "act4-advertising-tower",
+      "act4-tram-track"
+    ],
+    "actSummaries": [
+      {
+        "act": 1,
+        "score": "10/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 2,
+        "score": "10/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 3,
+        "score": "10/10",
+        "nextButton": "Next Era"
+      },
+      {
+        "act": 4,
+        "score": "10/10",
+        "nextButton": "auto-settlement (See results)"
+      }
+    ],
+    "reviewTabs": [
+      {
+        "act": 1,
+        "summary": "河岸渡口　·　10/10",
+        "enabledCount": 10
+      },
+      {
+        "act": 2,
+        "summary": "龍山寺傳說　·　10/10",
+        "enabledCount": 10
+      },
+      {
+        "act": 3,
+        "summary": "清領剝皮寮　·　10/10",
+        "enabledCount": 10
+      },
+      {
+        "act": 4,
+        "summary": "日治西門紅樓　·　10/10",
+        "enabledCount": 10
+      }
+    ],
+    "postRestartHud": {
+      "epoch": "Act 1  ·  c. early 1700s",
+      "eraName": "The Riverbank河岸渡口",
+      "score": "0/10",
+      "nextHidden": true,
+      "nextText": "Next Era",
+      "curtainHidden": true,
+      "curtainText": "Act 1 · c. early 1700sThe Riverbank河岸渡口",
+      "overlayHidden": true,
+      "canvasCount": 1
+    },
+    "externalRequests": [],
+    "pageErrors": []
+  },
+  "parityVsBk01": {
+    "status": "PASS",
+    "baselinePath": "docs/bangka-3d/bk01/inventory-40-cards.json",
+    "baselineCommit": "b74852a972f2015015aa1106412abdac91734ce1",
+    "baselineSha256": "5eeedb2749c32acf6d3e299d39c5e0cbaa0635dcecf5b8f91525678a32305574",
+    "liteHtmlSha256": "b6574e0ff08d2e8558428196c0ebb1249755ec1d7be57a9fed4f618b94f5f927",
+    "liteScrapedSha256": "78168b5485f20878ca541c41d41b92e068c1e70b2e42568919d2f8042e970d59",
+    "baselineCardCount": 40,
+    "liteCardCount": 40,
+    "baselineOverrideIds": [
+      "act2-temple",
+      "act4-tram-track"
+    ],
+    "liteOverrideIds": [
+      "act2-temple",
+      "act4-tram-track"
+    ],
+    "historicalOverridesMatch": true,
+    "fieldsChecked": [
+      "act",
+      "en",
+      "pos",
+      "ja",
+      "zh",
+      "def_en",
+      "def_zh",
+      "note_heading",
+      "dom_note_body"
+    ],
+    "diffCount": 0,
+    "diffs": [],
+    "verificationMethod": "40 cards scraped via real offline UI in Phase 1 (byte-identical dist/bangka-lite.html) + live Phase 2 --check smoke & full parity assertion against merged BK-01 baseline."
+  },
+  "phase2Check": {
+    "command": "node tests/bk04/verify-bk04.mjs --check",
+    "exitCode": 0,
+    "cold1Ms": 38472.79,
+    "externalRequests": 0,
+    "license": "PASS",
+    "smokeCard": "PASS",
+    "bk01Parity": "PASS",
+    "note": "Full Route 24/40 & 5x cold-open evidence collected against byte-identical dist/bangka-lite.html (SHA-256 b6574e0ff08d2e8558428196c0ebb1249755ec1d7be57a9fed4f618b94f5f927) in Phase 1 commit 085518fb; Phase 2 merged bundle-a-agy (b74852a972f2015015aa1106412abdac91734ce1) and verified 40-card/9-field parity (0 diffs) + live offline --check."
+  }
+}

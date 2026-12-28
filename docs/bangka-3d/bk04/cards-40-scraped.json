@@ -1,0 +1,806 @@
+{
+  "ticket": "BK-04",
+  "count": 40,
+  "cards": [
+    {
+      "id": "act1-sailboat",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　1/10",
+      "en": "sailboat",
+      "pos": "n.",
+      "ja": "帆船（はんせん）",
+      "zh": "帆船",
+      "def_en": "A boat moved by wind in its sails.",
+      "def_zh": "靠風帆航行的船。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Chinese sailboats carried goods between Bangka and the mainland.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-ferry",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　2/10",
+      "en": "ferry pier",
+      "pos": "n.",
+      "ja": "渡し場（わたしば）",
+      "zh": "渡口",
+      "def_en": "A place where boats carry people across a river.",
+      "def_zh": "船隻載人渡河的地方。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Bangka began as a river crossing on the Tamsui River system.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-banyan",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　3/10",
+      "en": "banyan tree",
+      "pos": "n.",
+      "ja": "ガジュマル",
+      "zh": "榕樹",
+      "def_en": "A large tree with roots that grow down from its branches.",
+      "def_zh": "枝條垂下氣根的大樹。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Remember this tree. In Act 2, a legend begins under it.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-thatched-hut",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　4/10",
+      "en": "thatched hut",
+      "pos": "n.",
+      "ja": "茅葺き小屋（かやぶきごや）",
+      "zh": "茅草屋",
+      "def_en": "A small house with a roof made of dried grass.",
+      "def_zh": "用乾草蓋屋頂的小屋。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Ketagalan indigenous families lived here before the town grew.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-straw-shed",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　5/10",
+      "en": "straw shed",
+      "pos": "n.",
+      "ja": "藁小屋（わらごや）",
+      "zh": "草寮",
+      "def_en": "A simple shelter made of straw and bamboo.",
+      "def_zh": "用稻草和竹子搭的簡易住所。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Early Han immigrants lived in sheds like this.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-fishing-net",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　6/10",
+      "en": "fishing net",
+      "pos": "n.",
+      "ja": "漁網（ぎょもう）",
+      "zh": "漁網",
+      "def_en": "A net used to catch fish.",
+      "def_zh": "捕魚用的網。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "The river fed the first settlement.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-clay-pot",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　7/10",
+      "en": "clay pot",
+      "pos": "n.",
+      "ja": "土器（どき）",
+      "zh": "陶罐",
+      "def_en": "A container made of baked clay.",
+      "def_zh": "陶土燒製的容器。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Used for water, rice, and trade goods.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-canoe",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　8/10",
+      "en": "canoe",
+      "pos": "n.",
+      "ja": "カヌー",
+      "zh": "獨木舟",
+      "def_en": "A narrow boat made from a single tree trunk.",
+      "def_zh": "整根樹幹挖成的小船。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Indigenous boatmen knew every bend of the river.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-reeds",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　9/10",
+      "en": "reeds",
+      "pos": "n.",
+      "ja": "葦（あし）",
+      "zh": "蘆葦",
+      "def_en": "Tall grass that grows at the edge of rivers.",
+      "def_zh": "長在河邊的高草。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Reed beds marked the old riverbank.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act1-carrying-pole",
+      "act": 1,
+      "eyebrow": "Discovered　·　Act 1　10/10",
+      "en": "carrying pole",
+      "pos": "n.",
+      "ja": "天秤棒（てんびんぼう）",
+      "zh": "扁擔",
+      "def_en": "A pole carried on the shoulder with loads at both ends.",
+      "def_zh": "挑在肩上、兩端掛重物的長桿。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Everything moved on shoulders before carts and cars.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-incense-pouch",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　1/10",
+      "en": "incense pouch",
+      "pos": "n.",
+      "ja": "香り袋（かおりぶくろ）",
+      "zh": "香火袋",
+      "def_en": "A small cloth pouch of incense ash, carried for blessing.",
+      "def_zh": "裝香灰的小布袋，隨身佩戴求平安。",
+      "noteLabel": "LEGEND · 傳說",
+      "note": "LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-temple",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　3/10",
+      "en": "temple",
+      "pos": "n.",
+      "ja": "お寺（おてら）",
+      "zh": "廟宇",
+      "def_en": "A building for worship.",
+      "def_zh": "祭祀神明的建築。",
+      "noteLabel": "HISTORICAL CONTEXT · 史實補充",
+      "note": "Work began in 1738. The main hall was completed in 1740. 龍山寺於 1738 年動工，1740 年正殿落成。",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "act2-stone-lion",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　5/10",
+      "en": "stone lion",
+      "pos": "n.",
+      "ja": "石獅子（いしじし）",
+      "zh": "石獅",
+      "def_en": "A lion statue guarding a temple gate.",
+      "def_zh": "守護廟門的獅子石雕。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Lions guard the entrance against evil spirits.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "act2-dragon-pillar",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　6/10",
+      "en": "dragon pillar",
+      "pos": "n.",
+      "ja": "龍柱（りゅうばしら）",
+      "zh": "龍柱",
+      "def_en": "A stone pillar carved with a dragon.",
+      "def_zh": "刻有龍紋的石柱。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Dragons bring rain and protection.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-incense-burner",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　2/10",
+      "en": "incense burner",
+      "pos": "n.",
+      "ja": "香炉（こうろ）",
+      "zh": "香爐",
+      "def_en": "A vessel where incense sticks are burned.",
+      "def_zh": "插香焚燒的爐具。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Worshippers pray with incense in hand.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-fortune-sticks",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　4/10",
+      "en": "fortune sticks",
+      "pos": "n.",
+      "ja": "おみくじ",
+      "zh": "籤",
+      "def_en": "Bamboo sticks drawn to ask the gods for guidance.",
+      "def_zh": "抽取以請示神明的竹籤。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Each stick matches a written fortune poem.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-lantern",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　7/10",
+      "en": "lantern",
+      "pos": "n.",
+      "ja": "提灯（ちょうちん）",
+      "zh": "燈籠",
+      "def_en": "A portable light in a paper or cloth cover.",
+      "def_zh": "紙或布罩著的可攜式燈。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Lanterns lit the temple front on festival nights.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-herb-stall",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　8/10",
+      "en": "herb stall",
+      "pos": "n.",
+      "ja": "薬草店（やくそうてん）",
+      "zh": "青草攤",
+      "def_en": "A stall selling medicinal herbs.",
+      "def_zh": "販售藥用青草的攤位。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Herb Lane beside the temple still sells traditional remedies.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-stage",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　9/10",
+      "en": "temple stage",
+      "pos": "n.",
+      "ja": "野外舞台（やがいぶたい）",
+      "zh": "戲台",
+      "def_en": "An outdoor stage for opera performed for the gods.",
+      "def_zh": "為神明演戲的戶外戲台。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Opera was entertainment for people and gods alike.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act2-altar-table",
+      "act": 2,
+      "eyebrow": "Discovered　·　Act 2　10/10",
+      "en": "offering table",
+      "pos": "n.",
+      "ja": "供物台（くもつだい）",
+      "zh": "供桌",
+      "def_en": "A table holding food offerings for the gods.",
+      "def_zh": "擺放供品的桌子。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Fruit, cakes, and flowers express gratitude.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-arcade",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　1/10",
+      "en": "arcade",
+      "pos": "n.",
+      "ja": "アーケード",
+      "zh": "騎樓",
+      "def_en": "A covered walkway along the front of shops.",
+      "def_zh": "店面前的有頂走廊。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Arcades shelter shoppers from sun and rain — a Taiwan street signature.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-red-brick",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　2/10",
+      "en": "red brick",
+      "pos": "n.",
+      "ja": "赤レンガ（あかレンガ）",
+      "zh": "紅磚",
+      "def_en": "A building block of baked red clay.",
+      "def_zh": "紅色陶土燒製的建材。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Bopiliao's red-brick shophouses still stand today.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-shophouse",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　3/10",
+      "en": "shophouse",
+      "pos": "n.",
+      "ja": "店舗兼住宅（てんぽけんじゅうたく）",
+      "zh": "街屋",
+      "def_en": "A building with a shop below and a home above.",
+      "def_zh": "樓下做生意、樓上住人的房子。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Merchant families lived above their stores.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-tea-shop",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　4/10",
+      "en": "tea shop",
+      "pos": "n.",
+      "ja": "茶屋（ちゃや）",
+      "zh": "茶行",
+      "def_en": "A shop selling tea leaves.",
+      "def_zh": "販售茶葉的商行。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Tea made Bangka rich; it was shipped around the world.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-rice-sack",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　5/10",
+      "en": "rice sack",
+      "pos": "n.",
+      "ja": "米袋（こめぶくろ）",
+      "zh": "米袋",
+      "def_en": "A large bag for storing rice.",
+      "def_zh": "裝米的大袋子。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Rice and tea were the two pillars of Bangka trade.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-abacus",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　6/10",
+      "en": "abacus",
+      "pos": "n.",
+      "ja": "そろばん",
+      "zh": "算盤",
+      "def_en": "A frame with beads used for counting.",
+      "def_zh": "撥動算珠計算的工具。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Shopkeepers calculated faster than early calculators.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "act3-sedan-chair",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　7/10",
+      "en": "sedan chair",
+      "pos": "n.",
+      "ja": "駕籠（かご）",
+      "zh": "轎子",
+      "def_en": "A seat carried on poles by two bearers.",
+      "def_zh": "由轎夫抬著走的座椅。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Wealthy merchants rode; everyone else walked.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-oil-lamp",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　8/10",
+      "en": "oil lamp",
+      "pos": "n.",
+      "ja": "油灯（ゆとう）",
+      "zh": "油燈",
+      "def_en": "A lamp that burns oil with a wick.",
+      "def_zh": "燃燒燈油的燈。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Before electricity, night streets glowed with oil lamps.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-well",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　9/10",
+      "en": "well",
+      "pos": "n.",
+      "ja": "井戸（いど）",
+      "zh": "水井",
+      "def_en": "A deep hole dug to reach underground water.",
+      "def_zh": "挖深取地下水的洞。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Neighborhood wells were daily gathering points.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act3-signboard",
+      "act": 3,
+      "eyebrow": "Discovered　·　Act 3　10/10",
+      "en": "signboard",
+      "pos": "n.",
+      "ja": "看板（かんばん）",
+      "zh": "招牌",
+      "def_en": "A board showing a shop's name.",
+      "def_zh": "寫著店名的牌子。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Bopiliao's name: peeling bark or peeling hides? Two theories, still debated.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-red-house",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　1/10",
+      "en": "octagonal tower",
+      "pos": "n.",
+      "ja": "八角塔（はっかくとう）",
+      "zh": "八角樓",
+      "def_en": "An eight-sided tower.",
+      "def_zh": "八邊形的樓塔。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "FACT: the Red House opened in 1908, designed by architect Kondo Juro.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-market",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　2/10",
+      "en": "market",
+      "pos": "n.",
+      "ja": "市場（いちば）",
+      "zh": "市場",
+      "def_en": "A place where people buy and sell goods.",
+      "def_zh": "買賣貨品的地方。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "The Red House was Taipei's first official public market.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-rickshaw",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　3/10",
+      "en": "rickshaw",
+      "pos": "n.",
+      "ja": "人力車（じんりきしゃ）",
+      "zh": "人力車",
+      "def_en": "A two-wheeled cart pulled by a person.",
+      "def_zh": "由人拉動的兩輪車。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Rickshaws were the taxis of Japanese-era Taipei.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-bicycle",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　4/10",
+      "en": "bicycle",
+      "pos": "n.",
+      "ja": "自転車（じてんしゃ）",
+      "zh": "腳踏車",
+      "def_en": "A two-wheeled vehicle moved by pedals.",
+      "def_zh": "踩踏板前進的兩輪車。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Bicycles were modern status symbols in 1908.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-cafe",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　5/10",
+      "en": "café",
+      "pos": "n.",
+      "ja": "喫茶店（きっさてん）",
+      "zh": "喫茶店",
+      "def_en": "A shop serving coffee and light meals.",
+      "def_zh": "供應咖啡與輕食的店。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Cafés brought a new urban culture to Ximending.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-street-lamp",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　6/10",
+      "en": "electric street lamp",
+      "pos": "n.",
+      "ja": "電灯（でんとう）",
+      "zh": "電燈",
+      "def_en": "A street light powered by electricity.",
+      "def_zh": "用電力的路燈。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Electric light turned Ximending into a night district.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-postbox",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　7/10",
+      "en": "postbox",
+      "pos": "n.",
+      "ja": "郵便ポスト（ゆうびんポスト）",
+      "zh": "郵筒",
+      "def_en": "A box where letters are posted.",
+      "def_zh": "投寄信件的箱子。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "The round red postbox is a Japanese-era design.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-stall",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　8/10",
+      "en": "market stall",
+      "pos": "n.",
+      "ja": "屋台（やたい）",
+      "zh": "攤位",
+      "def_en": "A small open shop in a market.",
+      "def_zh": "市場裡的小型攤販位置。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Vendors sold food, cloth, and daily goods.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-advertising-tower",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　9/10",
+      "en": "advertising tower",
+      "pos": "n.",
+      "ja": "広告塔（こうこくとう）",
+      "zh": "廣告塔",
+      "def_en": "A tower covered with advertisements.",
+      "def_zh": "貼滿廣告的塔柱。",
+      "noteLabel": "FIELD NOTE · 艋舺小記",
+      "note": "Advertising towers were the billboards of 1908.",
+      "continueText": "Keep exploring",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "act4-tram-track",
+      "act": 4,
+      "eyebrow": "Discovered　·　Act 4　10/10",
+      "en": "tram track",
+      "pos": "n.",
+      "ja": "路面電車の線路（ろめんでんしゃのせんろ）",
+      "zh": "電車軌道",
+      "def_en": "Rails for a street tram.",
+      "def_zh": "路面電車行駛的軌道。",
+      "noteLabel": "HISTORICAL CONTEXT · 史實補充",
+      "note": "Imagined scene. Taipei’s 1928 tram proposal was never built. 此處軌道為情境想像，臺北 1928 年市電計畫並未實現。",
+      "continueText": "See results",
+      "discoveryMethod": "real-ui-book-locate-canvas-click",
+      "attempts": 1,
+      "clickOffset": [
+        0,
+        0
+      ]
+    }
+  ]
+}

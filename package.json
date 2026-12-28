@@ -1,0 +1,10 @@
+{
+  "name": "bangka-300-package-a",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.52.0",
+    "three": "0.160.0"
+  }
+}

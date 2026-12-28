@@ -1,0 +1,24 @@
+{
+  "ticket": "BK-02",
+  "branch": "bundle-a-agy",
+  "gitSha": "9cfedaf91681caedcfb796fc927f1978b238d462",
+  "nodeVersion": "v24.22.1",
+  "playwrightVersion": "1.52.0",
+  "threeVersion": "0.160.0",
+  "chromePath": "/home/hatch/workspace/tools/chrome/extracted/opt/google/chrome/chrome",
+  "chromeArgs": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "physicalDeviceTested": false,
+  "physicalDeviceStatus": "pending"
+}

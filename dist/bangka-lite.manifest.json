@@ -1,0 +1,27 @@
+{
+  "ticket": "BK-04",
+  "edition": "bk04-lite-offline",
+  "file": "dist/bangka-lite.html",
+  "fileSizeBytes": 758821,
+  "maxSizeBytes": 2000000,
+  "withinBudget": true,
+  "htmlSha256": "b6574e0ff08d2e8558428196c0ebb1249755ec1d7be57a9fed4f618b94f5f927",
+  "indexHtmlSha256": "20b601bd2107a33dd9b2de900d412dfb1e8f604a66c0a39faa3511afbb32b555",
+  "dataSha256": "95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb",
+  "indexDataSha256": "95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb",
+  "dataMatchesIndex": true,
+  "actCount": 4,
+  "cardCount": 40,
+  "threeVersion": "0.160.0",
+  "threeJsBytes": 669884,
+  "threeJsSha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+  "threeLicenseSha256": "ba39277154268376dcf6558237c71524c24b415f4e1c0047ee6a6df8003000c5",
+  "externalUrlsFound": [],
+  "vendorNonNetworkUrlLiterals": [
+    "https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+    "http://www.w3.org/1999/xhtml",
+    "https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."
+  ],
+  "paidAssets": 0,
+  "deterministic": true
+}
