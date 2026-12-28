@@ -11,7 +11,7 @@ import {publish} from '../pier/build.mjs';
 
 const {parts,...meta}=JSON.parse(readFileSync('pipeline/river/source.json'));
 const io=new NodeIO(), hash=b=>createHash('sha256').update(b).digest('hex');
-const anchors={canoe:[0,0.07,0.62],banyan:[1.28,.12,1.05]};
+const anchors={reeds:[2.61,0.06,-0.62],canoe:[0,0.07,0.62],banyan:[1.28,.12,1.05]};
 export async function check(id,rows,bytes,limit=12000){
  try{
    assert.equal(rows.length,1,'duplicate');

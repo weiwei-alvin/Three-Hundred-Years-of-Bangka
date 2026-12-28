@@ -1,0 +1,16 @@
+156.0.8078.79 10
+high { calls: 50, triangles: 68258, shore: 'mist' }
+high d [ 3.2796, 2.1285, 10.1 ]
+high w [ 3.2796, 2.2685, -2.179 ]
+high s [ 3.2796, 2.1559, 4.0266 ]
+high reeds twice 1/10
+low { calls: 50, triangles: 64094, shore: 'clear' }
+low a [ -3.0198, 2.1284, 10.1 ]
+low w [ -3.0198, 2.272, -2.1802 ]
+low s [ -3.0198, 2.1635, 4.0251 ]
+low reeds twice 1/10
+lite { calls: 48, triangles: 64250, shore: 'clear' }
+lite d [ 3.1602, 2.128, 10.1 ]
+lite w [ 3.1602, 2.2685, -2.2996 ]
+lite s [ 3.1602, 2.1645, 4.0744 ]
+lite reeds twice 1/10

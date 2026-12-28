@@ -8,7 +8,7 @@ const probe=fs.readFileSync('tests/bk01/probe.js','utf8');
 const save=(name,data)=>{if(out)fs.writeFileSync(out+'/'+name,data)};
 console.log(browser.version(),ticket);
 try{
-for(const level of ['high','lite']){
+for(const level of ticket==='10'?['high','low','lite']:['high','lite']){
  const p=await browser.newPage({hasTouch:true,viewport:{width:640,height:360}}), errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(e)});
  if(level==='lite'){
@@ -70,7 +70,23 @@ for(const level of ['high','lite']){
    }
    if(level==='lite')await move('w',()=>__bk01Probe.getTelemetry().cameraPos[2]<-4);
  }
- const targets=ticket==='09'?['sailboat','canoe']:['banyan'];
+ if(ticket==='10'){
+   const state=await p.evaluate(()=>{const {calls,triangles}=__bk01Probe.getTelemetry();return {calls,triangles,shore:document.querySelector('#view').dataset.shore}});
+   console.log(level,state);
+   assert.equal(state.shore,level==='high'?'mist':'clear');
+   await shot('water');
+   const right=level!=='low';
+   await move(right?'d':'a',right?()=>__bk01Probe.getTelemetry().cameraPos[0]>3:()=>__bk01Probe.getTelemetry().cameraPos[0]<-3);
+   await move('w',()=>__bk01Probe.getTelemetry().cameraPos[2]<-2.12);
+   await p.keyboard.down('w');await p.waitForTimeout(650);await p.keyboard.up('w');
+   assert.ok((await pose())[2]>=-2.58);
+   await move('s',()=>__bk01Probe.getTelemetry().cameraPos[2]>4);
+   if(level==='lite'){
+     await p.evaluate(()=>document.querySelector('#view canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+     await p.waitForSelector('[data-ferry="canvas"]');
+   }
+ }
+ const targets=ticket==='10'?['reeds']:ticket==='09'?['sailboat','canoe']:['banyan'];
  for(const [i,id] of targets.entries()){
    await p.click('#book');await p.click('[data-id="act1-'+id+'"]');await p.waitForTimeout(650);
    await shot(id);

@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "author": "Bangka Project Contributors (GPT-6.3 Astra)",
+    "source": "pipeline/river/detail.py",
+    "period": "early 1700s (inferred)",
+    "license": "SELF-OWNED-PROJECT/internal-v1",
+    "rights": [
+      "commercial",
+      "adapt",
+      "web-redistribute",
+      "AI-assisted"
+    ],
+    "cost": 0,
+    "texture": false,
+    "date": "2026-12-28",
+    "changes": "Blender 程序造型，去重、移除未用屬性，轉為合批頂點",
+    "card": "act1-reeds",
+    "title": "岸邊蘆葦穗",
+    "anchor": [
+      2.61,
+      0.06,
+      -0.62
+    ],
+    "fallback": "bank() / act1-reeds",
+    "id": "act1-detail-reeds-v1-near"
+  },
+  "before": {
+    "bounds": {
+      "min": [
+        -0.05900000035762787,
+        0,
+        -0.032999999821186066
+      ],
+      "max": [
+        0.05900000035762787,
+        0.3400000035762787,
+        0
+      ]
+    },
+    "triangles": 4,
+    "materials": 1,
+    "bytes": 1360,
+    "sha256": "b4e728f0913865e54e2b446b255c7ffdb2c89bfc731c5ba9ce721e65fdcf27f3"
+  },
+  "after": {
+    "bounds": {
+      "min": [
+        -0.05900000035762787,
+        0,
+        -0.032999999821186066
+      ],
+      "max": [
+        0.05900000035762787,
+        0.3400000035762787,
+        0
+      ]
+    },
+    "triangles": 4,
+    "materials": 1,
+    "bytes": 1356,
+    "sha256": "7ae84cc15b2a76b96e1ce55b00fccf1db49f82211919e252cd81a39968aebc48"
+  }
+}
