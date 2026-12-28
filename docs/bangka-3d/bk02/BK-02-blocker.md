@@ -1,5 +1,7 @@
 # BK-02 開工檢查（阻斷紀錄）
 
+> 2026-12-28 更新：阻斷已解除。使用者以合併 PR #43（main `31f6816`）放行 BK-01，BK-02 在 main `f34456c` 上實作，見 [README.md](README.md)。以下保留 2026-12-27 的原始紀錄。
+
 - 日期：2026-12-27（台北）
 - 工單：[BK-02 #3](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/3)；父規格：[BKG-3D #1](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/1)
 - 角色：主責（Claude Opus 5.5）
