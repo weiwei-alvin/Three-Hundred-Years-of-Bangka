@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "author": "Bangka Project Contributors (GPT-6.3 Astra)",
+    "source": "pipeline/river/detail.py",
+    "period": "early 1700s (inferred)",
+    "license": "SELF-OWNED-PROJECT/internal-v1",
+    "rights": [
+      "commercial",
+      "adapt",
+      "web-redistribute",
+      "AI-assisted"
+    ],
+    "cost": 0,
+    "texture": false,
+    "date": "2026-12-28",
+    "changes": "Blender 程序造型，去重、移除未用屬性，轉為合批頂點",
+    "card": "act1-banyan",
+    "title": "榕葉",
+    "anchor": [
+      1.28,
+      0.12,
+      1.05
+    ],
+    "fallback": "bank() / act1-banyan",
+    "id": "act1-detail-banyan-v1-near"
+  },
+  "before": {
+    "bounds": {
+      "min": [
+        -0.08100000023841858,
+        0,
+        -0.03999999910593033
+      ],
+      "max": [
+        0.08100000023841858,
+        0.3400000035762787,
+        0
+      ]
+    },
+    "triangles": 4,
+    "materials": 1,
+    "bytes": 1360,
+    "sha256": "030a75c5c42399cf28dd23c86a479a9e67789e8bca0f5d5f93adb2f0a493261a"
+  },
+  "after": {
+    "bounds": {
+      "min": [
+        -0.08100000023841858,
+        0,
+        -0.03999999910593033
+      ],
+      "max": [
+        0.08100000023841858,
+        0.3400000035762787,
+        0
+      ]
+    },
+    "triangles": 4,
+    "materials": 1,
+    "bytes": 1360,
+    "sha256": "4dda92650eca76e3f84a66709293c5124eb99405b99ddc8eb94da21da1de0d04"
+  }
+}

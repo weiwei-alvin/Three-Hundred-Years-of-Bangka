@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "1.52.0",
+  "command": "node tests/river/run.mjs 09",
+  "exitCode": 0,
+  "output": "156.0.8078.79 09\nhigh 0 39 0.027 0.063\nhigh 1 39 0.03 0.159\nhigh sailboat twice 1/10\nhigh canoe twice 2/10\nlite 0 36 0.027 0.063\nlite 1 36 0.03 0.16\nlite w [ 0, 2.306, -4.0186 ]\nlite sailboat twice 1/10\nlite canoe twice 2/10\n",
+  "loaded": "playwright"
+}

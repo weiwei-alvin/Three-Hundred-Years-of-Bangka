@@ -1,0 +1,9 @@
+{
+  "tool": "gltf-transform",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "4.5.1",
+  "command": "node tests/river/asset.mjs canoe",
+  "exitCode": 0,
+  "output": "{\n  author: 'Bangka Project Contributors (GPT-6.3 Astra)',\n  source: 'pipeline/river/detail.py',\n  period: 'early 1700s (inferred)',\n  license: 'SELF-OWNED-PROJECT/internal-v1',\n  rights: [ 'commercial', 'adapt', 'web-redistribute', 'AI-assisted' ],\n  cost: 0,\n  texture: false,\n  date: '2026-12-28',\n  changes: 'Blender 程序造型，去重、移除未用屬性，轉為合批頂點',\n  card: 'act1-canoe',\n  title: '獨木舟木槳與三桅帆船（船型推定）',\n  anchor: [ 0, 0.07, 0.62 ],\n  fallback: 'bank() / act1-canoe',\n  id: 'act1-detail-canoe-v1-near'\n} 1\ncost act1-canoe cost\n\n2 !== 0\n → bank() / act1-canoe\nlicense act1-canoe license\n+ actual - expected\n\n+ '?'\n- 'SELF-OWNED-PROJECT/internal-v1'\n → bank() / act1-canoe\nrights act1-canoe rights\n+ actual - expected\n\n+ 'NC'\n- [\n-   'commercial',\n-   'adapt',\n-   'web-redistribute',\n-   'AI-assisted'\n- ]\n → bank() / act1-canoe\nauthor act1-canoe author → bank() / act1-canoe\ntexture act1-canoe texture\n\ntrue !== false\n → bank() / act1-canoe\nperiod act1-canoe period\n+ actual - expected\n\n+ '1908'\n- 'early 1700s (inferred)'\n → bank() / act1-canoe\ncard act1-canoe card\n\n'' !== 'act1-canoe'\n → bank() / act1-canoe\nduplicate act1-canoe duplicate\n\n2 !== 1\n → bank() / act1-canoe\nglb act1-canoe GLB Invalid data: could not detect glTF format. → bank() / act1-canoe\nfallback act1-canoe fallback\n+ actual - expected\n\n+ ''\n- 'bank() / act1-canoe'\n → bank() / act1-canoe\nbudget act1-canoe budget → bank() / act1-canoe\n",
+  "loaded": "@gltf-transform/core"
+}

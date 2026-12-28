@@ -1,0 +1,9 @@
+{
+  "tool": "gltf-transform",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "4.5.1",
+  "command": "node tests/river/asset.mjs banyan",
+  "exitCode": 0,
+  "output": "{\n  author: 'Bangka Project Contributors (GPT-6.3 Astra)',\n  source: 'pipeline/river/detail.py',\n  period: 'early 1700s (inferred)',\n  license: 'SELF-OWNED-PROJECT/internal-v1',\n  rights: [ 'commercial', 'adapt', 'web-redistribute', 'AI-assisted' ],\n  cost: 0,\n  texture: false,\n  date: '2026-12-28',\n  changes: 'Blender 程序造型，去重、移除未用屬性，轉為合批頂點',\n  card: 'act1-banyan',\n  title: '榕葉',\n  anchor: [ 1.28, 0.12, 1.05 ],\n  fallback: 'bank() / act1-banyan',\n  id: 'act1-detail-banyan-v1-near'\n} 1\ncost act1-banyan cost\n\n2 !== 0\n → bank() / act1-banyan\nlicense act1-banyan license\n+ actual - expected\n\n+ '?'\n- 'SELF-OWNED-PROJECT/internal-v1'\n → bank() / act1-banyan\nrights act1-banyan rights\n+ actual - expected\n\n+ 'NC'\n- [\n-   'commercial',\n-   'adapt',\n-   'web-redistribute',\n-   'AI-assisted'\n- ]\n → bank() / act1-banyan\nauthor act1-banyan author → bank() / act1-banyan\ntexture act1-banyan texture\n\ntrue !== false\n → bank() / act1-banyan\nperiod act1-banyan period\n+ actual - expected\n\n+ '1908'\n- 'early 1700s (inferred)'\n → bank() / act1-banyan\ncard act1-banyan card\n\n'' !== 'act1-banyan'\n → bank() / act1-banyan\nduplicate act1-banyan duplicate\n\n2 !== 1\n → bank() / act1-banyan\nglb act1-banyan GLB Invalid data: could not detect glTF format. → bank() / act1-banyan\nfallback act1-banyan fallback\n+ actual - expected\n\n+ ''\n- 'bank() / act1-banyan'\n → bank() / act1-banyan\nbudget act1-banyan budget → bank() / act1-banyan\n",
+  "loaded": "@gltf-transform/core"
+}

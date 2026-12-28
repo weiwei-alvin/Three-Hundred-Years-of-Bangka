@@ -1,0 +1,14 @@
+156.0.8078.79 {
+  camera: [ -2.22, 2.1311, 0.4406 ],
+  hit: {
+    x: 320,
+    y: 181.65,
+    hitItemId: 'act1-banyan',
+    near: 3.666,
+    hudBlocked: false,
+    distance: 9.101,
+    badgeClear: false,
+    safeClick: false
+  }
+}
+Background 0/10, trunk in front of hut 1/10

@@ -1,0 +1,9 @@
+{
+  "tool": "gltf-validator",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "2.0.0-dev.3.10",
+  "command": "node tests/bundle-b/validate.mjs assets/river/banyan.glb assets/river/banyan.raw.glb assets/river/canoe.glb assets/river/canoe.raw.glb assets/river/reeds.glb assets/river/reeds.raw.glb",
+  "exitCode": 0,
+  "output": "assets/river/banyan.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\nassets/river/banyan.raw.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\nassets/river/canoe.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\nassets/river/canoe.raw.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\nassets/river/reeds.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\nassets/river/reeds.raw.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 4\n",
+  "loaded": "gltf-validator"
+}

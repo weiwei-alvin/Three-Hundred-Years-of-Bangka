@@ -1,0 +1,10 @@
+156.0.8078.79 09
+high 0 81 0.027 0.063
+high 1 81 0.03 0.159
+high w [ 0, 2.3045, -4.0792 ]
+high sailboat twice 1/10
+high canoe twice 2/10
+lite 0 74 0.027 0.063
+lite 1 74 0.03 0.16
+lite sailboat twice 1/10
+lite canoe twice 2/10

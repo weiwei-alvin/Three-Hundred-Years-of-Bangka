@@ -1,0 +1,8 @@
+{
+  "tool": "blender",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "Blender 4.3.2",
+  "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/river/detail.py -- banyan /tmp/d-banyan.glb",
+  "exitCode": 0,
+  "output": "ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so\n06:13:34 | INFO: Starting glTF 2.0 export\n06:13:34 | INFO: Extracting primitive: banyan\n06:13:34 | INFO: Primitives created: 1\n06:13:34 | INFO: Finished glTF 2.0 export in 0.004387855529785156 s\n\nBlender 4.3.2\n\nBlender quit\n"
+}

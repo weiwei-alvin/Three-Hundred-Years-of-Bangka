@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "version": "1.52.0",
+  "command": "node tests/river/run.mjs 10",
+  "exitCode": 0,
+  "output": "156.0.8078.79 10\nhigh { calls: 52, triangles: 68158, shore: 'mist' }\nhigh d [ 3.36, 2.1292, 10.1 ]\nhigh w [ 3.36, 2.2683, -2.14 ]\nhigh s [ 3.36, 2.1558, 4.0254 ]\nhigh reeds twice 1/10\nlow { calls: 51, triangles: 63898, shore: 'clear' }\nlow a [ -3.2796, 2.1285, 10.1 ]\nlow w [ -3.2796, 2.268, -2.3398 ]\nlow s [ -3.2796, 2.1473, 4.435 ]\nlow reeds twice 1/10\nlite { calls: 50, triangles: 64150, shore: 'clear' }\nlite d [ 3.3798, 2.1294, 10.1 ]\nlite w [ 3.3798, 2.2687, -2.4016 ]\nlite s [ 3.3798, 2.1552, 4.1284 ]\nlite reeds twice 1/10\n",
+  "loaded": "playwright"
+}

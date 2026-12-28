@@ -1,0 +1,64 @@
+{
+  "ticket": "BK-10",
+  "role": "implementation",
+  "actor": "GPT-6.3 Astra",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.56.1",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "26a8fd1788622d433788b7044a3c79a6c5ad6b2f81355d820e7c7f6fc62b193a"
+    },
+    {
+      "tool": "gltf-validator",
+      "version": "2.0.0-dev.3.10",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "node tests/bundle-b/validate.mjs assets/river/banyan.glb assets/river/banyan.raw.glb assets/river/canoe.glb assets/river/canoe.raw.glb assets/river/reeds.glb assets/river/reeds.raw.glb",
+      "file": "gltf-validator.json",
+      "sha256": "3031e5cf49a8d596ffe73a08c4bac8fb0b7441e43129cfcef5cfd1ee6ce92be3"
+    },
+    {
+      "tool": "blender",
+      "version": "Blender 4.3.2",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/river/detail.py -- reeds /tmp/d-reeds.glb",
+      "file": "blender.json",
+      "sha256": "ce37f1bb860c19338750a4bb41346628ce7857cadee4791eb48ef689dc77f6c4"
+    },
+    {
+      "tool": "gltf-transform",
+      "version": "4.5.1",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "node tests/river/asset.mjs reeds",
+      "file": "gltf-transform.json",
+      "sha256": "e80f59cae29be6d0e8fdbb723b25a626309e36762d21ab425f2f5d38f6fbf432"
+    },
+    {
+      "tool": "provenance",
+      "version": "internal-v1",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "operator": "GPT-6.3 Astra",
+      "observation": "核對 reeds 與 pipeline/river/detail.py 自製折面、D1 教學推定、零費、改作／商用／再散布／AI 權利及無外部貼圖。",
+      "command": "manual provenance",
+      "file": "provenance.artifact",
+      "sha256": "27f63c8f9ec6010010f2190041e7536c8768010774e87e62b2060139c9e05afa"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "node tests/river/run.mjs 10",
+      "file": "playwright.json",
+      "sha256": "21e4e324c61e6d5804271edf424c2b411e9df5b55c676f2e2389b7a1ee067101"
+    }
+  ]
+}

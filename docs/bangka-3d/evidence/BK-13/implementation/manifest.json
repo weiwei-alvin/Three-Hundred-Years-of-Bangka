@@ -1,0 +1,46 @@
+{
+  "ticket": "BK-13",
+  "role": "implementation",
+  "actor": "GPT-6.3 Astra",
+  "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.56.1",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "26a8fd1788622d433788b7044a3c79a6c5ad6b2f81355d820e7c7f6fc62b193a"
+    },
+    {
+      "tool": "gltf-validator",
+      "version": "2.0.0-dev.3.10",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "node tests/bundle-b/validate.mjs assets/river/banyan.glb assets/river/banyan.raw.glb assets/river/canoe.glb assets/river/canoe.raw.glb assets/river/reeds.glb assets/river/reeds.raw.glb",
+      "file": "gltf-validator.json",
+      "sha256": "3031e5cf49a8d596ffe73a08c4bac8fb0b7441e43129cfcef5cfd1ee6ce92be3"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "command": "node tests/river/route.mjs",
+      "file": "playwright.json",
+      "sha256": "b435496b1e8ee4cf37592a4e79027cfa2bc44807cdc4b589aa22ff4dc6615ef2"
+    },
+    {
+      "tool": "spector",
+      "version": "0.9.33",
+      "source": "22a825896c8c8c6f6ade005cbda3e23795c94035",
+      "status": "PASS",
+      "operator": "GPT-6.3 Astra",
+      "observation": "檢查同視點基準、降 DPR、關影霧限細節、回簡模各一幀，寬 640→480，繪製 52/52/50/47。時鐘注入只觸發分級。",
+      "command": "manual spector",
+      "file": "spector.artifact",
+      "sha256": "cf61d300712b77d32918f6df101c5f235fa5b966960d54fb7cb53aa6d733652d"
+    }
+  ]
+}
