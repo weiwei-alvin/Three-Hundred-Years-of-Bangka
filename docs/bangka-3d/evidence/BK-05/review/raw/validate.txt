@@ -1,0 +1,39 @@
+assets/ferry.glb {
+  numErrors: 0,
+  numWarnings: 0,
+  numInfos: 0,
+  numHints: 0,
+  messages: [],
+  truncated: false
+} 12
+assets/pier/high.glb {
+  numErrors: 0,
+  numWarnings: 0,
+  numInfos: 1,
+  numHints: 0,
+  messages: [
+    {
+      code: 'NODE_EMPTY',
+      message: 'Empty node encountered.',
+      severity: 2,
+      pointer: '/nodes/1'
+    }
+  ],
+  truncated: false
+} 9024
+assets/pier/low.glb {
+  numErrors: 0,
+  numWarnings: 0,
+  numInfos: 1,
+  numHints: 0,
+  messages: [
+    {
+      code: 'NODE_EMPTY',
+      message: 'Empty node encountered.',
+      severity: 2,
+      pointer: '/nodes/1'
+    }
+  ],
+  truncated: false
+} 4860
+EXIT=0

@@ -1,0 +1,27 @@
+159.0.8154.58
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alterna
+[ '/', '/vendor/three-0.160.0/three.min.js' ]
+404 /assets/pier/high.glb
+Ferry fallback Error: HTTP 404
+    at loadFerry (http://localhost/:199:26)
+damage /assets/pier/high.glb
+Ferry fallback RangeError: Offset is outside the bounds of the DataView
+    at DataView.prototype.getUint32 (<anonymous>)
+    at HTMLButtonE
+decoder /assets/pier/high.glb
+Ferry fallback Error: DRACO decoder unavailable
+    at FerryGLTF.GLTFLoader.parseAsync (eval at evaluate (:313:29), <anonymous>:1:128)
+    a
+timeout /assets/pier/high.glb
+ok /assets/pier/high.glb
+Switching to Canvas rendering TypeError: Cannot read properties of null (reading 'trim')
+    at D (http://localhost/vendor/three-0.160.0/thr
+four failures, retry, Canvas, ferry 1/10 PASS
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alterna
+404 /assets/pier/high.glb
+Ferry fallback Error: HTTP 404
+    at loadFerry (http://localhost/:199:26)
+decode-delay /assets/pier/high.glb
+late decoded geometry disposed in Act 2, zero new requests, score 0/10 PASS
+node tests/bundle-b/delivery.mjs  3.20s user 1.79s system 5% cpu 1:31.07 total
+EXIT=0

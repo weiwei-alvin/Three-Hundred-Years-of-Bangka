@@ -1,0 +1,9 @@
+91301 index.html
+669884 vendor/three-0.160.0/three.min.js
+47167 vendor/three-0.160.0/gltf.js
+518364 assets/pier/high.glb
+400920 assets/pier/low.glb
+1616 assets/ferry.glb
+763089 dist/bangka-lite.html
+index.html gzip 37825
+vendor/three-0.160.0/three.min.js gzip 166428

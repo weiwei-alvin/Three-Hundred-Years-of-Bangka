@@ -1,0 +1,7 @@
+## node scripts/verify-tool-evidence.mjs 3261003a96019093212b5b2bd57d451eb2e7df29 'BK-05 review/bk-05-claude'
+verified BK-05
+## node scripts/verify-tool-evidence.mjs f86a7e1 'BK-05 BK-06 review/bk-05-claude'
+verified BK-05, BK-06
+## node scripts/verify-tool-evidence.mjs 4f80ed6d03e0a4fdd5644cccac03071e43b45771 'BK-05 BK-06 review/bk-05-claude'
+AssertionError [ERR_ASSERTION]: missing new docs/bangka-3d/evidence/BK-04/implementation/manifest.json
+(以上於審查提交 31934091d6ded60719c63688ac5b715a036f7ce9 上執行；node --test scripts/tool-evidence.test.mjs 17/17 pass)

@@ -1,0 +1,229 @@
+{
+ "browser": "see stdout",
+ "results": [
+  {
+   "id": "R1",
+   "title": "簡模先可點、單一核心、解除鎖定後才請求",
+   "status": "PASS",
+   "ms": 22476,
+   "detail": {
+    "first": {
+     "h2": "ferry pier n.",
+     "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "again": {
+     "h2": "ferry pier n.",
+     "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "glb": {
+     "path": "/assets/pier/high.glb",
+     "t": 14596
+    },
+    "pageTiming": {
+     "glbFetch": [
+      {
+       "u": "assets/pier/high.glb",
+       "at": 14439.399999999907,
+       "curtainHidden": true,
+       "bootMs": 14439.399999999907
+      }
+     ],
+     "curtainAt": 14440
+    },
+    "curtainHiddenMs": 14966,
+    "requests": [
+     "/",
+     "/vendor/three-0.160.0/three.min.js",
+     "/vendor/three-0.160.0/gltf.js",
+     "/assets/pier/high.glb"
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "title": "四類故障＋逾時晚到＋重試＋WebGL 中斷",
+   "status": "PASS",
+   "ms": 41439,
+   "detail": {
+    "steps": [
+     {
+      "mode": "404",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "short",
+      "warn": "Ferry fallback RangeError: Offset is outside the bounds of the DataView\n    at DataView.prototype.getUint32 (<anonymous>)\n    at HTMLButtonElement.loadFerry (ht",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "badJson",
+      "warn": "Ferry fallback SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at HTMLButtonElement.loadFerry (http://localhost/:204:20)",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "truncBin",
+      "warn": "Ferry fallback RangeError: Invalid typed array length: 144\n    at new Float32Array (<anonymous>)\n    at http://localhost/vendor/three-0.160.0/gltf.js:2:31832\n  ",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "draco",
+      "warn": "Ferry fallback Error: THREE.GLTFLoader: No DRACOLoader instance provided.\n    at new ce (http://localhost/vendor/three-0.160.0/gltf.js:2:20865)\n    at K.parse (",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "timeout+late",
+      "waitedMs": 12901,
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "retry-ok",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     },
+     {
+      "mode": "webgl-lost",
+      "card": {
+       "h2": "ferry pier n.",
+       "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+       "score": "1/10"
+      }
+     }
+    ],
+    "probe": {
+     "calls": 3,
+     "results": [
+      {
+       "geo": 3,
+       "geoDisposed": 3,
+       "tex": 1,
+       "texDisposed": 1,
+       "mat": 3,
+       "matDisposed": 3
+      }
+     ]
+    },
+    "glbRequests": 7,
+    "lateFulfill": []
+   }
+  },
+  {
+   "id": "R3",
+   "title": "GLTFLoader 腳本 404 後重試",
+   "status": "PASS",
+   "ms": 15724,
+   "detail": {
+    "a": {
+     "h2": "ferry pier n.",
+     "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "b": {
+     "h2": "ferry pier n.",
+     "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "gltfRequests": 2
+   }
+  },
+  {
+   "id": "R4",
+   "title": "網路回應延到切幕後才到",
+   "status": "PASS",
+   "ms": 44078,
+   "detail": {
+    "state": "simple",
+    "lateFulfill": [],
+    "instrumented": false
+   }
+  },
+  {
+   "id": "R5",
+   "title": "已顯示 GLB 於離幕時釋放",
+   "status": "PASS",
+   "ms": 42408,
+   "detail": {
+    "resources": {
+     "geo": 3,
+     "geoDisposed": 3,
+     "tex": 1,
+     "texDisposed": 1,
+     "mat": 3,
+     "matDisposed": 3
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "title": "粗指標載低 LOD、?pier=sample 樣本",
+   "status": "PASS",
+   "ms": 29453,
+   "detail": {
+    "mobile": [
+     "/assets/pier/low.glb"
+    ],
+    "sample": [
+     "/assets/ferry.glb"
+    ]
+   }
+  },
+  {
+   "id": "R7",
+   "title": "離線單檔不啟動增強載入（setContent 斷網）",
+   "status": "PASS",
+   "ms": 18068,
+   "detail": {
+    "card": {
+     "h2": "ferry pier n.",
+     "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "state": "simple",
+    "requests": 0,
+    "errors": []
+   }
+  },
+  {
+   "id": "R8",
+   "title": "離線單檔直接 file:// 開啟",
+   "status": "PASS",
+   "ms": 15544,
+   "detail": {
+    "card": {
+     "h2": "ferry pier n.",
+     "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+     "score": "1/10"
+    },
+    "nonFileRequests": []
+   }
+  }
+ ]
+}

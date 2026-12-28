@@ -1,0 +1,5 @@
+EXIT=0
+vendor/three-0.160.0/gltf.js committed=5ebd6a419c597b1a2d6cc6a0ca5ce76dc4316a7bfdb73ccbd3a4279dfb0a8fc9 rebuilt=5ebd6a419c597b1a2d6cc6a0ca5ce76dc4316a7bfdb73ccbd3a4279dfb0a8fc9 MATCH
+assets/ferry.glb committed=9e58043203bf10b09c6719638f66201748e6e91da9b38b4952e14bd5621c912b rebuilt=9e58043203bf10b09c6719638f66201748e6e91da9b38b4952e14bd5621c912b MATCH
+170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa  <repo>/vendor/three-0.160.0/three.min.js
+170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa  <repo>/node_modules/three/build/three.min.js

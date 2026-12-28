@@ -1,0 +1,33 @@
+browser 159.0.8154.58
+FAIL R1 簡模先可點、單一核心、解除鎖定後才請求 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+FAIL R2 四類故障＋逾時晚到＋重試＋WebGL 中斷 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+FAIL R3 GLTFLoader 腳本 404 後重試 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+FAIL R4 網路回應延到切幕後才到 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+FAIL R5 已顯示 GLB 於離幕時釋放 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+PASS R6 粗指標載低 LOD、?pier=sample 樣本 {"mobile":["/assets/pier/low.glb"],"sample":["/assets/ferry.glb"]}
+FAIL R7 離線單檔不啟動增強載入（setContent 斷網） The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+FAIL R8 離線單檔直接 file:// 開啟 The input did not match the regular expression /Discovered/. Input:
+
+'DISCOVERED　·　ACT 1　1/10'
+
+1/8 PASS
+node docs/bangka-3d/evidence/BK-05/review/bk05-review.mjs  4.93s user 1.61s system 4% cpu 2:21.99 total
+EXIT=1

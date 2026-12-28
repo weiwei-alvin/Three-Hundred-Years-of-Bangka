@@ -1,0 +1,84 @@
+## node scripts/verify-tool-evidence.mjs 4f80ed6d03e0a4fdd5644cccac03071e43b45771 'BK-05 BK-06'
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: missing new docs/bangka-3d/evidence/BK-04/implementation/manifest.json
+    at verify (file://<repo>/scripts/verify-tool-evidence.mjs:99:7)
+    at file://<repo>/scripts/verify-tool-evidence.mjs:134:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+EXIT=1
+## node scripts/verify-tool-evidence.mjs 4f80ed6d03e0a4fdd5644cccac03071e43b45771 'BK-04 BK-05 BK-06'
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: missing new docs/bangka-3d/evidence/BK-04/implementation/manifest.json
+    at verify (file://<repo>/scripts/verify-tool-evidence.mjs:99:7)
+    at file://<repo>/scripts/verify-tool-evidence.mjs:134:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+EXIT=1
+## node scripts/verify-tool-evidence.mjs c4d770d 'BK-05 BK-06'
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: missing new docs/bangka-3d/evidence/BK-02/implementation/manifest.json
+    at verify (file://<repo>/scripts/verify-tool-evidence.mjs:99:7)
+    at file://<repo>/scripts/verify-tool-evidence.mjs:134:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+EXIT=1
+## node scripts/verify-tool-evidence.mjs c4d770d 'BK-04 BK-05 BK-06'
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: missing new docs/bangka-3d/evidence/BK-04/implementation/manifest.json
+    at verify (file://<repo>/scripts/verify-tool-evidence.mjs:99:7)
+    at file://<repo>/scripts/verify-tool-evidence.mjs:134:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+EXIT=1

@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Failed to launch chromium because executable doesn't exist at /usr/bin/chromium
+    at <repo>/tests/bundle-b/delivery.mjs:4:30
+    at async node:internal/modules/esm/loader:647:26 {
+  name: 'Error'
+}
+
+Node.js v24.22.1
+node tests/bundle-b/delivery.mjs  0.45s user 0.06s system 125% cpu 0.406 total
+EXIT=1
