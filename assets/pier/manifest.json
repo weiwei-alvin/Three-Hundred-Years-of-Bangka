@@ -1,0 +1,111 @@
+{
+  "id": "act1-structure-pier-v1",
+  "card": "act1-ferry",
+  "title": "河岸濕木棧道",
+  "author": "Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)",
+  "license": "SELF-OWNED-PROJECT/internal-v1",
+  "rights": [
+    "commercial",
+    "adapt",
+    "web-redistribute",
+    "AI-assisted"
+  ],
+  "source": "pipeline/pier/pier.py",
+  "date": "2026-12-28",
+  "history": "D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定",
+  "period": "early 1700s (inferred)",
+  "cost": 0,
+  "texture": true,
+  "fallback": "bank() / act1-ferry",
+  "collision": [
+    -1.13,
+    1.13,
+    -14.37,
+    -2.58
+  ],
+  "anchor": [
+    0,
+    0.21,
+    -4
+  ],
+  "changes": "Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮",
+  "script": "76b5afd03d06904cf2ecc96d0468d1b32be708b83dcff4f7bd07595f55d8bc42",
+  "parent": "43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e",
+  "originalTriangles": 9024,
+  "textureBytes": 19610,
+  "textureRaw": 98304,
+  "high": {
+    "bounds": {
+      "min": [
+        -1.4809999465942383,
+        -0.5,
+        -14.569999694824219
+      ],
+      "max": [
+        1.486679196357727,
+        0.9559999704360962,
+        -1.8300000429153442
+      ]
+    },
+    "anchor": [
+      0,
+      0.21,
+      -4
+    ],
+    "triangles": 9024,
+    "materials": 3,
+    "pbr": [
+      [
+        "wet",
+        0.3199999928474426
+      ],
+      [
+        "hemp",
+        0.8600000143051147
+      ],
+      [
+        "waterline",
+        0.5600000023841858
+      ]
+    ],
+    "bytes": 518364,
+    "sha256": "3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56"
+  },
+  "low": {
+    "bounds": {
+      "min": [
+        -1.4809999465942383,
+        -0.5,
+        -14.569999694824219
+      ],
+      "max": [
+        1.486679196357727,
+        0.9559999704360962,
+        -1.8300000429153442
+      ]
+    },
+    "anchor": [
+      0,
+      0.21,
+      -4
+    ],
+    "triangles": 4860,
+    "materials": 3,
+    "pbr": [
+      [
+        "wet",
+        0.3199999928474426
+      ],
+      [
+        "hemp",
+        0.8600000143051147
+      ],
+      [
+        "waterline",
+        0.5600000023841858
+      ]
+    ],
+    "bytes": 400920,
+    "sha256": "5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296"
+  }
+}

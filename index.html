@@ -144,6 +144,10 @@ camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
 // One visual owner per visit. The legacy mesh stays in the raycast list,
 // independent of visibility, so badges, occlusion and review never change.
+const pierLevel=new URLSearchParams(location.search).get('pier');
+const pierPath=pierLevel==='sample'?'assets/ferry.glb':
+  pierLevel==='low'||(pierLevel!=='high'&&mobile)?'assets/pier/low.glb':'assets/pier/high.glb';
+const pierCredit=/*generated-pier*/{"id":"act1-structure-pier-v1","card":"act1-ferry","title":"河岸濕木棧道","author":"Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"source":"pipeline/pier/pier.py","date":"2026-12-28","history":"D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定","period":"early 1700s (inferred)","cost":0,"texture":true,"fallback":"bank() / act1-ferry","collision":[-1.13,1.13,-14.37,-2.58],"anchor":[0,0.21,-4],"changes":"Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮"};
 const retryFerry=$('#retry-ferry');
 let cancelFerry=()=>{},loaderPromise;
 function loader(){
@@ -191,7 +195,7 @@ async function loadFerry(){
  const timer=setTimeout(fallback,12000);
  cancelFerry=stop;ferryStatus('loading');
  try{
-   const [decoder,response]=await Promise.all([loader(),fetch('assets/ferry.glb',{signal,mode:'same-origin',redirect:'error'})]);
+   const [decoder,response]=await Promise.all([loader(),fetch(pierPath,{signal,mode:'same-origin',redirect:'error'})]);
    if(!response.ok)throw Error('HTTP '+response.status);
    const bytes=await response.arrayBuffer();
    if(signal.aborted)return;
@@ -1105,6 +1109,11 @@ function journal(a){
 $('#book').onclick=()=>{if(!lock)journal(act)};
 $('#help').onclick=()=>{if(lock)return;
  modal('<div class="eyebrow">艋舺三百年　·　Taipei</div><h2>300 Years of Bangka</h2><p>Find 6 of 10 objects in each era to travel forward. Stay for all 10 to fill your journal.</p><p>每幕找到 6 個物件即可前進。換幕前可繼續收集，湊齊全部 40 個單字。</p><p class="sep"><b>W A S D</b>　行走　 <b>Shift</b>　快走<br>拖曳或方向鍵轉動視角，點選物件或金色標記。手機用左下搖桿行走，右手滑動轉向。</p><p>右上角單字簿（J）可回顧詞卡、尋找方向。Esc 關閉視窗。</p><p class="sep">場景為教學想像，年代與空間經過濃縮。詞卡為待審草稿。第四幕電車軌道為想像情境。</p><button id="resume" class="primary">Explore '+icon('arrow')+'</button>');$('#resume').onclick=dismiss;
+ const credit=document.createElement('p');
+ credit.textContent='渡口簡模 · 專案自製 index.html / bank()，教學推定。'+
+   (enhanced?(pierLevel==='sample'?'渡口測試件 · 專案自製 scripts/build-delivery.mjs':
+    [pierCredit.title,pierCredit.author,pierCredit.source,pierCredit.license,pierCredit.changes,pierCredit.history].join(' · ')):'');
+ content.insertBefore(credit,$('#resume'));
  if(!render.software){
    const button=document.createElement('button');button.className='row';
    button.textContent='畫面異常？切換相容模式 · Use Canvas';

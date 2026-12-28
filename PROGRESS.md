@@ -21,3 +21,10 @@
 - 重跑 npm ci、node scripts/build-delivery.mjs、node scripts/build-bk04.mjs --check、node tests/bundle-b/validate.mjs、node tests/bundle-b/delivery.mjs。Linux Chromium 156 SwiftShader，CHROME_PATH 可指定執行檔。工具原始輸出見 docs/bangka-3d/evidence/BK-05/implementation。
 - 先測得舊版引擎請求兩次。修正後 404、損毀、注入解析器缺解碼例外、12 秒延遲、成功重試與 WebGL 中斷均點得 ferry pier，維持 1/10。樣本 Validator 零錯誤及警告，授權沿用專案自製，無外部素材。自審檢查重試保留分數、切幕取消、延遲解碼釋放與單一核心。實機 E2/E5、獨審和遠端 CI 待驗。既有輕量建置腳本需配合同站入口更新，CI 亦會索取 BK-04 證據，留由包 A 主責處理。
 - 由日誌定位、滑鼠點選到 6/10 後切第二幕，釋放刻意扣住的解析結果，監聽到 geometry dispose，無新請求且第二幕為 0/10。
+
+### BK-06
+
+- Linux x86_64、Blender 4.3.2 / Python 3.13.5、Node 24.22.3、glTF Transform 4.5.1（CLI 探測 4.2.1）、Validator 2.0.0-dev.3.10、Playwright 1.52 / Chromium 156 SwiftShader。npm ci 後從庫根執行 node pipeline/pier/build.mjs 產生 GLB、預算與權利清單、署名、單檔與預覽。node tests/bundle-b/pier.mjs 雙建比對與 11 項反例，node tests/bundle-b/walk.mjs 實走驗證。來源核查及開場、板頭、末端圖見 docs/bangka-3d/pier/。
+- 測試先揭露兩 LOD 均為 9,024 面及正式頁仍載樣本。移除低版非木材的平面法線後重新焊接、減面並補法線。高／低為 9,024／4,860 面，518,364／400,920 B，各 3 材質、256×128 PNG，符合低階單件上限。自製父件、改向測試件與兩 LOD 皆無 Validator 錯誤或警告。雙次重建、拒絕案例原始結果見 evidence/BK-06/implementation。
+- 用 ?pier=high 或 ?pier=low 驗同站版本，?pier=sample 可重播 BK-05。一般游標預設高，粗指標預設低。正式版兩 LOD 皆由出生點朝前走至 z 約 -14.3，再橫移，未越過 x=1.13。可走淨寬 2.26 m，板緣至限制約 0.18 m，末端安全緩衝 0.20 m。兩 LOD 與離線簡模均重點 1/10，說明可見署名。Chromium 政策拒絕 file://，改以全新斷網頁面 setContent 載入完整單檔，零請求。實際檔案開啟、實機 E1/E2/E5、觸控與獨審待驗。
+- 自審檢查審核拒絕發生在寫檔前、來源與授權、LOD 保留錨點及正式頁射線。原 scripts/build-bk04.mjs 以逐字比對整段舊 CDN 函式定位，無其他替換介面，改成辨認同站 loadThree 邊界再內嵌原引擎。--check 通過。此路徑觸發驗證器索取 BK-04 manifest，包 A 尚缺，整包不放行。未變更驗證器、未代簽、未推送。
