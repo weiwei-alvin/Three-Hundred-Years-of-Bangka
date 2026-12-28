@@ -1,0 +1,487 @@
+{
+  "schema_version": "bundle-e-gear-manifest/1.0",
+  "ticket": "BK-12 (#13)",
+  "date": "2026-12-28",
+  "textures": {
+    "wood-bark.png": {
+      "bytes": 77245,
+      "sha256": "a382dbbfe18081a40de40f138729d385631c38bf31c9b318a132bbbf704ce43e"
+    },
+    "hemp-twine.png": {
+      "bytes": 2636,
+      "sha256": "2573519ddf2e2998dd812a5d3ced8b18475199ce0e490378b80ebd819061aeea"
+    },
+    "rope-knot.png": {
+      "bytes": 2524,
+      "sha256": "192d78421ea39abdc9abc960c48c5128a39b8d65d648a203e2c6f953e7220735"
+    },
+    "bamboo.png": {
+      "bytes": 2458,
+      "sha256": "c54b3c71ca2704d92c2cbb63faed282c40150e294b56c050c2e3495c3cfc359d"
+    },
+    "bucket-stave.png": {
+      "bytes": 59052,
+      "sha256": "7658ad55833eb5a33af1db9ef1d3d6be8da2d2c7cf9ac866cf4fd02e134cd259"
+    }
+  },
+  "assets": {
+    "fishing-net": {
+      "key": "fishing-net",
+      "id": "act1-prop-fishing_net-v1",
+      "card": "act1-fishing-net",
+      "title": "河岸曬網架與麻繩漁網",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / gear-modeler)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/gear/gear.py",
+      "date": "2026-12-28",
+      "history": "D1 河岸漁撈器物（推定）：依 18 世紀初淡水河岸捕魚與曬網脈絡，以兩根帶樹皮環與斜撐之漂流木／竹樁、頂端頭繩綁結、垂鏈狀開放網孔麻繩網格與底繩石墜建構，尺度與形制為教學推定。",
+      "period": "early 1700s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "wood-bark.png",
+        "hemp-twine.png",
+        "rope-knot.png"
+      ],
+      "fallback": "bank() / act1-fishing-net",
+      "anchor": [
+        0,
+        0.08,
+        0.26
+      ],
+      "ring_radius": 0.71,
+      "badge_bump": null,
+      "placement": {
+        "position": [
+          -3.35,
+          0,
+          -1.17
+        ],
+        "rotation_y": -0.26
+      },
+      "anchor_mapping": {
+        "local_anchor": [
+          0,
+          0.08,
+          0.26
+        ],
+        "world_marker": [
+          -3.41684,
+          0.08,
+          -0.91874
+        ],
+        "note": "In index.html, mark('fishing-net', net, 0, 0.08, 0.26, 0.71) is parented to group(-3.35, 0, -1.17, -0.26)."
+      },
+      "changes": "Blender 4.0.2 自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，開放網孔不填實心面，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d",
+      "parent": {
+        "file": "fishing-net.parent.glb",
+        "triangles": 6740,
+        "bytes": 219816,
+        "sha256": "05e26ecfbfa8dee3fbbe5ce8311a453b35af03c3db6413852c1a6098a2e42450"
+      },
+      "fixture": {
+        "file": "fishing-net.fixture.glb",
+        "triangles": 6740,
+        "bytes": 302376,
+        "sha256": "b5ce8ef21bf3c6b0e7835fa25d9a87624e7e96767cefbe46f484a314a493836c"
+      },
+      "high": {
+        "file": "fishing-net.high.glb",
+        "bounds": {
+          "min": [
+            -1.4844202995300293,
+            0,
+            -0.4212002158164978
+          ],
+          "max": [
+            1.486936092376709,
+            2.5070242881774902,
+            0.17317110300064087
+          ]
+        },
+        "anchor": [
+          0,
+          0.08,
+          0.26
+        ],
+        "triangles": 6740,
+        "materials": 3,
+        "pbr": [
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "twine",
+            0.8999999761581421
+          ],
+          [
+            "rope_knot",
+            0.8600000143051147
+          ]
+        ],
+        "textures": [
+          {
+            "name": "wood-bark",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 77245
+          },
+          {
+            "name": "hemp-twine",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2636
+          },
+          {
+            "name": "rope-knot",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2524
+          }
+        ],
+        "bytes": 302368,
+        "sha256": "ef7bc76009065cedfd63dd8eafbebd5f58c45b8ce6a2347e3570edd622b50f3d"
+      },
+      "low": {
+        "file": "fishing-net.low.glb",
+        "bounds": {
+          "min": [
+            -1.4844202995300293,
+            0,
+            -0.4212002158164978
+          ],
+          "max": [
+            1.486936092376709,
+            2.5070242881774902,
+            0.17067906260490417
+          ]
+        },
+        "anchor": [
+          0,
+          0.08,
+          0.26
+        ],
+        "triangles": 2828,
+        "materials": 3,
+        "pbr": [
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "twine",
+            0.8999999761581421
+          ],
+          [
+            "rope_knot",
+            0.8600000143051147
+          ]
+        ],
+        "textures": [
+          {
+            "name": "wood-bark",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 77245
+          },
+          {
+            "name": "hemp-twine",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2636
+          },
+          {
+            "name": "rope-knot",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2524
+          }
+        ],
+        "bytes": 191564,
+        "sha256": "3f0499c51a8a6be87dabf1f51754d7249907b69369035572551a6de31aaae0eb"
+      }
+    },
+    "carrying-pole": {
+      "key": "carrying-pole",
+      "id": "act1-prop-carrying_pole-v1",
+      "card": "act1-carrying-pole",
+      "title": "竹扁擔與雙木桶",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / gear-modeler)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/gear/gear.py",
+      "date": "2026-12-28",
+      "history": "D1 河岸肩挑運輸器物（推定）：依 18 世紀初河岸物資搬運脈絡，以弧形扁竹擔（含竹節環與兩端刻槽）、雙股麻繩吊索與兩只無金屬竹木箍條中空木桶建構，尺度與形制為教學推定。",
+      "period": "early 1700s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "bamboo.png",
+        "bucket-stave.png",
+        "rope-knot.png"
+      ],
+      "fallback": "bank() / act1-carrying-pole",
+      "anchor": [
+        0,
+        0.06,
+        0.36
+      ],
+      "ring_radius": 0.83,
+      "badge_bump": 1.41,
+      "placement": {
+        "position": [
+          3.06,
+          0,
+          5
+        ],
+        "rotation_y": -0.32
+      },
+      "anchor_mapping": {
+        "anchor_node_offset": [
+          0,
+          0.06,
+          0.36
+        ],
+        "world_marker": [
+          3.06,
+          0.06,
+          5.36
+        ],
+        "local_marker_exact": [
+          0.11324,
+          0.06,
+          0.34172
+        ],
+        "note": "In index.html, mark('carrying-pole', model, 3.06, 0.06, 5.36, 0.83) sits in world space at +[0, 0.06, 0.36] from group(3.06, 0, 5.0, -0.32); inverse-rotating [0, 0.06, 0.36] by +0.32 rad gives local_marker_exact [0.11324, 0.06, 0.34172]."
+      },
+      "changes": "Blender 4.0.2 自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，木桶具中空凹陷內腔與竹木箍圈，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d",
+      "parent": {
+        "file": "carrying-pole.parent.glb",
+        "triangles": 4612,
+        "bytes": 126960,
+        "sha256": "e5da9a0ca6447b7c20dda657ab2d15ada47ac8137b05c906e3e56117bc936d35"
+      },
+      "fixture": {
+        "file": "carrying-pole.fixture.glb",
+        "triangles": 4612,
+        "bytes": 191152,
+        "sha256": "ebc3d5721b2a09ba70fa2df483b5ee4aab54c95601654573d0e1bbeb68b060b2"
+      },
+      "high": {
+        "file": "carrying-pole.high.glb",
+        "bounds": {
+          "min": [
+            -1.590000033378601,
+            0,
+            -0.42261290550231934
+          ],
+          "max": [
+            1.590000033378601,
+            1.2654999494552612,
+            0.42261290550231934
+          ]
+        },
+        "anchor": [
+          0,
+          0.06,
+          0.36
+        ],
+        "triangles": 4612,
+        "materials": 3,
+        "pbr": [
+          [
+            "bamboo_pole",
+            0.47999998927116394
+          ],
+          [
+            "wood_bucket",
+            0.7200000286102295
+          ],
+          [
+            "rope_knot",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          {
+            "name": "bamboo",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2458
+          },
+          {
+            "name": "bucket-stave",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 59052
+          },
+          {
+            "name": "rope-knot",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2524
+          }
+        ],
+        "bytes": 191148,
+        "sha256": "f8a0873db50560af754bda57595abef7c793b87670c26a578c9479372c047d1c"
+      },
+      "low": {
+        "file": "carrying-pole.low.glb",
+        "bounds": {
+          "min": [
+            -1.590000033378601,
+            0,
+            -0.42261290550231934
+          ],
+          "max": [
+            1.590000033378601,
+            1.2654999494552612,
+            0.42261290550231934
+          ]
+        },
+        "anchor": [
+          0,
+          0.06,
+          0.36
+        ],
+        "triangles": 1934,
+        "materials": 3,
+        "pbr": [
+          [
+            "bamboo_pole",
+            0.47999998927116394
+          ],
+          [
+            "wood_bucket",
+            0.7200000286102295
+          ],
+          [
+            "rope_knot",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          {
+            "name": "bamboo",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2458
+          },
+          {
+            "name": "bucket-stave",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 59052
+          },
+          {
+            "name": "rope-knot",
+            "size": [
+              256,
+              128
+            ],
+            "bytes": 2524
+          }
+        ],
+        "bytes": 124928,
+        "sha256": "c2f950c70827fa3b7362045e141f961f289cca7e2ead7a869a7cc6e79ecdabf9"
+      }
+    },
+    "clay-pot": {
+      "reused_from": "BK-03",
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "card": "act1-clay-pot",
+      "title": "河岸陶罐組（自製 glTF 2.0 樣本包）",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+      "glb_path": "pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
+      "scene_manifest_path": "pipeline/release/current/scene-manifest.json",
+      "attribution_path": "pipeline/release/current/attribution.json",
+      "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59",
+      "bytes": 76240,
+      "triangles": 1344,
+      "vertices": 1470,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -1.243839979171753,
+          0,
+          -1.1138399839401245
+        ],
+        "max": [
+          0.56632000207901,
+          1.179900050163269,
+          0.5567200183868408
+        ]
+      },
+      "anchor": {
+        "badge_bump": 1.23,
+        "pivot": "ground_y0_local",
+        "ring_radius": 0.66,
+        "world": [
+          -2.16,
+          0.06,
+          4.62
+        ]
+      },
+      "placement": {
+        "position": [
+          -2.16,
+          0,
+          4.62
+        ],
+        "rotation_y": 0
+      },
+      "license_id": "SELF-OWNED-PROJECT",
+      "license_version": "internal-v1",
+      "license_url": "docs/bangka-3d/02-spec.md#b-零素材費與商用資格",
+      "evidence_level": "推定",
+      "rights_id": "rights-act1-clay_pot-v1",
+      "historical_id": "hist-act1-clay_pot-v1",
+      "depicted_era_range": [
+        1700,
+        1735
+      ],
+      "scene_era": "18 世紀初（c. early 1700s）",
+      "disclosed_before_interaction": true,
+      "acquisition_cost_twd": 0,
+      "fallback": "act1-prop-clay_pot-v0-procedural"
+    }
+  }
+}
