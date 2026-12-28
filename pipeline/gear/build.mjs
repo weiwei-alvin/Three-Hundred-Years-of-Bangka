@@ -92,6 +92,19 @@ const REQUIRED_RIGHTS = ['commercial', 'adapt', 'web-redistribute', 'AI-assisted
 const io = new NodeIO();
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 
+export function normalizeLf(data) {
+  const text = typeof data === 'string' ? data : data.toString('utf8');
+  return Buffer.from(text.replace(/\r\n/g, '\n').replace(/\r/g, '\n'), 'utf8');
+}
+
+export function hashTextLf(data) {
+  return hash(normalizeLf(data));
+}
+
+export function hashScriptFile(filePath = 'pipeline/gear/gear.py') {
+  return hashTextLf(readFileSync(filePath));
+}
+
 const formatDiagnostic = (assetId, reason, fallback) =>
   `${assetId} ${reason} → ${fallback}`;
 
@@ -466,7 +479,7 @@ export async function build(outDir, options = {}) {
   // 4. Generate deterministic procedural PNG textures (<= 512px)
   const textures = await generateTextures();
   const outputs = { ...textures };
-  const scriptSha = hash(readFileSync(join(repoRoot, 'pipeline/gear/gear.py')));
+  const scriptSha = hashScriptFile(join(repoRoot, 'pipeline/gear/gear.py'));
 
   await MeshoptSimplifier.ready;
 

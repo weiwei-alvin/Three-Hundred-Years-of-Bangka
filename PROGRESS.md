@@ -92,3 +92,16 @@
   3. `tests/bundle-e/shelters-asset.mjs` 與 `tests/bundle-e/gear-asset.mjs` 加入 3 組 RNA 情境單測（4.0/4.1、4.2–5.x、最小 RNA），並讓「重建 vs 已發布」比對採版本感知：同版要求 100% 位元組一致，跨版驗證 PNG／腳本 SHA／BK-03 鎖定不變與 GLB 格式、面數、材質、包圍盒、門框／開放內區／60 網孔／中空桶體等價。
   4. 支援 Blender 版本範圍已註明於 `shelters/gear` 兩份腳本、`build.mjs`、`manifest.json`、`source.json`、`provenance.md`、`integration-astra.md` 與 `src/bundle-e/shared.mjs`：**Blender 4.0–4.5 LTS**（RNA 動態相容 4.2+/5.x），已發布基準版本 **Blender 4.0.2**。
 - **待辦維持**：正式 `index.html` 整合、真機觸控與效能、小卡獨立審查、尚未推送與合併。
+
+### 包 E 補正二（跨平台 CRLF 腳本雜湊同步與測試補正）
+
+- **查證結論與根因**：
+  1. 核對 `origin/bundle-e-agy`（`7ce0bf3`）之 `assets/shelters/manifest.json` 與 `assets/gear/manifest.json` 在 LF 換行下**原本已與腳本同步**（`shelters.py` `bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14`、`gear.py` `e79951cc04cf5a13d65fae898f3362d3457557916a29fdfafd7370fab298b851`），且 `assets/shelters/`（12 檔）、`assets/gear/`（14 檔）與 BK-03 陶罐磁碟雜湊全數符合 manifest。
+  2. **真正根因**：倉庫缺乏 `.gitattributes`，筆電於 Windows（Git `core.autocrlf=true`）乾淨 pull 時將 `.py` 與 `.json` 轉為 CRLF（`\r\n`），而 `pipeline/shelters/build.mjs` 與 `pipeline/gear/build.mjs` 直接對原始位元組做 SHA-256：`shelters.py` CRLF 雜湊為 `1dc380ea5013160b5cfd1a94055b2c43950383047b934fbf77f3200003b23156`、`gear.py` CRLF 雜湊為 `3f2ad68faac045e745402abd90a770781e0ac6a37127c403ccc8b78d4901984f`，因而觸發 `scriptSha256 must match published manifest` 與 `fishing-net script_sha256 mismatch`。
+- **補正內容**：
+  1. `pipeline/shelters/build.mjs` 與 `pipeline/gear/build.mjs` 新增並匯出 `normalizeLf()`、`hashTextLf()`、`hashScriptFile()`，將腳本雜湊改為 LF 正規化後計算。
+  2. `tests/bundle-e/shelters-asset.mjs` 與 `tests/bundle-e/gear-asset.mjs` 新增 Section 0b（重現 CRLF 原始雜湊失配並驗證 LF 正規化一致，同時逐檔核對已發布 PNG／GLB 雜湊），`.json` 比對改採 LF 正規化，`gear-asset.mjs` Windows 目錄 symlink 改用 `'junction'`，並加入 `--hash-only` 供無 Blender 環境執行完整性驗證（不影響預設完整模式）。
+  3. 新增 `.gitattributes` 鎖定 `*.py`、`*.mjs`、`*.js`、`*.json`、`*.sh` 為 `text eol=lf` 及二進位產物（`*.glb`、`*.png`、`*.jpg`、`*.webm`）為 `binary`。
+- **驗證範圍與待辦**：
+  - 本機（無 Blender）已通過 `node tests/bundle-e/shelters-asset.mjs --hash-only`、`node tests/bundle-e/gear-asset.mjs --hash-only`、`node tests/bundle-e/module-contract.test.mjs`（16/16 PASS）。
+  - Blender 雙次乾淨重建、`docs/bangka-3d/evidence/BK-11|12` 與 `Prompt-Use.md` 同版取證更新待於具備 Blender 的環境補跑；本輪僅本機 commit，尚未 push。

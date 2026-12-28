@@ -21,6 +21,9 @@ import {
   BK03_CLAY_POT,
   build,
   check,
+  hashScriptFile,
+  hashTextLf,
+  normalizeLf,
   publish,
   source,
   validateClayPotReference,
@@ -28,6 +31,7 @@ import {
 
 const io = new NodeIO();
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const HASH_ONLY = process.argv.includes('--hash-only');
 
 const EXPECTED_CLAY_POT_SHA =
   'a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59';
@@ -203,6 +207,61 @@ print('   gear.py export kwargs compat: PASS')
   { stdio: 'inherit' }
 );
 
+// 0b. Cross-platform LF/CRLF script_sha256 & published manifest hash consistency
+console.log('0b. Checking gear.py script_sha256 & manifest LF/CRLF consistency...');
+{
+  const publishedManifest = JSON.parse(readFileSync('assets/gear/manifest.json', 'utf8'));
+  const rawScript = readFileSync('pipeline/gear/gear.py');
+  const scriptSha = hashScriptFile('pipeline/gear/gear.py');
+
+  // Reproduce Windows core.autocrlf=true checkout in memory
+  const crlfScript = Buffer.from(
+    normalizeLf(rawScript).toString('utf8').replace(/\n/g, '\r\n'),
+    'utf8'
+  );
+
+  for (const key of ['fishing-net', 'carrying-pole']) {
+    const entry = publishedManifest.assets[key];
+    assert.ok(entry, `Published manifest missing ${key}`);
+    assert.equal(scriptSha, entry.script_sha256, `${key} script_sha256 mismatch`);
+    assert.notEqual(
+      sha256(crlfScript),
+      entry.script_sha256,
+      `${key} raw-byte sha256 of CRLF script should reproduce mismatch`
+    );
+    assert.equal(
+      hashTextLf(crlfScript),
+      entry.script_sha256,
+      `${key} LF-normalized script_sha256 must remain identical under CRLF checkout`
+    );
+    for (const stage of ['parent', 'fixture', 'high', 'low']) {
+      assert.equal(
+        sha256(readFileSync(join('assets/gear', `${key}.${stage}.glb`))),
+        entry[stage].sha256,
+        `published assets/gear/${key}.${stage}.glb sha256 mismatch`
+      );
+    }
+  }
+
+  for (const [texFile, texMeta] of Object.entries(publishedManifest.textures)) {
+    assert.equal(
+      sha256(readFileSync(join('assets/gear', texFile))),
+      texMeta.sha256,
+      `published assets/gear/${texFile} sha256 mismatch`
+    );
+  }
+
+  const rawManifest = readFileSync('assets/gear/manifest.json', 'utf8');
+  const crlfManifest = Buffer.from(rawManifest.replace(/\r?\n/g, '\r\n'), 'utf8');
+  assert.equal(
+    hashTextLf(crlfManifest),
+    hashTextLf(rawManifest),
+    'manifest.json hash must remain identical under CRLF checkout'
+  );
+
+  console.log('   gear.py script_sha256 & manifest LF/CRLF consistency: PASS');
+}
+
 // 1. BK-03 clay pot immutability lock (MUST NEVER be rebuilt or modified)
 console.log('1. Checking BK-03 clay pot immutability lock...');
 const clayPotBytes = readFileSync(EXPECTED_CLAY_POT_PATH);
@@ -241,88 +300,101 @@ assert.equal(bk03AttrAsset.historical.evidence_level, '推定');
 assert.equal(BK03_CLAY_POT.sha256, EXPECTED_CLAY_POT_SHA);
 
 // 2. Double clean rebuild determinism (C3)
-console.log('2. Running double clean rebuild determinism check (C3)...');
-const rebuildA = mkdtempSync(join(tmpdir(), 'gear-rebuild-a-'));
-const rebuildB = mkdtempSync(join(tmpdir(), 'gear-rebuild-b-'));
+const rebuildA = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'gear-rebuild-a-'));
+const rebuildB = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'gear-rebuild-b-'));
 let reportA;
 let reportB;
 try {
-  reportA = await build(rebuildA);
-  reportB = await build(rebuildB);
-  assert.deepEqual(reportA, reportB, 'Double clean rebuild report diverged');
+  if (HASH_ONLY) {
+    console.log('2. Skipping Blender double clean rebuild (--hash-only mode)...');
+  } else {
+    console.log('2. Running double clean rebuild determinism check (C3)...');
+    reportA = await build(rebuildA);
+    reportB = await build(rebuildB);
+    assert.deepEqual(reportA, reportB, 'Double clean rebuild report diverged');
 
-  const filesA = readdirSync(rebuildA).sort();
-  const filesB = readdirSync(rebuildB).sort();
-  assert.deepEqual(filesA, filesB, 'Rebuild file sets differ');
+    const filesA = readdirSync(rebuildA).sort();
+    const filesB = readdirSync(rebuildB).sort();
+    assert.deepEqual(filesA, filesB, 'Rebuild file sets differ');
 
-  const publishedManifest = JSON.parse(readFileSync('assets/gear/manifest.json', 'utf8'));
-  const sameBlenderVersion = reportA.blender_version === publishedManifest.blender_version;
+    const publishedManifest = JSON.parse(readFileSync('assets/gear/manifest.json', 'utf8'));
+    const sameBlenderVersion = reportA.blender_version === publishedManifest.blender_version;
 
-  for (const file of filesA) {
-    const bytesA = readFileSync(join(rebuildA, file));
-    const bytesB = readFileSync(join(rebuildB, file));
-    assert.equal(
-      sha256(bytesA),
-      sha256(bytesB),
-      `Non-deterministic rebuild bytes for ${file}`
-    );
-    assert.ok(
-      existsSync(join('assets/gear', file)),
-      `Published assets/gear/${file} missing`
-    );
-    if (sameBlenderVersion || file.endsWith('.png')) {
-      assert.deepEqual(
-        bytesA,
-        readFileSync(join('assets/gear', file)),
-        `Published assets/gear/${file} differs from clean rebuild`
+    for (const file of filesA) {
+      const bytesA = readFileSync(join(rebuildA, file));
+      const bytesB = readFileSync(join(rebuildB, file));
+      assert.equal(
+        sha256(bytesA),
+        sha256(bytesB),
+        `Non-deterministic rebuild bytes for ${file}`
       );
-    }
-  }
-
-  if (!sameBlenderVersion) {
-    console.log(
-      `   Cross-version Blender check: local ${reportA.blender_version} vs published ${publishedManifest.blender_version}`
-    );
-    assert.equal(
-      reportA.assets['clay-pot'].sha256,
-      publishedManifest.assets['clay-pot'].sha256,
-      'BK-03 clay-pot SHA-256 must match across Blender versions'
-    );
-    for (const key of ['fishing-net', 'carrying-pole']) {
-      const a = reportA.assets[key];
-      const b = publishedManifest.assets[key];
-      assert.ok(b, `Published manifest missing ${key}`);
-      assert.equal(a.script_sha256, b.script_sha256, `${key} script_sha256 mismatch`);
-      assert.equal(a.id, b.id);
-      assert.deepEqual(a.anchor, b.anchor);
-      for (const stage of ['parent', 'fixture', 'high', 'low']) {
-        const pubBytes = readFileSync(join('assets/gear', `${key}.${stage}.glb`));
-        const pubInfo = await assertValidGlb(`published assets/gear/${key}.${stage}.glb`, pubBytes);
-        if (stage === 'low') {
-          assert.ok(
-            pubInfo.totalTriangleCount <= 12000 &&
-              pubInfo.totalTriangleCount <= a.high.triangles * 0.78,
-            `published ${key}.low.glb out of budget`
+      assert.ok(
+        existsSync(join('assets/gear', file)),
+        `Published assets/gear/${file} missing`
+      );
+      if (sameBlenderVersion || file.endsWith('.png')) {
+        const pubBytes = readFileSync(join('assets/gear', file));
+        if (file.endsWith('.json')) {
+          assert.deepEqual(
+            normalizeLf(bytesA),
+            normalizeLf(pubBytes),
+            `Published assets/gear/${file} differs from clean rebuild`
           );
         } else {
-          assert.equal(
-            pubInfo.totalTriangleCount,
-            a[stage].triangles,
-            `published ${key}.${stage}.glb triangle count mismatch`
+          assert.deepEqual(
+            bytesA,
+            pubBytes,
+            `Published assets/gear/${file} differs from clean rebuild`
           );
         }
       }
-      for (const level of ['high', 'low']) {
-        assert.equal(a[level].materials, b[level].materials);
-        assert.equal(a[level].pbr.length, b[level].pbr.length);
-        for (let i = 0; i < a[level].pbr.length; i++) {
-          assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
-          assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+    }
+
+    if (!sameBlenderVersion) {
+      console.log(
+        `   Cross-version Blender check: local ${reportA.blender_version} vs published ${publishedManifest.blender_version}`
+      );
+      assert.equal(
+        reportA.assets['clay-pot'].sha256,
+        publishedManifest.assets['clay-pot'].sha256,
+        'BK-03 clay-pot SHA-256 must match across Blender versions'
+      );
+      for (const key of ['fishing-net', 'carrying-pole']) {
+        const a = reportA.assets[key];
+        const b = publishedManifest.assets[key];
+        assert.ok(b, `Published manifest missing ${key}`);
+        assert.equal(a.script_sha256, b.script_sha256, `${key} script_sha256 mismatch`);
+        assert.equal(a.id, b.id);
+        assert.deepEqual(a.anchor, b.anchor);
+        for (const stage of ['parent', 'fixture', 'high', 'low']) {
+          const pubBytes = readFileSync(join('assets/gear', `${key}.${stage}.glb`));
+          const pubInfo = await assertValidGlb(`published assets/gear/${key}.${stage}.glb`, pubBytes);
+          if (stage === 'low') {
+            assert.ok(
+              pubInfo.totalTriangleCount <= 12000 &&
+                pubInfo.totalTriangleCount <= a.high.triangles * 0.78,
+              `published ${key}.low.glb out of budget`
+            );
+          } else {
+            assert.equal(
+              pubInfo.totalTriangleCount,
+              a[stage].triangles,
+              `published ${key}.${stage}.glb triangle count mismatch`
+            );
+          }
         }
-        assert.deepEqual(a[level].textures, b[level].textures);
-        for (let axis = 0; axis < 3; axis++) {
-          assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
-          assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+        for (const level of ['high', 'low']) {
+          assert.equal(a[level].materials, b[level].materials);
+          assert.equal(a[level].pbr.length, b[level].pbr.length);
+          for (let i = 0; i < a[level].pbr.length; i++) {
+            assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
+            assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+          }
+          assert.deepEqual(a[level].textures, b[level].textures);
+          for (let axis = 0; axis < 3; axis++) {
+            assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
+            assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+          }
         }
       }
     }
@@ -660,7 +732,11 @@ try {
     for (const p of ['pipeline/gear', 'pipeline/release', 'assets/gear']) {
       cpSync(p, join(isoDir, p), { recursive: true });
     }
-    symlinkSync(resolve('node_modules'), join(isoDir, 'node_modules'), 'dir');
+    symlinkSync(
+      resolve('node_modules'),
+      join(isoDir, 'node_modules'),
+      process.platform === 'win32' ? 'junction' : 'dir'
+    );
     const isoSnap = () =>
       Object.fromEntries(
         readdirSync(join(isoDir, 'assets/gear'))
@@ -745,8 +821,10 @@ try {
     rmSync(rollbackDir, { recursive: true, force: true });
   }
 
-  console.log('ALL BK-12 GEAR ASSET TESTS PASSED!');
+  console.log(
+    `ALL BK-12 GEAR ASSET TESTS PASSED${HASH_ONLY ? ' (--hash-only; Blender double rebuild skipped)' : ''}!`
+  );
 } finally {
-  rmSync(rebuildA, { recursive: true, force: true });
-  rmSync(rebuildB, { recursive: true, force: true });
+  if (rebuildA) rmSync(rebuildA, { recursive: true, force: true });
+  if (rebuildB) rmSync(rebuildB, { recursive: true, force: true });
 }

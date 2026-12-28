@@ -15,17 +15,30 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { NodeIO, getBounds } from '@gltf-transform/core';
 import { validateBytes } from 'gltf-validator';
-import { build, check, publish, source, VARIANTS } from '../../pipeline/shelters/build.mjs';
+import {
+  build,
+  check,
+  hashScriptFile,
+  hashTextLf,
+  normalizeLf,
+  publish,
+  source,
+  VARIANTS,
+} from '../../pipeline/shelters/build.mjs';
 
 const io = new NodeIO();
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
+const HASH_ONLY = process.argv.includes('--hash-only');
 
 function snapshotDir(dir) {
   if (!existsSync(dir)) return {};
   return Object.fromEntries(
     readdirSync(dir)
       .sort()
-      .map((name) => [name, sha256(readFileSync(join(dir, name)))])
+      .map((name) => {
+        const raw = readFileSync(join(dir, name));
+        return [name, name.endsWith('.json') ? hashTextLf(raw) : sha256(raw)];
+      })
   );
 }
 
@@ -86,91 +99,166 @@ print('shelters.py export kwargs compat: PASS')
   { stdio: 'inherit' }
 );
 
+// 0b. Cross-platform LF/CRLF scriptSha256 & published manifest hash consistency
+{
+  const publishedManifest = JSON.parse(readFileSync('assets/shelters/manifest.json', 'utf8'));
+  const rawScript = readFileSync('pipeline/shelters/shelters.py');
+  assert.equal(
+    hashScriptFile('pipeline/shelters/shelters.py'),
+    publishedManifest.scriptSha256,
+    'scriptSha256 must match published manifest'
+  );
+
+  // Reproduce Windows core.autocrlf=true checkout in memory
+  const crlfScript = Buffer.from(
+    normalizeLf(rawScript).toString('utf8').replace(/\n/g, '\r\n'),
+    'utf8'
+  );
+  assert.notEqual(
+    sha256(crlfScript),
+    publishedManifest.scriptSha256,
+    'raw-byte sha256 of CRLF script should reproduce mismatch'
+  );
+  assert.equal(
+    hashTextLf(crlfScript),
+    publishedManifest.scriptSha256,
+    'LF-normalized scriptSha256 must remain identical under CRLF checkout'
+  );
+
+  const rawManifest = readFileSync('assets/shelters/manifest.json', 'utf8');
+  const crlfManifest = Buffer.from(rawManifest.replace(/\r?\n/g, '\r\n'), 'utf8');
+  assert.equal(
+    hashTextLf(crlfManifest),
+    hashTextLf(rawManifest),
+    'manifest.json hash must remain identical under CRLF checkout'
+  );
+
+  for (const [texFile, texMeta] of Object.entries(publishedManifest.textures)) {
+    assert.equal(
+      sha256(readFileSync(join('assets/shelters', texFile))),
+      texMeta.sha256,
+      `published ${texFile} sha256 mismatch`
+    );
+  }
+  for (const variant of VARIANTS) {
+    const entry = publishedManifest.variants[variant];
+    assert.ok(entry, `published manifest missing variant ${variant}`);
+    assert.equal(
+      sha256(readFileSync(join('assets/shelters', `${variant}.parent.glb`))),
+      entry.parentSha256,
+      `published ${variant}.parent.glb sha256 mismatch`
+    );
+    assert.equal(
+      sha256(readFileSync(join('assets/shelters', `${variant}.fixture.glb`))),
+      entry.fixtureSha256,
+      `published ${variant}.fixture.glb sha256 mismatch`
+    );
+    for (const level of ['high', 'low']) {
+      assert.equal(
+        sha256(readFileSync(join('assets/shelters', `${variant}.${level}.glb`))),
+        entry[level].sha256,
+        `published ${variant}.${level}.glb sha256 mismatch`
+      );
+    }
+  }
+  console.log('shelters.py scriptSha256 & manifest LF/CRLF consistency: PASS');
+}
+
 // 1. Double clean rebuild -> byte-identical SHA-256, bounds, anchor, triangles, materials (C3)
-const dir1 = mkdtempSync(join(tmpdir(), 'shelters-build-1-'));
-const dir2 = mkdtempSync(join(tmpdir(), 'shelters-build-2-'));
+const dir1 = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'shelters-build-1-'));
+const dir2 = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'shelters-build-2-'));
 
 try {
-  const first = await build(dir1);
-  const second = await build(dir2);
-  assert.deepEqual(first, second, 'double clean rebuild manifest must be identical');
-
-  const expectedFiles = [
-    'manifest.json',
-    'thatch.png',
-    'timber.png',
-    'plaster-rope.png',
-    ...VARIANTS.flatMap((v) => [
-      `${v}.parent.glb`,
-      `${v}.fixture.glb`,
-      `${v}.high.glb`,
-      `${v}.low.glb`,
-    ]),
-  ].sort();
-
-  const snap1 = snapshotDir(dir1);
-  const snap2 = snapshotDir(dir2);
-  const snapPublished = snapshotDir('assets/shelters');
   const publishedManifest = JSON.parse(readFileSync('assets/shelters/manifest.json', 'utf8'));
+  let activeManifest = publishedManifest;
+  let assetDir = 'assets/shelters';
 
-  assert.deepEqual(Object.keys(snap1), expectedFiles, 'dir1 must contain all expected shelter files');
-  assert.deepEqual(snap1, snap2, 'double clean rebuild files must be byte-identical (SHA-256)');
-
-  if (first.blenderVersion === publishedManifest.blenderVersion) {
-    assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
+  if (HASH_ONLY) {
+    console.log('Skipping Blender double clean rebuild (--hash-only mode)');
   } else {
-    console.log(
-      `Cross-version Blender check: local ${first.blenderVersion} vs published ${publishedManifest.blenderVersion}`
-    );
-    assert.equal(first.scriptSha256, publishedManifest.scriptSha256, 'scriptSha256 must match published manifest');
-    for (const texFile of ['thatch.png', 'timber.png', 'plaster-rope.png']) {
-      assert.equal(snap1[texFile], snapPublished[texFile], `${texFile} must be byte-identical across Blender versions`);
-    }
-    for (const variant of VARIANTS) {
-      const a = first.variants[variant];
-      const b = publishedManifest.variants[variant];
-      assert.ok(b, `published manifest missing variant ${variant}`);
-      assert.equal(a.id, b.id);
-      assert.deepEqual(a.anchor, b.anchor);
-      assert.equal(a.originalTriangles, b.originalTriangles);
-      for (const stage of ['parent', 'fixture', 'high', 'low']) {
-        const pubBytes = readFileSync(join('assets/shelters', `${variant}.${stage}.glb`));
-        const { issues, info } = await validateBytes(pubBytes);
-        assert.equal(
-          issues.numErrors + issues.numWarnings,
-          0,
-          `published ${variant}.${stage}.glb gltf-validator issues: ${JSON.stringify(issues.messages)}`
-        );
-        if (stage === 'high') assert.equal(info.totalTriangleCount, a.high.triangles);
-        if (stage === 'low') assert.ok(info.totalTriangleCount <= 12000 && info.totalTriangleCount <= a.high.triangles * 0.85);
+    const first = await build(dir1);
+    const second = await build(dir2);
+    assert.deepEqual(first, second, 'double clean rebuild manifest must be identical');
+
+    const expectedFiles = [
+      'manifest.json',
+      'thatch.png',
+      'timber.png',
+      'plaster-rope.png',
+      ...VARIANTS.flatMap((v) => [
+        `${v}.parent.glb`,
+        `${v}.fixture.glb`,
+        `${v}.high.glb`,
+        `${v}.low.glb`,
+      ]),
+    ].sort();
+
+    const snap1 = snapshotDir(dir1);
+    const snap2 = snapshotDir(dir2);
+    const snapPublished = snapshotDir('assets/shelters');
+
+    assert.deepEqual(Object.keys(snap1), expectedFiles, 'dir1 must contain all expected shelter files');
+    assert.deepEqual(snap1, snap2, 'double clean rebuild files must be byte-identical (SHA-256)');
+
+    if (first.blenderVersion === publishedManifest.blenderVersion) {
+      assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
+    } else {
+      console.log(
+        `Cross-version Blender check: local ${first.blenderVersion} vs published ${publishedManifest.blenderVersion}`
+      );
+      assert.equal(first.scriptSha256, publishedManifest.scriptSha256, 'scriptSha256 must match published manifest');
+      for (const texFile of ['thatch.png', 'timber.png', 'plaster-rope.png']) {
+        assert.equal(snap1[texFile], snapPublished[texFile], `${texFile} must be byte-identical across Blender versions`);
       }
-      for (const level of ['high', 'low']) {
-        assert.equal(a[level].materials, b[level].materials);
-        assert.equal(a[level].pbr.length, b[level].pbr.length);
-        for (let i = 0; i < a[level].pbr.length; i++) {
-          assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
-          assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+      for (const variant of VARIANTS) {
+        const a = first.variants[variant];
+        const b = publishedManifest.variants[variant];
+        assert.ok(b, `published manifest missing variant ${variant}`);
+        assert.equal(a.id, b.id);
+        assert.deepEqual(a.anchor, b.anchor);
+        assert.equal(a.originalTriangles, b.originalTriangles);
+        for (const stage of ['parent', 'fixture', 'high', 'low']) {
+          const pubBytes = readFileSync(join('assets/shelters', `${variant}.${stage}.glb`));
+          const { issues, info } = await validateBytes(pubBytes);
+          assert.equal(
+            issues.numErrors + issues.numWarnings,
+            0,
+            `published ${variant}.${stage}.glb gltf-validator issues: ${JSON.stringify(issues.messages)}`
+          );
+          if (stage === 'high') assert.equal(info.totalTriangleCount, a.high.triangles);
+          if (stage === 'low') assert.ok(info.totalTriangleCount <= 12000 && info.totalTriangleCount <= a.high.triangles * 0.85);
         }
-        assert.deepEqual(a[level].textures, b[level].textures);
-        for (let axis = 0; axis < 3; axis++) {
-          assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
-          assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+        for (const level of ['high', 'low']) {
+          assert.equal(a[level].materials, b[level].materials);
+          assert.equal(a[level].pbr.length, b[level].pbr.length);
+          for (let i = 0; i < a[level].pbr.length; i++) {
+            assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
+            assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+          }
+          assert.deepEqual(a[level].textures, b[level].textures);
+          for (let axis = 0; axis < 3; axis++) {
+            assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
+            assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+          }
+          const pubDoc = await io.readBinary(readFileSync(join('assets/shelters', `${variant}.${level}.glb`)));
+          const pubVerts = collectMeshVerticesInWorld(pubDoc);
+          const blockers =
+            variant === 'thatched-hut'
+              ? pubVerts.filter(([x, y, z]) => x > -0.55 && x < 0.55 && y > 0.12 && y < 1.95 && z > 1.65 && z < 2.05)
+              : pubVerts.filter(([x, y, z]) => x > -1.55 && x < 1.55 && y > 0.05 && y < 1.95 && z > -0.95 && z < 1.75);
+          assert.equal(blockers.length, 0, `published ${variant}.${level} clearance blocked`);
         }
-        const pubDoc = await io.readBinary(readFileSync(join('assets/shelters', `${variant}.${level}.glb`)));
-        const pubVerts = collectMeshVerticesInWorld(pubDoc);
-        const blockers =
-          variant === 'thatched-hut'
-            ? pubVerts.filter(([x, y, z]) => x > -0.55 && x < 0.55 && y > 0.12 && y < 1.95 && z > 1.65 && z < 2.05)
-            : pubVerts.filter(([x, y, z]) => x > -1.55 && x < 1.55 && y > 0.05 && y < 1.95 && z > -0.95 && z < 1.75);
-        assert.equal(blockers.length, 0, `published ${variant}.${level} clearance blocked`);
       }
     }
+
+    activeManifest = first;
+    assetDir = dir1;
   }
 
   // 2. Validate ALL 8 GLBs with Khronos gltf-validator (0 errors, 0 warnings)
   for (const variant of VARIANTS) {
     for (const stage of ['parent', 'fixture', 'high', 'low']) {
-      const file = join(dir1, `${variant}.${stage}.glb`);
+      const file = join(assetDir, `${variant}.${stage}.glb`);
       const bytes = readFileSync(file);
       const { issues, info } = await validateBytes(bytes);
       assert.equal(
@@ -184,7 +272,7 @@ try {
 
   // 3. Budget, LOD, grounded feet, dimensions, anchor, materials, textures
   for (const variant of VARIANTS) {
-    const entry = first.variants[variant];
+    const entry = activeManifest.variants[variant];
     assert.ok(entry, `manifest missing variant ${variant}`);
     assert.ok(
       entry.high.triangles > entry.low.triangles,
@@ -196,7 +284,7 @@ try {
     );
 
     for (const level of ['high', 'low']) {
-      const bytes = readFileSync(join(dir1, `${variant}.${level}.glb`));
+      const bytes = readFileSync(join(assetDir, `${variant}.${level}.glb`));
       const { info } = await validateBytes(bytes);
       const doc = await io.readBinary(bytes);
       const root = doc.getRoot();
@@ -293,8 +381,8 @@ try {
 
   // 5. T2 11 negative rejection cases (must reject naming asset, reason, fallback, WITHOUT mutating existing outputs!)
   const publishedBefore = snapshotDir('assets/shelters');
-  const hutHighBytes = readFileSync(join(dir1, 'thatched-hut.high.glb'));
-  const shedHighBytes = readFileSync(join(dir1, 'straw-shed.high.glb'));
+  const hutHighBytes = readFileSync(join(assetDir, 'thatched-hut.high.glb'));
+  const shedHighBytes = readFileSync(join(assetDir, 'straw-shed.high.glb'));
   const validBytesMap = { 'thatched-hut': hutHighBytes, 'straw-shed': shedHighBytes };
 
   const cloneWithHutPatch = (patch) => [
@@ -383,25 +471,28 @@ try {
     rmSync(rollDir, { recursive: true, force: true });
   }
 
-  console.log('shelters-asset.mjs: ALL PASS', {
-    thatchedHut: {
-      highTris: first.variants['thatched-hut'].high.triangles,
-      lowTris: first.variants['thatched-hut'].low.triangles,
-      highBytes: first.variants['thatched-hut'].high.bytes,
-      lowBytes: first.variants['thatched-hut'].low.bytes,
-      sha256High: first.variants['thatched-hut'].high.sha256,
-      sha256Low: first.variants['thatched-hut'].low.sha256,
-    },
-    strawShed: {
-      highTris: first.variants['straw-shed'].high.triangles,
-      lowTris: first.variants['straw-shed'].low.triangles,
-      highBytes: first.variants['straw-shed'].high.bytes,
-      lowBytes: first.variants['straw-shed'].low.bytes,
-      sha256High: first.variants['straw-shed'].high.sha256,
-      sha256Low: first.variants['straw-shed'].low.sha256,
-    },
-  });
+  console.log(
+    `shelters-asset.mjs: ALL PASS${HASH_ONLY ? ' (--hash-only; Blender double rebuild skipped)' : ''}`,
+    {
+      thatchedHut: {
+        highTris: activeManifest.variants['thatched-hut'].high.triangles,
+        lowTris: activeManifest.variants['thatched-hut'].low.triangles,
+        highBytes: activeManifest.variants['thatched-hut'].high.bytes,
+        lowBytes: activeManifest.variants['thatched-hut'].low.bytes,
+        sha256High: activeManifest.variants['thatched-hut'].high.sha256,
+        sha256Low: activeManifest.variants['thatched-hut'].low.sha256,
+      },
+      strawShed: {
+        highTris: activeManifest.variants['straw-shed'].high.triangles,
+        lowTris: activeManifest.variants['straw-shed'].low.triangles,
+        highBytes: activeManifest.variants['straw-shed'].high.bytes,
+        lowBytes: activeManifest.variants['straw-shed'].low.bytes,
+        sha256High: activeManifest.variants['straw-shed'].high.sha256,
+        sha256Low: activeManifest.variants['straw-shed'].low.sha256,
+      },
+    }
+  );
 } finally {
-  rmSync(dir1, { recursive: true, force: true });
-  rmSync(dir2, { recursive: true, force: true });
+  if (dir1) rmSync(dir1, { recursive: true, force: true });
+  if (dir2) rmSync(dir2, { recursive: true, force: true });
 }
