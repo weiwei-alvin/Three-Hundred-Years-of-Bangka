@@ -1,6 +1,6 @@
 {
   "tool": "gltf-validator",
-  "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
+  "source": "56ccbf0961162628e55ed3dc1036cedf7211dcdf",
   "version": "2.0.0-dev.3.10",
   "command": "node tests/bundle-b/validate.mjs assets/gear/fishing-net.high.glb assets/gear/fishing-net.low.glb assets/gear/fishing-net.parent.glb assets/gear/fishing-net.fixture.glb assets/gear/carrying-pole.high.glb assets/gear/carrying-pole.low.glb assets/gear/carrying-pole.parent.glb assets/gear/carrying-pole.fixture.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
   "exitCode": 0,

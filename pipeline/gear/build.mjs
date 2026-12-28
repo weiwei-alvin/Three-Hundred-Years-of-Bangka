@@ -22,7 +22,15 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const SOURCE_PATH = 'pipeline/gear/source.json';
+export const SUPPORTED_BLENDER_RANGE =
+  '4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color & 5.x; canonical build 4.0.2)';
 export const source = JSON.parse(readFileSync(SOURCE_PATH, 'utf8'));
+
+export function detectBlenderVersion() {
+  const out = execFileSync('blender', ['--version'], { encoding: 'utf8' });
+  const match = out.match(/Blender\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+  return match ? match[1] : out.split('\n')[0].trim();
+}
 
 export const BK03_CLAY_POT = Object.freeze({
   asset_id: 'act1-prop-clay_pot-v1-lod0',
@@ -426,7 +434,8 @@ export async function build(outDir, options = {}) {
   // 2. Verify BK-03 clay pot immutability (read-only lock; never writes to pipeline/release/)
   const clayPotReport = await validateClayPotReference(currentSource.clay_pot, repoRoot);
 
-  // 3. Run Blender 4.0.2 parametric generator
+  // 3. Run Blender parametric generator (supported 4.0–4.5 LTS / 5.x)
+  const blenderVersion = detectBlenderVersion();
   const tempDir = mkdtempSync(join(tmpdir(), 'gear-blender-'));
   const parentBuffers = {};
   try {
@@ -552,6 +561,8 @@ export async function build(outDir, options = {}) {
     schema_version: 'bundle-e-gear-manifest/1.0',
     ticket: currentSource.ticket,
     date: '2026-12-28',
+    blender_version: blenderVersion,
+    supported_blender_range: SUPPORTED_BLENDER_RANGE,
     textures: Object.fromEntries(
       Object.entries(textures).map(([name, buf]) => [
         name,

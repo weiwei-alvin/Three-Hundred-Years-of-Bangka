@@ -2,7 +2,9 @@
   "bundle": "E",
   "ticket": "BK-11",
   "script": "pipeline/shelters/shelters.py",
-  "scriptSha256": "a12be727919513b8da7adf76680bb9bb27336206d40e8dd0e8bc8409105fa550",
+  "scriptSha256": "bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14",
+  "blenderVersion": "4.0.2",
+  "supportedBlenderRange": "4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color & 5.x; canonical build 4.0.2)",
   "textures": {
     "thatch.png": {
       "size": [

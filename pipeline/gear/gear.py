@@ -1,4 +1,7 @@
-"""Blender 4.0.2 parametric generator for BK-12 riverbank gear.
+"""Parametric Blender generator for BK-12 riverbank gear.
+
+Supported Blender range: 4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color and 5.x;
+canonical published build verified on Blender 4.0.2).
 
 Generates two self-owned glTF 2.0 parent assets (metres, Y-up, grounded at y=0):
   1. fishing-net.parent.glb  (node: act1-fishing-net)
@@ -12,12 +15,50 @@ import math
 import os
 import random
 import sys
-import bpy
+try:
+    import bpy
+    from mathutils import Vector
+except ImportError:
+    bpy = None
+    Vector = None
 from math import cos, pi, sin, tau
-from mathutils import Vector
 
-out_dir = sys.argv[sys.argv.index('--') + 1]
-os.makedirs(out_dir, exist_ok=True)
+SUPPORTED_BLENDER_RANGE = '4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color and 5.x)'
+
+
+def build_gltf_export_kwargs(filepath, rna_props=None):
+    """Build bpy.ops.export_scene.gltf kwargs compatible across Blender 4.0–4.5+ / 5.x."""
+    props = rna_props if rna_props is not None else bpy.ops.export_scene.gltf.get_rna_type().properties
+    kwargs = {
+        'filepath': filepath,
+        'export_format': 'GLB',
+        'export_yup': True,
+    }
+    optional = {
+        'export_normals': True,
+        'export_texcoords': True,
+        'export_materials': 'EXPORT',
+        'export_cameras': False,
+        'export_lights': False,
+    }
+    for key, val in optional.items():
+        if key in props:
+            kwargs[key] = val
+    # Blender 4.2+ removed export_colors (bool) and replaced it with export_vertex_color (enum).
+    if 'export_vertex_color' in props:
+        prop = props['export_vertex_color']
+        enum_items = getattr(prop, 'enum_items', None)
+        if enum_items is not None:
+            enum_ids = {getattr(item, 'identifier', item) for item in enum_items}
+        elif isinstance(prop, (set, list, tuple)):
+            enum_ids = set(prop)
+        else:
+            enum_ids = {'NONE'}
+        if 'NONE' in enum_ids:
+            kwargs['export_vertex_color'] = 'NONE'
+    elif 'export_colors' in props:
+        kwargs['export_colors'] = False
+    return kwargs
 
 
 class MeshBuilder:
@@ -173,16 +214,7 @@ class MeshBuilder:
         obj = bpy.data.objects.new(self.name, mesh)
         bpy.context.collection.objects.link(obj)
 
-        bpy.ops.export_scene.gltf(
-            filepath=filepath,
-            export_format='GLB',
-            export_yup=True,
-            export_normals=True,
-            export_texcoords=True,
-            export_materials='EXPORT',
-            export_cameras=False,
-            export_lights=False,
-        )
+        bpy.ops.export_scene.gltf(**build_gltf_export_kwargs(filepath))
         return len(mesh.vertices), sum(len(p.vertices) - 2 for p in mesh.polygons)
 
 
@@ -496,8 +528,17 @@ def build_carrying_pole(filepath):
     return mb.export_glb(filepath)
 
 
-net_path = os.path.join(out_dir, 'fishing-net.parent.glb')
-pole_path = os.path.join(out_dir, 'carrying-pole.parent.glb')
-nv, nt = build_fishing_net(net_path)
-pv, pt = build_carrying_pole(pole_path)
-print(f'gear seed 312 blender={bpy.app.version_string} fishing-net=({nv}v,{nt}t) carrying-pole=({pv}v,{pt}t)')
+def main():
+    if bpy is None or Vector is None:
+        raise SystemExit('Blender Python runtime (bpy/mathutils) is required to generate gear GLBs')
+    out_dir = sys.argv[sys.argv.index('--') + 1]
+    os.makedirs(out_dir, exist_ok=True)
+    net_path = os.path.join(out_dir, 'fishing-net.parent.glb')
+    pole_path = os.path.join(out_dir, 'carrying-pole.parent.glb')
+    nv, nt = build_fishing_net(net_path)
+    pv, pt = build_carrying_pole(pole_path)
+    print(f'gear seed 312 blender={bpy.app.version_string} fishing-net=({nv}v,{nt}t) carrying-pole=({pv}v,{pt}t)')
+
+
+if __name__ == '__main__':
+    main()

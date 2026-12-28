@@ -1,35 +1,68 @@
-"""Shared parametric Blender 4.0.2 generator for Act 1 shelters (BK-11).
+"""Shared parametric Blender generator for Act 1 shelters (BK-11).
+
+Supported Blender range: 4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color and 5.x;
+canonical published build verified on Blender 4.0.2).
 
 Builds both `thatched-hut` (enclosed dwelling) and `straw-shed` (open work shelter)
 from one shared vernacular timber/bamboo/thatch architectural module.
 Coordinates are authored in game space (Y-up, front +Z, right +X, metres)
 and mapped to Blender (x, -z, y) so glTF `export_yup=True` outputs exact game space.
 """
-import bpy
+try:
+    import bpy
+    from mathutils import Vector
+except ImportError:
+    bpy = None
+    Vector = None
 import sys
 import math
 import random
 from math import sin, cos, tau, atan2
-from mathutils import Vector
+
+SUPPORTED_BLENDER_RANGE = '4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color and 5.x)'
+
+
+def build_gltf_export_kwargs(filepath, rna_props=None):
+    """Build bpy.ops.export_scene.gltf kwargs compatible across Blender 4.0–4.5+ / 5.x."""
+    props = rna_props if rna_props is not None else bpy.ops.export_scene.gltf.get_rna_type().properties
+    kwargs = {
+        'filepath': filepath,
+        'export_format': 'GLB',
+        'export_yup': True,
+    }
+    optional = {
+        'export_normals': True,
+        'export_texcoords': True,
+        'export_materials': 'EXPORT',
+        'export_cameras': False,
+        'export_lights': False,
+    }
+    for key, val in optional.items():
+        if key in props:
+            kwargs[key] = val
+    # Blender 4.2+ removed export_colors (bool) and replaced it with export_vertex_color (enum).
+    if 'export_vertex_color' in props:
+        prop = props['export_vertex_color']
+        enum_items = getattr(prop, 'enum_items', None)
+        if enum_items is not None:
+            enum_ids = {getattr(item, 'identifier', item) for item in enum_items}
+        elif isinstance(prop, (set, list, tuple)):
+            enum_ids = set(prop)
+        else:
+            enum_ids = {'NONE'}
+        if 'NONE' in enum_ids:
+            kwargs['export_vertex_color'] = 'NONE'
+    elif 'export_colors' in props:
+        kwargs['export_colors'] = False
+    return kwargs
+
 
 # Material slots: exact 3 materials matching build.mjs procedural textures
 MAT_THATCH = 0
 MAT_TIMBER = 1
 MAT_PLASTER_ROPE = 2
 
-args = sys.argv[sys.argv.index('--') + 1:]
-if len(args) < 2:
-    raise SystemExit('Usage: blender -b -P shelters.py -- <thatched-hut|straw-shed> <output.glb>')
-variant, out_path = args[0], args[1]
-if variant not in ('thatched-hut', 'straw-shed'):
-    raise SystemExit(f'Unknown shelter variant: {variant}')
-
-SEED = 1709 if variant == 'thatched-hut' else 1711
-rng = random.Random(SEED)
-
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.context.scene.unit_settings.system = 'METRIC'
-
+rng = None
 verts = []
 faces = []
 slots = []
@@ -661,71 +694,86 @@ def build_straw_shed_details():
     add_cylinder_y(-2.06, -0.35, 0.0, 0.38, 0.165, 0.155, segs=8, slot=MAT_TIMBER)
 
 
-# Build selected variant from the shared architectural module
-is_hut = variant == 'thatched-hut'
-build_shared_frame_and_roof(is_hut)
-if is_hut:
-    build_thatched_hut_details()
-else:
-    build_straw_shed_details()
+def main():
+    global rng, verts, faces, slots
+    if bpy is None or Vector is None:
+        raise SystemExit('Blender Python runtime (bpy/mathutils) is required to generate shelter GLBs')
 
-# Construct Blender mesh & object named to match card ID
-card_name = f'act1-{variant}'
-mesh = bpy.data.meshes.new(variant)
-mesh.from_pydata(verts, [], faces)
-mesh.validate(clean_customdata=True)
+    args = sys.argv[sys.argv.index('--') + 1:]
+    if len(args) < 2:
+        raise SystemExit('Usage: blender -b -P shelters.py -- <thatched-hut|straw-shed> <output.glb>')
+    variant, out_path = args[0], args[1]
+    if variant not in ('thatched-hut', 'straw-shed'):
+        raise SystemExit(f'Unknown shelter variant: {variant}')
 
-obj = bpy.data.objects.new(card_name, mesh)
-bpy.context.collection.objects.link(obj)
+    seed = 1709 if variant == 'thatched-hut' else 1711
+    rng = random.Random(seed)
+    verts = []
+    faces = []
+    slots = []
 
-# Exact 3 PBR materials (roughness linear, base color paired with procedural sRGB PNGs in build.mjs)
-mat_specs = [
-    ('thatch', (0.76, 0.56, 0.28, 1.0), 0.92),
-    ('timber', (0.44, 0.28, 0.14, 1.0), 0.78),
-    ('plaster_rope', (0.72, 0.60, 0.42, 1.0), 0.88),
-]
-for m_name, base_rgba, rough in mat_specs:
-    mat = bpy.data.materials.new(m_name)
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get('Principled BSDF')
-    bsdf.inputs['Base Color'].default_value = base_rgba
-    bsdf.inputs['Roughness'].default_value = rough
-    bsdf.inputs['Metallic'].default_value = 0.0
-    mesh.materials.append(mat)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.unit_settings.system = 'METRIC'
 
-# Assign material slots & deterministic tri-planar/box UVs so grain/fibers align naturally
-uv_layer = mesh.uv_layers.new(name='UVMap')
-for poly, slot in zip(mesh.polygons, slots):
-    poly.material_index = slot
-    nx, ny, nz = poly.normal
-    ax, ay, az = abs(nx), abs(ny), abs(nz)
-    for loop_idx in poly.loop_indices:
-        vx, vy, vz = mesh.vertices[mesh.loops[loop_idx].vertex_index].co
-        # Blender coords: vx = game X, vy = -game Z, vz = game Y
-        if slot == MAT_THATCH:
-            # Align thatch strands along roof slope (run downslope along V, across ridge along U)
-            u = vx * 0.45
-            v = (vz + abs(vy) * 0.85) * 0.65
-        elif az >= ax and az >= ay:
-            u, v = vx * 0.55, vy * 0.55
-        elif ax >= ay:
-            u, v = vy * 0.55, vz * 0.55
-        else:
-            u, v = vx * 0.55, vz * 0.55
-        uv_layer.data[loop_idx].uv = (u, v)
+    # Build selected variant from the shared architectural module
+    is_hut = variant == 'thatched-hut'
+    build_shared_frame_and_roof(is_hut)
+    if is_hut:
+        build_thatched_hut_details()
+    else:
+        build_straw_shed_details()
 
-bpy.ops.export_scene.gltf(
-    filepath=out_path,
-    export_format='GLB',
-    export_yup=True,
-    export_normals=True,
-    export_texcoords=True,
-    export_materials='EXPORT',
-    export_colors=False,
-    export_cameras=False,
-    export_lights=False,
-)
-print(
-    f'shelters variant={variant} seed={SEED} blender={bpy.app.version_string} '
-    f'verts={len(verts)} faces={len(faces)}'
-)
+    # Construct Blender mesh & object named to match card ID
+    card_name = f'act1-{variant}'
+    mesh = bpy.data.meshes.new(variant)
+    mesh.from_pydata(verts, [], faces)
+    mesh.validate(clean_customdata=True)
+
+    obj = bpy.data.objects.new(card_name, mesh)
+    bpy.context.collection.objects.link(obj)
+
+    # Exact 3 PBR materials (roughness linear, base color paired with procedural sRGB PNGs in build.mjs)
+    mat_specs = [
+        ('thatch', (0.76, 0.56, 0.28, 1.0), 0.92),
+        ('timber', (0.44, 0.28, 0.14, 1.0), 0.78),
+        ('plaster_rope', (0.72, 0.60, 0.42, 1.0), 0.88),
+    ]
+    for m_name, base_rgba, rough in mat_specs:
+        mat = bpy.data.materials.new(m_name)
+        mat.use_nodes = True
+        bsdf = mat.node_tree.nodes.get('Principled BSDF')
+        bsdf.inputs['Base Color'].default_value = base_rgba
+        bsdf.inputs['Roughness'].default_value = rough
+        bsdf.inputs['Metallic'].default_value = 0.0
+        mesh.materials.append(mat)
+
+    # Assign material slots & deterministic tri-planar/box UVs so grain/fibers align naturally
+    uv_layer = mesh.uv_layers.new(name='UVMap')
+    for poly, slot in zip(mesh.polygons, slots):
+        poly.material_index = slot
+        nx, ny, nz = poly.normal
+        ax, ay, az = abs(nx), abs(ny), abs(nz)
+        for loop_idx in poly.loop_indices:
+            vx, vy, vz = mesh.vertices[mesh.loops[loop_idx].vertex_index].co
+            # Blender coords: vx = game X, vy = -game Z, vz = game Y
+            if slot == MAT_THATCH:
+                # Align thatch strands along roof slope (run downslope along V, across ridge along U)
+                u = vx * 0.45
+                v = (vz + abs(vy) * 0.85) * 0.65
+            elif az >= ax and az >= ay:
+                u, v = vx * 0.55, vy * 0.55
+            elif ax >= ay:
+                u, v = vy * 0.55, vz * 0.55
+            else:
+                u, v = vx * 0.55, vz * 0.55
+            uv_layer.data[loop_idx].uv = (u, v)
+
+    bpy.ops.export_scene.gltf(**build_gltf_export_kwargs(out_path))
+    print(
+        f'shelters variant={variant} seed={seed} blender={bpy.app.version_string} '
+        f'verts={len(verts)} faces={len(faces)}'
+    )
+
+
+if __name__ == '__main__':
+    main()

@@ -8,7 +8,9 @@
 - `act1-prop-clay_pot-v1-lod0`（詞卡 `act1-clay-pot`｜陶罐 / clay pot / 土器）——**原樣沿用 BK-03 (#4) 既有核准 GLB，未重製、未修改**
 - `act1-prop-carrying_pole-v1`（詞卡 `act1-carrying-pole`｜扁擔 / carrying pole / 天秤棒）——本票專案自製
 
-> **取證定位**：以下漁網與扁擔之三角形數、材質數、貼圖解析度、位元組與 SHA-256 已與實際發布之 `assets/gear/manifest.json`（腳本 `pipeline/gear/gear.py` seed `312`，SHA-256 `1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d`）逐欄核對，並通過雙次乾淨重建位元組一致（C3）與 Khronos `gltf-validator` 零錯誤零警告檢驗；陶罐之不可變鎖定資料直接繼承自 `pipeline/release/current/scene-manifest.json` 與 `pipeline/release/current/attribution.json`。
+> **取證定位**：以下漁網與扁擔之三角形數、材質數、貼圖解析度、位元組與 SHA-256 已與實際發布之 `assets/gear/manifest.json`（腳本 `pipeline/gear/gear.py` seed `312`，SHA-256 `e79951cc04cf5a13d65fae898f3362d3457557916a29fdfafd7370fab298b851`）逐欄核對，並通過雙次乾淨重建位元組一致（C3）與 Khronos `gltf-validator` 零錯誤零警告檢驗；陶罐之不可變鎖定資料直接繼承自 `pipeline/release/current/scene-manifest.json` 與 `pipeline/release/current/attribution.json`。
+>
+> **支援 Blender 版本範圍**：**Blender 4.0 – 4.5 LTS**（`gear.py` 透過 `bpy.ops.export_scene.gltf.get_rna_type().properties` 動態相容 4.0–4.1 `export_colors=False` 與 4.2–4.5 / 5.x `export_vertex_color='NONE'`）。**已發布 GLB 基準鎖定版本為 Blender 4.0.2**（同版雙建與已發布 14 檔包含 `carrying-pole.fixture.glb` 位元組 100% 一致；跨版本執行時 `io_scene_gltf2` 序列化位元組可能不同，測試改以雙次重建位元組一致並驗證結構、網孔、中空桶體、包圍盒與格式等價，如需以其他版本鎖定發布則重跑 `node pipeline/gear/build.mjs`）。
 
 ---
 
@@ -18,13 +20,13 @@
 
 | 查核項目 | 核定內容 |
 |---|---|
-| 資產來源 | 同庫專案自製參數化模組：`pipeline/gear/source.json`、`pipeline/gear/gear.py`（seed `312`，SHA-256 `1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d`）、`pipeline/gear/build.mjs` |
+| 資產來源 | 同庫專案自製參數化模組：`pipeline/gear/source.json`、`pipeline/gear/gear.py`（seed `312`，SHA-256 `e79951cc04cf5a13d65fae898f3362d3457557916a29fdfafd7370fab298b851`）、`pipeline/gear/build.mjs` |
 | 作者署名 | `Three-Hundred-Years-of-Bangka Project Contributors (agy / gear-modeler)` |
 | 授權分類 | `SELF-OWNED-PROJECT`（版本 `internal-v1`，條款對照 `docs/bangka-3d/02-spec.md#b-零素材費與商用資格`） |
 | 新增採購與服務成本 | **NT$0**（無付費模型、無第三方付費貼圖、無外部字型、無付費 API 或試用訂閱） |
 | B2 六項條款確認 | `commercial_use: true`、`derivatives_allowed: true`、`public_web_redistribution: true`、`embedded_materials_and_fonts_cleared: true`、`ai_assisted_processing_allowed: true`、`platform_terms_compatible: true` |
-| 幾何與材質來源 | 以固定種子 `seed = 312` 於本機 Blender 4.0.2 程序化建構：漁網採真實離散繩線與繩結（開放網孔 60/60 貫通，無整片貼圖平面），扁擔採竹節扁擔、麻繩吊索與中空凹陷雙木桶；5 張程序 sRGB 貼圖（皆 `≤ 256×256`）由本機 `sharp` 生成，無外站 URI |
-| 本地加工與驗證工具鏈 | Blender 4.0.2、`sharp`、`@gltf-transform/core`、`@gltf-transform/functions`、`meshoptimizer`、Khronos `gltf-validator` |
+| 幾何與材質來源 | 以固定種子 `seed = 312` 於本機 Blender 4.0–4.5 LTS（基準鎖定 4.0.2，RNA 動態相容 4.2+/5.x）程序化建構：漁網採真實離散繩線與繩結（開放網孔 60/60 貫通，無整片貼圖平面），扁擔採竹節扁擔、麻繩吊索與中空凹陷雙木桶；5 張程序 sRGB 貼圖（皆 `≤ 256×256`）由本機 `sharp` 生成，無外站 URI |
+| 本地加工與驗證工具鏈 | Blender 4.0–4.5 LTS（基準 4.0.2；相容 4.2+/5.x）、`sharp`、`@gltf-transform/core`、`@gltf-transform/functions`、`meshoptimizer`、Khronos `gltf-validator` |
 | 隔離測試件（Fixture） | `fishing-net.fixture.glb` 與 `carrying-pole.fixture.glb` 由同源自製父件（`*.parent.glb`）變換加工，未引入外部權利 |
 | 回退替代資產 | 漁網：`bank() / act1-fishing-net`；扁擔：`bank() / act1-carrying-pole` |
 

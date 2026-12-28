@@ -829,7 +829,7 @@ export const BUNDLE_E_ATTRIBUTIONS = Object.freeze([
     license_url: 'docs/bangka-3d/02-spec.md#b-零素材費與商用資格',
     license_version: 'internal-v1',
     retained_notice:
-      '專案自製參數化住居模型（Blender 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
+      '專案自製參數化住居模型（Blender 4.0–4.5，基準 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
     source_url: 'pipeline/shelters/shelters.py',
     vocab_en: 'thatched hut',
     vocab_id: 'act1-thatched-hut',
@@ -866,7 +866,7 @@ export const BUNDLE_E_ATTRIBUTIONS = Object.freeze([
     license_url: 'docs/bangka-3d/02-spec.md#b-零素材費與商用資格',
     license_version: 'internal-v1',
     retained_notice:
-      '專案自製參數化遮棚模型（Blender 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
+      '專案自製參數化遮棚模型（Blender 4.0–4.5，基準 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
     source_url: 'pipeline/shelters/shelters.py',
     vocab_en: 'straw shed',
     vocab_id: 'act1-straw-shed',
@@ -941,7 +941,7 @@ export const BUNDLE_E_ATTRIBUTIONS = Object.freeze([
     license_url: 'docs/bangka-3d/02-spec.md#b-零素材費與商用資格',
     license_version: 'internal-v1',
     retained_notice:
-      '專案自製參數化扁擔挑具模型（Blender 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
+      '專案自製參數化扁擔挑具模型（Blender 4.0–4.5，基準 4.0.2 + Sharp 程序貼圖 + glTF Transform），NT$0，可商用、改作與公開網頁再散布。',
     source_url: 'pipeline/gear/gear.py',
     vocab_en: 'carrying pole',
     vocab_id: 'act1-carrying-pole',

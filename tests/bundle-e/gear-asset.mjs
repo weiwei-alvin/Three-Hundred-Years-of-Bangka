@@ -12,7 +12,7 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { NodeIO, getBounds } from '@gltf-transform/core';
@@ -169,6 +169,40 @@ async function assertValidGlb(label, bytes) {
   return report.info;
 }
 
+// 0. Blender export kwargs compatibility unit test (4.0/4.1 vs 4.2-5.x vs minimal RNA)
+console.log('0. Checking gear.py Blender export kwargs compatibility...');
+execFileSync(
+  'python3',
+  [
+    '-B',
+    '-c',
+    `
+import importlib.util, types
+spec = importlib.util.spec_from_file_location('gear_mod', 'pipeline/gear/gear.py')
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+# Blender 4.0 / 4.1 RNA (legacy export_colors bool)
+p40 = {'export_normals', 'export_texcoords', 'export_materials', 'export_cameras', 'export_lights', 'export_colors'}
+kw40 = mod.build_gltf_export_kwargs('out.glb', p40)
+assert kw40['export_colors'] is False and 'export_vertex_color' not in kw40, kw40
+assert kw40['export_normals'] is True and kw40['export_materials'] == 'EXPORT', kw40
+
+# Blender 4.2 - 5.x RNA (export_vertex_color enum)
+fake_enum = types.SimpleNamespace(enum_items=[types.SimpleNamespace(identifier='MATERIAL'), types.SimpleNamespace(identifier='ACTIVE'), types.SimpleNamespace(identifier='NONE')])
+p42 = {'export_normals': True, 'export_texcoords': True, 'export_materials': True, 'export_cameras': True, 'export_lights': True, 'export_vertex_color': fake_enum}
+kw42 = mod.build_gltf_export_kwargs('out.glb', p42)
+assert kw42['export_vertex_color'] == 'NONE' and 'export_colors' not in kw42, kw42
+
+# Minimal RNA (neither color property present)
+kw_min = mod.build_gltf_export_kwargs('out.glb', set())
+assert kw_min == {'filepath': 'out.glb', 'export_format': 'GLB', 'export_yup': True}, kw_min
+print('   gear.py export kwargs compat: PASS')
+`,
+  ],
+  { stdio: 'inherit' }
+);
+
 // 1. BK-03 clay pot immutability lock (MUST NEVER be rebuilt or modified)
 console.log('1. Checking BK-03 clay pot immutability lock...');
 const clayPotBytes = readFileSync(EXPECTED_CLAY_POT_PATH);
@@ -221,6 +255,9 @@ try {
   const filesB = readdirSync(rebuildB).sort();
   assert.deepEqual(filesA, filesB, 'Rebuild file sets differ');
 
+  const publishedManifest = JSON.parse(readFileSync('assets/gear/manifest.json', 'utf8'));
+  const sameBlenderVersion = reportA.blender_version === publishedManifest.blender_version;
+
   for (const file of filesA) {
     const bytesA = readFileSync(join(rebuildA, file));
     const bytesB = readFileSync(join(rebuildB, file));
@@ -233,11 +270,62 @@ try {
       existsSync(join('assets/gear', file)),
       `Published assets/gear/${file} missing`
     );
-    assert.deepEqual(
-      bytesA,
-      readFileSync(join('assets/gear', file)),
-      `Published assets/gear/${file} differs from clean rebuild`
+    if (sameBlenderVersion || file.endsWith('.png')) {
+      assert.deepEqual(
+        bytesA,
+        readFileSync(join('assets/gear', file)),
+        `Published assets/gear/${file} differs from clean rebuild`
+      );
+    }
+  }
+
+  if (!sameBlenderVersion) {
+    console.log(
+      `   Cross-version Blender check: local ${reportA.blender_version} vs published ${publishedManifest.blender_version}`
     );
+    assert.equal(
+      reportA.assets['clay-pot'].sha256,
+      publishedManifest.assets['clay-pot'].sha256,
+      'BK-03 clay-pot SHA-256 must match across Blender versions'
+    );
+    for (const key of ['fishing-net', 'carrying-pole']) {
+      const a = reportA.assets[key];
+      const b = publishedManifest.assets[key];
+      assert.ok(b, `Published manifest missing ${key}`);
+      assert.equal(a.script_sha256, b.script_sha256, `${key} script_sha256 mismatch`);
+      assert.equal(a.id, b.id);
+      assert.deepEqual(a.anchor, b.anchor);
+      for (const stage of ['parent', 'fixture', 'high', 'low']) {
+        const pubBytes = readFileSync(join('assets/gear', `${key}.${stage}.glb`));
+        const pubInfo = await assertValidGlb(`published assets/gear/${key}.${stage}.glb`, pubBytes);
+        if (stage === 'low') {
+          assert.ok(
+            pubInfo.totalTriangleCount <= 12000 &&
+              pubInfo.totalTriangleCount <= a.high.triangles * 0.78,
+            `published ${key}.low.glb out of budget`
+          );
+        } else {
+          assert.equal(
+            pubInfo.totalTriangleCount,
+            a[stage].triangles,
+            `published ${key}.${stage}.glb triangle count mismatch`
+          );
+        }
+      }
+      for (const level of ['high', 'low']) {
+        assert.equal(a[level].materials, b[level].materials);
+        assert.equal(a[level].pbr.length, b[level].pbr.length);
+        for (let i = 0; i < a[level].pbr.length; i++) {
+          assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
+          assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+        }
+        assert.deepEqual(a[level].textures, b[level].textures);
+        for (let axis = 0; axis < 3; axis++) {
+          assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
+          assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+        }
+      }
+    }
   }
 
   // 3. Verify assets/gear/manifest.json preserves BK-03 clay pot metadata verbatim

@@ -80,3 +80,15 @@
 - 高／低階與貼圖：`fishing-net` `6,740 / 2,828` 面（`-58.0%`）、`302,368 / 191,564 B`、`3` 材質（`timber`／`twine`／`rope_knot`）；`carrying-pole` `4,612 / 1,934` 面（`-58.1%`）、`191,148 / 124,928 B`、`3` 材質（`bamboo_pole`／`wood_bucket`／`rope_knot`）；5 張程序化 sRGB PNG `≤256×256`（`2,458–77,245 B`）；`clay-pot` `1,344` 面、`76,240 B`、`3` 材質。9 顆 GLB Khronos 驗證全數 `0 errors / 0 warnings`。
 - 雙建、結構與拒絕：乾淨環境連建兩次 14 檔 SHA-256 完全相同（C3）；`fishing-net` 經 Möller–Trumbore 射線驗證高低階皆 **60/60 開放網孔**；`carrying-pole` 雙桶具中空凹深（`firstHitY < 0.25`）；三件世界 AABB 互不重疊且避開渡口主軸 `x ∈ [-1.13, 1.13]`。`tests/bundle-e/gear-asset.mjs` 通過 T2 11 項 + BK-03 SHA 竄改 + `carrying-pole` NC 共 **13 項負例**與原子回滾。模組契約測試 `tests/bundle-e/module-contract.test.mjs` **16/16 PASS**。
 - 隔離預覽與操作錄影（`tests/bundle-e/bk12-preview.mjs`）：桌機 `1280×720` 滑鼠與行動 `390×844` 觸控（`hasTouch: true` + `tap`）各驗證 `3/3` 精準命中、複習維持 `3/3` 及 **6/6 網孔與空隙防誤觸反例**（`hitId: null`、卡片未開）；`high`/`low`/`simple` 三模式皆可發現三物；署名窗格顯示 BK-03 版本／授權／推定／SHA-256 且零 `Tanit`/`CC-BY-NC-SA`；附 `docs/bangka-3d/gear/views/` 9 張截圖與 `bk12-gear-interaction.webm`（`572,151 B`，116 幀 VP9）。正式 `index.html` 整合、輕量版重建比對、真機觸控確認（留意 `390×844` 漁網與陶罐徽記縱向較近）與小卡獨審待辦。
+
+### 包 E 補正（Blender 版本相容與 gear 資產重建）
+
+- **問題重現與根因**：
+  1. 筆電以新版 Blender 執行 `shelters-asset` 時，因 Blender 4.2+ 移除 `bpy.ops.export_scene.gltf` 的舊布林參數 `export_colors` 並改為 `export_vertex_color` 列舉，導致匯出失敗。
+  2. 筆電執行 `gear-asset` 時回報 `carrying-pole.fixture.glb` 與乾淨重建不一致；於基準環境 Blender 4.0.2 重跑基線測試確認全 14 檔（含 `carrying-pole.fixture.glb`，SHA-256 `ebc3d5721b2a…`）與已發布產物 100% 位元組一致，差異源於跨 Blender 版本（4.0.2 vs 4.2+）的 `io_scene_gltf2` 序列化輸出。
+- **補正內容**：
+  1. `pipeline/shelters/shelters.py` 與 `pipeline/gear/gear.py` 新增 `build_gltf_export_kwargs()`，透過 `bpy.ops.export_scene.gltf.get_rna_type().properties` 動態切換 4.0–4.1 `export_colors=False`、4.2–4.5 / 5.x `export_vertex_color='NONE'`；主程序以 `if __name__ == '__main__':` 保護以支援 Python 匯出參數單測。
+  2. `pipeline/shelters/build.mjs` 與 `pipeline/gear/build.mjs` 記錄 `blenderVersion` / `blender_version` 與 `supportedBlenderRange` / `supported_blender_range`；以 Blender 4.0.2 乾淨重建重新發布 `assets/shelters/`（12 檔）與 `assets/gear/`（14 檔）並更新兩份 `manifest.json`（`pipeline/release/` BK-03 陶罐零改動）。
+  3. `tests/bundle-e/shelters-asset.mjs` 與 `tests/bundle-e/gear-asset.mjs` 加入 3 組 RNA 情境單測（4.0/4.1、4.2–5.x、最小 RNA），並讓「重建 vs 已發布」比對採版本感知：同版要求 100% 位元組一致，跨版驗證 PNG／腳本 SHA／BK-03 鎖定不變與 GLB 格式、面數、材質、包圍盒、門框／開放內區／60 網孔／中空桶體等價。
+  4. 支援 Blender 版本範圍已註明於 `shelters/gear` 兩份腳本、`build.mjs`、`manifest.json`、`source.json`、`provenance.md`、`integration-astra.md` 與 `src/bundle-e/shared.mjs`：**Blender 4.0–4.5 LTS**（RNA 動態相容 4.2+/5.x），已發布基準版本 **Blender 4.0.2**。
+- **待辦維持**：正式 `index.html` 整合、真機觸控與效能、小卡獨立審查、尚未推送與合併。

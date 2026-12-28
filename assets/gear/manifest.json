@@ -2,6 +2,8 @@
   "schema_version": "bundle-e-gear-manifest/1.0",
   "ticket": "BK-12 (#13)",
   "date": "2026-12-28",
+  "blender_version": "4.0.2",
+  "supported_blender_range": "4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color & 5.x; canonical build 4.0.2)",
   "textures": {
     "wood-bark.png": {
       "bytes": 77245,
@@ -79,8 +81,8 @@
         ],
         "note": "In index.html, mark('fishing-net', net, 0, 0.08, 0.26, 0.71) is parented to group(-3.35, 0, -1.17, -0.26)."
       },
-      "changes": "Blender 4.0.2 自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，開放網孔不填實心面，輸出 parent/fixture/high/low 四階 GLB。",
-      "script_sha256": "1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d",
+      "changes": "Blender 4.0–4.5（基準 4.0.2，RNA 相容 4.2+/5.x）自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，開放網孔不填實心面，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "e79951cc04cf5a13d65fae898f3362d3457557916a29fdfafd7370fab298b851",
       "parent": {
         "file": "fishing-net.parent.glb",
         "triangles": 6740,
@@ -281,8 +283,8 @@
         ],
         "note": "In index.html, mark('carrying-pole', model, 3.06, 0.06, 5.36, 0.83) sits in world space at +[0, 0.06, 0.36] from group(3.06, 0, 5.0, -0.32); inverse-rotating [0, 0.06, 0.36] by +0.32 rad gives local_marker_exact [0.11324, 0.06, 0.34172]."
       },
-      "changes": "Blender 4.0.2 自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，木桶具中空凹陷內腔與竹木箍圈，輸出 parent/fixture/high/low 四階 GLB。",
-      "script_sha256": "1b93bf8d2b780051a171c7a299b6ea255aadb0fdad178ea7a7314501c030554d",
+      "changes": "Blender 4.0–4.5（基準 4.0.2，RNA 相容 4.2+/5.x）自製參數化幾何（固定 seed=312），3 組材質與乾淨 UV，內嵌 ≤512px 程序 sRGB PNG 紋理，木桶具中空凹陷內腔與竹木箍圈，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "e79951cc04cf5a13d65fae898f3362d3457557916a29fdfafd7370fab298b851",
       "parent": {
         "file": "carrying-pole.parent.glb",
         "triangles": 4612,

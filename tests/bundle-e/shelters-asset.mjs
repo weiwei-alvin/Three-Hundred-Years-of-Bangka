@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -53,6 +54,38 @@ function collectMeshVerticesInWorld(doc) {
   return pts;
 }
 
+// 0. Blender export kwargs compatibility unit test (4.0/4.1 vs 4.2-5.x vs minimal RNA)
+execFileSync(
+  'python3',
+  [
+    '-c',
+    `
+import importlib.util, types
+spec = importlib.util.spec_from_file_location('shelters_mod', 'pipeline/shelters/shelters.py')
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+# Blender 4.0 / 4.1 RNA (legacy export_colors bool)
+p40 = {'export_normals', 'export_texcoords', 'export_materials', 'export_cameras', 'export_lights', 'export_colors'}
+kw40 = mod.build_gltf_export_kwargs('out.glb', p40)
+assert kw40['export_colors'] is False and 'export_vertex_color' not in kw40, kw40
+assert kw40['export_normals'] is True and kw40['export_materials'] == 'EXPORT', kw40
+
+# Blender 4.2 - 5.x RNA (export_vertex_color enum)
+fake_enum = types.SimpleNamespace(enum_items=[types.SimpleNamespace(identifier='MATERIAL'), types.SimpleNamespace(identifier='ACTIVE'), types.SimpleNamespace(identifier='NONE')])
+p42 = {'export_normals': True, 'export_texcoords': True, 'export_materials': True, 'export_cameras': True, 'export_lights': True, 'export_vertex_color': fake_enum}
+kw42 = mod.build_gltf_export_kwargs('out.glb', p42)
+assert kw42['export_vertex_color'] == 'NONE' and 'export_colors' not in kw42, kw42
+
+# Minimal RNA (neither color property present)
+kw_min = mod.build_gltf_export_kwargs('out.glb', set())
+assert kw_min == {'filepath': 'out.glb', 'export_format': 'GLB', 'export_yup': True}, kw_min
+print('shelters.py export kwargs compat: PASS')
+`,
+  ],
+  { stdio: 'inherit' }
+);
+
 // 1. Double clean rebuild -> byte-identical SHA-256, bounds, anchor, triangles, materials (C3)
 const dir1 = mkdtempSync(join(tmpdir(), 'shelters-build-1-'));
 const dir2 = mkdtempSync(join(tmpdir(), 'shelters-build-2-'));
@@ -78,10 +111,61 @@ try {
   const snap1 = snapshotDir(dir1);
   const snap2 = snapshotDir(dir2);
   const snapPublished = snapshotDir('assets/shelters');
+  const publishedManifest = JSON.parse(readFileSync('assets/shelters/manifest.json', 'utf8'));
 
   assert.deepEqual(Object.keys(snap1), expectedFiles, 'dir1 must contain all expected shelter files');
   assert.deepEqual(snap1, snap2, 'double clean rebuild files must be byte-identical (SHA-256)');
-  assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
+
+  if (first.blenderVersion === publishedManifest.blenderVersion) {
+    assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
+  } else {
+    console.log(
+      `Cross-version Blender check: local ${first.blenderVersion} vs published ${publishedManifest.blenderVersion}`
+    );
+    assert.equal(first.scriptSha256, publishedManifest.scriptSha256, 'scriptSha256 must match published manifest');
+    for (const texFile of ['thatch.png', 'timber.png', 'plaster-rope.png']) {
+      assert.equal(snap1[texFile], snapPublished[texFile], `${texFile} must be byte-identical across Blender versions`);
+    }
+    for (const variant of VARIANTS) {
+      const a = first.variants[variant];
+      const b = publishedManifest.variants[variant];
+      assert.ok(b, `published manifest missing variant ${variant}`);
+      assert.equal(a.id, b.id);
+      assert.deepEqual(a.anchor, b.anchor);
+      assert.equal(a.originalTriangles, b.originalTriangles);
+      for (const stage of ['parent', 'fixture', 'high', 'low']) {
+        const pubBytes = readFileSync(join('assets/shelters', `${variant}.${stage}.glb`));
+        const { issues, info } = await validateBytes(pubBytes);
+        assert.equal(
+          issues.numErrors + issues.numWarnings,
+          0,
+          `published ${variant}.${stage}.glb gltf-validator issues: ${JSON.stringify(issues.messages)}`
+        );
+        if (stage === 'high') assert.equal(info.totalTriangleCount, a.high.triangles);
+        if (stage === 'low') assert.ok(info.totalTriangleCount <= 12000 && info.totalTriangleCount <= a.high.triangles * 0.85);
+      }
+      for (const level of ['high', 'low']) {
+        assert.equal(a[level].materials, b[level].materials);
+        assert.equal(a[level].pbr.length, b[level].pbr.length);
+        for (let i = 0; i < a[level].pbr.length; i++) {
+          assert.equal(a[level].pbr[i][0], b[level].pbr[i][0]);
+          assert.ok(Math.abs(a[level].pbr[i][1] - b[level].pbr[i][1]) <= 1e-4);
+        }
+        assert.deepEqual(a[level].textures, b[level].textures);
+        for (let axis = 0; axis < 3; axis++) {
+          assert.ok(Math.abs(a[level].bounds.min[axis] - b[level].bounds.min[axis]) <= 0.001);
+          assert.ok(Math.abs(a[level].bounds.max[axis] - b[level].bounds.max[axis]) <= 0.001);
+        }
+        const pubDoc = await io.readBinary(readFileSync(join('assets/shelters', `${variant}.${level}.glb`)));
+        const pubVerts = collectMeshVerticesInWorld(pubDoc);
+        const blockers =
+          variant === 'thatched-hut'
+            ? pubVerts.filter(([x, y, z]) => x > -0.55 && x < 0.55 && y > 0.12 && y < 1.95 && z > 1.65 && z < 2.05)
+            : pubVerts.filter(([x, y, z]) => x > -1.55 && x < 1.55 && y > 0.05 && y < 1.95 && z > -0.95 && z < 1.75);
+        assert.equal(blockers.length, 0, `published ${variant}.${level} clearance blocked`);
+      }
+    }
+  }
 
   // 2. Validate ALL 8 GLBs with Khronos gltf-validator (0 errors, 0 warnings)
   for (const variant of VARIANTS) {

@@ -25,7 +25,15 @@ import sharp from 'sharp';
 sharp.concurrency(1);
 
 export const VARIANTS = ['thatched-hut', 'straw-shed'];
+export const SUPPORTED_BLENDER_RANGE =
+  '4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color & 5.x; canonical build 4.0.2)';
 export const source = JSON.parse(readFileSync('pipeline/shelters/source.json', 'utf8'));
+
+export function detectBlenderVersion() {
+  const out = execFileSync('blender', ['--version'], { encoding: 'utf8' });
+  const match = out.match(/Blender\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+  return match ? match[1] : out.split('\n')[0].trim();
+}
 
 const io = new NodeIO();
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -331,11 +339,14 @@ export async function build(outDir) {
   };
 
   const scriptSha = sha256(readFileSync('pipeline/shelters/shelters.py'));
+  const blenderVersion = detectBlenderVersion();
   const manifest = {
     bundle: 'E',
     ticket: 'BK-11',
     script: 'pipeline/shelters/shelters.py',
     scriptSha256: scriptSha,
+    blenderVersion,
+    supportedBlenderRange: SUPPORTED_BLENDER_RANGE,
     textures: Object.fromEntries(
       Object.values(texturesByMat).map((t) => [
         t.file,

@@ -3,7 +3,7 @@
 **Ticket ID**：BK-12 · **GitHub Issue**：[#13](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/13)  
 **目標基底**：`bundle-d-astra @ 3327d02fe9b79e97c86f14f58f2b87aeec42a0bc`  
 **對應 ES 模組**：`src/bundle-e/gear-module.mjs`（純 ES Module，零外部相依，瀏覽器與 Node 共用）  
-**對應資產清單**：`assets/gear/manifest.json` 與 BK-03 `pipeline/release/current/scene-manifest.json`  
+**對應資產清單**：`assets/gear/manifest.json`（支援 **Blender 4.0–4.5 LTS**，RNA 動態相容 4.2+ `export_vertex_color` / 5.x；已發布 GLB 基準版本 **4.0.2**）與 BK-03 `pipeline/release/current/scene-manifest.json`  
 **回退基準**：`index.html` 既有 `bank()`（L809–847）
 
 ---

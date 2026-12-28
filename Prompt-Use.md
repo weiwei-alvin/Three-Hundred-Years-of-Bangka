@@ -152,3 +152,11 @@
 ### BK-12 | implementation | b049b7fcbe6081060631f7234e29de8bb213cfa7
 指令摘要：於 bundle-e-agy 採 TDD 與 Swarm 製作 BK-12 漁網與扁擔高低階 GLB、原樣鎖定 BK-03 陶罐 SHA-256 與權利署名、執行桌機滑鼠與 390×844 觸控防誤觸及操作錄影，不改正式 index.html。
 執行結果：漁網 6740/2828 面（60/60 開放網孔）、扁擔 4612/1934 面、原樣 BK-03 陶罐 1344 面（a610a703…），9 顆 GLB 零錯零警、雙建一致、13 項負例全攔截；桌機與 390 觸控 3/3 命中、6/6 空隙與網孔零誤開、附 WebM 錄影。待 6.3 整合、真機與小卡獨審。
+
+### BK-11 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 shelters-asset 因 Blender 4.2+ 移除 export_colors 失敗問題；改以 RNA 動態偵測匯出參數相容 4.0–4.5 LTS 與 5.x，補齊跨版本參數單測與版本感知比對，並於 manifest 與文件註明支援範圍，僅本機提交不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 12 檔與原 GLB 位元組一致（scriptSha256 更新），3 組 RNA 情境單測（4.0/4.1、4.2–5.x、最小 RNA）、8 顆 GLB 零錯零警、11 項 T2 負例及隔離預覽全通過。跨版實機仍待使用者筆電重跑確認，正式整合、真機與獨審待驗。
+
+### BK-12 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 gear-asset 回報 carrying-pole.fixture.glb 與乾淨重建不一致；於 gear.py 同步 RNA 動態匯出參數相容 4.0–4.5 LTS 與 5.x，以乾淨重建重新發布 gear 資產並更新 manifest、source.json、provenance 與整合文件，保留 BK-03 陶罐鎖定且不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 14 檔位元組全一致（含 carrying-pole.fixture.glb ebc3d5721b2a…），確認筆電差異屬跨版 Blender 序列化；已補 3 組 RNA 單測與版本感知檢查，9 顆 GLB 零錯零警、60/60 開放網孔、13 項負例與隔離預覽全通過。待正式整合、筆電跨版重測、真機與獨審。

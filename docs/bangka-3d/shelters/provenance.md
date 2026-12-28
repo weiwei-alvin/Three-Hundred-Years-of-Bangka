@@ -8,7 +8,9 @@
 - `act1-structure-straw-shed-v1`（詞卡 `act1-straw-shed`｜草寮 / straw shed / 藁小屋）
 - 4 棟河岸背景複本（`act1-bg-shelter-1`～`4`，均為 `interactive: false`、`cardId: null`，不計分）
 
-> **取證定位**：本文供 `provenance` 稽核與 G2 審查對照；以下所列數值與 SHA-256 已與實際發布之 `assets/shelters/manifest.json`（腳本 `pipeline/shelters/shelters.py` SHA-256 `a12be727919513b8da7adf76680bb9bb27336206d40e8dd0e8bc8409105fa550`）逐欄同步核對，並通過雙次乾淨重建位元組一致（C3）與 Khronos `gltf-validator` 零錯誤零警告檢驗。
+> **取證定位**：本文供 `provenance` 稽核與 G2 審查對照；以下所列數值與 SHA-256 已與實際發布之 `assets/shelters/manifest.json`（腳本 `pipeline/shelters/shelters.py` SHA-256 `bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14`）逐欄同步核對，並通過雙次乾淨重建位元組一致（C3）與 Khronos `gltf-validator` 零錯誤零警告檢驗。
+>
+> **支援 Blender 版本範圍**：**Blender 4.0 – 4.5 LTS**（`shelters.py` 透過 `bpy.ops.export_scene.gltf.get_rna_type().properties` 動態相容 4.0–4.1 `export_colors=False` 與 4.2–4.5 / 5.x `export_vertex_color='NONE'`）。**已發布 GLB 基準鎖定版本為 Blender 4.0.2**（同版雙建與已發布資產位元組 100% 一致；跨版本執行時雙次重建位元組一致並驗證結構、包圍盒、清空區與格式等價，如需以其他版本鎖定發布則重跑 `node pipeline/shelters/build.mjs`）。
 
 ---
 
@@ -16,13 +18,13 @@
 
 | 查核項目 | 核定內容 |
 |---|---|
-| 資產來源 | 同庫專案自製共用參數化模組：`pipeline/shelters/source.json`、`pipeline/shelters/shelters.py`（SHA-256 `a12be727919513b8da7adf76680bb9bb27336206d40e8dd0e8bc8409105fa550`）、`pipeline/shelters/build.mjs` |
+| 資產來源 | 同庫專案自製共用參數化模組：`pipeline/shelters/source.json`、`pipeline/shelters/shelters.py`（SHA-256 `bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14`）、`pipeline/shelters/build.mjs` |
 | 作者署名 | `Three-Hundred-Years-of-Bangka Project Contributors (agy / shelters-modeler)` |
 | 授權分類 | `SELF-OWNED-PROJECT`（版本 `internal-v1`，條款對照 `docs/bangka-3d/02-spec.md#b-零素材費與商用資格`） |
 | 新增採購與服務成本 | **NT$0**（無付費模型、無付費 API、無試用訂閱、無付費字型或貼圖外掛） |
 | B2 六項條款確認 | `commercial_use: true`、`derivatives_allowed: true`、`public_web_redistribution: true`、`embedded_materials_and_fonts_cleared: true`、`ai_assisted_processing_allowed: true`、`platform_terms_compatible: true` |
-| 幾何與貼圖來源 | 幾何以固定隨機種子於本機 Blender 4.0.2 程序化生成；3 組材質（`thatch`、`timber`、`plaster_rope`）貼圖（`thatch.png`、`timber.png`、`plaster-rope.png`，皆 `512×512` sRGB PNG）由本機 `sharp` 以程序像素函數合成，無任何第三方影像或掃描照片貼圖 |
-| 本地加工與驗證工具鏈 | Blender 4.0.2、`sharp`、`@gltf-transform/core`、`@gltf-transform/functions`、`meshoptimizer`、Khronos `gltf-validator`（皆為本機離線加工與格式檢驗，未引入外部資產權利或線上生成服務） |
+| 幾何與貼圖來源 | 幾何以固定隨機種子於本機 Blender 4.0–4.5 LTS（基準鎖定 4.0.2，RNA 動態相容 4.2+/5.x）程序化生成；3 組材質（`thatch`、`timber`、`plaster_rope`）貼圖（`thatch.png`、`timber.png`、`plaster-rope.png`，皆 `512×512` sRGB PNG）由本機 `sharp` 以程序像素函數合成，無任何第三方影像或掃描照片貼圖 |
+| 本地加工與驗證工具鏈 | Blender 4.0–4.5 LTS（基準 4.0.2；相容 4.2+/5.x）、`sharp`、`@gltf-transform/core`、`@gltf-transform/functions`、`meshoptimizer`、Khronos `gltf-validator`（皆為本機離線加工與格式檢驗，未引入外部資產權利或線上生成服務） |
 | 隔離測試件（Fixture） | `thatched-hut.fixture.glb` 與 `straw-shed.fixture.glb` 由同源自製父件（`*.parent.glb`）做幾何變換加工供隔離管線演練，未引入任何外部第三方模型 |
 | 回退替代資產 | 茅草屋：`bank() / act1-thatched-hut`；草寮：`bank() / act1-straw-shed`（既有 `index.html` 內建程序幾何） |
 

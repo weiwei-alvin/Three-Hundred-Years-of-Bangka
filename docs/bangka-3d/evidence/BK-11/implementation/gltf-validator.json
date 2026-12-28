@@ -1,6 +1,6 @@
 {
   "tool": "gltf-validator",
-  "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
+  "source": "56ccbf0961162628e55ed3dc1036cedf7211dcdf",
   "version": "2.0.0-dev.3.10",
   "command": "node tests/bundle-b/validate.mjs assets/shelters/thatched-hut.high.glb assets/shelters/thatched-hut.low.glb assets/shelters/thatched-hut.parent.glb assets/shelters/thatched-hut.fixture.glb assets/shelters/straw-shed.high.glb assets/shelters/straw-shed.low.glb assets/shelters/straw-shed.parent.glb assets/shelters/straw-shed.fixture.glb",
   "exitCode": 0,
