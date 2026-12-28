@@ -2,48 +2,48 @@
   "ticket": "BK-06",
   "role": "implementation",
   "actor": "GPT-6.3 Astra",
-  "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+  "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
   "runs": [
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "de472ff0dc11876fc74858dcf937eb470df66eafabc27dc9a6ab44874ee3d72d"
+      "sha256": "507db224e9d43058696236eafaef5b765f34d12ff98a4ac93c892e643892223d"
     },
     {
       "tool": "gltf-validator",
       "version": "2.0.0-dev.3.10",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "command": "node tests/bundle-b/validate.mjs assets/pier/parent.glb assets/pier/fixture.glb assets/pier/high.glb assets/pier/low.glb",
       "file": "gltf-validator.json",
-      "sha256": "8840b56b3019a5f4f4cf62b1393be938d9a63f567500f81c82b05cc0d0488a48"
+      "sha256": "d305cb759696abeacabd58847ab4a9adbaa97a41c6d487baf2ef6ab2ff31b8cf"
     },
     {
       "tool": "blender",
       "version": "Blender 4.3.2",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/pier/pier.py -- /tmp/bangka-pier-evidence.glb",
       "file": "blender.json",
-      "sha256": "4b5b170f7f644834c2b3077e4bac2488b58e1c7ec44d14000d4f13c5482e22c2"
+      "sha256": "29cf6f376db89bdbf2597431b98fc84b92adbee5756520e2a5d73745419d911f"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "command": "node tests/bundle-b/pier.mjs",
       "file": "gltf-transform.json",
-      "sha256": "e77a17ad8d2257ff425f7216b6e53d7a2b53cbda832fc6c36e61734462e6001e"
+      "sha256": "5f3d40ce3898e80a2e502948a45bf69d492cf3a031d30df6d2fca0448c4dacca"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "operator": "GPT-6.3 Astra",
       "observation": "逐項查核程序幾何、木紋生成式及自製測試件，無外部素材或付費相依，年代推定。",
@@ -54,11 +54,11 @@
     {
       "tool": "playwright",
       "version": "Version 1.52.0",
-      "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+      "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
       "status": "PASS",
       "command": "node tests/bundle-b/walk.mjs",
       "file": "playwright.json",
-      "sha256": "c28bb439efa336ba6fee59666a8817b19c0c02c95578782093e7c9095d470254"
+      "sha256": "d34d6f7662c93816655af7617ac9b80954104f675ba24b0209151ad3cb590f4e"
     }
   ]
 }

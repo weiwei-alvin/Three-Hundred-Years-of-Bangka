@@ -1,6 +1,6 @@
 {
   "tool": "gltf-validator",
-  "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+  "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
   "version": "2.0.0-dev.3.10",
   "command": "node tests/bundle-b/validate.mjs assets/pier/parent.glb assets/pier/fixture.glb assets/pier/high.glb assets/pier/low.glb",
   "exitCode": 0,

@@ -1,6 +1,6 @@
 {
   "tool": "playwright",
-  "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
+  "source": "e94d04bfaef9facde97fa60bd7b9a038a9c1deb2",
   "version": "Version 1.52.0",
   "command": "node tests/bundle-b/delivery.mjs",
   "exitCode": 0,

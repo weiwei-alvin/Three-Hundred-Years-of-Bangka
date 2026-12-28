@@ -1,0 +1,121 @@
+baseline {
+  'index.html': '20684ee66ec100c4858ace0290005ad6956f1f4f2437b16d72669fdb53d11860',
+  'assets/pier/fixture.glb': '3fc38fcfe35a562b07f45a2c10ba646c99fdf893a8d81578fe64ce17ebc044d1',
+  'assets/pier/grain.png': 'a321abd9218ace7da84b2ef0be950e6ef9f07e4ef9aed5c264cf881cb7275d7d',
+  'assets/pier/high.glb': '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56',
+  'assets/pier/low.glb': '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296',
+  'assets/pier/manifest.json': '04635648c4f64ee2cdb9e90d97294ec53739738e5cc0abacc6d3d5fcaad5688b',
+  'assets/pier/parent.glb': '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+  'dist/bangka-lite.html': '6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24',
+  'dist/bangka-lite.manifest.json': '1d4959b1586d2ae0f2e4c5e81d9a9a10f111fef43da4a1c0e82a4bfb0c0bf68a',
+  'dist/bk02-ferry.html': '8fb3e2eecc1f52236ea6afa2793a5352d40eb70c5d6350e2f03528d5a76f9bb0',
+  'docs/bangka-3d/pier/PROVENANCE.md': '9c7b7329dfb05f93ed011dcac46c4b7002139dd10d01afa16c523cc191d17418',
+  'docs/bangka-3d/pier/high-board.png': '67ed7833d0840a307ba86b56997552099da32d93c3a3618bd0f83ce5ded2e0c3',
+  'docs/bangka-3d/pier/high-end.png': '11ca4fb8a8623f38712221a21f1d876268416608726cbc84ae957690502e80a5',
+  'docs/bangka-3d/pier/high-start.png': 'bd149aeaddfe4000e95c5944e392eadd2a7706f09dc5cb2ca00fecd3022290fd',
+  'docs/bangka-3d/pier/low-board.png': 'ad830fc5d5f761527627feece7b087ecfc50decb45bc5469bb513bcb9087ead1',
+  'docs/bangka-3d/pier/low-end.png': 'a2a1a4cb07a62882bbdaa1f349160c31c000ff420a4ad477c759a4e27da9447b',
+  'docs/bangka-3d/pier/low-start.png': 'afcfdc4d5cf7aa6cd4d4ac5e8d540792e23d6023cfc3c37ea6267934ae1e3612'
+}
+{} refused, unchanged 17 files: act1-structure-pier-v1 credit marker: missing or duplicate marker  undefined !== 1  → bank() / act1-ferry
+{"cost":1} refused, unchanged 17 files: act1-structure-pier-v1 assets: cost → bank() / act1-ferry
+{"license":"unknown"} refused, unchanged 17 files: act1-structure-pier-v1 assets: license → bank() / act1-ferry
+{"license":"CC BY-NC"} refused, unchanged 17 files: act1-structure-pier-v1 assets: license → bank() / act1-ferry
+{"author":""} refused, unchanged 17 files: act1-structure-pier-v1 assets: author → bank() / act1-ferry
+{"texture":false} refused, unchanged 17 files: act1-structure-pier-v1 assets: texture → bank() / act1-ferry
+{"period":"1900"} refused, unchanged 17 files: act1-structure-pier-v1 assets: period → bank() / act1-ferry
+{"id":""} refused, unchanged 17 files: act1-structure-pier-v1 assets: id → bank() / act1-ferry
+{} refused, unchanged 17 files: act1-structure-pier-v1 assets: duplicate or missing id  2 !== 1  → bank() / act1-ferry
+{} refused, unchanged 17 files: act1-structure-pier-v1 assets: GLB Invalid data: could not detect glTF format. → bank() / act1-ferry
+{"fallback":""} refused, unchanged 17 files: act1-structure-pier-v1 assets: fallback → bank() / act1-ferry
+{} refused, unchanged 17 files: act1-structure-pier-v1 assets: budget → bank() / act1-ferry
+{} refused, unchanged 17 files: act1-structure-pier-v1 lite: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node scripts/build-bk04.mjs → bank() / act1-ferry
+{} refused, unchanged 17 files: act1-structure-pier-v1 preview: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tests/bundle-b/walk.mjs → bank() / act1-ferry
+[build-bk04 --check] OK: 763089 bytes, htmlSha256=6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24, dataMatchesIndex=true
+
+156.0.8078.79
+lite ferry twice 1/10 []
+high ferry twice 1/10 [
+  'http://127.0.0.1:36315/?pier=high',
+  'http://127.0.0.1:36315/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:36315/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:36315/assets/pier/high.glb',
+  'blob:http://127.0.0.1:36315/aaacd5d5-4665-4ea3-868e-63f4c8f8ef8b'
+]
+high legal endpoint [ 1.0997999999999957, 2.3009712063088483, -14.280999999999992 ]
+low ferry twice 1/10 [
+  'http://127.0.0.1:36315/?pier=low',
+  'http://127.0.0.1:36315/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:36315/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:36315/assets/pier/low.glb',
+  'blob:http://127.0.0.1:36315/747cbcba-a403-4f6e-87de-5c165413bdc4'
+]
+low legal endpoint [ 1.1004000000000087, 2.300936864076937, -14.279200000000039 ]
+
+prune: Removed types... Node (1), Accessor (2)
+prune: Removed types... Node (1), Accessor (2)
+prune: Removed types... Accessor (2)
+[build-bk04] Built dist/bangka-lite.html (763095 bytes <= 2000000), htmlSha256=14d3f462546046b514057b6393060ea35edabca2c6e5550046e1fa25d15d09ea, dataSha256=95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+156.0.8078.79
+lite ferry twice 1/10 []
+high ferry twice 1/10 [
+  'http://127.0.0.1:36891/?pier=high',
+  'http://127.0.0.1:36891/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:36891/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:36891/assets/pier/high.glb',
+  'blob:http://127.0.0.1:36891/c96ebcb8-66f2-4fe7-bee7-d385f599f01e'
+]
+high legal endpoint [ 1.0794000000000088, 2.3008680734182043, -14.29780000000001 ]
+low ferry twice 1/10 [
+  'http://127.0.0.1:36891/?pier=low',
+  'http://127.0.0.1:36891/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:36891/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:36891/assets/pier/low.glb',
+  'blob:http://127.0.0.1:36891/b528b6b2-c2a9-4c93-a2e1-97e77b030eab'
+]
+low legal endpoint [ 1.0997999999999957, 2.302624500371438, -14.3404 ]
+{
+  id: 'act1-structure-pier-v1',
+  card: 'act1-ferry',
+  title: '審查用第二版棧道',
+  author: 'Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)',
+  license: 'SELF-OWNED-PROJECT/internal-v1',
+  rights: [ 'commercial', 'adapt', 'web-redistribute', 'AI-assisted' ],
+  source: 'pipeline/pier/pier.py',
+  date: '2026-12-28',
+  history: 'D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定',
+  period: 'early 1700s (inferred)',
+  cost: 0,
+  texture: true,
+  fallback: 'bank() / act1-ferry',
+  collision: [ -1.13, 1.13, -14.37, -2.58 ],
+  anchor: [ 0, 0.21, -4 ],
+  changes: 'Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮',
+  script: '76b5afd03d06904cf2ecc96d0468d1b32be708b83dcff4f7bd07595f55d8bc42',
+  parent: '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+  originalTriangles: 9024,
+  textureBytes: 19610,
+  textureRaw: 98304,
+  high: {
+    bounds: { min: [Array], max: [Array] },
+    anchor: [ 0, 0.21, -4 ],
+    triangles: 9024,
+    materials: 3,
+    pbr: [ [Array], [Array], [Array] ],
+    bytes: 518364,
+    sha256: '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56'
+  },
+  low: {
+    bounds: { min: [Array], max: [Array] },
+    anchor: [ 0, 0.21, -4 ],
+    triangles: 4860,
+    materials: 3,
+    pbr: [ [Array], [Array], [Array] ],
+    bytes: 400920,
+    sha256: '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296'
+  }
+}
+
+[build-bk04 --check] OK: 763095 bytes, htmlSha256=14d3f462546046b514057b6393060ea35edabca2c6e5550046e1fa25d15d09ea, dataMatchesIndex=true
+
+new title published in full, lite and asset manifest

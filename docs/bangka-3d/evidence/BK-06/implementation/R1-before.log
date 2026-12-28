@@ -1,0 +1,69 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: credit marker modified a previous release
++ actual - expected
+
+  {
+    'assets/pier/fixture.glb': '3fc38fcfe35a562b07f45a2c10ba646c99fdf893a8d81578fe64ce17ebc044d1',
+    'assets/pier/grain.png': 'a321abd9218ace7da84b2ef0be950e6ef9f07e4ef9aed5c264cf881cb7275d7d',
+    'assets/pier/high.glb': '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56',
+    'assets/pier/low.glb': '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296',
++   'assets/pier/manifest.json': '281e99cbdcb67aed0070a218e72a1f95b66fccb658b2f4cdcde8086cf8681e1a',
+-   'assets/pier/manifest.json': '04635648c4f64ee2cdb9e90d97294ec53739738e5cc0abacc6d3d5fcaad5688b',
+    'assets/pier/parent.glb': '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+    'dist/bangka-lite.html': '6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24',
+    'dist/bangka-lite.manifest.json': '1d4959b1586d2ae0f2e4c5e81d9a9a10f111fef43da4a1c0e82a4bfb0c0bf68a',
+    'dist/bk02-ferry.html': '8fb3e2eecc1f52236ea6afa2793a5352d40eb70c5d6350e2f03528d5a76f9bb0',
+    'docs/bangka-3d/pier/PROVENANCE.md': '9c7b7329dfb05f93ed011dcac46c4b7002139dd10d01afa16c523cc191d17418',
+
+    at file:///workspace/bangka-b/tests/bundle-b/publication.mjs:37:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    'index.html': '20684ee66ec100c4858ace0290005ad6956f1f4f2437b16d72669fdb53d11860',
+    'assets/pier/fixture.glb': '3fc38fcfe35a562b07f45a2c10ba646c99fdf893a8d81578fe64ce17ebc044d1',
+    'assets/pier/grain.png': 'a321abd9218ace7da84b2ef0be950e6ef9f07e4ef9aed5c264cf881cb7275d7d',
+    'assets/pier/high.glb': '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56',
+    'assets/pier/low.glb': '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296',
+    'assets/pier/manifest.json': '281e99cbdcb67aed0070a218e72a1f95b66fccb658b2f4cdcde8086cf8681e1a',
+    'assets/pier/parent.glb': '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+    'dist/bangka-lite.html': '6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24',
+    'dist/bangka-lite.manifest.json': '1d4959b1586d2ae0f2e4c5e81d9a9a10f111fef43da4a1c0e82a4bfb0c0bf68a',
+    'dist/bk02-ferry.html': '8fb3e2eecc1f52236ea6afa2793a5352d40eb70c5d6350e2f03528d5a76f9bb0',
+    'docs/bangka-3d/pier/PROVENANCE.md': '9c7b7329dfb05f93ed011dcac46c4b7002139dd10d01afa16c523cc191d17418',
+    'docs/bangka-3d/pier/high-board.png': '67ed7833d0840a307ba86b56997552099da32d93c3a3618bd0f83ce5ded2e0c3',
+    'docs/bangka-3d/pier/high-end.png': '11ca4fb8a8623f38712221a21f1d876268416608726cbc84ae957690502e80a5',
+    'docs/bangka-3d/pier/high-start.png': 'bd149aeaddfe4000e95c5944e392eadd2a7706f09dc5cb2ca00fecd3022290fd',
+    'docs/bangka-3d/pier/low-board.png': 'ad830fc5d5f761527627feece7b087ecfc50decb45bc5469bb513bcb9087ead1',
+    'docs/bangka-3d/pier/low-end.png': 'a2a1a4cb07a62882bbdaa1f349160c31c000ff420a4ad477c759a4e27da9447b',
+    'docs/bangka-3d/pier/low-start.png': 'afcfdc4d5cf7aa6cd4d4ac5e8d540792e23d6023cfc3c37ea6267934ae1e3612'
+  },
+  expected: {
+    'index.html': '20684ee66ec100c4858ace0290005ad6956f1f4f2437b16d72669fdb53d11860',
+    'assets/pier/fixture.glb': '3fc38fcfe35a562b07f45a2c10ba646c99fdf893a8d81578fe64ce17ebc044d1',
+    'assets/pier/grain.png': 'a321abd9218ace7da84b2ef0be950e6ef9f07e4ef9aed5c264cf881cb7275d7d',
+    'assets/pier/high.glb': '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56',
+    'assets/pier/low.glb': '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296',
+    'assets/pier/manifest.json': '04635648c4f64ee2cdb9e90d97294ec53739738e5cc0abacc6d3d5fcaad5688b',
+    'assets/pier/parent.glb': '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+    'dist/bangka-lite.html': '6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24',
+    'dist/bangka-lite.manifest.json': '1d4959b1586d2ae0f2e4c5e81d9a9a10f111fef43da4a1c0e82a4bfb0c0bf68a',
+    'dist/bk02-ferry.html': '8fb3e2eecc1f52236ea6afa2793a5352d40eb70c5d6350e2f03528d5a76f9bb0',
+    'docs/bangka-3d/pier/PROVENANCE.md': '9c7b7329dfb05f93ed011dcac46c4b7002139dd10d01afa16c523cc191d17418',
+    'docs/bangka-3d/pier/high-board.png': '67ed7833d0840a307ba86b56997552099da32d93c3a3618bd0f83ce5ded2e0c3',
+    'docs/bangka-3d/pier/high-end.png': '11ca4fb8a8623f38712221a21f1d876268416608726cbc84ae957690502e80a5',
+    'docs/bangka-3d/pier/high-start.png': 'bd149aeaddfe4000e95c5944e392eadd2a7706f09dc5cb2ca00fecd3022290fd',
+    'docs/bangka-3d/pier/low-board.png': 'ad830fc5d5f761527627feece7b087ecfc50decb45bc5469bb513bcb9087ead1',
+    'docs/bangka-3d/pier/low-end.png': 'a2a1a4cb07a62882bbdaa1f349160c31c000ff420a4ad477c759a4e27da9447b',
+    'docs/bangka-3d/pier/low-start.png': 'afcfdc4d5cf7aa6cd4d4ac5e8d540792e23d6023cfc3c37ea6267934ae1e3612'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
