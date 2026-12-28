@@ -624,7 +624,7 @@ function river(){
  box(model,0x8a6846,0,-.21,-2.9,70,.41,.2);
  each(110,i=>{let x=range(-31,31);if(abs(x)>1.6)blob(model,pick([0x9e895d,0xb29567,0x7c7556]),x,-.13,range(-3.5,-2.7),range(.13,.85),range(.09,.29),range(.2,.82))})
 }
-const riverDetails={"banyan":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-banyan","title":"榕葉","anchor":[1.28,0.12,1.05],"fallback":"bank() / act1-banyan","id":"act1-detail-banyan-v1-near","xyz":[0,0,0,0.081,0.136,0,0,0.17,-0.04,0,0.17,-0.04,0.081,0.136,0,0,0.34,0,0,0,0,0,0.17,-0.04,-0.081,0.136,0,-0.081,0.136,0,0,0.17,-0.04,0,0.34,0]}};
+const riverDetails={"banyan":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-banyan","title":"榕葉","anchor":[1.28,0.12,1.05],"fallback":"bank() / act1-banyan","id":"act1-detail-banyan-v1-near","xyz":[0,0,0,0.081,0.136,0,0,0.17,-0.04,0,0.17,-0.04,0.081,0.136,0,0,0.34,0,0,0,0,0,0.17,-0.04,-0.081,0.136,0,-0.081,0.136,0,0,0.17,-0.04,0,0.34,0]},"canoe":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-canoe","title":"獨木舟木槳與三桅帆船（船型推定）","anchor":[0,0.07,0.62],"fallback":"bank() / act1-canoe","id":"act1-detail-canoe-v1-near","xyz":[0,0,0,0.12,0.228,0,0,0.285,-0.024,0,0.285,-0.024,0.12,0.228,0,0,0.57,0,0,0,0,0,0.285,-0.024,-0.12,0.228,0,-0.12,0.228,0,0,0.285,-0.024,0,0.57,0]}};
 function detail(parent,id,color,x,y,z){
  const geo=geometry('river-'+id,()=>{
    const mesh=new T.BufferGeometry();
@@ -692,6 +692,9 @@ function junk(x,z,scale,rot,active=false){
  for(let h of [0,.22])for(let [a,b] of [[[-5,1.65],[-2,.92]],[[-2,.92],[3,.94]],[[3,.94],[5.3,1.43]]])rod(g,h?0xb85928:0xe6ab58,[a[0],a[1]-h,d*1.065],[b[0],b[1]-h,d*1.065],.057);
  rod(g,wood,[-4.88,1.53,d],[-5.46,2.1,d],.12)
  }
+ // Carry the hull through the waterline. A contrasting rubbing strake stays dry.
+ box(g,0x572f22,.12,.098,0,7.28,.59,2.05);
+ for(const d of [-1,1])rod(g,0xc68547,[-3.84,.46,d*1.05],[3.6,.39,d*1.05],.052);
  box(g,wood,0,.65,0,8,.56,2);box(g,dark,-2.88,1.46,0,2.1,1.07,1.76);box(g,0x9c6132,-2.88,2.04,0,2.4,.17,2.14);
  each(5,i=>box(g,oak,-3.86+i*.47,1.52,.92,.09,1,.1));
  for(let [mx,my,w,h] of [[-.32,2,4.45,8.35],[3.23,1.6,2.95,5.14],[-3.72,2.4,1.78,3.95]]){
@@ -748,10 +751,23 @@ function bank(){
  let p=(i,j)=>[(i-6)*.226,2.19-j*.172-.43*sin(i*PI/12),.14*sin(j*.5)];
  for(let i=0;i<=12;i++)for(let j=0;j<=8;j++){if(i<12)rod(net,dark,p(i,j),p(i+1,j),j?.013:.034,.015,4);if(j<8)rod(net,dark,p(i,j),p(i,j+1),.012,.012,4)}
  });
- let canoe=group(5.35,0,-3.27,.12,model);
+ let canoe=group(5.35,0,-5.15,.12);
  mark('canoe',canoe,0,.07,.62,.93,()=>{
- for(let s of [-1,1])each(12,i=>{let p=(k,t)=>[(k-6)*.44,t?.36+.39*pow((k-6)/6,4):-.07,s*(t?.6:.35)*sin(PI*k/12)];quad(canoe,wood,p(i,0),p(i+1,0),p(i+1,1),p(i,1));rod(canoe,oak,p(i,1),p(i+1,1),.047)});
+ for(let s of [-1,1])each(12,i=>{let p=(k,t)=>[(k-6)*.44,t?.36+.39*pow((k-6)/6,4):-.31,s*(t?.6:.35)*sin(PI*k/12)];quad(canoe,wood,p(i,0),p(i+1,0),p(i+1,1),p(i,1));rod(canoe,oak,p(i,1),p(i+1,1),.047)});
+ // A hollowed log, with its keel below -0.17 even at the top of the swell.
+ each(12,i=>{
+   const edge=(k,s)=>[(k-6)*.44,.04,s*.44*sin(PI*k/12)];
+   quad(canoe,0x59341e,edge(i,1),edge(i+1,1),edge(i+1,-1),edge(i,-1))
+ });
+ const blade=detail(canoe,'canoe',0xb8793b,1.46,.475,-.37);
+ blade.quaternion.setFromUnitVectors(V(0,1,0),V(1,.026,-.27).normalize());
  for(let k of [-1,1])box(canoe,wood,k,.23,0,.29,.1,.87);rod(canoe,oak,[-1.26,.41,.36],[1.6,.48,-.41],.05)
+ });
+ bake(canoe,false);
+ animations.push(t=>{
+   canoe.position.y=-.025+.028*sin(t*1.65);
+   canoe.rotation.z=.009*cos(t*1.65);
+   canoe.rotation.x=.022*sin(t*1.65+.6)
  });
  mark('reeds',model,2.61,.06,-.62,.74,()=>reeds(model,2.7,-1.31,58,.94));
  mark('clay-pot',model,-2.16,.06,4.62,.66,()=>{pot(model,-2.15,4.42,1.14);pot(model,-2.93,4.84,.69);pot(model,-2.95,3.96,.93)});

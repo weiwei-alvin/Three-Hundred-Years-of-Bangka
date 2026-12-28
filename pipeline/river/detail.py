@@ -3,7 +3,7 @@ import bpy
 import sys
 name, path = sys.argv[-2:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-length, width, fold = {'banyan': (.34, .081, .04)}[name]
+length, width, fold = {'canoe': (.57, .12, .024), 'banyan': (.34, .081, .04)}[name]
 verts = [(0, 0, 0), (width, 0, length*.4), (0, fold, length*.5),
          (-width, 0, length*.4), (0, 0, length)]
 mesh = bpy.data.meshes.new(name)

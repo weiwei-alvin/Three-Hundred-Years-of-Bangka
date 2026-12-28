@@ -11,7 +11,7 @@ import {publish} from '../pier/build.mjs';
 
 const {parts,...meta}=JSON.parse(readFileSync('pipeline/river/source.json'));
 const io=new NodeIO(), hash=b=>createHash('sha256').update(b).digest('hex');
-const anchors={banyan:[1.28,.12,1.05]};
+const anchors={canoe:[0,0.07,0.62],banyan:[1.28,.12,1.05]};
 export async function check(id,rows,bytes,limit=12000){
  try{
    assert.equal(rows.length,1,'duplicate');
@@ -50,7 +50,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const stage=mkdtempSync('.river-stage-'),data={},files=['index.html','dist/bangka-lite.html','dist/bangka-lite.manifest.json'];
  try{
    mkdirSync(stage+'/assets/river',{recursive:true});
-   assert.deepEqual(Object.keys(parts),Object.keys(anchors));
+   assert.deepEqual(Object.keys(parts).sort(),Object.keys(anchors).sort());
    for(const id of Object.keys(parts)){
      const {entry,bytes,raw,before,after,xyz}=await build(id);
      data[id]={...entry,xyz};

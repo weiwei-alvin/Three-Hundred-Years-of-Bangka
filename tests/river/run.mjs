@@ -53,12 +53,33 @@ for(const level of ['high','lite']){
    await shot('trunk');
    await move('s',()=>__bk01Probe.getTelemetry().cameraPos[2]>7);
  }
- for(const [i,id] of ['banyan'].entries()){
+ if(ticket==='09'){
+   const points=await p.evaluate(async()=>{
+     const results=[];
+     const start=performance.now();
+     while(performance.now()-start<6500||results.length<25){
+       await new Promise(requestAnimationFrame);
+       results.push(__bk01Probe.getTelemetry().items.filter(i=>/canoe|sailboat/.test(i.id)).map(i=>i.world[1]));
+     }
+     return results;
+   });
+   for(const i of [0,1]){
+     const ys=points.map(pair=>pair[i]);
+     console.log(level,i,ys.length,Math.min(...ys),Math.max(...ys));
+     assert.ok(Math.max(...ys)-Math.min(...ys)>(i?.1:.03),'boat and anchor must move together');
+   }
+   if(level==='lite')await move('w',()=>__bk01Probe.getTelemetry().cameraPos[2]<-4);
+ }
+ const targets=ticket==='09'?['sailboat','canoe']:['banyan'];
+ for(const [i,id] of targets.entries()){
    await p.click('#book');await p.click('[data-id="act1-'+id+'"]');await p.waitForTimeout(650);
    await shot(id);
    for(let k=0;k<2;k++){
      if(k){await p.click('#book');await p.click('[data-id="act1-'+id+'"]')}
-     else await p.mouse.click(320,180);
+     else if(id==='sailboat'){
+       const d=await p.evaluate(()=>__bk01Probe.getTelemetry().items.find(it=>it.id==='act1-sailboat').distance);
+       await p.mouse.click(320-310/d,180-1000/d);
+     }else await p.mouse.click(320,180);
      await p.waitForSelector('#continue',{timeout:4000});
      assert.match(await p.innerText('#overlay h2'),new RegExp(id));assert.equal(await p.innerText('#score'),(i+1)+'/10');
      await p.click('.close');
