@@ -1,0 +1,8 @@
+{
+  "tool": "blender",
+  "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+  "version": "Blender 4.0.2",
+  "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/shelters/shelters.py -- thatched-hut /tmp/ev-bk11-hut.glb",
+  "exitCode": 0,
+  "output": "08:36:13 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so\n08:36:14 | INFO: Starting glTF 2.0 export\n08:36:14 | INFO: Extracting primitive: thatched-hut\n08:36:14 | INFO: Primitives created: 3\n08:36:14 | INFO: Finished glTF 2.0 export in 0.05340218544006348 s\n\nshelters variant=thatched-hut seed=1709 blender=4.0.2 verts=4392 faces=3479\nBlender 4.0.2\n\nBlender quit\n"
+}
