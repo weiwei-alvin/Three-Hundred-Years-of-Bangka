@@ -1,9 +1,9 @@
 {
   "tool": "gltf-validator",
-  "source": "3e80eea9c88c6f9f4d7bee913f47746494bb89f4",
+  "source": "971933c60342ce31df920d836093f3ffd20ba4ca",
   "version": "2.0.0-dev.3.10",
-  "command": "node tests/bundle-b/validate.mjs",
+  "command": "node tests/bundle-b/validate.mjs assets/ferry.glb assets/pier/high.glb assets/pier/low.glb",
   "exitCode": 0,
-  "output": "assets/ferry.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 12\n",
+  "output": "assets/ferry.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 0,\n  numHints: 0,\n  messages: [],\n  truncated: false\n} 12\nassets/pier/high.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 1,\n  numHints: 0,\n  messages: [\n    {\n      code: 'NODE_EMPTY',\n      message: 'Empty node encountered.',\n      severity: 2,\n      pointer: '/nodes/1'\n    }\n  ],\n  truncated: false\n} 9024\nassets/pier/low.glb {\n  numErrors: 0,\n  numWarnings: 0,\n  numInfos: 1,\n  numHints: 0,\n  messages: [\n    {\n      code: 'NODE_EMPTY',\n      message: 'Empty node encountered.',\n      severity: 2,\n      pointer: '/nodes/1'\n    }\n  ],\n  truncated: false\n} 4860\n",
   "loaded": "gltf-validator"
 }
