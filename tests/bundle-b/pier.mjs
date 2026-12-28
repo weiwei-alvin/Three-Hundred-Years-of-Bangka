@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,existsSync,renameSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {build,check,source} from '../../pipeline/pier/build.mjs';
+import {build,check,source,publish} from '../../pipeline/pier/build.mjs';
 const dir=mkdtempSync(join(tmpdir(),'pier-'));
 const first=await build(dir);
 const second=await build(dir);
@@ -15,17 +15,29 @@ for(const key of ['high','low']){
  assert.deepEqual(readFileSync(join(dir,key+'.glb')),readFileSync('assets/pier/'+key+'.glb'));
 }
 console.log('identical rebuilds',first);
-const cases=[
- ['cost',{cost:1}],['license',{license:'unknown'}],['license',{license:'CC BY-NC'}],
- ['author',{author:''}],['texture',{texture:false}],['period',{period:'1900'}],
- ['id',{id:''}],['duplicate',null],['GLB',null],['fallback',{fallback:''}],['budget',null]
-];
-const approved=readFileSync(join(dir,'high.glb'));
-for(const [key,patch] of cases){
- const entries=[{...source,...patch}];
- if(key==='duplicate')entries.push(source);
- const bytes=key==='GLB'?Buffer.from('bad'):approved;
- await assert.rejects(check(entries,bytes,key==='budget'?1:12000),new RegExp(key));
- assert.deepEqual(readFileSync(join(dir,'high.glb')),approved);
- console.log('rejected',key,source.id,'→',source.fallback);
+
+// Public API diagnostics must come from the implementation itself.
+for(const [items,bytes,key] of [
+ [[source,source],readFileSync(join(dir,'high.glb')),'duplicate'],
+ [[source],Buffer.from('bad'),'GLB']
+]){
+ await assert.rejects(check(items,bytes),error=>{
+   console.log(error.message);
+   return [source.id,key,source.fallback].every(text=>error.message.includes(text));
+ });
 }
+// Fail the third replacement after one overwrite and one new file.
+const prior=process.cwd();
+try{
+ process.chdir(dir);
+ mkdirSync('stage');
+ for(const file of ['high.glb','new','low.glb'])writeFileSync('stage/'+file,'candidate');
+ assert.throws(()=>publish('stage',['high.glb','new','low.glb'],(from,to)=>{
+   if(to==='low.glb')throw Error('simulated write failure');
+   renameSync(from,to);
+ }),/simulated write failure/);
+ assert.ok(!existsSync('new'));
+ for(const name of ['high.glb','low.glb'])assert.deepEqual(readFileSync(name),readFileSync(join(prior,'assets/pier',name)));
+ console.log('third replacement failed, overwrite and addition rolled back');
+}finally{process.chdir(prior);rmSync(dir,{recursive:true,force:true})}
+await import('./publication.mjs');

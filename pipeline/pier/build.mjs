@@ -5,9 +5,9 @@ import sharp from 'sharp';
 import {validateBytes} from 'gltf-validator';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,readFileSync,writeFileSync,cpSync,existsSync,readdirSync,renameSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
@@ -20,10 +20,11 @@ async function validate(bytes){
  assert.equal(issues.numErrors+issues.numWarnings,0,'GLB '+JSON.stringify(issues.messages));
  return info;
 }
-export async function check(entries,bytes,limit=12000){
+const message=reason=>'act1-structure-pier-v1 '+reason+' → bank() / act1-ferry';
+function metadata(entries){
  assert.equal(entries.length,1,'duplicate or missing id');
  const [item]=entries;
- const fail=key=>{throw Error('act1-structure-pier-v1 '+key+' → bank() / act1-ferry')};
+ const fail=key=>{throw Error(key)};
  for(const [key,value] of Object.entries({
    id:'act1-structure-pier-v1',card:'act1-ferry',cost:0,license:'SELF-OWNED-PROJECT/internal-v1',
    texture:true,period:'early 1700s (inferred)',fallback:'bank() / act1-ferry',source:'pipeline/pier/pier.py'
@@ -32,6 +33,14 @@ export async function check(entries,bytes,limit=12000){
  assert.deepEqual(item.rights,['commercial','adapt','web-redistribute','AI-assisted']);
  assert.deepEqual(item.anchor,anchor);
  assert.deepEqual(item.collision,[-1.13,1.13,-14.37,-2.58]);
+}
+export async function check(entries,bytes,limit=12000){
+ try{
+   metadata(entries);
+   return await inspectModel(bytes,limit);
+ }catch(error){throw Error(message(error.message),{cause:error})}
+}
+async function inspectModel(bytes,limit){
  const info=await validate(bytes);
  const root=(await io.readBinary(bytes)).getRoot(),scene=root.listScenes()[0];
  const materials=root.listMaterials().map(m=>[m.getName(),m.getRoughnessFactor()]);
@@ -41,7 +50,7 @@ export async function check(entries,bytes,limit=12000){
  assert.deepEqual(root.listNodes().find(n=>n.getName()==='act1-ferry-anchor')?.getTranslation(),anchor);
  assert.ok(root.listNodes().some(n=>n.getName()==='act1-ferry'&&n.getMesh()));
  if(info.totalTriangleCount>limit||materials.length>3||bytes.length>4000000||
-   root.listTextures().some(t=>Math.max(...t.getSize())>1024))fail('budget');
+   root.listTextures().some(t=>Math.max(...t.getSize())>1024))throw Error('budget');
  assert.equal(root.listTextures().length,1);
  return {bounds,anchor,triangles:info.totalTriangleCount,materials:materials.length,pbr:materials,bytes:bytes.length,sha256:hash(bytes)};
 }
@@ -61,10 +70,14 @@ async function grain(){
 }
 
 export async function build(out){
+ metadata(Array.isArray(source)?source:[source]);
  const temp=mkdtempSync(join(tmpdir(),'pier-build-')),raw=join(temp,'parent.glb');
- assert.equal(source.source,'pipeline/pier/pier.py');
- execFileSync('blender',['-b','-t','2','--factory-startup','--python-exit-code','1','-P',source.source,'--',raw],{stdio:'pipe'});
- const parent=readFileSync(raw),texture=await grain();
+ let parent;
+ try{
+ execFileSync('blender',['-b','-t','2','--factory-startup','--python-exit-code','1','-P',resolve(source.source),'--',raw],{stdio:'pipe'});
+ parent=readFileSync(raw);
+ }finally{rmSync(temp,{recursive:true,force:true})}
+ const texture=await grain();
  const info=await validate(parent);
  const report={...source,script:hash(readFileSync(source.source)),parent:hash(parent),originalTriangles:info.totalTriangleCount,
    textureBytes:texture.length,textureRaw:256*128*3};
@@ -87,7 +100,7 @@ export async function build(out){
    }
    scene.addChild(doc.createNode('act1-ferry-anchor').setTranslation(anchor));
    const bytes=await io.writeBinary(doc);
-   report[level]=await check([source],bytes);
+   report[level]=await inspectModel(bytes,12000);
    outputs[level+'.glb']=bytes;
  }
  await validate(outputs['fixture.glb']);
@@ -97,13 +110,62 @@ export async function build(out){
  for(const [name,data] of Object.entries(outputs))writeFileSync(join(out,name),data);
  return report;
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
- console.log(await build('assets/pier'));
- const html=readFileSync('index.html','utf8');
- const credit=/const pierCredit=\/\*generated-pier\*\/.*;/;
- assert.ok(credit.test(html));
- const safe=JSON.stringify(source).replaceAll('<','\\u003c');
- writeFileSync('index.html',html.replace(credit,()=> 'const pierCredit=/*generated-pier*/'+safe+';'));
- execFileSync(process.execPath,['scripts/build-bk04.mjs'],{stdio:'inherit'});
- execFileSync(process.execPath,['tests/bundle-b/walk.mjs'],{stdio:'inherit',env:{...process.env,PREVIEW:'docs/bangka-3d/pier'}});
+
+// Replace only known outputs. Keep a previous copy until every rename succeeds.
+// A failed rollback leaves the backup directory available for manual recovery.
+export function publish(stage,files,move=renameSync){
+ const backup=mkdtempSync('.pier-backup-');
+ const replaced=[];
+ try{
+   for(const file of files){
+     mkdirSync(dirname(file),{recursive:true});
+     const prior=existsSync(file)?join(backup,file):null;
+     if(prior)cpSync(file,prior);
+     move(join(stage,file),file);
+     replaced.push({file,prior});
+   }
+ }catch(error){
+   const failed=[];
+   for(const {file,prior} of replaced.reverse()){
+     try{if(prior)renameSync(prior,file);else rmSync(file)}
+     catch(e){failed.push(e)}
+   }
+   if(failed.length)throw new AggregateError([error,...failed],'rollback failed, retained '+backup);
+   rmSync(backup,{recursive:true});
+   throw error;
+ }
+ rmSync(backup,{recursive:true});
 }
+
+async function release(){
+ const stage=mkdtempSync('.pier-stage-');
+ let step='assets';
+ try{
+   const report=await build(join(stage,'assets/pier'));
+   step='credit marker';
+   const html=readFileSync('index.html','utf8');
+   const credit=/const pierCredit=\/\*generated-pier\*\/.*;/g;
+   assert.equal(html.match(credit)?.length,1,'missing or duplicate marker');
+   const safe=JSON.stringify(source).replaceAll('<','\\u003c');
+   writeFileSync(join(stage,'index.html'),html.replace(credit,()=> 'const pierCredit=/*generated-pier*/'+safe+';'));
+   for(const path of ['scripts/build-bk04.mjs','tests/bk01/server.mjs','tests/bundle-b/walk.mjs','vendor'])
+     cpSync(path,join(stage,path),{recursive:true});
+   step='lite';
+   execFileSync(process.execPath,['scripts/build-bk04.mjs'],{cwd:stage,stdio:'inherit'});
+   step='preview';
+   const preview='docs/bangka-3d/pier';
+   mkdirSync(join(stage,preview),{recursive:true});
+   execFileSync(process.execPath,['tests/bundle-b/walk.mjs'],{cwd:stage,stdio:'inherit',
+     env:{...process.env,PREVIEW:preview}});
+   const files=['assets/pier','dist',preview].flatMap(folder=>
+     readdirSync(join(stage,folder)).map(name=>join(folder,name)));
+   assert.equal(files.filter(file=>file.endsWith('.png')&&file.startsWith(preview)).length,6);
+   step='publish';
+   publish(stage,[...files,'index.html']);
+   console.log(report);
+ }catch(error){
+   console.error(message(step+': '+error.message.replaceAll('\n',' ')));
+   process.exitCode=1;
+ }finally{rmSync(stage,{recursive:true,force:true})}
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href)await release();
