@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { NodeIO, getBounds } from '@gltf-transform/core';
 import { validateBytes } from 'gltf-validator';
+import sharp from 'sharp';
 import {
   build,
   check,
@@ -65,6 +66,206 @@ function collectMeshVerticesInWorld(doc) {
     }
   }
   return pts;
+}
+
+const SHELTER_TEXTURES = ['thatch.png', 'timber.png', 'plaster-rope.png'];
+const TEXTURE_VISUAL_THRESHOLDS = Object.freeze({
+  maxMeanDiff: 3.0,
+  maxStdDiff: 3.0,
+  maxDistributionEmd: 4.0,
+  maxPhashDistance: 6,
+});
+
+async function decodeRgbTexture(pngBytes) {
+  const meta = await sharp(pngBytes).metadata();
+  const { data, info } = await sharp(pngBytes)
+    .removeAlpha()
+    .toColorspace('srgb')
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  assert.equal(info.channels, 3, 'decoded texture must have 3 RGB channels');
+  assert.equal(info.width, meta.width, 'decoded texture width must match metadata');
+  assert.equal(info.height, meta.height, 'decoded texture height must match metadata');
+  return { width: info.width, height: info.height, format: meta.format, data };
+}
+
+function computeRgbStats(width, height, data) {
+  const pixelCount = width * height;
+  const hists = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+  for (let i = 0; i < pixelCount; i++) {
+    const base = i * 3;
+    hists[0][data[base]]++;
+    hists[1][data[base + 1]]++;
+    hists[2][data[base + 2]]++;
+  }
+  const means = [0, 0, 0];
+  const stds = [0, 0, 0];
+  for (let c = 0; c < 3; c++) {
+    const hist = hists[c];
+    let sum = 0;
+    for (let v = 0; v < 256; v++) sum += v * hist[v];
+    const mean = sum / pixelCount;
+    means[c] = mean;
+    let varSum = 0;
+    for (let v = 0; v < 256; v++) {
+      const diff = v - mean;
+      varSum += diff * diff * hist[v];
+    }
+    stds[c] = Math.sqrt(varSum / pixelCount);
+  }
+  return { pixelCount, means, stds, hists };
+}
+
+function computeDistributionEmd(histA, countA, histB, countB) {
+  let cdfA = 0;
+  let cdfB = 0;
+  let emd = 0;
+  for (let v = 0; v < 256; v++) {
+    cdfA += histA[v] / countA;
+    cdfB += histB[v] / countB;
+    emd += Math.abs(cdfA - cdfB);
+  }
+  return emd;
+}
+
+const DCT_SIZE = 32;
+const DCT_LOW = 8;
+const DCT_COS = Array.from({ length: DCT_LOW }, (_, u) =>
+  Float64Array.from({ length: DCT_SIZE }, (_, x) =>
+    Math.cos((Math.PI * (2 * x + 1) * u) / (2 * DCT_SIZE))
+  )
+);
+
+function computeDctPhash63(width, height, data) {
+  const gray = new Float64Array(DCT_SIZE * DCT_SIZE);
+  const scaleX = width / DCT_SIZE;
+  const scaleY = height / DCT_SIZE;
+
+  for (let gy = 0; gy < DCT_SIZE; gy++) {
+    const yStart = gy * scaleY;
+    const yEnd = (gy + 1) * scaleY;
+    const iy0 = Math.floor(yStart);
+    const iy1 = Math.min(height, Math.ceil(yEnd));
+    for (let gx = 0; gx < DCT_SIZE; gx++) {
+      const xStart = gx * scaleX;
+      const xEnd = (gx + 1) * scaleX;
+      const ix0 = Math.floor(xStart);
+      const ix1 = Math.min(width, Math.ceil(xEnd));
+      let acc = 0;
+      let weightSum = 0;
+      for (let y = iy0; y < iy1; y++) {
+        const wy = Math.min(y + 1, yEnd) - Math.max(y, yStart);
+        const rowOffset = y * width;
+        for (let x = ix0; x < ix1; x++) {
+          const wx = Math.min(x + 1, xEnd) - Math.max(x, xStart);
+          const w = wx * wy;
+          const idx = (rowOffset + x) * 3;
+          acc += (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) * w;
+          weightSum += w;
+        }
+      }
+      gray[gy * DCT_SIZE + gx] = weightSum > 0 ? acc / weightSum : 0;
+    }
+  }
+
+  const ac = [];
+  for (let v = 0; v < DCT_LOW; v++) {
+    const cv = DCT_COS[v];
+    for (let u = 0; u < DCT_LOW; u++) {
+      if (u === 0 && v === 0) continue;
+      const cu = DCT_COS[u];
+      let sum = 0;
+      for (let y = 0; y < DCT_SIZE; y++) {
+        const cy = cv[y];
+        const rowOffset = y * DCT_SIZE;
+        for (let x = 0; x < DCT_SIZE; x++) {
+          sum += gray[rowOffset + x] * cu[x] * cy;
+        }
+      }
+      ac.push(sum);
+    }
+  }
+
+  const sorted = [...ac].sort((a, b) => a - b);
+  const median = sorted[31]; // 63 AC coefficients -> exact middle element
+  let bits = 0n;
+  for (let i = 0; i < ac.length; i++) {
+    if (ac[i] > median) {
+      bits |= 1n << BigInt(i);
+    }
+  }
+  return bits;
+}
+
+function hammingDistanceBigInt(a, b) {
+  let diff = a ^ b;
+  let count = 0;
+  while (diff !== 0n) {
+    diff &= diff - 1n;
+    count++;
+  }
+  return count;
+}
+
+async function assertVisuallyEquivalentTexture(
+  bufA,
+  bufB,
+  label,
+  thresholds = TEXTURE_VISUAL_THRESHOLDS
+) {
+  const imgA = await decodeRgbTexture(bufA);
+  const imgB = await decodeRgbTexture(bufB);
+
+  assert.ok(
+    imgA.width > 0 && imgA.height > 0 && imgA.width === imgB.width && imgA.height === imgB.height,
+    `${label}: texture dimensions mismatch (${imgA.width}x${imgA.height} vs ${imgB.width}x${imgB.height})`
+  );
+
+  const statsA = computeRgbStats(imgA.width, imgA.height, imgA.data);
+  const statsB = computeRgbStats(imgB.width, imgB.height, imgB.data);
+
+  const meanDiff = [0, 1, 2].map((c) => Math.abs(statsA.means[c] - statsB.means[c]));
+  const stdDiff = [0, 1, 2].map((c) => Math.abs(statsA.stds[c] - statsB.stds[c]));
+  const distributionEmd = [0, 1, 2].map((c) =>
+    computeDistributionEmd(statsA.hists[c], statsA.pixelCount, statsB.hists[c], statsB.pixelCount)
+  );
+
+  const phashA = computeDctPhash63(imgA.width, imgA.height, imgA.data);
+  const phashB = computeDctPhash63(imgB.width, imgB.height, imgB.data);
+  const phashDistance = hammingDistanceBigInt(phashA, phashB);
+
+  const channelNames = ['R', 'G', 'B'];
+  for (let c = 0; c < 3; c++) {
+    assert.ok(
+      meanDiff[c] <= thresholds.maxMeanDiff,
+      `${label}: ${channelNames[c]} mean color diff ${meanDiff[c].toFixed(3)} exceeds threshold ${thresholds.maxMeanDiff}`
+    );
+  }
+  for (let c = 0; c < 3; c++) {
+    assert.ok(
+      stdDiff[c] <= thresholds.maxStdDiff,
+      `${label}: ${channelNames[c]} color std diff ${stdDiff[c].toFixed(3)} exceeds threshold ${thresholds.maxStdDiff}`
+    );
+  }
+  for (let c = 0; c < 3; c++) {
+    assert.ok(
+      distributionEmd[c] <= thresholds.maxDistributionEmd,
+      `${label}: ${channelNames[c]} color distribution EMD ${distributionEmd[c].toFixed(3)} exceeds threshold ${thresholds.maxDistributionEmd}`
+    );
+  }
+  assert.ok(
+    phashDistance <= thresholds.maxPhashDistance,
+    `${label}: perceptual pHash distance ${phashDistance} exceeds threshold ${thresholds.maxPhashDistance}`
+  );
+
+  return {
+    width: imgA.width,
+    height: imgA.height,
+    meanDiff: meanDiff.map((v) => Number(v.toFixed(3))),
+    stdDiff: stdDiff.map((v) => Number(v.toFixed(3))),
+    distributionEmd: distributionEmd.map((v) => Number(v.toFixed(3))),
+    phashDistance,
+  };
 }
 
 // 0. Blender export kwargs compatibility unit test (4.0/4.1 vs 4.2-5.x vs minimal RNA)
@@ -164,6 +365,127 @@ print('shelters.py export kwargs compat: PASS')
   console.log('shelters.py scriptSha256 & manifest LF/CRLF consistency: PASS');
 }
 
+// 0c. Texture visual-equivalence self-test (positive + negative cases)
+{
+  const publishedTextures = Object.fromEntries(
+    SHELTER_TEXTURES.map((texFile) => [texFile, readFileSync(join('assets/shelters', texFile))])
+  );
+
+  // Positive cases: self, lossless non-palette RGB re-encode, different palette re-encode
+  for (const texFile of SHELTER_TEXTURES) {
+    const orig = publishedTextures[texFile];
+    const origSha = sha256(orig);
+
+    const selfMetrics = await assertVisuallyEquivalentTexture(orig, orig, `${texFile} (self)`);
+    assert.deepEqual(selfMetrics.meanDiff, [0, 0, 0]);
+    assert.deepEqual(selfMetrics.stdDiff, [0, 0, 0]);
+    assert.deepEqual(selfMetrics.distributionEmd, [0, 0, 0]);
+    assert.equal(selfMetrics.phashDistance, 0);
+
+    const rgbReencoded = await sharp(orig)
+      .png({ compressionLevel: 6, palette: false })
+      .toBuffer();
+    assert.notEqual(
+      sha256(rgbReencoded),
+      origSha,
+      `${texFile} non-palette re-encode should differ in raw bytes`
+    );
+    await assertVisuallyEquivalentTexture(orig, rgbReencoded, `${texFile} (non-palette RGB)`);
+
+    const paletteReencoded = await sharp(orig)
+      .png({ compressionLevel: 9, palette: true, colours: 48, effort: 10, dither: 0.5 })
+      .toBuffer();
+    assert.notEqual(
+      sha256(paletteReencoded),
+      origSha,
+      `${texFile} alternate-palette re-encode should differ in raw bytes`
+    );
+    await assertVisuallyEquivalentTexture(orig, paletteReencoded, `${texFile} (alt-palette 48)`);
+  }
+
+  // Negative cases on thatch.png
+  const thatchOrig = publishedTextures['thatch.png'];
+  const thatchDecoded = await decodeRgbTexture(thatchOrig);
+  const thatchStats = computeRgbStats(
+    thatchDecoded.width,
+    thatchDecoded.height,
+    thatchDecoded.data
+  );
+
+  // 1. Different dimensions (256x256)
+  const resized = await sharp(thatchOrig).resize(256, 256).png().toBuffer();
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(thatchOrig, resized, 'thatch-resized-neg'),
+    /dimensions/i
+  );
+
+  // 2. Mean color shift (+25 on every RGB channel)
+  const shiftedBuf = Buffer.alloc(thatchDecoded.data.length);
+  for (let i = 0; i < thatchDecoded.data.length; i++) {
+    shiftedBuf[i] = Math.min(255, thatchDecoded.data[i] + 25);
+  }
+  const shiftedPng = await sharp(shiftedBuf, {
+    raw: { width: thatchDecoded.width, height: thatchDecoded.height, channels: 3 },
+  })
+    .png()
+    .toBuffer();
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(thatchOrig, shiftedPng, 'thatch-mean-shift-neg'),
+    /mean/i
+  );
+
+  // 3. Color distribution / contrast distortion (same mean, 20% contrast)
+  const compressedBuf = Buffer.alloc(thatchDecoded.data.length);
+  for (let i = 0; i < thatchStats.pixelCount; i++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = i * 3 + c;
+      const m = thatchStats.means[c];
+      compressedBuf[idx] = Math.max(0, Math.min(255, Math.round(m + (thatchDecoded.data[idx] - m) * 0.2)));
+    }
+  }
+  const compressedPng = await sharp(compressedBuf, {
+    raw: { width: thatchDecoded.width, height: thatchDecoded.height, channels: 3 },
+  })
+    .png()
+    .toBuffer();
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(thatchOrig, compressedPng, 'thatch-distribution-neg'),
+    /std|distribution|EMD/i
+  );
+
+  // 4. Perceptual hash structure break (90-degree rotation preserves dims/mean/std/hist)
+  const rotatedPng = await sharp(thatchOrig).rotate(90).png().toBuffer();
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(thatchOrig, rotatedPng, 'thatch-rotated-neg'),
+    /pHash/i
+  );
+
+  // 5. Cross-texture swaps must all fail
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(
+      publishedTextures['thatch.png'],
+      publishedTextures['timber.png'],
+      'thatch-vs-timber-neg'
+    )
+  );
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(
+      publishedTextures['thatch.png'],
+      publishedTextures['plaster-rope.png'],
+      'thatch-vs-plaster-neg'
+    )
+  );
+  await assert.rejects(
+    assertVisuallyEquivalentTexture(
+      publishedTextures['timber.png'],
+      publishedTextures['plaster-rope.png'],
+      'timber-vs-plaster-neg'
+    )
+  );
+
+  console.log('shelters textures visual-equivalence check (positive + negative): PASS');
+}
+
 // 1. Double clean rebuild -> byte-identical SHA-256, bounds, anchor, triangles, materials (C3)
 const dir1 = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'shelters-build-1-'));
 const dir2 = HASH_ONLY ? null : mkdtempSync(join(tmpdir(), 'shelters-build-2-'));
@@ -200,17 +522,32 @@ try {
     assert.deepEqual(Object.keys(snap1), expectedFiles, 'dir1 must contain all expected shelter files');
     assert.deepEqual(snap1, snap2, 'double clean rebuild files must be byte-identical (SHA-256)');
 
-    if (first.blenderVersion === publishedManifest.blenderVersion) {
+    const sameBlenderVersion = first.blenderVersion === publishedManifest.blenderVersion;
+    const sameTextureBytes = SHELTER_TEXTURES.every((f) => snap1[f] === snapPublished[f]);
+
+    if (sameBlenderVersion && sameTextureBytes) {
       assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
     } else {
       console.log(
-        `Cross-version Blender check: local ${first.blenderVersion} vs published ${publishedManifest.blenderVersion}`
+        `Cross-version / cross-encoder check: Blender local ${first.blenderVersion} vs published ${publishedManifest.blenderVersion}; textures byte-identical=${sameTextureBytes}`
       );
       assert.equal(first.scriptSha256, publishedManifest.scriptSha256, 'scriptSha256 must match published manifest');
-      for (const texFile of ['thatch.png', 'timber.png', 'plaster-rope.png']) {
-        assert.equal(snap1[texFile], snapPublished[texFile], `${texFile} must be byte-identical across Blender versions`);
+      for (const texFile of SHELTER_TEXTURES) {
+        const metrics = await assertVisuallyEquivalentTexture(
+          readFileSync(join(dir1, texFile)),
+          readFileSync(join('assets/shelters', texFile)),
+          texFile
+        );
+        console.log(`  ${texFile} visual equivalence: PASS`, metrics);
       }
       for (const variant of VARIANTS) {
+        if (sameBlenderVersion) {
+          assert.equal(
+            snap1[`${variant}.parent.glb`],
+            snapPublished[`${variant}.parent.glb`],
+            `${variant}.parent.glb must remain byte-identical under same Blender version`
+          );
+        }
         const a = first.variants[variant];
         const b = publishedManifest.variants[variant];
         assert.ok(b, `published manifest missing variant ${variant}`);

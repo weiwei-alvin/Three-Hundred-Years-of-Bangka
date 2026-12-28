@@ -3,7 +3,7 @@
 **Ticket ID**：BK-11 · **GitHub Issue**：[#12](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/issues/12)  
 **目標基底**：`bundle-d-astra @ 3327d02fe9b79e97c86f14f58f2b87aeec42a0bc`  
 **對應 ES 模組**：`src/bundle-e/shelters-module.mjs`（純 ES Module，零外部相依，瀏覽器與 Node 共用）  
-**對應資產清單**：`assets/shelters/manifest.json`（支援 **Blender 4.0–4.5 LTS**，RNA 動態相容 4.2+ `export_vertex_color` / 5.x；已發布 GLB 基準版本 **4.0.2**）  
+**對應資產清單**：`assets/shelters/manifest.json`（支援 **Blender 4.0–4.5 LTS**，RNA 動態相容 4.2+ `export_vertex_color` / 5.x；已發布 GLB 基準版本 **4.0.2**；不鎖 `sharp`／Blender 版本，跨版／跨平台貼圖比對採視覺等價判定）  
 **回退基準**：`index.html` 既有 `bank()` → `hut()`（L780–799）
 
 ---
@@ -36,6 +36,7 @@ import {
 
 - **運行期對齊清單**：啟動增強載入前可呼叫 `await loader.loadManifest()` 讀取 `assets/shelters/manifest.json`；`applySheltersManifest()` 已原生相容最終清單鍵名（`variants['thatched-hut']`、`variants['straw-shed']`、以及 `{ id, minX, maxX, minZ, maxZ }` 格式之 `collisionBoxes`），若清單載入失敗則無縫沿用已同步之靜態預設常數。
 - **GLB 安全檢核**：`createBundleELoader` 內建比照 `index.html` `loadFerry()`（L227–230）的標頭魔數（`0x46546c67`）、位元組長度與**零外部 URI** 檢查，並預設 12 秒逾時（`timeoutMs: 12000`）。
+- **貼圖跨版驗證原則**：已發布貼圖資產維持不動；跨版本／跨平台執行 `tests/bundle-e/shelters-asset.mjs` 時不鎖 `sharp`／Blender 版本，貼圖改採視覺等價判定（尺寸完全相同 `512×512`、R/G/B 平均色差 `≤ 3.0`、標準差差 `≤ 3.0`、色彩分布 1D Wasserstein-1 (CDF L1) 距離 `≤ 4.0`、63-bit 2D-DCT pHash 漢明距離 `≤ 6`）。
 
 ---
 

@@ -160,3 +160,7 @@
 ### BK-12 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
 指令摘要：補正筆電實測 gear-asset 回報 carrying-pole.fixture.glb 與乾淨重建不一致；於 gear.py 同步 RNA 動態匯出參數相容 4.0–4.5 LTS 與 5.x，以乾淨重建重新發布 gear 資產並更新 manifest、source.json、provenance 與整合文件，保留 BK-03 陶罐鎖定且不 push、不合併。
 執行結果：Blender 4.0.2 乾淨重建發布 14 檔位元組全一致（含 carrying-pole.fixture.glb ebc3d5721b2a…），確認筆電差異屬跨版 Blender 序列化；已補 3 組 RNA 單測與版本感知檢查，9 顆 GLB 零錯零警、60/60 開放網孔、13 項負例與隔離預覽全通過。待正式整合、筆電跨版重測、真機與獨審。
+
+### BK-11 | implementation | a5ba88788e2ebbbf566e5f18cb4262381d16e0f5
+指令摘要：依裁示改測試不鎖版本，將 shelters-asset 貼圖跨版本／跨編碼器逐位元比對改為視覺等價判定（尺寸相同 512×512、R/G/B 平均色差 ≤ 3.0、標準差差 ≤ 3.0、色彩分布 1D Wasserstein-1 CDF L1 ≤ 4.0、63-bit 2D-DCT pHash 漢明距離 ≤ 6），補齊正反例自測並於文件註明，資產不動，逐項 commit 不 push。
+執行結果：本機無 Blender 通過 shelters-asset.mjs --hash-only（含貼圖視覺等價正反例自測）、gear-asset.mjs --hash-only 與 module-contract.test.mjs（16/16 PASS）；資產、管線、模組與 index.html 零更動，僅本機提交尚未推送。待筆電含 Blender 完整實跑、同版取證更新、正式整合、真機與獨審。

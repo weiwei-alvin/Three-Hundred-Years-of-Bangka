@@ -105,3 +105,17 @@
 - **驗證範圍與待辦**：
   - 本機（無 Blender）已通過 `node tests/bundle-e/shelters-asset.mjs --hash-only`、`node tests/bundle-e/gear-asset.mjs --hash-only`、`node tests/bundle-e/module-contract.test.mjs`（16/16 PASS）。
   - Blender 雙次乾淨重建、`docs/bangka-3d/evidence/BK-11|12` 與 `Prompt-Use.md` 同版取證更新待於具備 Blender 的環境補跑；本輪僅本機 commit，尚未 push。
+
+### 包 E 補正三（shelters-asset 貼圖跨版本／跨編碼器視覺等價判定）
+
+- **筆電複測與根因**：
+  1. 筆電複測 `gear-asset` 全過；`shelters-asset` 卡在 `thatch.png must be byte-identical across Blender versions`。
+  2. `pipeline/shelters/build.mjs` 以 `sharp(...).png({ compressionLevel: 9, palette: true, colours: 64, effort: 1, dither: 0 })` 生成 3 張貼圖（`thatch.png`、`timber.png`、`plaster-rope.png`），跨作業系統／`libvips`／`libimagequant`／`sharp` 版本可能輸出不同 PNG 位元組。
+- **裁示與補正內容**：
+  1. 改測試不鎖版本，**資產零改動**（`assets/`、`pipeline/`、`src/`、`index.html`、`gear-asset.mjs` 均未更動）。
+  2. `tests/bundle-e/shelters-asset.mjs` 保留同機雙次乾淨重建（C3）全 12 檔 SHA-256 100% 位元組一致；跨 Blender 版本或跨編碼器比對已發布貼圖時改採**視覺等價判定**：尺寸完全相同（`512×512`）、R/G/B 平均色差 `≤ 3.0`、標準差差 `≤ 3.0`、色彩分布 1D Wasserstein-1 (CDF L1) 距離 `≤ 4.0`、63-bit 2D-DCT pHash 漢明距離 `≤ 6`；若同 Blender 版僅貼圖編碼器位元組不同，仍要求未含貼圖之 `${variant}.parent.glb` 位元組一致。
+  3. 新增 Section 0c 正反例自測（`--hash-only` 與完整模式皆執行）：3 張貼圖自身、無調色盤 RGB 重編碼、不同調色盤（48 色）重編碼正例皆通過；縮放（`256×256`）、平均色偏移（`+25`）、對比度壓縮（`20%`）、旋轉 `90°` 與跨貼圖誤換反例皆被正確拒絕。
+  4. 於 `docs/bangka-3d/shelters/provenance.md` 與 `docs/bangka-3d/shelters/integration-astra.md` 註明不鎖版本原則與四項視覺等價門檻。
+- **驗證範圍與待辦**：
+  - 本機（無 Blender）已通過 `node tests/bundle-e/shelters-asset.mjs --hash-only`、`node tests/bundle-e/gear-asset.mjs --hash-only`、`node tests/bundle-e/module-contract.test.mjs`（16/16 PASS）。
+  - 筆電具備 Blender 環境後之完整 `node tests/bundle-e/shelters-asset.mjs` 實跑、`docs/bangka-3d/evidence/BK-11|12` 同版取證更新、正式 `index.html` 整合、真機與獨審維持待驗；本輪僅本機逐項 commit，尚未 push。
