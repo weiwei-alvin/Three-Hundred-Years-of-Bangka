@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "87cdcf80b7798b0c70dff737d63e67cbb44ee0f6",
+  "version": "Version 1.52.0",
+  "command": "node tests/bk01/verify-bk01.mjs --check",
+  "exitCode": 0,
+  "output": "{\n  \"mode\": \"check\",\n  \"ok\": true,\n  \"firstCardId\": \"act1-ferry\",\n  \"scoreAfterFirstCard\": \"1/10\",\n  \"reclickCheck\": {\n    \"tested\": true,\n    \"id\": \"act1-ferry\",\n    \"openedCard\": true,\n    \"scoreBefore\": \"1/10\",\n    \"scoreAfter\": \"1/10\"\n  },\n  \"a4Normal\": {\n    \"fullFrameRatio\": 0.137875,\n    \"center40Ratio\": 0.272607,\n    \"passA4\": false\n  },\n  \"a4NearCounterexample\": {\n    \"fullFrameRatio\": 0.746758,\n    \"center40Ratio\": 0.989436,\n    \"passA4\": false\n  },\n  \"act2NightPouchPass\": true,\n  \"inventoryCheck\": {\n    \"totalCards\": 40,\n    \"overrideIds\": [\n      \"act2-temple\",\n      \"act4-tram-track\"\n    ]\n  }\n}\n",
+  "loaded": "playwright"
+}

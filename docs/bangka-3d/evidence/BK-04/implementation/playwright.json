@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "ff21c23998fcc899b55f40b06f4f0400ff8963a3",
+  "version": "Version 1.52.0",
+  "command": "node tests/bk04/verify-bk04.mjs --check",
+  "exitCode": 0,
+  "output": "[verify-bk04] Cold offline open #1/1: 16565.73ms (budget 5000ms, externalReq=0)\n[verify-bk04] License 1-click check: PASS\n[verify-bk04 --check] PASS: size=758821B, cold1=16565.73ms, externalReq=0, license=PASS, smokeCard=PASS, bk01Parity=PASS\n",
+  "loaded": "playwright"
+}

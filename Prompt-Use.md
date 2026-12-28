@@ -108,3 +108,15 @@
 指令摘要：<本輪實際指令與驗收要求>
 執行結果：<觀察結果及未驗事項>
 ```
+
+### BK-04 | implementation | ff21c23998fcc899b55f40b06f4f0400ff8963a3
+指令摘要：包 A 主責補正 BK-04 工具取證，依 TOOL-EVIDENCE.md 以 --record 重跑單檔離線輕量版 Playwright 驗證並產出 implementation manifest，不改驗證器與票號。
+執行結果：通過 758,821 B 與零外部 URL 檢查、file:// 斷網冷啟（SwiftShader 實測 16565.73ms，硬體 GPU／真機 ≤5s 待驗）、#help 一鍵授權、真實 UI 抽測與 BK-01 40 卡 0 差異比對；真機與獨立審查待驗。
+
+### BK-02 | implementation | 0eac2e49af40d52ae04035e180385f1adb42a7b3
+指令摘要：包 A 主責補正 BK-02 工具取證，依 TOOL-EVIDENCE.md 以 --record 重跑渡口雙外觀互動代理完整 Playwright 驗證並產出 implementation manifest，不改驗證器與票號。
+執行結果：通過單一 act1-ferry 綁定、雙外觀像素差異（126488/921600）、遮擋阻斷、雙外觀棧道護欄行走（|x|≤1.0816/1.0457）、40/24 路線、Restart 清理與 BK-01 40 卡 0 差異比對；真機觸控與獨立審查待驗。
+
+### BK-01 | implementation | 87cdcf80b7798b0c70dff737d63e67cbb44ee0f6
+指令摘要：包 A 主責補齊 bundle-a-agy 既有 BK-01 基線實作之工具取證，依 TOOL-EVIDENCE.md 以 --record 重跑 Playwright 檢查以通過 main 基準驗證，不改驗證器與票號。
+執行結果：通過 A4 過近樹冠反例捕獲、Act 2 夜景香火袋可見、重複點擊不加分與 40 卡／2 處史實覆寫清冊檢查；既有 index.html 第一幕正常開場 center40Ratio 偏差（0.272607 > 0.10）、真機與獨立審查均列待驗。
