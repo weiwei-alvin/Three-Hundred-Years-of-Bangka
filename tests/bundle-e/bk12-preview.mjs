@@ -568,11 +568,11 @@ async function main() {
       await setCameraLocal(page, 'act1-clay-pot', [0.55, 1.15, 2.35], [-0.36, 0.48, -0.22], 44);
       await page.waitForTimeout(160);
       await page.screenshot({
-        path: path.join(VIEWS_DIR, 'pot-bk03.jpg'),
+        path: path.join(VIEWS_DIR, 'pot-clay.jpg'),
         type: 'jpeg',
         quality: 88,
       });
-      screenshots['pot-bk03.jpg'] = (await fs.stat(path.join(VIEWS_DIR, 'pot-bk03.jpg'))).size;
+      screenshots['pot-clay.jpg'] = (await fs.stat(path.join(VIEWS_DIR, 'pot-clay.jpg'))).size;
       if (cdpRecorder) await cdpRecorder.pushSnapshot();
 
       // Carrying pole front & close
