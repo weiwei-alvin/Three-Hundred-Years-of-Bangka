@@ -1,0 +1,3 @@
+$ node scripts/verify-tool-evidence.mjs f86a7e1 BK-05 BK-06
+verified BK-05, BK-06
+exit=0

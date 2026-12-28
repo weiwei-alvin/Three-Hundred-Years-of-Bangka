@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X1-sample-glb",
+    "glb": [
+      "/assets/ferry.glb"
+    ],
+    "enhanced": 1,
+    "legacyVisible": false,
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "shot": "X1-sample-ready.png",
+    "errors": [],
+    "verdict": "PASS"
+  },
+  {
+    "id": "X2-phone-emulation-low",
+    "glb": [
+      "/assets/pier/low.glb"
+    ],
+    "enhanced": 1,
+    "shot": "X2-phone-emulation-ready.png",
+    "errors": [],
+    "tap": {
+      "title": "ferry pier n.",
+      "score": "1/10"
+    },
+    "verdict": "SIMULATED"
+  },
+  {
+    "id": "X3-requests-and-bytes",
+    "sizes": [
+      {
+        "url": "/",
+        "bytes": 91301,
+        "status": 200
+      },
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "bytes": 669884,
+        "status": 200
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "bytes": 47167,
+        "status": 200
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "bytes": 518364,
+        "status": 200
+      }
+    ],
+    "initialBytes": 761185,
+    "enhancementBytes": 565531,
+    "origins": [
+      "same-site",
+      "same-site-blob"
+    ],
+    "tInteractiveMs": 6922,
+    "tReadyMs": 6934,
+    "threeCopies": 1,
+    "verdict": "PASS"
+  }
+]

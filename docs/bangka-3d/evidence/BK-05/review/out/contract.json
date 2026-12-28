@@ -1,0 +1,2658 @@
+[
+  {
+    "id": "C1-40-cards-and-rounds-reviewed",
+    "root": "rv-branch",
+    "rounds": [
+      {
+        "round": 1,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act1-clay-pot",
+                "title": "clay pot n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act1-canoe",
+                "title": "canoe n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act1-reeds",
+                "title": "reeds n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              },
+              {
+                "id": "act1-carrying-pole",
+                "title": "carrying pole n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　10/10",
+                "score": "10/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 10
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act2-stage",
+                "title": "temple stage n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act2-altar-table",
+                "title": "offering table n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act3-oil-lamp",
+                "title": "oil lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act3-well",
+                "title": "well n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act3-signboard",
+                "title": "signboard n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act4-postbox",
+                "title": "postbox n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act4-stall",
+                "title": "market stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act4-advertising-tower",
+                "title": "advertising tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              },
+              {
+                "id": "act4-tram-track",
+                "title": "tram track n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　10/10",
+                "score": "10/10",
+                "autoFinish": true
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": "ready"
+        },
+        "act1Shot": "C1-act1-enhanced-ready.png",
+        "act1Metrics": {
+          "geometries": 27,
+          "textures": 4,
+          "programs": 11,
+          "renderers": 1,
+          "enhanced": 1,
+          "rafPerSec": 11,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　10/10",
+          "before": "10/10",
+          "after": "10/10"
+        },
+        "repeatFerry": null,
+        "act2Metrics": {
+          "geometries": 23,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 8.5,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "37 / 40 found",
+        "glbRequests": 1,
+        "loaderRequests": 1
+      },
+      {
+        "round": 2,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": "ready"
+        },
+        "act1Metrics": {
+          "geometries": 28,
+          "textures": 4,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 1,
+          "rafPerSec": 12.5,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　6/10",
+          "before": "6/10",
+          "after": "6/10"
+        },
+        "repeatFerry": {
+          "title": "clay pot n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+          "score": "7/10"
+        },
+        "act2Metrics": {
+          "geometries": 24,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 9,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "25 / 40 found",
+        "glbRequests": 2,
+        "loaderRequests": 1
+      },
+      {
+        "round": 3,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": "ready"
+        },
+        "act1Metrics": {
+          "geometries": 28,
+          "textures": 4,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 1,
+          "rafPerSec": 12.5,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　6/10",
+          "before": "6/10",
+          "after": "6/10"
+        },
+        "repeatFerry": {
+          "title": "clay pot n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+          "score": "7/10"
+        },
+        "act2Metrics": {
+          "geometries": 24,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 9,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "25 / 40 found",
+        "glbRequests": 3,
+        "loaderRequests": 1
+      },
+      {
+        "round": 4,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": "ready"
+        },
+        "act1Metrics": {
+          "geometries": 28,
+          "textures": 4,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 1,
+          "rafPerSec": 11,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　6/10",
+          "before": "6/10",
+          "after": "6/10"
+        },
+        "repeatFerry": {
+          "title": "clay pot n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+          "score": "7/10"
+        },
+        "act2Metrics": {
+          "geometries": 24,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 8,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "25 / 40 found",
+        "glbRequests": 4,
+        "loaderRequests": 1
+      },
+      {
+        "round": 5,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": "ready"
+        },
+        "act1Metrics": {
+          "geometries": 28,
+          "textures": 4,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 1,
+          "rafPerSec": 11,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　6/10",
+          "before": "6/10",
+          "after": "6/10"
+        },
+        "repeatFerry": {
+          "title": "clay pot n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+          "score": "7/10"
+        },
+        "act2Metrics": {
+          "geometries": 24,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 7,
+          "heap": 18200000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "25 / 40 found",
+        "glbRequests": 5,
+        "loaderRequests": 1
+      }
+    ],
+    "failed": [],
+    "afterRestart": {
+      "score": "0/10",
+      "card": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      }
+    },
+    "pageErrors": [],
+    "rejections": [],
+    "warnings": [],
+    "server": [
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 67,
+        "end": 68,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 7295,
+        "end": 7295,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 7296,
+        "end": 7296,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 104932,
+        "end": 104933,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 190121,
+        "end": 190121,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 273125,
+        "end": 273125,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 360031,
+        "end": 360032,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 444382,
+        "end": 444383,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "misses": [
+      "act3-abacus"
+    ],
+    "found": "37 / 40 found",
+    "verdict": "PASS"
+  },
+  {
+    "id": "C1-40-cards-and-rounds-baseline",
+    "root": "rv-base",
+    "rounds": [
+      {
+        "round": 1,
+        "acts": [
+          {
+            "act": 1,
+            "rows": [
+              {
+                "id": "act1-sailboat",
+                "title": "sailboat n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act1-ferry",
+                "title": "ferry pier n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act1-banyan",
+                "title": "banyan tree n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act1-thatched-hut",
+                "title": "thatched hut n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act1-straw-shed",
+                "title": "straw shed n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act1-fishing-net",
+                "title": "fishing net n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act1-clay-pot",
+                "title": "clay pot n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act1-canoe",
+                "title": "canoe n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act1-reeds",
+                "title": "reeds n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              },
+              {
+                "id": "act1-carrying-pole",
+                "title": "carrying pole n.",
+                "eyebrow": "DISCOVERED　·　ACT 1　10/10",
+                "score": "10/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 10
+              }
+            ]
+          },
+          {
+            "act": 2,
+            "rows": [
+              {
+                "id": "act2-incense-pouch",
+                "title": "incense pouch n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act2-temple",
+                "title": "incense burner n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act2-stone-lion",
+                "title": "fortune sticks n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act2-dragon-pillar",
+                "title": "dragon pillar n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-incense-burner",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-fortune-sticks",
+                "review": true,
+                "eyebrow": "FIELD NOTES　·　ACT 2　4/10",
+                "before": "4/10",
+                "after": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act2-lantern",
+                "title": "lantern n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act2-herb-stall",
+                "title": "herb stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act2-stage",
+                "title": "temple stage n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act2-altar-table",
+                "title": "offering table n.",
+                "eyebrow": "DISCOVERED　·　ACT 2　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              }
+            ]
+          },
+          {
+            "act": 3,
+            "rows": [
+              {
+                "id": "act3-arcade",
+                "title": "arcade n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act3-red-brick",
+                "title": "red brick n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act3-shophouse",
+                "title": "shophouse n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act3-tea-shop",
+                "title": "tea shop n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act3-rice-sack",
+                "title": "rice sack n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-abacus",
+                "miss": true,
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act3-sedan-chair",
+                "title": "sedan chair n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act3-oil-lamp",
+                "title": "oil lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act3-well",
+                "title": "well n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act3-signboard",
+                "title": "signboard n.",
+                "eyebrow": "DISCOVERED　·　ACT 3　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              }
+            ]
+          },
+          {
+            "act": 4,
+            "rows": [
+              {
+                "id": "act4-red-house",
+                "title": "octagonal tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　1/10",
+                "score": "1/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 1
+              },
+              {
+                "id": "act4-market",
+                "title": "market n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　2/10",
+                "score": "2/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 2
+              },
+              {
+                "id": "act4-rickshaw",
+                "title": "rickshaw n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　3/10",
+                "score": "3/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 3
+              },
+              {
+                "id": "act4-bicycle",
+                "title": "bicycle n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　4/10",
+                "score": "4/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 4
+              },
+              {
+                "id": "act4-cafe",
+                "title": "café n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　5/10",
+                "score": "5/10",
+                "nextBefore": false,
+                "nextAfter": false,
+                "nAfter": 5
+              },
+              {
+                "id": "act4-street-lamp",
+                "title": "electric street lamp n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　6/10",
+                "score": "6/10",
+                "nextBefore": false,
+                "nextAfter": true,
+                "nAfter": 6
+              },
+              {
+                "id": "act4-postbox",
+                "title": "postbox n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　7/10",
+                "score": "7/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 7
+              },
+              {
+                "id": "act4-stall",
+                "title": "market stall n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　8/10",
+                "score": "8/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 8
+              },
+              {
+                "id": "act4-advertising-tower",
+                "title": "advertising tower n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　9/10",
+                "score": "9/10",
+                "nextBefore": true,
+                "nextAfter": true,
+                "nAfter": 9
+              },
+              {
+                "id": "act4-tram-track",
+                "title": "tram track n.",
+                "eyebrow": "DISCOVERED　·　ACT 4　10/10",
+                "score": "10/10",
+                "autoFinish": true
+              }
+            ]
+          }
+        ],
+        "act1Start": {
+          "score": "0/10",
+          "journal": "300 YEARS OF BANGKA　·　0/40",
+          "state": null
+        },
+        "act1Metrics": {
+          "geometries": 24,
+          "textures": 3,
+          "programs": 9,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 12.5,
+          "heap": 39600000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1
+          }
+        },
+        "reviewCheck": {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　10/10",
+          "before": "10/10",
+          "after": "10/10"
+        },
+        "repeatFerry": null,
+        "act2Metrics": {
+          "geometries": 23,
+          "textures": 5,
+          "programs": 13,
+          "renderers": 1,
+          "enhanced": 0,
+          "rafPerSec": 7,
+          "heap": 39600000,
+          "listeners": {
+            "webglcontextlost": 2,
+            "webglcontextrestored": 1,
+            "webglcontextcreationerror": 1,
+            "resize": 2,
+            "orientationchange": 1,
+            "pageshow": 1,
+            "fullscreenchange": 1,
+            "visibilitychange": 2,
+            "keydown": 1,
+            "keyup": 1,
+            "blur": 1,
+            "__playwright_global_listeners_check__": 1,
+            "mousemove": 1,
+            "pointerdown": 1,
+            "pointerup": 1,
+            "touchstart": 1,
+            "touchend": 1,
+            "touchcancel": 1,
+            "mousedown": 1,
+            "mouseup": 1,
+            "click": 1,
+            "auxclick": 1,
+            "dblclick": 1,
+            "contextmenu": 1
+          }
+        },
+        "finish": "37 / 40 found",
+        "glbRequests": 0,
+        "loaderRequests": 0
+      }
+    ],
+    "failed": [],
+    "afterRestart": {
+      "score": "0/10",
+      "card": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      }
+    },
+    "pageErrors": [],
+    "rejections": [],
+    "warnings": [],
+    "server": [],
+    "misses": [
+      "act3-abacus"
+    ],
+    "found": "37 / 40 found",
+    "verdict": "PASS"
+  },
+  {
+    "id": "C2-enhanced-pier-selection",
+    "failed": [],
+    "shot": "C2-enhanced-pier-view.png",
+    "enhancedPoints": 11,
+    "clicks": [
+      {
+        "x": 280,
+        "y": 240,
+        "d": 8.61,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 300,
+        "y": 200,
+        "d": 17.5,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 300,
+        "y": 220,
+        "d": 11.45,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 300,
+        "y": 240,
+        "d": 8.56,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 320,
+        "y": 200,
+        "d": 17.47,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 320,
+        "y": 220,
+        "d": 11.43,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 320,
+        "y": 240,
+        "d": 8.55,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 340,
+        "y": 200,
+        "d": 17.5,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 340,
+        "y": 220,
+        "d": 11.45,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 340,
+        "y": 240,
+        "d": 8.56,
+        "title": "ferry pier n."
+      },
+      {
+        "x": 360,
+        "y": 240,
+        "d": 8.61,
+        "title": "ferry pier n."
+      }
+    ],
+    "mismatch": [],
+    "score": "1/10",
+    "verdict": "PASS"
+  },
+  {
+    "id": "C3-offline-setContent",
+    "failed": [],
+    "scriptSrc": [],
+    "threeRevision": "160",
+    "ferryState": "simple",
+    "retryVisible": false,
+    "card1": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act1": [
+      [
+        "act1-sailboat",
+        2
+      ],
+      [
+        "act1-ferry",
+        2
+      ],
+      [
+        "act1-banyan",
+        3
+      ],
+      [
+        "act1-thatched-hut",
+        4
+      ],
+      [
+        "act1-straw-shed",
+        5
+      ],
+      [
+        "act1-fishing-net",
+        6
+      ]
+    ],
+    "nextVisible": true,
+    "requests": [],
+    "helpCredit": true,
+    "shot": "C3-offline-setContent.png",
+    "verdict": "PASS"
+  },
+  {
+    "id": "C3-offline-file",
+    "failed": [],
+    "scriptSrc": [],
+    "threeRevision": "160",
+    "ferryState": "simple",
+    "retryVisible": false,
+    "card1": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act1": [
+      [
+        "act1-sailboat",
+        2
+      ],
+      [
+        "act1-ferry",
+        2
+      ],
+      [
+        "act1-banyan",
+        3
+      ],
+      [
+        "act1-thatched-hut",
+        4
+      ],
+      [
+        "act1-straw-shed",
+        5
+      ],
+      [
+        "act1-fishing-net",
+        6
+      ]
+    ],
+    "nextVisible": true,
+    "requests": [],
+    "helpCredit": true,
+    "shot": "C3-offline-file.png",
+    "verdict": "PASS"
+  }
+]

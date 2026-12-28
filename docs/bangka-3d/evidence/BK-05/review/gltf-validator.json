@@ -1,0 +1,9 @@
+{
+  "tool": "gltf-validator",
+  "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+  "version": "2.0.0-dev.3.10",
+  "command": "node docs/bangka-3d/evidence/BK-05/review/models.mjs",
+  "exitCode": 0,
+  "output": "{\"file\":\"assets/ferry.glb\",\"bytes\":1616,\"errors\":0,\"warnings\":0,\"infos\":0,\"hints\":0,\"messages\":[],\"version\":\"2.0\",\"generator\":\"glTF-Transform v4.5.1\",\"extensionsUsed\":[],\"extensionsRequired\":[],\"externalUris\":[],\"triangles\":12,\"materials\":1,\"nodes\":[\"act1-ferry\"]}\n{\"file\":\"assets/pier/high.glb\",\"bytes\":518364,\"errors\":0,\"warnings\":0,\"infos\":1,\"hints\":0,\"messages\":[\"NODE_EMPTY 2 /nodes/1\"],\"version\":\"2.0\",\"generator\":\"glTF-Transform v4.5.1\",\"extensionsUsed\":[],\"extensionsRequired\":[],\"externalUris\":[],\"triangles\":9024,\"materials\":3,\"nodes\":[\"act1-ferry\",\"act1-ferry-anchor\"]}\n{\"file\":\"assets/pier/low.glb\",\"bytes\":400920,\"errors\":0,\"warnings\":0,\"infos\":1,\"hints\":0,\"messages\":[\"NODE_EMPTY 2 /nodes/1\"],\"version\":\"2.0\",\"generator\":\"glTF-Transform v4.5.1\",\"extensionsUsed\":[],\"extensionsRequired\":[],\"externalUris\":[],\"triangles\":4860,\"materials\":3,\"nodes\":[\"act1-ferry\",\"act1-ferry-anchor\"]}\nMODELS PASS: 3 GLB, 0 errors, 0 warnings\n",
+  "loaded": "gltf-validator"
+}

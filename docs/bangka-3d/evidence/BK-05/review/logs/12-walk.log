@@ -1,0 +1,20 @@
+$ node tests/bundle-b/walk.mjs
+137.0.7151.0
+lite ferry twice 1/10 []
+high ferry twice 1/10 [
+  'http://127.0.0.1:33473/?pier=high',
+  'http://127.0.0.1:33473/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:33473/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:33473/assets/pier/high.glb',
+  'blob:http://127.0.0.1:33473/391937dc-a187-4dbf-a660-bbc2ef101c9a'
+]
+high legal endpoint [ 1.0997999999999957, 2.300919679665735, -14.279200000000026 ]
+low ferry twice 1/10 [
+  'http://127.0.0.1:33473/?pier=low',
+  'http://127.0.0.1:33473/vendor/three-0.160.0/three.min.js',
+  'http://127.0.0.1:33473/vendor/three-0.160.0/gltf.js',
+  'http://127.0.0.1:33473/assets/pier/low.glb',
+  'blob:http://127.0.0.1:33473/1bbeacd8-289a-43cd-80c2-916920c82148'
+]
+low legal endpoint [ 1.1003999999999978, 2.3014988969123595, -14.29900000000002 ]
+exit=0

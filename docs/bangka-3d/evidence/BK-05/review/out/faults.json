@@ -1,0 +1,2004 @@
+[
+  {
+    "id": "F01-http404",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 10,
+      "fallbackSinceEntryMs": 7376,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.138,
+          2.152,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.138,
+          2.152,
+          10.1
+        ],
+        "to": [
+          0.214,
+          2.157,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: HTTP 404\n    at loadFerry (http://127.0.0.1:45309/:199:26)",
+          "t": 7157,
+          "stack": "Error: HTTP 404\n    at loadFerry (http://127.0.0.1:45309/:199:26)"
+        }
+      ]
+    },
+    "screenshotFallback": "F01-http404-fallback.png",
+    "screenshotReady": "F01-http404-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 29
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 7151
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 7151
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 11572
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/e1110583-609a-4e04-a398-e2edab7434eb",
+        "t": 11583
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 7159
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 211,
+        "end": 213,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 233,
+        "end": 234,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "404",
+        "start": 7352,
+        "end": 7353,
+        "status": 404,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 7354,
+        "end": 7355,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 11773,
+        "end": 11774,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 7358,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F02-http500",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 11,
+      "fallbackSinceEntryMs": 6621,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.037,
+          2.158,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.037,
+          2.158,
+          10.1
+        ],
+        "to": [
+          0.372,
+          2.155,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: HTTP 500\n    at loadFerry (http://127.0.0.1:45309/:199:26)",
+          "t": 6471,
+          "stack": "Error: HTTP 500\n    at loadFerry (http://127.0.0.1:45309/:199:26)"
+        }
+      ]
+    },
+    "screenshotFallback": "F02-http500-fallback.png",
+    "screenshotReady": "F02-http500-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 15
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6461
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6461
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10808
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/6add86ae-ccb7-498f-bd1b-10cdc1ab0e1f",
+        "t": 10828
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 6473
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 15194,
+        "end": 15194,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 15205,
+        "end": 15206,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "500",
+        "start": 21652,
+        "end": 21655,
+        "status": 500,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 21655,
+        "end": 21655,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 26000,
+        "end": 26001,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6607,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F03-garbage-body",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 7,
+      "fallbackSinceEntryMs": 6539,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.352,
+          2.14,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.352,
+          2.14,
+          10.1
+        ],
+        "to": [
+          0.056,
+          2.169,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback RangeError: Offset is outside the bounds of the DataView\n    at DataView.prototype.getUint32 (<anonymous>)\n    at loadFerry (http://127.0.0.1:45309/:203:14)",
+          "t": 6404,
+          "stack": "RangeError: Offset is outside the bounds of the DataView\n    at DataView.prototype.getUint32 (<anonymous>)\n    at loadFerry (http://127.0.0.1:45309/:203:14)"
+        }
+      ]
+    },
+    "screenshotFallback": "F03-garbage-body-fallback.png",
+    "screenshotReady": "F03-garbage-body-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 17
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6391
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6391
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10102
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/664895b4-5bb6-4089-b968-4ceee15c790c",
+        "t": 10114
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 28973,
+        "end": 28974,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 28987,
+        "end": 28988,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "garbage",
+        "start": 35358,
+        "end": 35358,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 35359,
+        "end": 35359,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 39072,
+        "end": 39073,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6527,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F04-truncated-glb",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 8,
+      "fallbackSinceEntryMs": 6566,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.124,
+          2.146,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: GLB\n    at loadFerry (http://127.0.0.1:45309/:203:96)",
+          "t": 6415,
+          "stack": "Error: GLB\n    at loadFerry (http://127.0.0.1:45309/:203:96)"
+        }
+      ]
+    },
+    "screenshotFallback": "F04-truncated-glb-fallback.png",
+    "screenshotReady": "F04-truncated-glb-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 17
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6395
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6395
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10783
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/128a6d42-78ae-4dfc-aa69-c99a86e54f5e",
+        "t": 10794
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 42545,
+        "end": 42545,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 42558,
+        "end": 42559,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "truncated",
+        "start": 48937,
+        "end": 48937,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 48940,
+        "end": 48940,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 53322,
+        "end": 53323,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6555,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F05-empty-200",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 8,
+      "fallbackSinceEntryMs": 6557,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.383,
+          2.16,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback RangeError: Offset is outside the bounds of the DataView\n    at DataView.prototype.getUint32 (<anonymous>)\n    at loadFerry (http://127.0.0.1:45309/:203:14)",
+          "t": 6420,
+          "stack": "RangeError: Offset is outside the bounds of the DataView\n    at DataView.prototype.getUint32 (<anonymous>)\n    at loadFerry (http://127.0.0.1:45309/:203:14)"
+        }
+      ]
+    },
+    "screenshotFallback": "F05-empty-200-fallback.png",
+    "screenshotReady": "F05-empty-200-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 19
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6408
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6408
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10069
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/c730f44c-bb39-4d0f-9965-e26bd5077b22",
+        "t": 10086
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 6419
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 56511,
+        "end": 56511,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 56525,
+        "end": 56526,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "empty",
+        "start": 62914,
+        "end": 62914,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 62915,
+        "end": 62915,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 66574,
+        "end": 66575,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6548,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F06-decode-failure",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 13,
+      "fallbackSinceEntryMs": 6651,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.194,
+          2.149,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.194,
+          2.149,
+          10.1
+        ],
+        "to": [
+          0.27,
+          2.166,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 2,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback TypeError: Cannot read properties of undefined (reading 'extensions')\n    at oe.loadBufferView (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:17970)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29566\n    at pe._invokeOne (http://127.0.0.1:45309/vendor/three-0.1",
+          "t": 6515,
+          "stack": "TypeError: Cannot read properties of undefined (reading 'extensions')\n    at oe.loadBufferView (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:17970)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29566\n    at pe._invokeOne (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29005)\n    at pe.getDependency (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29516)\n    at pe.loadAccessor (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:31271)\n    at pe.getDependency (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29470)\n    at r (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:46486)\n    at Ee (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:46624)\n    at pe.loadGeometries (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:38368)\n    at pe.loadMesh (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:38693)"
+        }
+      ]
+    },
+    "screenshotFallback": "F06-decode-failure-fallback.png",
+    "screenshotReady": "F06-decode-failure-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6487
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6487
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/3fe7b061-2e67-4c1a-9264-a513050068ad",
+        "t": 6515
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10927
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/12e46dab-966e-4c73-a100-073dde863b94",
+        "t": 10936
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 70036,
+        "end": 70037,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 70049,
+        "end": 70050,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "decodefail",
+        "start": 76520,
+        "end": 76522,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 76522,
+        "end": 76523,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 80956,
+        "end": 80957,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6637,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F07-required-draco-missing",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 13,
+      "fallbackSinceEntryMs": 6607,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.327,
+          2.157,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 2,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: THREE.GLTFLoader: No DRACOLoader instance provided.\n    at new ce (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:20865)\n    at K.parse (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:4896)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:5235\n    at n",
+          "t": 6491,
+          "stack": "Error: THREE.GLTFLoader: No DRACOLoader instance provided.\n    at new ce (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:20865)\n    at K.parse (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:4896)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:5235\n    at new Promise (<anonymous>)\n    at K.parseAsync (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:5207)\n    at proto.parseAsync (<anonymous>:31:33)\n    at loadFerry (http://127.0.0.1:45309/:206:31)"
+        }
+      ]
+    },
+    "screenshotFallback": "F07-required-draco-missing-fallback.png",
+    "screenshotReady": "F07-required-draco-missing-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 16
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6459
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6459
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10150
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/435565a5-b492-49b4-8965-e498f50e2cb8",
+        "t": 10160
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 84005,
+        "end": 84005,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 84018,
+        "end": 84019,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "draco",
+        "start": 90461,
+        "end": 90463,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 90464,
+        "end": 90464,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 94148,
+        "end": 94148,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6593,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F08-required-meshopt-missing",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 6,
+      "fallbackSinceEntryMs": 6591,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.169,
+          2.148,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 2,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files\n    at oe.loadBufferView (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:18216)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29566\n    at pe._invokeOne (http://127.0.0.1:45",
+          "t": 6454,
+          "stack": "Error: THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files\n    at oe.loadBufferView (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:18216)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29566\n    at pe._invokeOne (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29005)\n    at pe.getDependency (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29516)\n    at pe.loadImageSource (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:33658)\n    at pe.loadTextureImage (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:32942)\n    at pe.loadTexture (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:32740)\n    at http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29794\n    at pe._invokeOne (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29005)\n    at pe.getDependency (http://127.0.0.1:45309/vendor/three-0.160.0/gltf.js:2:29747)"
+        }
+      ]
+    },
+    "screenshotFallback": "F08-required-meshopt-missing-fallback.png",
+    "screenshotReady": "F08-required-meshopt-missing-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6438
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6438
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10055
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/0d135e1f-f97d-4121-9f36-afa6a9d44e75",
+        "t": 10072
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 97654,
+        "end": 97655,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 97669,
+        "end": 97670,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "meshopt",
+        "start": 104088,
+        "end": 104089,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 104090,
+        "end": 104090,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 107706,
+        "end": 107706,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6584,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F09-loader-module-404",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 7,
+      "fallbackSinceEntryMs": 6467,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.169,
+          2.148,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback Error: loader\n    at el.onerror (http://127.0.0.1:45309/:157:58)",
+          "t": 6304,
+          "stack": "Error: loader\n    at el.onerror (http://127.0.0.1:45309/:157:58)"
+        }
+      ]
+    },
+    "screenshotFallback": "F09-loader-module-404-fallback.png",
+    "screenshotReady": "F09-loader-module-404-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 16
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6300
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6300
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 9932
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 9932
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/8bab6fdb-ef39-4503-8fbe-ddcdac197e7a",
+        "t": 9954
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "error": "net::ERR_ABORTED",
+        "t": 6304
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 6305
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 111152,
+        "end": 111153,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 111166,
+        "end": 111166,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 117449,
+        "end": 117449,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "404",
+        "start": 117451,
+        "end": 117451,
+        "status": 404,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 121082,
+        "end": 121083,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 121083,
+        "end": 121084,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6458,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F10-socket-disconnect",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 14,
+      "fallbackSinceEntryMs": 6551,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.082,
+          2.156,
+          10.1
+        ],
+        "to": [
+          0.169,
+          2.148,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback TypeError: Failed to fetch\n    at loadFerry (http://127.0.0.1:45309/:198:57)\n    at travel (http://127.0.0.1:45309/:1075:13)",
+          "t": 6394,
+          "stack": "TypeError: Failed to fetch\n    at loadFerry (http://127.0.0.1:45309/:198:57)\n    at travel (http://127.0.0.1:45309/:1075:13)"
+        }
+      ]
+    },
+    "screenshotFallback": "F10-socket-disconnect-fallback.png",
+    "screenshotReady": "F10-socket-disconnect-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6391
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6391
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10105
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/bc47dc07-e7ac-4a3e-bf37-5cc202f36865",
+        "t": 10119
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_EMPTY_RESPONSE",
+        "t": 6394
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 124648,
+        "end": 124648,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 124663,
+        "end": 124663,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "disconnect",
+        "start": 131036,
+        "end": 131036,
+        "status": "socket-destroyed",
+        "aborted": true
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 131037,
+        "end": 131037,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 134750,
+        "end": 134750,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6534,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F11-offline-abort",
+    "checks": {
+      "stateAtEntry": "fallback",
+      "fallbackAfterMs": 13,
+      "fallbackSinceEntryMs": 6678,
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.307,
+          2.143,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -1.307,
+          2.143,
+          10.1
+        ],
+        "to": [
+          0.158,
+          2.17,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": [
+        {
+          "type": "warning",
+          "text": "Ferry fallback TypeError: Failed to fetch\n    at loadFerry (http://127.0.0.1:45309/:198:57)\n    at travel (http://127.0.0.1:45309/:1075:13)",
+          "t": 6527,
+          "stack": "TypeError: Failed to fetch\n    at loadFerry (http://127.0.0.1:45309/:198:57)\n    at travel (http://127.0.0.1:45309/:1075:13)"
+        }
+      ]
+    },
+    "screenshotFallback": "F11-offline-abort-fallback.png",
+    "screenshotReady": "F11-offline-abort-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 23
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6522
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6522
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 10429
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/a4f67cfe-32ba-4479-bf4d-bc8dba130c81",
+        "t": 10451
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_INTERNET_DISCONNECTED",
+        "t": 6527
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 138236,
+        "end": 138236,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 138251,
+        "end": 138252,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 144751,
+        "end": 144752,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 148657,
+        "end": 148657,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6663,
+    "verdict": "PASS",
+    "failed": []
+  },
+  {
+    "id": "F12-timeout-over-12s",
+    "checks": {
+      "stateAtEntry": "loading",
+      "walkWhileLoading": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -0.946,
+          2.163,
+          10.1
+        ],
+        "moved": true
+      },
+      "cardWhileLoading": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "stateAfterCardWhileLoading": "loading",
+      "fallbackAfterMs": 11380,
+      "fallbackSinceEntryMs": 18709,
+      "timeoutRequestStartMs": 158608,
+      "heldAtFallback": true,
+      "serverSawAbortBeforeRelease": true,
+      "afterLateRelease": {
+        "state": "fallback",
+        "enhanced": 0,
+        "legacyVisible": true,
+        "geometries": 24,
+        "textures": 3,
+        "programs": 9,
+        "renderers": 1,
+        "parsed": [],
+        "rejections": [],
+        "errors": [],
+        "camera": [
+          -0.946,
+          2.163,
+          10.1
+        ]
+      },
+      "afterFailure": {
+        "enhanced": 0,
+        "legacyVisible": true,
+        "parsed": [],
+        "geometries": 24,
+        "textures": 3
+      },
+      "walk": {
+        "from": [
+          -0.946,
+          2.163,
+          10.1
+        ],
+        "to": [
+          -2.704,
+          2.167,
+          10.1
+        ],
+        "moved": true
+      },
+      "walk2": {
+        "from": [
+          -2.704,
+          2.167,
+          10.1
+        ],
+        "to": [
+          -1.262,
+          2.128,
+          10.1
+        ],
+        "moved": true
+      },
+      "retryVisible": true,
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "afterRetry": {
+        "enhanced": 1,
+        "legacyVisible": false,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "geometries": 27,
+        "textures": 4,
+        "renderers": 1
+      },
+      "card3": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "finalScore": "1/10",
+      "pageErrors": [],
+      "rejections": [],
+      "windowErrors": [],
+      "warnings": []
+    },
+    "screenshotFallback": "F12-timeout-over-12s-fallback.png",
+    "screenshotReady": "F12-timeout-over-12s-retry-ready.png",
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 17
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6563
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6564
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 22853
+      },
+      {
+        "url": "blob:http://127.0.0.1:45309/69eff83c-30fd-4609-bca2-f3fb7f187461",
+        "t": 22867
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 18563
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 152047,
+        "end": 152048,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 152060,
+        "end": 152061,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "hold:t",
+        "start": 158608,
+        "end": 170753,
+        "status": "client-gone",
+        "aborted": true
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 158608,
+        "end": 158609,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 174897,
+        "end": 174897,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "tSettledMs": 6707,
+    "verdict": "PASS",
+    "failed": []
+  }
+]

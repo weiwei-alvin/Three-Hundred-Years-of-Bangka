@@ -1,0 +1,11 @@
+$ node scripts/build-delivery.mjs (in git archive copy of c74faf5)
+exit=0
+9e58043203bf10b09c6719638f66201748e6e91da9b38b4952e14bd5621c912b  assets/ferry.glb
+5ebd6a419c597b1a2d6cc6a0ca5ce76dc4316a7bfdb73ccbd3a4279dfb0a8fc9  vendor/three-0.160.0/gltf.js
+committed:
+9e58043203bf10b09c6719638f66201748e6e91da9b38b4952e14bd5621c912b  assets/ferry.glb
+5ebd6a419c597b1a2d6cc6a0ca5ce76dc4316a7bfdb73ccbd3a4279dfb0a8fc9  vendor/three-0.160.0/gltf.js
+$ node scripts/build-bk04.mjs (rebuild lite in copy)
+[build-bk04] Built dist/bangka-lite.html (763089 bytes <= 2000000), htmlSha256=6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24, dataSha256=95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24  dist/bangka-lite.html
+6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24  dist/bangka-lite.html

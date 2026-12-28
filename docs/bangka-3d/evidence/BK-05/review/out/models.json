@@ -1,0 +1,68 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "files": [
+    {
+      "file": "assets/ferry.glb",
+      "bytes": 1616,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0,
+      "messages": [],
+      "version": "2.0",
+      "generator": "glTF-Transform v4.5.1",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "externalUris": [],
+      "triangles": 12,
+      "materials": 1,
+      "nodes": [
+        "act1-ferry"
+      ]
+    },
+    {
+      "file": "assets/pier/high.glb",
+      "bytes": 518364,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": [
+        "NODE_EMPTY 2 /nodes/1"
+      ],
+      "version": "2.0",
+      "generator": "glTF-Transform v4.5.1",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "externalUris": [],
+      "triangles": 9024,
+      "materials": 3,
+      "nodes": [
+        "act1-ferry",
+        "act1-ferry-anchor"
+      ]
+    },
+    {
+      "file": "assets/pier/low.glb",
+      "bytes": 400920,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": [
+        "NODE_EMPTY 2 /nodes/1"
+      ],
+      "version": "2.0",
+      "generator": "glTF-Transform v4.5.1",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "externalUris": [],
+      "triangles": 4860,
+      "materials": 3,
+      "nodes": [
+        "act1-ferry",
+        "act1-ferry-anchor"
+      ]
+    }
+  ]
+}

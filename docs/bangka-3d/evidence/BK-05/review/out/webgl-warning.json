@@ -1,0 +1,207 @@
+[
+  {
+    "when": "immediately-at-ready",
+    "warnings": [],
+    "pageErrors": [],
+    "rejections": [],
+    "enhanced": 0,
+    "legacyVisible": true,
+    "parsed": [
+      {
+        "n": 1,
+        "geometries": 3,
+        "materials": 3,
+        "textures": 1,
+        "disposed": {
+          "geometry": 3,
+          "material": 3,
+          "texture": 1
+        },
+        "released": false
+      }
+    ],
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act2": {
+      "score": "0/10",
+      "state": "simple"
+    },
+    "finalRejections": [],
+    "finalPageErrors": [],
+    "trim": null
+  },
+  {
+    "when": "after-ready-plus-2s",
+    "warnings": [],
+    "pageErrors": [],
+    "rejections": [],
+    "enhanced": 0,
+    "legacyVisible": true,
+    "parsed": [
+      {
+        "n": 1,
+        "geometries": 3,
+        "materials": 3,
+        "textures": 1,
+        "disposed": {
+          "geometry": 3,
+          "material": 3,
+          "texture": 1
+        },
+        "released": false
+      }
+    ],
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act2": {
+      "score": "0/10",
+      "state": "simple"
+    },
+    "finalRejections": [],
+    "finalPageErrors": [],
+    "trim": null
+  },
+  {
+    "when": "during-loading",
+    "warnings": [],
+    "pageErrors": [],
+    "rejections": [],
+    "enhanced": 0,
+    "legacyVisible": true,
+    "parsed": [],
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act2": {
+      "score": "0/10",
+      "state": "simple"
+    },
+    "finalRejections": [],
+    "finalPageErrors": [],
+    "trim": null
+  },
+  {
+    "when": "after-card-modal",
+    "warnings": [],
+    "pageErrors": [],
+    "rejections": [],
+    "enhanced": 0,
+    "legacyVisible": true,
+    "parsed": [
+      {
+        "n": 1,
+        "geometries": 3,
+        "materials": 3,
+        "textures": 1,
+        "disposed": {
+          "geometry": 3,
+          "material": 3,
+          "texture": 1
+        },
+        "released": false
+      }
+    ],
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act2": {
+      "score": "0/10",
+      "state": "simple"
+    },
+    "finalRejections": [],
+    "finalPageErrors": [],
+    "trim": null
+  },
+  {
+    "when": "implementer-sequence",
+    "warnings": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "t": 6646
+      },
+      {
+        "type": "warning",
+        "text": "Ferry fallback Error: HTTP 404\n    at loadFerry (http://127.0.0.1:44111/:199:26)",
+        "t": 6656,
+        "stack": "Error: HTTP 404\n    at loadFerry (http://127.0.0.1:44111/:199:26)"
+      },
+      {
+        "type": "warning",
+        "text": "Switching to Canvas rendering TypeError: Cannot read properties of null (reading 'trim')\n    at D (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:338265)\n    at Ea.getUniforms (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:339506)\n    at http://127.0.0.1:44111/vendor/three-0",
+        "t": 8468,
+        "stack": "TypeError: Cannot read properties of null (reading 'trim')\n    at D (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:338265)\n    at Ea.getUniforms (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:339506)\n    at http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:434509\n    at to.renderBufferDirect (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:437075)\n    at $t (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:442088)\n    at Kt (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:441677)\n    at Jt (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:441318)\n    at to.render (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:445977)\n    at Wrapped.r.render (<anonymous>:22:177)\n    at draw (http://127.0.0.1:44111/:445:11)"
+      }
+    ],
+    "pageErrors": [],
+    "rejections": [],
+    "enhanced": 0,
+    "legacyVisible": true,
+    "parsed": [
+      {
+        "n": 1,
+        "geometries": 3,
+        "materials": 3,
+        "textures": 1,
+        "disposed": {
+          "geometry": 3,
+          "material": 3,
+          "texture": 1
+        },
+        "released": false
+      }
+    ],
+    "card": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "card2": {
+      "title": "ferry pier n.",
+      "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+      "score": "1/10"
+    },
+    "act2": {
+      "score": "0/10",
+      "state": "simple"
+    },
+    "finalRejections": [],
+    "finalPageErrors": [],
+    "trim": {
+      "type": "warning",
+      "text": "Switching to Canvas rendering TypeError: Cannot read properties of null (reading 'trim')\n    at D (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:338265)\n    at Ea.getUniforms (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:339506)\n    at http://127.0.0.1:44111/vendor/three-0",
+      "t": 8468,
+      "stack": "TypeError: Cannot read properties of null (reading 'trim')\n    at D (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:338265)\n    at Ea.getUniforms (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:339506)\n    at http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:434509\n    at to.renderBufferDirect (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:437075)\n    at $t (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:442088)\n    at Kt (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:441677)\n    at Jt (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:441318)\n    at to.render (http://127.0.0.1:44111/vendor/three-0.160.0/three.min.js:7:445977)\n    at Wrapped.r.render (<anonymous>:22:177)\n    at draw (http://127.0.0.1:44111/:445:11)"
+    }
+  }
+]

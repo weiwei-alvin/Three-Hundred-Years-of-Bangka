@@ -1,0 +1,962 @@
+[
+  {
+    "id": "R1-network-late-after-act-switch",
+    "checks": {
+      "stateAtEntry": "loading",
+      "cards": [
+        {
+          "id": "act1-sailboat",
+          "title": "sailboat n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+          "score": "1/10"
+        },
+        {
+          "id": "act1-ferry",
+          "title": "ferry pier n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+          "score": "2/10"
+        },
+        {
+          "id": "act1-banyan",
+          "title": "banyan tree n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+          "score": "3/10"
+        },
+        {
+          "id": "act1-thatched-hut",
+          "title": "thatched hut n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+          "score": "4/10"
+        },
+        {
+          "id": "act1-straw-shed",
+          "title": "straw shed n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+          "score": "5/10"
+        },
+        {
+          "id": "act1-fishing-net",
+          "title": "fishing net n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+          "score": "6/10"
+        }
+      ],
+      "scoreAct1": "6/10",
+      "stateBeforeSwitch": "loading",
+      "msBeforeSwitch": 14549,
+      "heldBeforeSwitch": true,
+      "act2Samples": [
+        [
+          22,
+          5
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          5
+        ]
+      ],
+      "released": true,
+      "before": {
+        "enhanced": 0,
+        "geometries": 23,
+        "textures": 5
+      },
+      "after": {
+        "enhanced": 0,
+        "geometries": 23,
+        "textures": 5,
+        "parsed": []
+      },
+      "state": "simple",
+      "scoreAct2": "0/10",
+      "newResourceEntries": 0,
+      "serverGlb": [
+        {
+          "path": "/assets/pier/high.glb",
+          "mode": "hold:r1",
+          "start": 7328,
+          "end": 33722,
+          "status": "client-gone",
+          "aborted": true
+        }
+      ],
+      "journalEyebrow": "300 YEARS OF BANGKA　·　6/40"
+    },
+    "failed": [],
+    "screenshotLoading": "R1-act1-loading-simple.png",
+    "screenshotAct2Before": "R1-act2-before-release.png",
+    "screenshotAct2After": "R1-act2-after-release.png",
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 27
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 7231
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 7231
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 14658
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 105,
+        "end": 108,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 120,
+        "end": 121,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "hold:r1",
+        "start": 7328,
+        "end": 33722,
+        "status": "client-gone",
+        "aborted": true
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 7329,
+        "end": 7329,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R2-decode-late-after-act-switch",
+    "checks": {
+      "stateAtEntry": "loading",
+      "parseCallsAtEntry": 1,
+      "cards": [
+        {
+          "id": "act1-sailboat",
+          "title": "sailboat n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+          "score": "1/10"
+        },
+        {
+          "id": "act1-ferry",
+          "title": "ferry pier n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+          "score": "2/10"
+        },
+        {
+          "id": "act1-banyan",
+          "title": "banyan tree n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+          "score": "3/10"
+        },
+        {
+          "id": "act1-thatched-hut",
+          "title": "thatched hut n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+          "score": "4/10"
+        },
+        {
+          "id": "act1-straw-shed",
+          "title": "straw shed n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+          "score": "5/10"
+        },
+        {
+          "id": "act1-fishing-net",
+          "title": "fishing net n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+          "score": "6/10"
+        }
+      ],
+      "stateBeforeSwitch": "loading",
+      "parseHeld": true,
+      "before": {
+        "enhanced": 0,
+        "geometries": 22,
+        "textures": 5
+      },
+      "after": {
+        "enhanced": 0,
+        "geometries": 22,
+        "textures": 5,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 3,
+              "material": 3,
+              "texture": 1
+            },
+            "released": false
+          }
+        ]
+      },
+      "scoreAct2": "0/10",
+      "state": "simple"
+    },
+    "failed": [],
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 19
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6522
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6522
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/112dab49-1e56-4d6c-b8b1-0c4989795758",
+        "t": 6538
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 40227,
+        "end": 40227,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 40240,
+        "end": 40241,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 46744,
+        "end": 46745,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 46745,
+        "end": 46745,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R3-old-success-after-retry",
+    "checks": {
+      "parseCallsAtEntry": 1,
+      "mid": {
+        "enhanced": 1,
+        "geometries": 24
+      },
+      "after": {
+        "enhanced": 1,
+        "geometries": 27,
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 3,
+              "material": 3,
+              "texture": 1
+            },
+            "released": false
+          },
+          {
+            "n": 2,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ],
+        "state": "ready"
+      },
+      "card": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      }
+    },
+    "failed": [],
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6509
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6509
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/8d9d145f-57a4-4ba5-8742-e0ba21dc8c4b",
+        "t": 6523
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 18674
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/d1483d82-a265-4438-ac05-c834eb70ad44",
+        "t": 18692
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 64820,
+        "end": 64820,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 64839,
+        "end": 64840,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 71325,
+        "end": 71325,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 71326,
+        "end": 71326,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 83495,
+        "end": 83496,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R4-old-failure-after-retry",
+    "checks": {
+      "after": {
+        "enhanced": 1,
+        "state": "ready",
+        "parsed": [
+          {
+            "n": 1,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          },
+          {
+            "n": 2,
+            "geometries": 3,
+            "materials": 3,
+            "textures": 1,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            },
+            "released": false
+          }
+        ]
+      },
+      "card": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      }
+    },
+    "failed": [],
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6523
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6523
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/f3f9e923-8ab8-4616-b125-6e6f4d7ce6af",
+        "t": 6548
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 18692
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/c704eb50-ad52-4469-8dd3-76731876102d",
+        "t": 18699
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 86016,
+        "end": 86016,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 86030,
+        "end": 86031,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 92535,
+        "end": 92536,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 92537,
+        "end": 92537,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 104704,
+        "end": 104705,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R5-rapid-retry",
+    "checks": {
+      "overlayOpenAfterBurst": false,
+      "glbRequests": 2,
+      "enhanced": 1,
+      "score": "0/10"
+    },
+    "failed": [],
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "Ferry fallback Error: HTTP 404\n    at loadFerry (http://127.0.0.1:41267/:199:26)",
+        "t": 6592,
+        "stack": "Error: HTTP 404\n    at loadFerry (http://127.0.0.1:41267/:199:26)"
+      }
+    ],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 17
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6585
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6585
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6767
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/b125efbf-7038-4ab7-8b40-49a42a160030",
+        "t": 8283
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 6594
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 107178,
+        "end": 107178,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 107192,
+        "end": 107193,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "404",
+        "start": 113759,
+        "end": 113759,
+        "status": 404,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 113760,
+        "end": 113760,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "delay:1500",
+        "start": 113941,
+        "end": 115441,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R6-context-loss-ready",
+    "checks": {
+      "parsed": [
+        {
+          "n": 1,
+          "geometries": 3,
+          "materials": 3,
+          "textures": 1,
+          "disposed": {
+            "geometry": 3,
+            "material": 3,
+            "texture": 1
+          },
+          "released": false
+        }
+      ],
+      "enhancedAfter": 0,
+      "legacyVisible": true,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "walk": {
+        "from": [
+          0,
+          2.15,
+          10.1
+        ],
+        "to": [
+          -1.566,
+          2.131,
+          10.1
+        ],
+        "moved": true
+      },
+      "cards": [
+        {
+          "id": "act1-sailboat",
+          "title": "sailboat n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+          "score": "2/10"
+        },
+        {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　2/10",
+          "before": "2/10",
+          "after": "2/10"
+        },
+        {
+          "id": "act1-banyan",
+          "title": "banyan tree n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+          "score": "3/10"
+        },
+        {
+          "id": "act1-thatched-hut",
+          "title": "thatched hut n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+          "score": "4/10"
+        },
+        {
+          "id": "act1-straw-shed",
+          "title": "straw shed n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+          "score": "5/10"
+        },
+        {
+          "id": "act1-fishing-net",
+          "title": "fishing net n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+          "score": "6/10"
+        }
+      ],
+      "act2": {
+        "state": "simple",
+        "score": "0/10"
+      },
+      "retryVisible": false
+    },
+    "failed": [],
+    "screenshotCanvas": "R6-canvas-after-context-loss.png",
+    "screenshotAct2": "R6-canvas-act2.png",
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 18
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6518
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6520
+      },
+      {
+        "url": "blob:http://127.0.0.1:41267/0193c7b0-2b52-40c3-90fd-3c3f6f55f7d5",
+        "t": 6545
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 117436,
+        "end": 117436,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 117450,
+        "end": 117451,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "ok",
+        "start": 123952,
+        "end": 123953,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 123953,
+        "end": 123953,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R7-context-loss-during-load",
+    "checks": {
+      "stateAtEntry": "loading",
+      "held": true,
+      "after": {
+        "enhanced": 0,
+        "state": "canvas",
+        "parsed": []
+      },
+      "serverGlb": [
+        {
+          "path": "/assets/pier/high.glb",
+          "mode": "hold:r7",
+          "start": 151774,
+          "end": 153373,
+          "status": "client-gone",
+          "aborted": true
+        }
+      ],
+      "card": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      }
+    },
+    "failed": [],
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 15
+      },
+      {
+        "url": "/vendor/three-0.160.0/gltf.js",
+        "t": 6465
+      },
+      {
+        "url": "/assets/pier/high.glb",
+        "t": 6465
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "/assets/pier/high.glb",
+        "error": "net::ERR_ABORTED",
+        "t": 7828
+      }
+    ],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 145312,
+        "end": 145312,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 145324,
+        "end": 145325,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/assets/pier/high.glb",
+        "mode": "hold:r7",
+        "start": 151774,
+        "end": 153373,
+        "status": "client-gone",
+        "aborted": true
+      },
+      {
+        "path": "/vendor/three-0.160.0/gltf.js",
+        "mode": "ok",
+        "start": 151774,
+        "end": 151775,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "R8-webgl-unavailable",
+    "checks": {
+      "state": "simple",
+      "retryVisible": false,
+      "card1": {
+        "title": "ferry pier n.",
+        "eyebrow": "DISCOVERED　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "card2": {
+        "title": "ferry pier n.",
+        "eyebrow": "FIELD NOTES　·　ACT 1　1/10",
+        "score": "1/10"
+      },
+      "cards": [
+        {
+          "id": "act1-sailboat",
+          "title": "sailboat n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　2/10",
+          "score": "2/10"
+        },
+        {
+          "id": "act1-ferry",
+          "review": true,
+          "eyebrow": "FIELD NOTES　·　ACT 1　2/10",
+          "before": "2/10",
+          "after": "2/10"
+        },
+        {
+          "id": "act1-banyan",
+          "title": "banyan tree n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　3/10",
+          "score": "3/10"
+        },
+        {
+          "id": "act1-thatched-hut",
+          "title": "thatched hut n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　4/10",
+          "score": "4/10"
+        },
+        {
+          "id": "act1-straw-shed",
+          "title": "straw shed n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　5/10",
+          "score": "5/10"
+        },
+        {
+          "id": "act1-fishing-net",
+          "title": "fishing net n.",
+          "eyebrow": "DISCOVERED　·　ACT 1　6/10",
+          "score": "6/10"
+        }
+      ],
+      "nextVisible": true,
+      "glbOrLoaderRequests": []
+    },
+    "failed": [],
+    "screenshot": "R8-webgl-unavailable.png",
+    "pageErrors": [],
+    "rejections": [],
+    "windowErrors": [],
+    "warnings": [],
+    "requests": [
+      {
+        "url": "/vendor/three-0.160.0/three.min.js",
+        "t": 17
+      }
+    ],
+    "failedRequests": [],
+    "server": [
+      {
+        "path": "/index.html",
+        "mode": "ok",
+        "start": 155544,
+        "end": 155545,
+        "status": 200,
+        "aborted": false
+      },
+      {
+        "path": "/vendor/three-0.160.0/three.min.js",
+        "mode": "ok",
+        "start": 155559,
+        "end": 155560,
+        "status": 200,
+        "aborted": false
+      }
+    ],
+    "verdict": "PASS"
+  }
+]

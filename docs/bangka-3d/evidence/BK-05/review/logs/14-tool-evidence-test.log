@@ -1,0 +1,114 @@
+$ node --test scripts/tool-evidence.test.mjs
+TAP version 13
+# Subtest: ticket coverage
+ok 1 - ticket coverage
+  ---
+  duration_ms: 3.141479
+  type: 'test'
+  ...
+# Subtest: admin only and missing ticket
+ok 2 - admin only and missing ticket
+  ---
+  duration_ms: 1349.704114
+  type: 'test'
+  ...
+# Subtest: missing prompt
+ok 3 - missing prompt
+  ---
+  duration_ms: 1689.358603
+  type: 'test'
+  ...
+# Subtest: wrong prompt
+ok 4 - wrong prompt
+  ---
+  duration_ms: 1791.667515
+  type: 'test'
+  ...
+# Subtest: missing tool
+ok 5 - missing tool
+  ---
+  duration_ms: 1887.538022
+  type: 'test'
+  ...
+# Subtest: FAIL
+ok 6 - FAIL
+  ---
+  duration_ms: 1913.58794
+  type: 'test'
+  ...
+# Subtest: BLOCKED
+ok 7 - BLOCKED
+  ---
+  duration_ms: 2036.139622
+  type: 'test'
+  ...
+# Subtest: NOT RUN
+ok 8 - NOT RUN
+  ---
+  duration_ms: 1870.197779
+  type: 'test'
+  ...
+# Subtest: N/A
+ok 9 - N/A
+  ---
+  duration_ms: 1880.78523
+  type: 'test'
+  ...
+# Subtest: hash
+ok 10 - hash
+  ---
+  duration_ms: 1950.169801
+  type: 'test'
+  ...
+# Subtest: stale
+ok 11 - stale
+  ---
+  duration_ms: 1829.261914
+  type: 'test'
+  ...
+# Subtest: symlink
+ok 12 - symlink
+  ---
+  duration_ms: 1931.09817
+  type: 'test'
+  ...
+# Subtest: traversal
+ok 13 - traversal
+  ---
+  duration_ms: 1856.827976
+  type: 'test'
+  ...
+# Subtest: revision
+ok 14 - revision
+  ---
+  duration_ms: 1849.798427
+  type: 'test'
+  ...
+# Subtest: self review
+ok 15 - self review
+  ---
+  duration_ms: 2124.471061
+  type: 'test'
+  ...
+# Subtest: device missing
+ok 16 - device missing
+  ---
+  duration_ms: 1455.309707
+  type: 'test'
+  ...
+# Subtest: extra ticket
+ok 17 - extra ticket
+  ---
+  duration_ms: 1484.63342
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28990.42224
+exit=0
