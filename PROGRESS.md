@@ -59,3 +59,17 @@
 - 原版單視窗只改 DPR，規則測試先失敗。新增 24／30／55 FPS 各級，兩個連續低於門檻的 3 秒活動視窗才降一階，依序降 DPR、關影霧並限制細節、取消增強回簡模。本幕不升。LOD 僅控制葉片、纜索、槳葉及穗等裝飾，投影高度 48／160 CSS px、10% 遲滯，拾取與碰撞走常駐主體。低階預設粗指標且裝置記憶體 ≤4 GB 或邏輯核心 ≤4，初始簡模及 512 陰影，明定 ?pier=low 仍可測低版 GLB。
 - 自審查切幕重設、隱藏及模態暫停、逾時、Canvas 與掛點。重現強制 Canvas 的狀態被首次切幕覆蓋，以及 context loss 後立即 Locate 點到前一張卡，修正狀態並讓 Canvas 定位同步提交畫面。24／30／55 規則及邊界測試通過。Spector.js 四階實擷取 640→480 px，draw 52／52／50／47。模擬 WebGL 時鐘不當作硬體速度，Canvas 則用原生時鐘，輸入量至 putImageData 返回，未涵蓋實體面板延遲。
 - 重跑 node tests/river/quality.mjs、node tests/river/route.mjs、node tests/river/night.mjs。另在獨立目錄安裝 spectorjs@0.9.33，指定 SPECTOR 為 dist/spector.bundle.js 絕對路徑執行 node tests/river/spector.mjs。證據原始資料、截圖見 docs/bangka-3d/evidence/BK-13/implementation。實機、E2 冷載、E5 五輪資源與完整 T1 待驗，device 未簽，驗證器應拒絕整包。
+
+## 包 E · bundle-e-agy · agy（Orchestrator Neon + Swarm）
+
+基準 `bundle-d-astra` @ `3327d02fe9b79e97c86f14f58f2b87aeec42a0bc`。依 PR #44 口語版分工（`main`）與包 E 派工，使用 Orchestrator Neon 協調四位 `gemini-4-neon-high` 子代理平行完成（`shelters-modeler`、`gear-modeler`、`provenance-docs`、`qa-preview`），各子代理採隔離目錄與 TDD（先寫測試→RED→實作→GREEN）。場景本體 `index.html` 全程零改動（僅由 GPT-6.3 Astra 修改）；完成後僅本機提交，**尚未推送**（等待戴良維核准）。小卡獨立審查、真機、T1 效能、G1／G2 均待驗，不得代簽。
+
+環境：Linux x86_64、Blender 4.0.2（加裝 `python3-numpy` 1.26.4 以啟用 `io_scene_gltf2` 匯出）、Node v22.23.5、`@gltf-transform/core` 4.5.1（隔離 CLI 4.2.1）、Khronos `gltf-validator` 2.0.0-dev.3.10、Playwright 1.52.0、Chrome for Testing 159.0.8154.6 SwiftShader、`sharp` 0.35.6。
+
+### BK-11
+
+- 共用參數化 Blender 模組 `pipeline/shelters/shelters.py`（固定隨機種子 `1709`/`1711`）與 `pipeline/shelters/build.mjs`，一次生成封閉式 `thatched-hut`（竹編土牆、門框與內開木門、竹櫺窗、屋簷柴堆、草蓆與接地水缸等住屋痕跡）與開放式 `straw-shed`（外露屋架與斜撐、後竹屏、側工作木台、魚乾竹篩、捲繩與備用竹竿），全數柱腳落地（`min.y = 0`）、零現代建材。
+- 高／低階與貼圖：`thatched-hut` `7,636 / 4,150` 面（`-45.7%`）、`994,716 / 881,980 B`；`straw-shed` `7,856 / 4,119` 面（`-47.6%`）、`1,009,852 / 878,996 B`；各 `3` 材質（`thatch`／`timber`／`plaster_rope`），程序化 sRGB PNG `512×512`（`195,444 / 154,535 / 130,724 B`），符合 E1 單件低階上限（`≤12k tris / 3 mats / 4 MB`）。8 顆 GLB（含 `parent`/`fixture`）Khronos 驗證全數 `0 errors / 0 warnings`。
+- 雙建與拒絕：乾淨環境連建兩次 12 檔 SHA-256 完全相同（C3）；`tests/bundle-e/shelters-asset.mjs` 通過 T2 全 11 項拒絕反例（皆指出違規物件、原因與回退且不改既有輸出）及原子替換回滾。
+- 門框、開放棚內與隔離預覽（`preview/bundle-e/`、`tests/bundle-e/bk11-preview.mjs`）：`thatched-hut` 門框寬 `1.32 m × 高 2.08 m`（5/5 門洞點可通、5/5 牆壁阻擋）；`straw-shed` 核心開放區 `x ∈ [-1.6, 1.6], z ∈ [-1.0, 1.8]` 零碰撞盒與零阻擋頂點（7/7 棚內點可通、4/4 後屏／工作台／立柱阻擋）；背景 4 座複本不計分、複習不重計；`high`/`low`/`simple` 三模式皆可發現兩卡，第一幕開場無遮蔽河面／渡口／遠帆，`disposeAll()` 後 GPU `geometries: 137 -> 0`、`textures: 28 -> 0`。
+- 證據與整合規格：`src/bundle-e/shelters-module.mjs`、`docs/bangka-3d/shelters/{provenance.md,integration-astra.md,views/}`（9 張截圖）、`docs/bangka-3d/evidence/BK-11/implementation/`。正式 `index.html` 整合、輕量版重建比對、真機與小卡獨審待辦。

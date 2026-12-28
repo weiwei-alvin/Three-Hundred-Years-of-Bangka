@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>《艋舺三百年》Bundle E Isolated Preview (BK-11 &amp; BK-12)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2369441a' stroke='%23fff5be' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23fff7c6' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #17120c;
+      --panel: rgba(34, 24, 15, 0.84);
+      --panel-strong: rgba(29, 20, 12, 0.94);
+      --border: rgba(255, 226, 134, 0.34);
+      --gold: #ffe286;
+      --gold-soft: #f5d88b;
+      --cream: #fff7e2;
+      --muted: #d6c3a1;
+      --accent: #b8662d;
+      --radius: 12px;
+      --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #viewport canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .hud-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--cream);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-title {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+
+    .hud-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    #score {
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-family: var(--font);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hud-btn:hover, .hud-btn:focus-visible {
+      background: rgba(84, 56, 28, 0.92);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .hud-btn.active {
+      background: rgba(154, 96, 39, 0.88);
+      border-color: var(--gold);
+      color: #fffbe9;
+      font-weight: 600;
+    }
+
+    #hover-label {
+      position: fixed;
+      z-index: 12;
+      transform: translate(-50%, -100%);
+      background: rgba(24, 17, 10, 0.88);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    #status-banner {
+      position: fixed;
+      left: 12px;
+      bottom: 10px;
+      z-index: 9;
+      background: rgba(24, 17, 10, 0.72);
+      border: 1px solid rgba(255, 226, 134, 0.22);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(14, 10, 6, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay[hidden] {
+      display: none !important;
+    }
+
+    .sheet {
+      width: min(560px, 100%);
+      max-height: min(86vh, 720px);
+      overflow-y: auto;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+      position: relative;
+      color: var(--cream);
+    }
+
+    .sheet.wide {
+      width: min(740px, 100%);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(60, 41, 22, 0.75);
+      color: var(--cream);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      border-color: var(--gold);
+      background: rgba(112, 74, 34, 0.9);
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .sheet h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #fffaf0;
+    }
+
+    .sheet h2 em {
+      font-style: italic;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .trans-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      padding: 10px 12px;
+      background: rgba(255, 240, 200, 0.06);
+      border: 1px solid rgba(255, 226, 134, 0.16);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .trans-grid b {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      align-self: center;
+    }
+
+    .def-en {
+      margin: 8px 0 4px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .def-zh {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .note-box {
+      background: rgba(184, 102, 45, 0.16);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .note-box small {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, #b8772e, #8a511c);
+      color: #fffbe9;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(65, 45, 24, 0.8);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-family: var(--font);
+      cursor: pointer;
+    }
+
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .journal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 226, 134, 0.22);
+      background: rgba(255, 245, 220, 0.05);
+      color: var(--cream);
+      font-family: var(--font);
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .journal-row:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+
+    .journal-row:not(:disabled):hover {
+      background: rgba(154, 96, 39, 0.25);
+      border-color: var(--gold);
+    }
+
+    .attr-card {
+      border: 1px solid rgba(255, 226, 134, 0.22);
+      background: rgba(255, 245, 220, 0.04);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .attr-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+
+    .attr-meta {
+      margin: 3px 0;
+      color: var(--cream);
+      word-break: break-all;
+    }
+
+    .attr-meta code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: rgba(0, 0, 0, 0.32);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #ffeab3;
+    }
+
+    @media (max-width: 520px) {
+      #hud {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+      }
+      .hud-pill, .hud-btn {
+        font-size: 11.5px;
+        padding: 5px 9px;
+      }
+      .hud-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport" aria-label="Bundle E 3D Isolated Preview"></div>
+
+  <header id="hud">
+    <div class="hud-group">
+      <div class="hud-pill">
+        <span class="hud-title">艋舺三百年 · Bundle E Preview</span>
+        <span class="hud-sub" id="mode-tag">mode=high · focus=all</span>
+      </div>
+      <div class="hud-pill">
+        <span id="score">0/5 found</span>
+      </div>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="hud-btn" id="btn-journal">Journal / Review</button>
+      <button type="button" class="hud-btn" id="btn-attribution">Attribution</button>
+      <button type="button" class="hud-btn" id="btn-opening">Act 1 View</button>
+    </div>
+  </header>
+
+  <div id="hover-label" hidden></div>
+  <div id="status-banner">Isolated Bundle E preview (non-integrated) · Zero external CDN</div>
+
+  <div id="card-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <div class="sheet">
+      <button type="button" class="close-btn" id="card-close" aria-label="Close card">&times;</button>
+      <div class="eyebrow" id="card-eyebrow">Discovered · Act 1</div>
+      <h2 id="card-title"></h2>
+      <div class="trans-grid">
+        <b>JA</b><span id="card-ja" lang="ja"></span>
+        <b>ZH</b><span id="card-zh" lang="zh-Hant"></span>
+      </div>
+      <p class="def-en" id="card-def-en"></p>
+      <p class="def-zh" id="card-def-zh"></p>
+      <div class="note-box">
+        <small>FIELD NOTE · 艋舺小記（教學推定）</small>
+        <div id="card-note"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="card-continue">Keep exploring</button>
+        <button type="button" class="btn-secondary" id="card-review-btn">Review card</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="journal-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="journal-title">
+    <div class="sheet">
+      <button type="button" class="close-btn" id="journal-close" aria-label="Close journal">&times;</button>
+      <div class="eyebrow">Word Journal · Review Mode</div>
+      <h2 id="journal-title">Act 1 Bundle E Vocabulary</h2>
+      <p class="def-zh" id="journal-summary"></p>
+      <div class="journal-list" id="journal-list"></div>
+    </div>
+  </div>
+
+  <div id="attribution-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="attr-title">
+    <div class="sheet wide">
+      <button type="button" class="close-btn" id="attr-close" aria-label="Close attribution">&times;</button>
+      <div class="eyebrow">Public Attribution &amp; Provenance · 公開署名與考證揭露</div>
+      <h2 id="attr-title">Bundle E Published Assets (BK-11, BK-12 &amp; BK-03 Reuse)</h2>
+      <p class="def-zh">
+        僅揭露實際發布之自製素材（NT$0、商業授權完潔、18 世紀初教學推定），所有退件與未採用候選素材均已排除。
+      </p>
+      <div id="attribution-list"></div>
+    </div>
+  </div>
+
+  <script src="../../vendor/three-0.160.0/three.min.js"></script>
+  <script src="../../vendor/three-0.160.0/gltf.js"></script>
+  <script type="module" src="./preview-app.mjs"></script>
+</body>
+</html>

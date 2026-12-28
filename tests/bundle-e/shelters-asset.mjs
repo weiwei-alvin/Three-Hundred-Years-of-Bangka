@@ -1,0 +1,323 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { NodeIO, getBounds } from '@gltf-transform/core';
+import { validateBytes } from 'gltf-validator';
+import { build, check, publish, source, VARIANTS } from '../../pipeline/shelters/build.mjs';
+
+const io = new NodeIO();
+const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
+
+function snapshotDir(dir) {
+  if (!existsSync(dir)) return {};
+  return Object.fromEntries(
+    readdirSync(dir)
+      .sort()
+      .map((name) => [name, sha256(readFileSync(join(dir, name)))])
+  );
+}
+
+function boxesOverlap2D(a, b) {
+  return a.minX < b.maxX && a.maxX > b.minX && a.minZ < b.maxZ && a.maxZ > b.minZ;
+}
+
+function collectMeshVerticesInWorld(doc) {
+  const pts = [];
+  const root = doc.getRoot();
+  const scene = root.listScenes()[0];
+  for (const node of scene.listChildren()) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const t = node.getTranslation();
+    const s = node.getScale();
+    for (const prim of mesh.listPrimitives()) {
+      const pos = prim.getAttribute('POSITION');
+      if (!pos) continue;
+      for (let i = 0; i < pos.getCount(); i++) {
+        const v = pos.getElement(i, [0, 0, 0]);
+        pts.push([v[0] * s[0] + t[0], v[1] * s[1] + t[1], v[2] * s[2] + t[2]]);
+      }
+    }
+  }
+  return pts;
+}
+
+// 1. Double clean rebuild -> byte-identical SHA-256, bounds, anchor, triangles, materials (C3)
+const dir1 = mkdtempSync(join(tmpdir(), 'shelters-build-1-'));
+const dir2 = mkdtempSync(join(tmpdir(), 'shelters-build-2-'));
+
+try {
+  const first = await build(dir1);
+  const second = await build(dir2);
+  assert.deepEqual(first, second, 'double clean rebuild manifest must be identical');
+
+  const expectedFiles = [
+    'manifest.json',
+    'thatch.png',
+    'timber.png',
+    'plaster-rope.png',
+    ...VARIANTS.flatMap((v) => [
+      `${v}.parent.glb`,
+      `${v}.fixture.glb`,
+      `${v}.high.glb`,
+      `${v}.low.glb`,
+    ]),
+  ].sort();
+
+  const snap1 = snapshotDir(dir1);
+  const snap2 = snapshotDir(dir2);
+  const snapPublished = snapshotDir('assets/shelters');
+
+  assert.deepEqual(Object.keys(snap1), expectedFiles, 'dir1 must contain all expected shelter files');
+  assert.deepEqual(snap1, snap2, 'double clean rebuild files must be byte-identical (SHA-256)');
+  assert.deepEqual(snap1, snapPublished, 'published assets/shelters/ must match clean rebuild');
+
+  // 2. Validate ALL 8 GLBs with Khronos gltf-validator (0 errors, 0 warnings)
+  for (const variant of VARIANTS) {
+    for (const stage of ['parent', 'fixture', 'high', 'low']) {
+      const file = join(dir1, `${variant}.${stage}.glb`);
+      const bytes = readFileSync(file);
+      const { issues, info } = await validateBytes(bytes);
+      assert.equal(
+        issues.numErrors + issues.numWarnings,
+        0,
+        `${variant}.${stage}.glb gltf-validator issues: ${JSON.stringify(issues.messages)}`
+      );
+      assert.ok(info.totalTriangleCount > 0, `${variant}.${stage}.glb must have triangles`);
+    }
+  }
+
+  // 3. Budget, LOD, grounded feet, dimensions, anchor, materials, textures
+  for (const variant of VARIANTS) {
+    const entry = first.variants[variant];
+    assert.ok(entry, `manifest missing variant ${variant}`);
+    assert.ok(
+      entry.high.triangles > entry.low.triangles,
+      `${variant}: high (${entry.high.triangles}) must exceed low (${entry.low.triangles})`
+    );
+    assert.ok(
+      entry.low.triangles <= entry.high.triangles * 0.85,
+      `${variant}: low (${entry.low.triangles}) should meaningfully reduce high (${entry.high.triangles})`
+    );
+
+    for (const level of ['high', 'low']) {
+      const bytes = readFileSync(join(dir1, `${variant}.${level}.glb`));
+      const { info } = await validateBytes(bytes);
+      const doc = await io.readBinary(bytes);
+      const root = doc.getRoot();
+      const scene = root.listScenes()[0];
+      const bounds = getBounds(scene);
+      const width = bounds.max[0] - bounds.min[0];
+      const height = bounds.max[1] - bounds.min[1];
+      const depth = bounds.max[2] - bounds.min[2];
+
+      // E1 single-asset budgets
+      assert.ok(info.totalTriangleCount <= 12000, `${variant}.${level} tris ${info.totalTriangleCount} > 12000`);
+      assert.ok(root.listMaterials().length <= 3, `${variant}.${level} materials > 3`);
+      assert.equal(root.listMaterials().length, 3, `${variant}.${level} should have exact 3 materials`);
+      assert.ok(bytes.length <= 4_000_000, `${variant}.${level} bytes ${bytes.length} > 4,000,000`);
+      assert.equal(root.listTextures().length, 3, `${variant}.${level} should have 3 textures`);
+      for (const tex of root.listTextures()) {
+        const [w, h] = tex.getSize();
+        assert.ok(Math.max(w, h) <= 512, `${variant}.${level} texture ${tex.getName()} size ${w}x${h} > 512`);
+      }
+
+      // Grounded feet (y = 0 within +-0.002m) & hut() scale parity
+      assert.ok(
+        Math.abs(bounds.min[1]) <= 0.002,
+        `${variant}.${level} min.y=${bounds.min[1]} not grounded at 0`
+      );
+      assert.ok(width >= 5.4 && width <= 6.8, `${variant}.${level} width=${width} outside [5.4, 6.8]`);
+      assert.ok(depth >= 4.4 && depth <= 5.4, `${variant}.${level} depth=${depth} outside [4.4, 5.4]`);
+      assert.ok(height >= 4.5 && height <= 5.6, `${variant}.${level} height=${height} outside [4.5, 5.6]`);
+
+      // Anchor & mesh naming
+      const card = `act1-${variant}`;
+      const anchorNode = root.listNodes().find((n) => n.getName() === `${card}-anchor`);
+      assert.ok(anchorNode, `${variant}.${level} missing ${card}-anchor`);
+      assert.deepEqual(anchorNode.getTranslation(), [0, 0.08, 2.52]);
+      assert.ok(
+        root.listNodes().some((n) => n.getName() === card && n.getMesh()),
+        `${variant}.${level} missing mesh node ${card}`
+      );
+
+      // Structural geometry clearance checks
+      const verts = collectMeshVerticesInWorld(doc);
+      if (variant === 'thatched-hut') {
+        // Doorway opening: no blocking geometry inside passage x in [-0.55, 0.55], y in [0.12, 1.95], z in [1.65, 2.05]
+        const doorwayBlockers = verts.filter(
+          ([x, y, z]) => x > -0.55 && x < 0.55 && y > 0.12 && y < 1.95 && z > 1.65 && z < 2.05
+        );
+        assert.equal(
+          doorwayBlockers.length,
+          0,
+          `${variant}.${level} has ${doorwayBlockers.length} vertices blocking the front doorway`
+        );
+      } else if (variant === 'straw-shed') {
+        // Core open interior: ZERO vertices inside x in [-1.55, 1.55], y in [0.05, 1.95], z in [-0.95, 1.75]
+        const interiorBlockers = verts.filter(
+          ([x, y, z]) => x > -1.55 && x < 1.55 && y > 0.05 && y < 1.95 && z > -0.95 && z < 1.75
+        );
+        assert.equal(
+          interiorBlockers.length,
+          0,
+          `${variant}.${level} has ${interiorBlockers.length} vertices blocking the open interior`
+        );
+      }
+    }
+  }
+
+  // 4. Collision box & doorway differentiation
+  const hutMeta = source.find((s) => s.variant === 'thatched-hut');
+  const shedMeta = source.find((s) => s.variant === 'straw-shed');
+  assert.ok(hutMeta && shedMeta, 'source must define both thatched-hut and straw-shed');
+
+  // thatched-hut: enclosed walls + front doorway >= 1.20m wide, >= 1.95m tall
+  assert.ok(hutMeta.doorway.width >= 1.2, `hut doorway width ${hutMeta.doorway.width} < 1.20`);
+  assert.ok(hutMeta.doorway.height >= 1.95, `hut doorway height ${hutMeta.doorway.height} < 1.95`);
+  const frontLeft = hutMeta.collisionBoxes.find((b) => b.id === 'front-wall-left');
+  const frontRight = hutMeta.collisionBoxes.find((b) => b.id === 'front-wall-right');
+  assert.ok(frontLeft && frontRight, 'hut must have split front wall collision boxes');
+  assert.ok(
+    Math.abs(frontLeft.maxX - hutMeta.doorway.minX) < 1e-6 &&
+      Math.abs(frontRight.minX - hutMeta.doorway.maxX) < 1e-6,
+    'hut collision doorway gap must match visual door frame'
+  );
+  assert.ok(frontRight.minX - frontLeft.maxX >= 1.2, 'hut collision doorway width < 1.20m');
+
+  // straw-shed: core open interior [-1.6, 1.6] x [-1.0, 1.8] has ZERO collision boxes
+  const openCore = { minX: -1.6, maxX: 1.6, minZ: -1.0, maxZ: 1.8 };
+  for (const box of shedMeta.collisionBoxes) {
+    assert.equal(
+      boxesOverlap2D(box, openCore),
+      false,
+      `straw-shed collision box ${box.id} overlaps open interior core!`
+    );
+  }
+  assert.ok(shedMeta.collisionBoxes.length >= 4, 'straw-shed must have segmented post/screen/workbench boxes');
+
+  // 5. T2 11 negative rejection cases (must reject naming asset, reason, fallback, WITHOUT mutating existing outputs!)
+  const publishedBefore = snapshotDir('assets/shelters');
+  const hutHighBytes = readFileSync(join(dir1, 'thatched-hut.high.glb'));
+  const shedHighBytes = readFileSync(join(dir1, 'straw-shed.high.glb'));
+  const validBytesMap = { 'thatched-hut': hutHighBytes, 'straw-shed': shedHighBytes };
+
+  const cloneWithHutPatch = (patch) => [
+    { ...hutMeta, ...patch },
+    { ...shedMeta },
+  ];
+
+  const negativeCases = [
+    ['paid', cloneWithHutPatch({ cost: 1 }), validBytesMap, 12000, 'cost', hutMeta],
+    ['unknown license', cloneWithHutPatch({ license: 'unknown' }), validBytesMap, 12000, 'license', hutMeta],
+    ['NC license', cloneWithHutPatch({ license: 'CC BY-NC' }), validBytesMap, 12000, 'license', hutMeta],
+    ['missing author', cloneWithHutPatch({ author: '' }), validBytesMap, 12000, 'author', hutMeta],
+    ['unverified texture', cloneWithHutPatch({ texture: false }), validBytesMap, 12000, 'texture', hutMeta],
+    ['unmarked cross-period', cloneWithHutPatch({ period: '1900' }), validBytesMap, 12000, 'period', hutMeta],
+    ['missing card ID', cloneWithHutPatch({ card: '' }), validBytesMap, 12000, 'card', hutMeta],
+    ['duplicate ID', [{ ...hutMeta }, { ...hutMeta }], validBytesMap, 12000, 'duplicate', hutMeta],
+    ['corrupt GLB', source, { 'thatched-hut': Buffer.from('bad'), 'straw-shed': shedHighBytes }, 12000, 'GLB', hutMeta],
+    ['missing fallback', cloneWithHutPatch({ fallback: '' }), validBytesMap, 12000, 'fallback', hutMeta],
+    ['over budget', source, validBytesMap, 100, 'budget', hutMeta],
+  ];
+
+  assert.equal(negativeCases.length, 11, 'must test all 11 T2 negative rejection cases');
+  for (const [label, entries, bytesMap, limit, reasonToken, target] of negativeCases) {
+    await assert.rejects(
+      check(entries, bytesMap, limit),
+      (err) => {
+        const msg = err?.message || '';
+        const ok =
+          msg.includes(target.id) &&
+          msg.includes(reasonToken) &&
+          msg.includes(target.fallback);
+        assert.ok(
+          ok,
+          `Negative case [${label}] error must include id (${target.id}), reason (${reasonToken}), fallback (${target.fallback}); got: ${msg}`
+        );
+        return true;
+      }
+    );
+  }
+
+  // Also test straw-shed fallback naming on negative rejection
+  await assert.rejects(
+    check(
+      [{ ...hutMeta }, { ...shedMeta, cost: 99 }],
+      validBytesMap,
+      12000
+    ),
+    (err) =>
+      err.message.includes(shedMeta.id) &&
+      err.message.includes('cost') &&
+      err.message.includes(shedMeta.fallback)
+  );
+
+  // Confirm existing published outputs were NOT mutated by any rejection
+  assert.deepEqual(
+    snapshotDir('assets/shelters'),
+    publishedBefore,
+    'negative rejection cases must NOT mutate assets/shelters/'
+  );
+
+  // 6. Atomic publish() rollback verification
+  const rollDir = mkdtempSync(join(tmpdir(), 'shelters-rollback-'));
+  const prevCwd = process.cwd();
+  try {
+    process.chdir(rollDir);
+    mkdirSync('stage');
+    writeFileSync('a.glb', 'original-a');
+    writeFileSync('c.glb', 'original-c');
+    writeFileSync('stage/a.glb', 'candidate-a');
+    writeFileSync('stage/b.glb', 'candidate-b');
+    writeFileSync('stage/c.glb', 'candidate-c');
+
+    assert.throws(
+      () =>
+        publish('stage', ['a.glb', 'b.glb', 'c.glb'], (from, to) => {
+          if (to === 'c.glb') throw new Error('simulated failure');
+          renameSync(from, to);
+        }),
+      /simulated failure/
+    );
+    assert.equal(readFileSync('a.glb', 'utf8'), 'original-a');
+    assert.equal(existsSync('b.glb'), false);
+    assert.equal(readFileSync('c.glb', 'utf8'), 'original-c');
+  } finally {
+    process.chdir(prevCwd);
+    rmSync(rollDir, { recursive: true, force: true });
+  }
+
+  console.log('shelters-asset.mjs: ALL PASS', {
+    thatchedHut: {
+      highTris: first.variants['thatched-hut'].high.triangles,
+      lowTris: first.variants['thatched-hut'].low.triangles,
+      highBytes: first.variants['thatched-hut'].high.bytes,
+      lowBytes: first.variants['thatched-hut'].low.bytes,
+      sha256High: first.variants['thatched-hut'].high.sha256,
+      sha256Low: first.variants['thatched-hut'].low.sha256,
+    },
+    strawShed: {
+      highTris: first.variants['straw-shed'].high.triangles,
+      lowTris: first.variants['straw-shed'].low.triangles,
+      highBytes: first.variants['straw-shed'].high.bytes,
+      lowBytes: first.variants['straw-shed'].low.bytes,
+      sha256High: first.variants['straw-shed'].high.sha256,
+      sha256Low: first.variants['straw-shed'].low.sha256,
+    },
+  });
+} finally {
+  rmSync(dir1, { recursive: true, force: true });
+  rmSync(dir2, { recursive: true, force: true });
+}
