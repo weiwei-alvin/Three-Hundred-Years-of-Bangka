@@ -1,0 +1,14 @@
+{
+ "author":"Bangka Project Contributors (GPT-6.3 Astra)",
+ "source":"pipeline/river/detail.py",
+ "period":"early 1700s (inferred)",
+ "license":"SELF-OWNED-PROJECT/internal-v1",
+ "rights":["commercial","adapt","web-redistribute","AI-assisted"],
+ "cost":0,
+ "texture":false,
+ "date":"2026-12-28",
+ "changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點",
+ "parts":{
+   "banyan":{"card":"act1-banyan","title":"榕葉","anchor":[1.28,0.12,1.05],"fallback":"bank() / act1-banyan"}
+ }
+}

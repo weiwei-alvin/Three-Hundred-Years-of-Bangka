@@ -34,3 +34,12 @@
 - 重現 R1。副本將標題改為「審查用第二版棧道」，移除署名定位符。原入口非零退出，但清單 SHA-256 從 04635648… 變成 281e99cb…。正式入口現於同檔案系統的暫存目錄先建模型、署名、離線包及瀏覽器預覽。全通過才逐檔替換，有例外時逆序回滾。測第三次替換失敗，覆寫與新增都須還原。適用單一建置程序，未承諾斷電或多程序競寫時具交易保證。
 - 修正 R2。node tests/bundle-b/pier.mjs 跑雙建、直接診斷、發布回滾和正式 CLI 拒絕。node tests/bundle-b/publication.mjs --reopen 於拋棄式副本注入 T2 全 11 案及署名定位、輕量建置、瀏覽器預覽故障。每案須非零並由實作輸出物件、原因與替代，核前後 17 檔 SHA-256，最後重開舊包再發布合法新標題。自審比對未改場景、權利、模型、詞卡及碰撞。
 - 取證見 docs/bangka-3d/evidence/BK-06/implementation，更新兩票同版來源。原版已依單次核准推送至 3261003，補正僅本機提交，未推送。跨票 BK-04、實機、直接開啟離線檔及原審查者複驗待辦維持。
+
+## 包 D · bundle-d-astra · GPT-6.3 Astra
+
+基準 c74faf5。依指定在 G1 待驗時平行進行，僅本機，未推送。小卡獨審與真機、遠端 CI 皆待驗。Linux x86_64 Chromium 156 SwiftShader，Playwright 1.52，Blender 4.3.2，glTF Transform 4.5.1，Validator 2.0.0-dev.3.10。執行 npm ci、node pipeline/river/build.mjs、node tests/river/asset.mjs banyan、node tests/bundle-b/validate.mjs assets/river/*.glb、SHOTS=/tmp/river node tests/river/run.mjs 08（先建立輸出目錄）。後續按票替換部件名及票號。模型及授權清單見 assets/river，預覽和遮罩見 docs/bangka-3d/river。輕量版採乾淨斷網 setContent，直接 file:// 待驗。
+
+### BK-08
+
+- 先以 BK-01 同一探針重現 390×844 中央 0.272607。首次修剪仍有 850×320 中央 0.150345。最後把第一幕樹幹及碰撞一起左移 1.1 m，收窄朝河分枝，保留氣根與枝隙，加入自製折面葉。兩版各 12 畫幅最大中央 0.028699、最大全畫面 0.176631。390×844 中央 0、全畫面 0.044747。近冠反例被拒。見 08/ratios.txt，依次為版本、寬、高、全畫面、中央。
+- 自審核對樹枝與氣根接點、第二幕無移樹、碰撞與徽記同源、原計分與資料未變。以專案 D1 及既有簡模為推定基礎，無外部模型或貼圖，使用 Blender 原創 4 面葉、去重、內嵌頂點。雙建與十一種拒絕案例走同一建置前檢查，未逐案執行完整發布。全站 T1、真機 E1 及後方遮擋完整路線待驗。
