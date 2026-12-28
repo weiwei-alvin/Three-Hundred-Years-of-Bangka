@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+  "version": "1.52.0",
+  "command": "node tests/bundle-b/walk.mjs",
+  "exitCode": 0,
+  "output": "156.0.8078.79\nlite ferry twice 1/10 []\nhigh ferry twice 1/10 [\n  'http://127.0.0.1:43375/?pier=high',\n  'http://127.0.0.1:43375/vendor/three-0.160.0/three.min.js',\n  'http://127.0.0.1:43375/vendor/three-0.160.0/gltf.js',\n  'http://127.0.0.1:43375/assets/pier/high.glb',\n  'blob:http://127.0.0.1:43375/29c55019-e112-421b-968c-c5d6d99d7916'\n]\nhigh legal endpoint [ 1.0997999999999957, 2.3019844481117495, -14.317000000000004 ]\nlow ferry twice 1/10 [\n  'http://127.0.0.1:43375/?pier=low',\n  'http://127.0.0.1:43375/vendor/three-0.160.0/three.min.js',\n  'http://127.0.0.1:43375/vendor/three-0.160.0/gltf.js',\n  'http://127.0.0.1:43375/assets/pier/low.glb',\n  'blob:http://127.0.0.1:43375/c1a1b785-369b-462e-b1f1-47910091c77d'\n]\nlow legal endpoint [ 1.0997999999999957, 2.300902486409593, -14.278600000000003 ]\n",
+  "loaded": "playwright"
+}

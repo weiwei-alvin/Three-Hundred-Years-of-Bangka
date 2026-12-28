@@ -1,0 +1,65 @@
+{
+  "ticket": "BK-06",
+  "role": "review",
+  "actor": "GPT-6.2 Astra",
+  "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.56.1",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "644a41d8dc3a5b6906ded1f8eb14111345d0f4e84cde557b9651eea9fdcc118b"
+    },
+    {
+      "tool": "blender",
+      "version": "Blender 4.3.2",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/pier/pier.py -- /tmp/bk06recheck-parent.glb",
+      "file": "blender.json",
+      "sha256": "6b7f721cfe9556f4f621d54dec0c0769a60f1402cbae052a778db778fd29653c"
+    },
+    {
+      "tool": "gltf-validator",
+      "version": "2.0.0-dev.3.10",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "command": "node tests/bundle-b/validate.mjs assets/pier/fixture.glb assets/pier/high.glb assets/pier/low.glb assets/pier/parent.glb",
+      "file": "gltf-validator.json",
+      "sha256": "11f7b661fd064a2a73d46133df7dd6f89ec0de5222f3ce092475ee84603e7b8e"
+    },
+    {
+      "tool": "gltf-transform",
+      "version": "4.5.1",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "command": "node tests/bundle-b/pier.mjs",
+      "file": "gltf-transform.json",
+      "sha256": "9d994f2f3c6b5153dc4d25ef8f4e7c363c4da8cc61b747f0d629c0fc77ee91db"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "command": "node tests/bundle-b/walk.mjs",
+      "file": "playwright.json",
+      "sha256": "61f727d360e818ef619d6084662a6de33d5da2b2a27137214667b803b00da58f"
+    },
+    {
+      "tool": "provenance",
+      "version": "internal-v1",
+      "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+      "status": "PASS",
+      "operator": "GPT-6.2 Astra",
+      "observation": "核對固定版本之自製模型、貼圖、來源權利、兩級清單及補正差異。",
+      "command": "manual provenance",
+      "file": "provenance.artifact",
+      "sha256": "888660a34fd94739739587fea89a4a11cb3c1dc4b78c1a406a5063a9737d1c07"
+    }
+  ],
+  "implementer": "GPT-6.3 Astra"
+}

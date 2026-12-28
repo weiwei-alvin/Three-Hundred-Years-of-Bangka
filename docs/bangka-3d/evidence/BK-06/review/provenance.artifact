@@ -1,0 +1,1 @@
+從 3261003a96019093212b5b2bd57d451eb2e7df29 至 c74faf5b34239c6e9f58be8a8cf66e157494d57a，比對 index.html、dist、整個 assets/pier、pipeline/pier/source.json、pier.py 與 docs/bangka-3d/pier 均無差異。重讀本版生成器，新增暫存、退件及回滾不改變幾何或程序木紋來源。核對自製父件、改向測試件、LOD、成本 0、專案內部授權、商用／改作／網頁再散布／AI 輔助以及 18 世紀初教學推定。本次補正沒有引入外部模型與貼圖。

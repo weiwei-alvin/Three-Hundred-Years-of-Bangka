@@ -1,0 +1,25 @@
+✔ ticket coverage (4.356414ms)
+✔ admin only and missing ticket (157.137877ms)
+✔ missing prompt (500.086638ms)
+✔ wrong prompt (463.01623ms)
+✔ missing tool (510.811632ms)
+✔ FAIL (468.030305ms)
+✔ BLOCKED (578.767746ms)
+✔ NOT RUN (506.855278ms)
+✔ N/A (526.611418ms)
+✔ hash (466.14378ms)
+✔ stale (673.15843ms)
+✔ symlink (510.496735ms)
+✔ traversal (738.840743ms)
+✔ revision (776.59495ms)
+✔ self review (626.316233ms)
+✔ device missing (724.28545ms)
+✔ extra ticket (462.42724ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8797.843434

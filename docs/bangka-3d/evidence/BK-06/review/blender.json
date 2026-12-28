@@ -1,0 +1,8 @@
+{
+  "tool": "blender",
+  "source": "c74faf5b34239c6e9f58be8a8cf66e157494d57a",
+  "version": "Blender 4.3.2",
+  "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/pier/pier.py -- /tmp/bk06recheck-parent.glb",
+  "exitCode": 0,
+  "output": "ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so\n03:18:38 | INFO: Starting glTF 2.0 export\n03:18:38 | INFO: Extracting primitive: pier\n03:18:38 | INFO: Primitives created: 3\n03:18:38 | INFO: Finished glTF 2.0 export in 0.018720388412475586 s\n\npier seed 300 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] 4764 4316\nBlender 4.3.2\n\nBlender quit\n"
+}
