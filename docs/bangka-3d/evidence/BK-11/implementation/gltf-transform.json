@@ -1,6 +1,6 @@
 {
   "tool": "gltf-transform",
-  "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+  "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
   "version": "4.5.1",
   "command": "node tests/bundle-e/shelters-asset.mjs",
   "exitCode": 0,

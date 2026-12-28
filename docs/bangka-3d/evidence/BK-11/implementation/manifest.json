@@ -2,57 +2,57 @@
   "ticket": "BK-11",
   "role": "implementation",
   "actor": "agy (Orchestrator Neon)",
-  "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+  "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
   "runs": [
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "9497a1469cf87464ee9c3b1bb66a74202e00c82b70a5d32bff41b5f9c812640b"
+      "sha256": "c3802ac460ba79f093d5f27fd0d356ac151d4ee0f0660c4100e31bb9cde6aece"
     },
     {
       "tool": "blender",
       "version": "Blender 4.0.2",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/shelters/shelters.py -- thatched-hut /tmp/ev-bk11-hut.glb",
       "file": "blender.json",
-      "sha256": "0d31fa5d1920c82914d1a759da1c3df6bd2cead24c19803023bff67afd7352c1"
+      "sha256": "94b2cc3ca5756eff98797da1b06bc88ce9fcadd8adbeb128dc4798173038ee57"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-e/shelters-asset.mjs",
       "file": "gltf-transform.json",
-      "sha256": "8e495b4a3e5cc053c5c4a498067fc65d1c0b947970612696d9f13b0dc7819050"
+      "sha256": "11499889c7818148600d4742e559b647ec68fccdba6aac6c5ca51762eccc5056"
     },
     {
       "tool": "gltf-validator",
       "version": "2.0.0-dev.3.10",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-b/validate.mjs assets/shelters/thatched-hut.high.glb assets/shelters/thatched-hut.low.glb assets/shelters/thatched-hut.parent.glb assets/shelters/thatched-hut.fixture.glb assets/shelters/straw-shed.high.glb assets/shelters/straw-shed.low.glb assets/shelters/straw-shed.parent.glb assets/shelters/straw-shed.fixture.glb",
       "file": "gltf-validator.json",
-      "sha256": "f348ed2c25958abd5633a1614ef8c8ecbff2d9d6ca847a070148f7aba72c3119"
+      "sha256": "40dd2c06418825815c73fe56b42f6ca0e8be06a63dd3496747f92d8c0a4396d9"
     },
     {
       "tool": "playwright",
       "version": "1.52.0",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-e/bk11-preview.mjs",
       "file": "playwright.json",
-      "sha256": "e2c1705830ba060c2fe5d33f1d533dd4d63a2fe4a913bf23a1b18e99fe422444"
+      "sha256": "90fc6d43d47bb765374a9f19112550142656fd7ce037380a4ee4e2d5f432dd3a"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "operator": "agy (Orchestrator Neon)",
       "observation": "核對 BK-11 茅草屋與草寮共用 Blender 生成模組、原創程序 PBR 貼圖、零元成本、SELF-OWNED-PROJECT/internal-v1 權利與 18 世紀初教學推定標示，無未授權外部素材。",

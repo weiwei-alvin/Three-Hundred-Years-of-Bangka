@@ -2,57 +2,57 @@
   "ticket": "BK-12",
   "role": "implementation",
   "actor": "agy (Orchestrator Neon)",
-  "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+  "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
   "runs": [
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "9497a1469cf87464ee9c3b1bb66a74202e00c82b70a5d32bff41b5f9c812640b"
+      "sha256": "c3802ac460ba79f093d5f27fd0d356ac151d4ee0f0660c4100e31bb9cde6aece"
     },
     {
       "tool": "blender",
       "version": "Blender 4.0.2",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/gear/gear.py -- /tmp/ev-bk12-gear",
       "file": "blender.json",
-      "sha256": "4757b48f37fac554893dc89df03e45effe33312e6068bbee9657bcc3b23af9bb"
+      "sha256": "bd05125fdd893412cd90c4ee73c50f8c2ffb3cd4e3124b4dfdb39799b499494b"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-e/gear-asset.mjs",
       "file": "gltf-transform.json",
-      "sha256": "947a584ae007cac7e05858b5f3549ea5e8a3f0d5afd39b6884aec47964e754ea"
+      "sha256": "d4df0ce8396dd39279a6899cc08cc8bfa6012f2d1250b52c50e150a25243976c"
     },
     {
       "tool": "gltf-validator",
       "version": "2.0.0-dev.3.10",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-b/validate.mjs assets/gear/fishing-net.high.glb assets/gear/fishing-net.low.glb assets/gear/fishing-net.parent.glb assets/gear/fishing-net.fixture.glb assets/gear/carrying-pole.high.glb assets/gear/carrying-pole.low.glb assets/gear/carrying-pole.parent.glb assets/gear/carrying-pole.fixture.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
       "file": "gltf-validator.json",
-      "sha256": "f0f76e995d8c0a40c22ecda745adc574a4c6c04a29e0f7d64e3e96c8cfb154af"
+      "sha256": "62e7ce0c6947a4bfd3583e3ec99b5a4d3a3a22069bcb40e825fba7d808478b42"
     },
     {
       "tool": "playwright",
       "version": "1.52.0",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "command": "node tests/bundle-e/bk12-preview.mjs",
       "file": "playwright.json",
-      "sha256": "cf060ea205df3c2ddbeffa6dabaa250d9098cc170f20fba6f74bcebf9afe5ebf"
+      "sha256": "fc8a7b783a5c9f99fa10415e127ac7b3b6b856e7e6657ceafe9f3df84a32f077"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "ffb6708bf18eed9b59b209a4af1132a0370573e5",
+      "source": "b049b7fcbe6081060631f7234e29de8bb213cfa7",
       "status": "PASS",
       "operator": "agy (Orchestrator Neon)",
       "observation": "核對 BK-12 漁網與扁擔自製 Blender 幾何及原創程序 PBR 貼圖，原樣鎖定 BK-03 已限定放行陶罐（SHA-256 a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59、SELF-OWNED-PROJECT/internal-v1、推定），保留外部退件 Tanit XR（CC-BY-NC-SA，未下載）紀錄，零元成本無未授權素材。",
