@@ -1,0 +1,68 @@
+04635648c4f64ee2cdb9e90d97294ec53739738e5cc0abacc6d3d5fcaad5688b  assets/pier/manifest.json
+6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24  dist/bangka-lite.html
+281e99cbdcb67aed0070a218e72a1f95b66fccb658b2f4cdcde8086cf8681e1a  assets/pier/manifest.json
+6b0eb4eda66f88116beab94e0de370d33dc90b4fc2153e5ed03466f0e5cd3c24  dist/bangka-lite.html
+prune: Removed types... Node (1), Accessor (2)
+prune: Removed types... Node (1), Accessor (2)
+prune: Removed types... Accessor (2)
+{
+  id: 'act1-structure-pier-v1',
+  card: 'act1-ferry',
+  title: '審查用第二版棧道',
+  author: 'Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)',
+  license: 'SELF-OWNED-PROJECT/internal-v1',
+  rights: [ 'commercial', 'adapt', 'web-redistribute', 'AI-assisted' ],
+  source: 'pipeline/pier/pier.py',
+  date: '2026-12-28',
+  history: 'D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定',
+  period: 'early 1700s (inferred)',
+  cost: 0,
+  texture: true,
+  fallback: 'bank() / act1-ferry',
+  collision: [ -1.13, 1.13, -14.37, -2.58 ],
+  anchor: [ 0, 0.21, -4 ],
+  changes: 'Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮',
+  script: '76b5afd03d06904cf2ecc96d0468d1b32be708b83dcff4f7bd07595f55d8bc42',
+  parent: '43d6eca3746276a1a89774f2c8d830f0da0b18fbd9f05c5a7bc06d02116a490e',
+  originalTriangles: 9024,
+  textureBytes: 19610,
+  textureRaw: 98304,
+  high: {
+    bounds: { min: [Array], max: [Array] },
+    anchor: [ 0, 0.21, -4 ],
+    triangles: 9024,
+    materials: 3,
+    pbr: [ [Array], [Array], [Array] ],
+    bytes: 518364,
+    sha256: '3ec4d349b0674ecdfc8cabe47e8f583fdf16696dfd877ac1246b6ac1507e6f56'
+  },
+  low: {
+    bounds: { min: [Array], max: [Array] },
+    anchor: [ 0, 0.21, -4 ],
+    triangles: 4860,
+    materials: 3,
+    pbr: [ [Array], [Array], [Array] ],
+    bytes: 400920,
+    sha256: '5b51ed41114d3d60cb4e7b7afca688a4e6328d18c2c045db5af5a6b9857f2296'
+  }
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(credit.test(html))
+
+    at file:///tmp/bk06review-inject/pipeline/pier/build.mjs:104:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+duplicate "duplicate or missing id\n\n2 !== 1\n"
+bad glb "GLB Invalid data: could not detect glTF format."

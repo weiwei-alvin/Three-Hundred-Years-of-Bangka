@@ -1,0 +1,1 @@
+獨立核對 pipeline/pier/pier.py、pipeline/pier/build.mjs、source.json、assets/pier/manifest.json 與 docs/bangka-3d/pier/PROVENANCE.md。板、柱、繩各由固定種子與截面生成，貼圖由函數與 Sharp 產出，改向件從同一自製父件衍生。三材質均在庫內生成。清單標明 NT$0、專案內部授權、商用／改作／網頁再散布／AI 輔助、十八世紀初教學推定。網站說明含作品、作者、來源、授權、改作；輕量版只使用自製簡模。未見第三方素材輸入。高版板頭預覽可見橫板木紋、柱身纏繞及柱腳暗部。
