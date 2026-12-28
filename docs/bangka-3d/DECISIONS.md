@@ -39,3 +39,11 @@ BK-01 補正期間 main 合併 [#41](https://github.com/weiwei-alvin/Three-Hundr
 - GPT-6.2 Astra 在 `review/bk-06-astra` 的[初審 0e3e4452f817c73c28b51f15f8f473fbb0ecb74d](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/blob/0e3e4452f817c73c28b51f15f8f473fbb0ecb74d/docs/bangka-3d/reviews/BK-06-review.md) 指出 R1 與 R2。原審查者在 `review/bk-06-astra-recheck` 的[複驗 eb9a4a4a0f556258b99107d6a7ab1d9a1f140bfc](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/blob/eb9a4a4a0f556258b99107d6a7ab1d9a1f140bfc/docs/bangka-3d/reviews/BK-06-review.md) 確認兩項通過，涵蓋發布失敗時保留舊包及退件診斷。本票無須再補正。
 - BK-03 維持限定放行。BK-05 的 Claude 審查指令已提供，待回報。保留 BK-04 工具證據缺件、直接開啟離線檔、真機觸控與 E1／E2／E5 待驗。詳見[交接](HANDOFF.md)。
 - 本次裁決只解除 BK-07 的 BK-06 前置。包 B 與 G1 均未放行，BK-07 未啟動。未變更其他工單的分工、相依或放行條件，未授權合併、關票或部署。
+
+## 2026-12-28｜包 D 有條件通過，包 E 可派
+
+使用者裁決「包D有條件通過，包E可派」。依本輪調度紀錄，包 C（BK-07）由小卡進行中，進度不擋包 D。這次准許包 E 接續，取代先前等待 C 完成才安排 D、E 的開工順序。G1、G2 仍須分別取得證據與裁決。
+
+- **包 D** 包含 BK-08、09、10、13。GPT-6.3 Astra 交付 `bundle-d-astra` [3327d02fe9b79e97c86f14f58f2b87aeec42a0bc](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/commit/3327d02fe9b79e97c86f14f58f2b87aeec42a0bc)。依[主責取證紀錄](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/blob/3327d02fe9b79e97c86f14f58f2b87aeec42a0bc/docs/bangka-3d/evidence/BK-13/implementation/README.md)，保留裝置、直接離線開檔、完整 T1、E2 冷載及 E5 五輪待驗。未將有條件通過列為四票全面驗收或遠端 CI 通過。
+- **包 E** 包含 BK-11、12。依 [#44 分工](AI-ASSIGNMENTS.md)，agy 主責，以 Orchestrator Neon 開 swarm。由 GPT-6.3 Astra 整合 `index.html`，小卡獨立審查。指令備妥待使用者轉交，尚未確認送達。
+- **前次待辦更新** 包 A 的 agy 已在 [1eacd49](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/commit/1eacd499a6686b65c4d1a1bc5b84b3146ff88727) 補交 BK-01、02、04 工具清單。包 B 的 BK-05 已收到 [Claude 限模擬範圍接受的報告](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/blob/b5d4760cc81b8edf784c13972d7bce5d30b2d74d/docs/bangka-3d/reviews/BK-05-review.md)，BK-06 維持使用者放行。各分支取證適用版本見[交接](HANDOFF.md)。未據此代簽整包驗收、核准合併或啟動包 F。
