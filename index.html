@@ -130,6 +130,29 @@ function loadThree(){
  el.onerror=()=>fail('無法載入站內 Three.js');
  el.onload=()=>start(THREE,true);document.head.appendChild(el)
 }
+/* quality rules */
+function lodFor(px,last){
+ if(px>=(last===2?144:176))return 2;
+ if(px>=(last>=1?43.2:52.8))return 1;
+ return 0
+}
+function qualityMonitor(target){
+ let seconds=0,frames=0,slow=0,step=0;
+ return {
+   get step(){return step},
+   tick(dt){
+     if(!(dt>0)||step===3)return;
+     seconds+=dt;frames++;
+     if(seconds<3-1e-9)return;
+     const fps=frames/seconds;
+     slow=fps+1e-6<target?slow+1:0;
+     seconds=frames=0;
+     if(slow===2){step++;slow=0}
+     return {step,fps,slow}
+   }
+ }
+}
+/* end quality rules */
 function start(T,enhanced){
 'use strict';
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Vector3(...a),C=x=>new T.Color(x),clamp=(v,a,b)=>max(a,min(b,v));
@@ -138,13 +161,15 @@ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/429496
 const range=(a,b)=>a+rand()*(b-a),pick=a=>a[Math.floor(rand()*a.length)],each=(n,f)=>{for(let i=0;i<n;i++) f(i)};
 let render,screenCanvas=view.querySelector('canvas'),width=0,height=0,scale=0,resizePending=true;
 const mobile=matchMedia('(pointer:coarse)').matches;
-let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
+const initialDpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
+let dpr=initialDpr,quality,shadowPlane,shadowSize,skipTiming=true;
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
 // One visual owner per visit. The legacy mesh stays in the raycast list,
 // independent of visibility, so badges, occlusion and review never change.
 const pierLevel=new URLSearchParams(location.search).get('pier');
+const lowPower=pierLevel==='low'||(!pierLevel&&mobile&&(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4));
 const pierPath=pierLevel==='sample'?'assets/ferry.glb':
   pierLevel==='low'||(pierLevel!=='high'&&mobile)?'assets/pier/low.glb':'assets/pier/high.glb';
 const pierCredit=/*generated-pier*/{"id":"act1-structure-pier-v1","card":"act1-ferry","title":"河岸濕木棧道","author":"Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"source":"pipeline/pier/pier.py","date":"2026-12-28","history":"D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定","period":"early 1700s (inferred)","cost":0,"texture":true,"fallback":"bank() / act1-ferry","collision":[-1.13,1.13,-14.37,-2.58],"anchor":[0,0.21,-4],"changes":"Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮"};
@@ -177,7 +202,7 @@ function ferryStatus(state){
  retryFerry.hidden=state!=='fallback'
 }
 async function loadFerry(){
- if(!enhanced||act!==1||render.software||lock)return;
+ if(!enhanced||act!==1||render.software||lock||(!pierLevel&&lowPower))return;
  cancelFerry();
  const visit=scene,legacy=items.find(i=>i.id==='act1-ferry').parts;
  const request=new AbortController(),{signal}=request;
@@ -365,6 +390,8 @@ function softwareRenderer(surface){
 function useCanvas(){
  if(render?.software)return;
  cancelFerry();ferryStatus('canvas');shoreEffects(false);
+ view.dataset.quality='canvas';
+ if(shadowPlane)shadowPlane.visible=false;
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -463,7 +490,7 @@ if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(view);
 for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,scheduleResize);
 window.visualViewport?.addEventListener('resize',scheduleResize);
 document.addEventListener('fullscreenchange',scheduleResize);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResize()});
+document.addEventListener('visibilitychange',()=>{skipTiming=true;if(!document.hidden)scheduleResize()});
 const keep=o=>(resources.push(o),o),cache=new Map();
 function geometry(key,fn){if(!cache.has(key)){let g=fn();cache.set(key,g.index?g.toNonIndexed():g)}return cache.get(key)}
 const cube=geometry('cube',()=>new T.BoxGeometry()),ball=geometry('ico',()=>new T.IcosahedronGeometry(1,0)),orb=geometry('orb',()=>new T.IcosahedronGeometry(1,1)),plain=geometry('plane',()=>new T.PlaneGeometry()),matte=new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),lit=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
@@ -494,8 +521,8 @@ function bake(root,cast=true){
  const inv=root.matrixWorld.clone().invert(),batches=new Map(),p=V(),n=V(),M=new T.Matrix4(),N=new T.Matrix3();
  root.traverse(o=>{
  if(!o.isMesh)return;
- let {col,item}=o.userData,key=o.material.id+(item?.id||'');
- if(!batches.has(key))batches.set(key,{item,mat:o.material,pos:[],nor:[],rgb:[],uv:[]});
+ let {col,item,detailLevel=0}=o.userData,key=o.material.id+':'+(item?.id||'')+':'+detailLevel;
+ if(!batches.has(key))batches.set(key,{item,detailLevel,mat:o.material,pos:[],nor:[],rgb:[],uv:[]});
  let b=batches.get(key),attr=o.geometry.attributes;
  M.multiplyMatrices(inv,o.matrixWorld);N.getNormalMatrix(M);
  for(let i=0;i<attr.position.count;i++){
@@ -507,7 +534,14 @@ function bake(root,cast=true){
  let remove=[];root.traverse(o=>{if(o.isMesh)remove.push(o)});remove.forEach(o=>o.removeFromParent());
  for(const b of batches.values()){
  let geo=keep(new T.BufferGeometry());for(let [name,a,s] of [['position',b.pos,3],['normal',b.nor,3],['color',b.rgb,3],['uv',b.uv,2]])if(a.length)geo.setAttribute(name,new T.Float32BufferAttribute(a,s));
- let m=new T.Mesh(geo,b.mat);root.add(m);objects.push(m);m.userData.item=b.item;if(b.item)b.item.parts.push(m);
+ let m=new T.Mesh(geo,b.mat);root.add(m);m.userData.item=b.item;
+ // Extra trim never owns picking. The full trunk, hull and marked reeds stay in objects.
+ if(b.detailLevel){
+   m.name=b.item.id+'-trim-'+b.detailLevel;
+   b.item.trim??=[];b.item.trim.push({mesh:m,level:b.detailLevel})
+ }else{
+   objects.push(m);if(b.item)b.item.parts.push(m)
+ }
  if(cast&&b.mat===matte)castShadow(b.pos);
  }
 }
@@ -541,9 +575,9 @@ function castShadow(a){
  }shadow.fill()
 }
 function shadows(){
- const c=canvas(1536);c.filter='blur(2px)';c.drawImage(shadow.canvas,0,0);
+ const c=canvas(shadowSize);c.filter='blur(2px)';c.drawImage(shadow.canvas,0,0);
  const m=basic(c,{transparent:true,opacity:act===4?.26:.42,depthWrite:false,color:0x233334});
- const p=new T.Mesh(plain,m);p.scale.set(64,64,1);p.rotation.x=-PI/2;p.position.y=.016;scene.add(p);shadow=null
+ const p=new T.Mesh(plain,m);p.scale.set(64,64,1);p.rotation.x=-PI/2;p.position.y=.016;scene.add(p);shadow=null;shadowPlane=p;p.visible=!render.software
 }
 function landscape(){
  const dusk=act===4;
@@ -654,7 +688,8 @@ function detail(parent,id,color,x,y,z){
    mesh.setAttribute('position',new T.Float32BufferAttribute(riverDetails[id].xyz,3));
    mesh.computeVertexNormals();return mesh
  });
- return put(parent,geo,color,x,y,z)
+ const m=put(parent,geo,color,x,y,z);
+ m.userData.detailLevel=1;return m
 }
 function banyan(x,z){
  let g=group(x,0,z,0,model);wall(x,z,2.35,2.25);
@@ -693,7 +728,7 @@ function banyan(x,z){
        const fork=side>0?1.28:-2.1;
        each(12,i=>{
          const leaf=detail(g,'banyan',i%2?0x87a435:0x547226,fork+side*i*.069,3.57+i*.04,.64+i*.032);
-         leaf.rotation.set(2.1,i*2.4,.6)
+         leaf.userData.detailLevel=2;leaf.rotation.set(2.1,i*2.4,.6)
        })
      }
    })
@@ -728,7 +763,10 @@ function junk(x,z,scale,rot,active=false){
  if(prev)quad(g,active?pick([0xbd4825,0xd2602a,0xc95225,0xe07d37]):0xe1bc80,prev[0],prev[1],b,a,lit);
  rod(g,0x683320,[a[0]-.11,a[1],a[2]+.045],[b[0]+.11,b[1],b[2]+.045],.036,.035,5);prev=[a,b]
  }
- for(let d of [-1,1])rod(g,wood,[mx,my+h+.29,0],[d*4.28,1,d*.85],.024,.016,4);
+ for(let d of [-1,1]){
+   const line=rod(g,wood,[mx,my+h+.29,0],[d*4.28,1,d*.85],.024,.016,4);
+   if(active)line.userData.detailLevel=2
+ }
  faces(g,[mx,my+h+.62,0,mx-1.35,my+h+.36,0,mx,my+h+.15,0],red,lit)
  }
  }
@@ -1092,7 +1130,16 @@ function markers(){
 }
 function updateMarks(t){
  for(let i of items){
- i.world.copy(i.loc).applyMatrix4(i.g.matrixWorld);if(found.has(i.id))continue;
+ i.world.copy(i.loc).applyMatrix4(i.g.matrixWorld);
+ if(i.trim){
+   const metres={'act1-banyan':9,'act1-sailboat':11,'act1-canoe':.9,'act1-reeds':2}[i.id];
+   const depth=-i.world.clone().applyMatrix4(camera.matrixWorldInverse).z;
+   const px=depth>0?metres*height*camera.projectionMatrix.elements[5]/(2*depth):0;
+   i.lod=lodFor(px,i.lod??(px>=160?2:px>=48?1:0));
+   const cap=render.software||quality.step===3?0:lowPower||quality.step>=2?1:2;
+   for(const t of i.trim)t.mesh.visible=t.level<=min(cap,i.lod)
+ }
+ if(found.has(i.id))continue;
  let k=i===hover||i===focus,dist=camera.position.distanceTo(i.world),p=.5+.5*sin(t*2.65);
  i.ring.position.copy(i.world);i.ring.scale.setScalar(i.r*(1+.085*p));i.ring.material.opacity=(k?1:.57+.33*p)*(night?1-.87*night:1);
  i.badge.position.copy(i.world);let bump=({'act1-clay-pot':1.23,'act1-sailboat':2.46,'act1-reeds':1.55,'act1-carrying-pole':1.41,'act1-banyan':1.04,'act2-incense-pouch':1.12,'act2-fortune-sticks':1.37,'act2-incense-burner':1.63,'act2-dragon-pillar':2.64,'act2-stone-lion':1.59,'act2-lantern':.11,'act3-well':1.39,'act3-oil-lamp':1.22,'act3-sedan-chair':2.93,'act4-red-house':2.55,'act4-street-lamp':2.11,'act4-postbox':2.16,'act4-rickshaw':2.54,'act4-bicycle':.69})[i.id];
@@ -1104,7 +1151,12 @@ function updateMarks(t){
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
  resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
- shadow=canvas(1536);shadow.translate(768,768);shadow.scale(24,24);shadow.fillStyle='#ffffff';
+ quality=qualityMonitor(lowPower?24:mobile?30:55);
+ skipTiming=true;dpr=lowPower?min(1,initialDpr):initialDpr;
+ view.dataset.quality=render.software?'canvas':'base';
+ delete view.dataset.windowFps;
+ shadowSize=lowPower||render.software?512:mobile?1024:1536;
+ shadow=canvas(shadowSize);shadow.translate(shadowSize/2,shadowSize/2);shadow.scale(shadowSize/64,shadowSize/64);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
  landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
  // Recompute even if the preceding act had exactly the same viewport.
@@ -1138,7 +1190,7 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
- cancelFerry();ferryStatus('simple');
+ cancelFerry();ferryStatus(render.software?'canvas':'simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
@@ -1177,7 +1229,10 @@ function journal(a){
  content.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>journal(+el.dataset.tab));
  content.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{
  let id=el.dataset.id;if(found.has(id))return card(id,true);
- dismiss();focus=items.find(i=>i.id===id);let v=focus.badge.position.clone().sub(camera.position);look=Math.atan2(-v.x,-v.z);pitch=clamp(Math.atan2(v.y,Math.hypot(v.x,v.z)),-1.3,1.2);moved=true;showHint('◆  '+DATA.cards.find(c=>c.id===id).zh+'　·　'+Math.round(v.length())+' m　·　朝前方尋找')
+ dismiss();focus=items.find(i=>i.id===id);let v=focus.badge.position.clone().sub(camera.position);look=Math.atan2(-v.x,-v.z);pitch=clamp(Math.atan2(v.y,Math.hypot(v.x,v.z)),-1.3,1.2);moved=true;
+ // Canvas paints at a lower cadence. Commit the new ray and image before the next tap.
+ if(render.software){updateScene(0);draw()}
+ showHint('◆  '+DATA.cards.find(c=>c.id===id).zh+'　·　'+Math.round(v.length())+' m　·　朝前方尋找')
  })
 }
 $('#book').onclick=()=>{if(!lock)journal(act)};
@@ -1271,18 +1326,35 @@ function walk(dt){
  const progress=clamp(walked/5.5,0,1),lift=openingLift*(1-progress*progress*(3-2*progress));
  p.y=(act===1?2.15:1.82)+lift+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
 }
-let last=performance.now(),frames=0,span=0;
+function adapt(dt){
+ if(render.software)return;
+ const prior=quality.step,sample=quality.tick(dt);
+ if(!sample)return;
+ view.dataset.windowFps=sample.fps.toFixed(2);
+ if(sample.step===prior)return;
+ if(sample.step===1){
+   dpr=min(dpr,max(.65,dpr*.75));resizePending=true
+ }else if(sample.step===2){
+   shadowPlane.visible=false;shoreEffects(false)
+ }else if(act===1){
+   cancelFerry();ferryStatus('simple')
+ }
+ view.dataset.quality=['base','dpr','effects','simple'][sample.step];
+ view.dispatchEvent(new CustomEvent('qualitychange',{detail:{...sample,dpr,act}}))
+}
+let last=performance.now();
 function frame(now){
  requestAnimationFrame(frame);
  let dt=max(0,(now-last)/1000);
- if(render.software&&dt<1/24&&!resizePending)return;
+ if(render.software&&now>=last&&dt<1/24&&!resizePending)return;
  last=now;
- if(document.hidden||!scene)return;
+ if(document.hidden||!scene){skipTiming=true;return}
  if(resizePending&&!size())return;
- if(lock||!overlay.hidden)return;
+ if(lock||!overlay.hidden){skipTiming=true;return}
+ if(!skipTiming)adapt(dt);
+ skipTiming=false;
  elapsed+=min(dt,.35);walk(min(dt,.08));updateScene(dt);draw();
- if(dt>0){frames++;span+=min(.25,dt)}
- if(span>3){if(!render.software&&frames/span<28&&dpr>.8){dpr=max(.8,dpr*.8);resizePending=true}frames=0;span=0}
+
 }
 travel(1).catch(err=>{console.error(err);fail('無法載入場景，請重新整理')});requestAnimationFrame(frame)
 }

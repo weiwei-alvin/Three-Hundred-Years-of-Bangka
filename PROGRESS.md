@@ -53,3 +53,9 @@
 
 - 首測沒有分級水景。現用同張地表圖疊濕泥與草帶，減亮高光，低階關閉晨霧與額外諧波。蘆葦穗重用幾何再合批，只有指定一叢計分。部件名 reeds。自審核對水面高度、既有岸界與棧道限制、Canvas 回退及雙版 40 卡 DATA 原文。
 - 高畫質右岸、低畫質左岸、離線右岸嘗試越界後均不過 z=-2.58，回頭尋找及複習蘆葦仍 1/10，離線途中強制失去 WebGL 後用 Canvas。開場高、低、單檔抽樣為 50／50／48 calls、68258／64094／64250 面，非峰值或實機結論。證據見 10/walk.txt 及各圖。
+
+### BK-13
+
+- 原版單視窗只改 DPR，規則測試先失敗。新增 24／30／55 FPS 各級，兩個連續低於門檻的 3 秒活動視窗才降一階，依序降 DPR、關影霧並限制細節、取消增強回簡模。本幕不升。LOD 僅控制葉片、纜索、槳葉及穗等裝飾，投影高度 48／160 CSS px、10% 遲滯，拾取與碰撞走常駐主體。低階預設粗指標且裝置記憶體 ≤4 GB 或邏輯核心 ≤4，初始簡模及 512 陰影，明定 ?pier=low 仍可測低版 GLB。
+- 自審查切幕重設、隱藏及模態暫停、逾時、Canvas 與掛點。重現強制 Canvas 的狀態被首次切幕覆蓋，以及 context loss 後立即 Locate 點到前一張卡，修正狀態並讓 Canvas 定位同步提交畫面。24／30／55 規則及邊界測試通過。Spector.js 四階實擷取 640→480 px，draw 52／52／50／47。模擬 WebGL 時鐘不當作硬體速度，Canvas 則用原生時鐘，輸入量至 putImageData 返回，未涵蓋實體面板延遲。
+- 重跑 node tests/river/quality.mjs、node tests/river/route.mjs、node tests/river/night.mjs。另在獨立目錄安裝 spectorjs@0.9.33，指定 SPECTOR 為 dist/spector.bundle.js 絕對路徑執行 node tests/river/spector.mjs。證據原始資料、截圖見 docs/bangka-3d/evidence/BK-13/implementation。實機、E2 冷載、E5 五輪資源與完整 T1 待驗，device 未簽，驗證器應拒絕整包。
