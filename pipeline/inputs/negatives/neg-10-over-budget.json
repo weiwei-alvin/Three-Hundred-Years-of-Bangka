@@ -1,0 +1,19 @@
+{
+  "scenario_id": "neg-10-over-budget",
+  "title": "負例 10（T2 延伸）：超過 E1 低階單件三角形上限（> 12,000 tris）",
+  "category": "t2-extended",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": [
+    "ERR_BUDGET_EXCEEDED"
+  ],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "delivery": {
+      "variant": "over-budget-test"
+    }
+  },
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

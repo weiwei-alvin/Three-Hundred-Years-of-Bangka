@@ -1,0 +1,19 @@
+{
+  "scenario_id": "neg-16-era-null-disclosed",
+  "title": "負例 16（P3-A）：年代為 [null, null] 但嘗試以跨期揭露繞過",
+  "category": "bk03-review-fix",
+  "single_fault": true,
+  "expect_pass": false,
+  "expected_error_codes": ["ERR_ANACHRONISM_UNMARKED"],
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "historical": {
+      "depicted_era_range": [null, null],
+      "cross_period": true,
+      "cross_period_disclosed": true,
+      "cross_period_comparison_note": "嘗試以跨期說明繞過未知年代",
+      "disclosed_before_interaction": true
+    }
+  },
+  "tracked_candidates": ["act1-prop-clay_pot_ext_tanitxr-v1-raw"]
+}

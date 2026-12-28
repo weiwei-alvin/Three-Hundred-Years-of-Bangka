@@ -1,0 +1,128 @@
+{
+  "active_assets": [
+    {
+      "acquisition_cost_twd": 0,
+      "act": 1,
+      "anchor": {
+        "badge_bump": 1.23,
+        "pivot": "ground_y0_local",
+        "ring_radius": 0.66,
+        "world": [
+          -2.16,
+          0.06,
+          4.62
+        ]
+      },
+      "approval_status": "approved",
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+      "delivery": {
+        "bbox": {
+          "max": [
+            0.56632,
+            1.1799,
+            0.55672
+          ],
+          "min": [
+            -1.24384,
+            0,
+            -1.11384
+          ],
+          "size": [
+            1.81016,
+            1.1799,
+            1.67056
+          ]
+        },
+        "bytes": 76240,
+        "format": "glb",
+        "materials": 3,
+        "path": "assets/act1-prop-clay_pot-v1-lod0.glb",
+        "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59",
+        "triangles": 1344,
+        "vertices": 1470
+      },
+      "depicted_era_range": [
+        1700,
+        1735
+      ],
+      "disclosed_before_interaction": true,
+      "evidence_level": "推定",
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "historical_id": "hist-act1-clay_pot-v1",
+      "kind": "derivative",
+      "license_id": "SELF-OWNED-PROJECT",
+      "license_url": "docs/bangka-3d/02-spec.md#b-零素材費與商用資格",
+      "license_version": "internal-v1",
+      "pipeline_stage": "可發布",
+      "rights_id": "rights-act1-clay_pot-v1",
+      "scene_era": "18 世紀初（c. early 1700s）",
+      "vocab_id": "act1-clay-pot",
+      "work_title": "河岸陶罐組（自製 glTF 2.0 樣本包）"
+    }
+  ],
+  "baseline_commit": "165724ea394aa14d67501df61a4ba2aa7782e23b",
+  "checks_passed": [
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "cost",
+      "detail": "新增成本 NT$0，無付費 API、試用訂閱或付費軟體相依。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "license",
+      "detail": "授權 SELF-OWNED-PROJECT（internal-v1），條款連結符合標準對照表且 6 項 B2 條款皆為 true。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "author",
+      "detail": "作者「Three-Hundred-Years-of-Bangka Project Contributors」通過格式與禁用佔位字檢查。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "textures",
+      "detail": "無宣告貼圖，且 GLB 內嵌影像為 0 張、外部 URI 為 0 筆。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "historical",
+      "detail": "證據等級「推定」，年代 [1700–1735] 與第 1 幕範圍重疊且已附參考資料。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "fallback",
+      "detail": "已登記有效回退替代資產 act1-prop-clay_pot-v0-procedural。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "glb",
+      "detail": "glTF 2.0 結構、法線、UV、索引與邊界檢驗通過（sha256=a610a703caa26e68…）。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "budget",
+      "detail": "符合 E1 低階單件上限（1344/12000 tris, 3/3 mats, 76240/4000000 bytes）。",
+      "result": "pass"
+    },
+    {
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "check": "release_eligibility",
+      "detail": "正式可發布資產（test_only=false，pipeline_stage=可發布，approval_status=approved）。",
+      "result": "pass"
+    }
+  ],
+  "parent_spec": "BKG-3D (#1)",
+  "previous_release_id": "bk03-substitute-procedural-153271a3f3fa",
+  "release_id": "bk03-qualified-selfmade-e66853c930b4",
+  "scenario_id": "qualified-selfmade",
+  "schema_version": "bk03-scene-manifest/1.0",
+  "ticket": "BK-03 (#4)",
+  "total_acquisition_cost_twd": 0
+}

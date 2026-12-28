@@ -1,0 +1,11 @@
+{
+  "scenario_id": "substitute-ccby-test",
+  "title": "替代輸入 1：自有授權 CC BY 4.0 測試件",
+  "expect_pass": true,
+  "active_asset_ids": [
+    "act1-prop-clay_pot_ccby_test-v1-lod0"
+  ],
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "assets": [
+    {
+      "acquisition_cost_twd": 0,
+      "asset_id": "act1-prop-clay_pot-v1-lod0",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+      "b2_clauses": {
+        "ai_assisted_processing_allowed": true,
+        "commercial_use": true,
+        "derivatives_allowed": true,
+        "embedded_materials_and_fonts_cleared": true,
+        "platform_terms_compatible": true,
+        "public_web_redistribution": true
+      },
+      "delivery": {
+        "bytes": 76240,
+        "format": "glb",
+        "materials": 3,
+        "path": "assets/act1-prop-clay_pot-v1-lod0.glb",
+        "sha256": "a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59",
+        "triangles": 1344
+      },
+      "fallback_asset_id": "act1-prop-clay_pot-v0-procedural",
+      "historical": {
+        "card_short_note_zh": "推定：18 世紀初淡水河岸交易碼頭脈絡下之日用／儲物陶罐示意，確切器型、紋飾與擺放數量非實測原貌。",
+        "conflicting_views_note": "目前未見艋舺渡口該位置出土同期完整陶罐之測繪圖；北臺灣陶瓷貿易文獻亦指出十七世紀以來同時流通原住民陶器與外來輸入陶瓷，故僅作教學示意。",
+        "depicted_era_range": [
+          1915,
+          1930
+        ],
+        "disclosed_before_interaction": true,
+        "evidence_level": "推定",
+        "references": [
+          {
+            "author_or_institution": "文化部文化資產局／臺北市政府（引自 docs/bangka-3d/01-audit.md）",
+            "citation_rights": "政府公開檔案（限史料引用與文字判讀，不含無權照片貼圖）",
+            "cross_period_comparison_note": null,
+            "cross_period_reference": false,
+            "depicted_era": "18 世紀初艋舺河岸交易脈絡",
+            "depicted_era_range": [
+              1700,
+              1735
+            ],
+            "source_url": "https://data.boch.gov.tw/upload/file/2022-08-11/e30ed413-5d09-494a-85a6-6fafb54cd620/艋舺龍山寺保存計畫說明書.pdf#page=20",
+            "supported_details": "支持 18 世紀初河岸存在交易碼頭與日常往來物資脈絡。",
+            "title": "艋舺龍山寺保存計畫說明書（頁 20）",
+            "unsupported_details": "不能支持本模型之確切罐體尺寸、胎色、雙帶紋飾或三只並列擺放位置。",
+            "work_year": "2022"
+          },
+          {
+            "author_or_institution": "盧泰康（國立臺南藝術大學藝術史學系）",
+            "citation_rights": "學術公開論文（僅書目與文字論述引用，未擷取圖檔作貼圖）",
+            "cross_period_comparison_note": "本論文涵蓋 1626–1642 年，早於第一幕 1700–1735 年，僅作為北臺灣水路陶瓷容器貿易之跨期背景對照，不作直接同期器型佐證。",
+            "cross_period_reference": true,
+            "depicted_era": "17 世紀前半（西班牙據北臺灣時期 1626–1642）",
+            "depicted_era_range": [
+              1626,
+              1642
+            ],
+            "source_url": "https://arthistory.tnnua.edu.tw/var/file/46/1046/img/770/119532063.pdf",
+            "supported_details": "跨期背景參考：說明北臺灣早於 18 世紀即透過水路貿易流通裝盛物資之陶瓷容器。",
+            "title": "盧泰康〈十七世紀前半西班牙人在北臺灣的陶瓷貿易〉",
+            "unsupported_details": "年代較本幕早約數十年且地點含雞籠，不能直接證明 18 世紀初艋舺河岸即使用同款西班牙運補陶甕。",
+            "work_year": "2013"
+          }
+        ],
+        "scene_era": "18 世紀初（c. early 1700s）"
+      },
+      "license_checked_date": "2026-12-27",
+      "license_id": "SELF-OWNED-PROJECT",
+      "license_url": "docs/bangka-3d/02-spec.md#b-零素材費與商用資格",
+      "license_version": "internal-v1",
+      "modification_history": {
+        "changes_summary": "依 index.html 既有 pot() 參數重建三只陶罐群組，補齊 NORMAL、TEXCOORD_0、線性 RGB COLOR_0、3 組 PBR metallicRoughness 材質與地面樞紐（minY=0），輸出零外部相依 .glb。",
+        "inspected_date": "2026-12-27",
+        "kind": "derivative",
+        "modifier": "BK-03 主責（Gemini）",
+        "parent_asset_id": "act1-prop-clay_pot-v0-procedural",
+        "parent_version": "165724ea394aa14d67501df61a4ba2aa7782e23b",
+        "processing_params": "variant=selfmade-v1, radialSegments=16, pivot=ground_y0_local, anchor_world=[-2.16,0.06,4.62]",
+        "processing_tool": "node pipeline/lib/glb-builder.mjs (pure Node.js v22, zero external deps)"
+      },
+      "retained_notice": "自製樣本資產（由 act1-prop-clay_pot-v0-procedural 重建為索引化 glTF 2.0 檔案），可商用、改作與離線再散布。",
+      "source_url": "pipeline/lib/glb-builder.mjs",
+      "source_version": "1.0.0-selfmade-v1",
+      "vocab_en": "clay pot",
+      "vocab_id": "act1-clay-pot",
+      "vocab_ja": "土器（どき）",
+      "vocab_zh": "陶罐",
+      "work_title": "河岸陶罐組（自製 glTF 2.0 樣本包）"
+    }
+  ],
+  "policy_note": "公開署名僅由實際發布清單產生，所有退件與未核准候選素材已排除於本檔之外。",
+  "previous_release_id": "bk03-qualified-selfmade-e66853c930b4",
+  "published_asset_count": 1,
+  "rejected_candidates_included": false,
+  "release_id": "bk03-qualified-cross-period-disclosed-8f0866525f55",
+  "scenario_id": "qualified-cross-period-disclosed",
+  "schema_version": "bk03-attribution/1.0",
+  "total_acquisition_cost_twd": 0
+}

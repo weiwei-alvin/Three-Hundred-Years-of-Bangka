@@ -1,0 +1,7 @@
+{
+  "name": "bangka-bk01-evidence",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.62.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scenario_id": "qualified-embedded-texture-match",
+  "title": "正例：宣告 1 張 CC0 貼圖且與 GLB 內嵌影像 SHA-256 及索引一對一相符",
+  "expect_pass": true,
+  "base_asset_id": "act1-prop-clay_pot-v1-lod0",
+  "patch": {
+    "delivery": {
+      "embed_test_image": true
+    },
+    "textures": [
+      {
+        "id": "tex_terracotta_1x1_verified",
+        "glb_image_index": 0,
+        "sha256": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+        "rights_verified": true,
+        "author": "Three-Hundred-Years-of-Bangka Project Contributors",
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial_use": true,
+        "from_unlicensed_photo": false
+      }
+    ]
+  },
+  "tracked_candidates": [
+    "act1-prop-clay_pot_ext_tanitxr-v1-raw"
+  ]
+}

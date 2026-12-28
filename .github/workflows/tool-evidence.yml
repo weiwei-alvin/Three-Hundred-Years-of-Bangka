@@ -1,0 +1,36 @@
+name: Tool evidence
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Base commit or ref to compare
+        required: true
+permissions:
+  contents: read
+jobs:
+  evidence:
+    name: Bangka tool evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bash scripts/verify-environment.sh
+      - run: node --test scripts/tool-evidence.test.mjs
+      - name: Check submitted artifacts
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git rev-parse --verify --end-of-options "$BASE^{commit}"
+          node scripts/verify-tool-evidence.mjs "$BASE" "$TITLE $BRANCH"

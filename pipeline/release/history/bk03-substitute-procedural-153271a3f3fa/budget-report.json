@@ -1,0 +1,23 @@
+{
+  "assets": [
+    {
+      "asset_id": "act1-prop-clay_pot-v0-procedural",
+      "bbox": null,
+      "bytes": 0,
+      "embedded_images": 0,
+      "external_uris": [],
+      "format": "procedural",
+      "materials": 0,
+      "triangles": 0,
+      "vertices": 0,
+      "within_e1_low_end_budget": true
+    }
+  ],
+  "limits_e1_low_end_single_object": {
+    "max_bytes": 4000000,
+    "max_materials": 3,
+    "max_triangles": 12000
+  },
+  "release_id": "bk03-substitute-procedural-153271a3f3fa",
+  "schema_version": "bk03-budget-report/1.0"
+}

@@ -1,0 +1,906 @@
+[
+  {
+    "action": "Locate",
+    "id": "act1-sailboat",
+    "hint": "◆ 帆船　·　27 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-sailboat",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      399.9961602082957,
+      179.92992827267886,
+      0.9970590288793436
+    ],
+    "anchor": [
+      9.618763156800265,
+      0.07708209718636166,
+      -14.820780572332142
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": -0.36836830007153926,
+    "pitch": 0.012617231186009496
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-sailboat",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-ferry",
+    "hint": "◆ 渡口　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-ferry",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      179.82074308266593,
+      0.9940655366983345
+    ],
+    "anchor": [
+      0,
+      0.21,
+      -4
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": -0.0,
+    "pitch": -0.08210914495082232
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-ferry",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-banyan",
+    "hint": "◆ 榕樹　·　9 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-banyan",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      179.5507735314285,
+      0.9905915804644517
+    ],
+    "anchor": [
+      -4.42,
+      0.12,
+      2.1500000000000004
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": 0.5074188460791903,
+    "pitch": -0.11100750503885251
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-banyan",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-thatched-hut",
+    "hint": "◆ 茅草屋　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-thatched-hut",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      179.5635330355167,
+      0.9938183406665996
+    ],
+    "anchor": [
+      -11.040127237190397,
+      0.08,
+      2.2215904574089174
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": 0.9509905545398574,
+    "pitch": -0.09128611265600597
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-thatched-hut",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-straw-shed",
+    "hint": "◆ 草寮　·　11 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-straw-shed",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400.0000000000001,
+      179.96942356966335,
+      0.9925835204936453
+    ],
+    "anchor": [
+      9.773891078695726,
+      0.08,
+      4.224962899044803
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": -1.0295720651762021,
+    "pitch": -0.1112367357078486
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-straw-shed",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act1-fishing-net",
+    "hint": "◆ 漁網　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act1-fishing-net",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.33250872281005,
+      0.9926734926423963
+    ],
+    "anchor": [
+      -3.41684094349196,
+      0.08,
+      -0.9187386056850264
+    ],
+    "camera": [
+      0,
+      2.15,
+      10.1
+    ],
+    "look": 0.3006911129306859,
+    "pitch": -0.10987257611320551
+  },
+  {
+    "action": "pointer click",
+    "id": "act1-fishing-net",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-incense-pouch",
+    "hint": "◆ 香火袋　·　7 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-incense-pouch",
+    "hit": [
+      400,
+      177
+    ],
+    "badge": [
+      400,
+      177.47687122409582,
+      0.986984390074169
+    ],
+    "anchor": [
+      -2.8699999999999997,
+      2.33,
+      5.800000000000001
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": 0.39052321437438575,
+    "pitch": 0.2417806582202996
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-incense-pouch",
+    "x": 400,
+    "y": 177,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-temple",
+    "hint": "◆ 廟宇　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-temple",
+    "hit": [
+      408,
+      184
+    ],
+    "badge": [
+      400,
+      179.71844622526302,
+      0.9947960208432094
+    ],
+    "anchor": [
+      0,
+      0.44,
+      -4.17
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": -0.025041727285969553,
+    "pitch": -0.02985237499664388
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-temple",
+    "x": 408,
+    "y": 184,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-stone-lion",
+    "hint": "◆ 石獅　·　13 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-stone-lion",
+    "hit": [
+      409,
+      180
+    ],
+    "badge": [
+      400,
+      180.05967132573488,
+      0.9934531129492067
+    ],
+    "anchor": [
+      -2.5957396741138865,
+      0.07,
+      -0.9162571231041302
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": 0.1709858102717595,
+    "pitch": -0.00894235102555296
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-stone-lion",
+    "x": 409,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-dragon-pillar",
+    "hint": "◆ 龍柱　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-dragon-pillar",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      399.99999999999994,
+      180.39662622822422,
+      0.9945268081948936
+    ],
+    "anchor": [
+      3.45,
+      0.08,
+      -2.93
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": -0.25565214658947,
+    "pitch": 0.061708460765753835
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-dragon-pillar",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-incense-burner",
+    "hint": "◆ 香爐　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-incense-burner",
+    "hit": [
+      400,
+      181
+    ],
+    "badge": [
+      400,
+      180.94794901640452,
+      0.9910317446703283
+    ],
+    "anchor": [
+      0,
+      0.07,
+      2.23
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": -0.04177296852761305,
+    "pitch": -0.01384116971547921
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-incense-burner",
+    "x": 400,
+    "y": 181,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act2-fortune-sticks",
+    "hint": "◆ 籤　·　11 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act2-fortune-sticks",
+    "hit": [
+      400,
+      179
+    ],
+    "badge": [
+      400,
+      179.27915323046233,
+      0.9921721484033298
+    ],
+    "anchor": [
+      -2.36,
+      1.04,
+      1.09
+    ],
+    "camera": [
+      -0.4,
+      1.82,
+      11.8
+    ],
+    "look": 0.18100358554187548,
+    "pitch": 0.050200989091101406
+  },
+  {
+    "action": "pointer click",
+    "id": "act2-fortune-sticks",
+    "x": 400,
+    "y": 179,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 2
+  },
+  {
+    "action": "Locate",
+    "id": "act3-arcade",
+    "hint": "◆ 騎樓　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-arcade",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      399.9999999999999,
+      180.17771285486106,
+      0.9914072648993472
+    ],
+    "anchor": [
+      -4.58,
+      0.06,
+      6.500000000000001
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": 0.5430106155634832,
+    "pitch": -0.09993659926199747
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-arcade",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-red-brick",
+    "hint": "◆ 紅磚　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-red-brick",
+    "hit": [
+      400,
+      181
+    ],
+    "badge": [
+      400,
+      181.08553755260715,
+      0.9931957312824529
+    ],
+    "anchor": [
+      4.42,
+      0.09,
+      3.210000000000001
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": -0.31716343060724494,
+    "pitch": -0.07369645256628482
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-red-brick",
+    "x": 400,
+    "y": 181,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-shophouse",
+    "hint": "◆ 街屋　·　21 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-shophouse",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.07431632545016,
+      0.9962095936469193
+    ],
+    "anchor": [
+      4.240000000000001,
+      0.08,
+      -5.999999999999999
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": -0.1739386430227734,
+    "pitch": -0.036718342009657325
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-shophouse",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-tea-shop",
+    "hint": "◆ 茶行　·　16 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-tea-shop",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.0729327154527,
+      0.9948820074684068
+    ],
+    "anchor": [
+      -5.58,
+      0.07,
+      6.59472476627343e-16
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": 0.3879552423206742,
+    "pitch": -0.05556088910446862
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-tea-shop",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-rice-sack",
+    "hint": "◆ 米袋　·　17 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-rice-sack",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      179.9821469268989,
+      0.9952165674428537
+    ],
+    "anchor": [
+      5.0600000000000005,
+      0.09,
+      -1.6499999999999992
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": -0.26452335451336045,
+    "pitch": -0.049635564652679015
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-rice-sack",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act3-abacus",
+    "hint": "◆ 算盤　·　15 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act3-abacus",
+    "hit": [
+      409,
+      180
+    ],
+    "badge": [
+      399.99999999999994,
+      179.9476305589315,
+      0.9943879833253135
+    ],
+    "anchor": [
+      5.870000000000001,
+      1.08,
+      1.0800000000000007
+    ],
+    "camera": [
+      0.55,
+      1.81,
+      15
+    ],
+    "look": -0.36505396804010887,
+    "pitch": 0.005090080226848993
+  },
+  {
+    "action": "pointer click",
+    "id": "act3-abacus",
+    "x": 409,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Next Era",
+    "act": 3
+  },
+  {
+    "action": "Locate",
+    "id": "act4-red-house",
+    "hint": "◆ 八角樓　·　18 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-red-house",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.1783768823217,
+      0.9955262385216418
+    ],
+    "anchor": [
+      0,
+      0.14,
+      -2.1399999999999997
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": -0.0,
+    "pitch": 0.0497274140889528
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-red-house",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-market",
+    "hint": "◆ 市場　·　31 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-market",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.196738669365,
+      0.9975058352989148
+    ],
+    "anchor": [
+      10,
+      0.08,
+      -12.92
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": -0.33078892782336633,
+    "pitch": -0.024243528373411732
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-market",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-rickshaw",
+    "hint": "◆ 人力車　·　12 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-rickshaw",
+    "hit": [
+      400,
+      181
+    ],
+    "badge": [
+      399.99999999999994,
+      180.69480391236792,
+      0.9929142869014708
+    ],
+    "anchor": [
+      -3.555413282839876,
+      0.1,
+      4.786972988880378
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": 0.30199397315459076,
+    "pitch": 0.06757106436511648
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-rickshaw",
+    "x": 400,
+    "y": 181,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-bicycle",
+    "hint": "◆ 腳踏車　·　11 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-bicycle",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400,
+      180.10068717318174,
+      0.9919462703110327
+    ],
+    "anchor": [
+      4.854562482359801,
+      0.08,
+      6.826661996826424
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": -0.4778741635754686,
+    "pitch": -0.10303846260641245
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-bicycle",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-cafe",
+    "hint": "◆ 喫茶店　·　14 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-cafe",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      399.99999999999994,
+      179.96215504029072,
+      0.9938562083723514
+    ],
+    "anchor": [
+      -9.09,
+      0.09,
+      6.000000000000001
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": 0.7279187805428311,
+    "pitch": -0.07037958690061295
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-cafe",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Locate",
+    "id": "act4-street-lamp",
+    "hint": "◆ 電燈　·　10 m　·　朝前方尋找"
+  },
+  {
+    "action": "aim",
+    "id": "act4-street-lamp",
+    "hit": [
+      400,
+      180
+    ],
+    "badge": [
+      400.0000000000001,
+      179.70627724743855,
+      0.9917138136295512
+    ],
+    "anchor": [
+      7.34,
+      0.08,
+      8.94
+    ],
+    "camera": [
+      0,
+      1.82,
+      16.2
+    ],
+    "look": -0.7908775606141534,
+    "pitch": 0.031742546788670806
+  },
+  {
+    "action": "pointer click",
+    "id": "act4-street-lamp",
+    "x": 400,
+    "y": 180,
+    "attempt": 1
+  },
+  {
+    "action": "Finish journey",
+    "act": 4
+  }
+]
