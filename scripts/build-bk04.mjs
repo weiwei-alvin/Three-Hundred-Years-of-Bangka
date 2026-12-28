@@ -121,16 +121,9 @@ export function buildLite() {
   const vendorStartMarker = `/* === BEGIN VENDOR three@${THREE_VERSION} (MIT) === */`;
   const vendorEndMarker = `/* === END VENDOR three@${THREE_VERSION} === */`;
 
-  // 1. Replace CDN loadThree() with local inline THREE invocation
-  const oldLoadThree = `function loadThree(backup=false){
- const el=document.createElement('script');
- el.src=backup?'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js':'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
- el.onerror=()=>backup?fail('請連上網路以載入 Three.js'):loadThree(true);
- el.onload=()=>start(THREE);document.head.appendChild(el)
-}`;
-  if (!indexHtml.includes(oldLoadThree)) {
-    throw new Error('Could not find expected CDN loadThree() block in index.html');
-  }
+  // Keep the offline build independent of the same-site loader.
+  const oldLoadThree = indexHtml.match(/function loadThree\(\)\{[\s\S]*?\n\}/)?.[0];
+  if (!oldLoadThree) throw new Error('Missing loadThree');
   const newLoadThree = `function loadThree(){
  if(typeof THREE==='undefined')return fail('無法載入內建 Three.js r160 引擎');
  start(THREE)

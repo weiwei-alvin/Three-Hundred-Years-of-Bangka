@@ -113,6 +113,7 @@ button:disabled{opacity:.4;cursor:default}
 <div id="stick"><div id="knob"></div></div>
 <div id="tip" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Drag to look</span><span><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2-7 7-2zM13 14l6 6"/></svg> Click to discover</span><div id="mobiletip">Drag to look · Tap to discover</div></div>
 <div id="focusHint" class="glass" hidden></div>
+<button class="glass" id="retry-ferry" style="position:absolute;right:var(--side);top:42%;min-height:44px;padding:10px" hidden>重試載入渡口</button>
 <button id="next" hidden></button>
 </div>
 <div id="label" hidden></div>
@@ -123,13 +124,13 @@ button:disabled{opacity:.4;cursor:default}
 const DATA={"acts":[{"act":1,"era":"c. early 1700s","name_en":"The Riverbank","name_zh":"河岸渡口"},{"act":2,"era":"1738","name_en":"The Legend of Lungshan Temple","name_zh":"龍山寺傳說"},{"act":3,"era":"1800s","name_en":"Bopiliao Merchant Street","name_zh":"清領剝皮寮"},{"act":4,"era":"1908","name_en":"The Red House","name_zh":"日治西門紅樓"}],"cards":[{"act":1,"def_en":"A boat moved by wind in its sails.","def_zh":"靠風帆航行的船。","en":"sailboat","id":"act1-sailboat","ja":"帆船（はんせん）","note":"Chinese sailboats carried goods between Bangka and the mainland.","pos":"n.","zh":"帆船"},{"act":1,"def_en":"A place where boats carry people across a river.","def_zh":"船隻載人渡河的地方。","en":"ferry pier","id":"act1-ferry","ja":"渡し場（わたしば）","note":"Bangka began as a river crossing on the Tamsui River system.","pos":"n.","zh":"渡口"},{"act":1,"def_en":"A large tree with roots that grow down from its branches.","def_zh":"枝條垂下氣根的大樹。","en":"banyan tree","id":"act1-banyan","ja":"ガジュマル","note":"Remember this tree. In Act 2, a legend begins under it.","pos":"n.","zh":"榕樹"},{"act":1,"def_en":"A small house with a roof made of dried grass.","def_zh":"用乾草蓋屋頂的小屋。","en":"thatched hut","id":"act1-thatched-hut","ja":"茅葺き小屋（かやぶきごや）","note":"Ketagalan indigenous families lived here before the town grew.","pos":"n.","zh":"茅草屋"},{"act":1,"def_en":"A simple shelter made of straw and bamboo.","def_zh":"用稻草和竹子搭的簡易住所。","en":"straw shed","id":"act1-straw-shed","ja":"藁小屋（わらごや）","note":"Early Han immigrants lived in sheds like this.","pos":"n.","zh":"草寮"},{"act":1,"def_en":"A net used to catch fish.","def_zh":"捕魚用的網。","en":"fishing net","id":"act1-fishing-net","ja":"漁網（ぎょもう）","note":"The river fed the first settlement.","pos":"n.","zh":"漁網"},{"act":1,"def_en":"A container made of baked clay.","def_zh":"陶土燒製的容器。","en":"clay pot","id":"act1-clay-pot","ja":"土器（どき）","note":"Used for water, rice, and trade goods.","pos":"n.","zh":"陶罐"},{"act":1,"def_en":"A narrow boat made from a single tree trunk.","def_zh":"整根樹幹挖成的小船。","en":"canoe","id":"act1-canoe","ja":"カヌー","note":"Indigenous boatmen knew every bend of the river.","pos":"n.","zh":"獨木舟"},{"act":1,"def_en":"Tall grass that grows at the edge of rivers.","def_zh":"長在河邊的高草。","en":"reeds","id":"act1-reeds","ja":"葦（あし）","note":"Reed beds marked the old riverbank.","pos":"n.","zh":"蘆葦"},{"act":1,"def_en":"A pole carried on the shoulder with loads at both ends.","def_zh":"挑在肩上、兩端掛重物的長桿。","en":"carrying pole","id":"act1-carrying-pole","ja":"天秤棒（てんびんぼう）","note":"Everything moved on shoulders before carts and cars.","pos":"n.","zh":"扁擔"},{"act":2,"def_en":"A small cloth pouch of incense ash, carried for blessing.","def_zh":"裝香灰的小布袋，隨身佩戴求平安。","en":"incense pouch","id":"act2-incense-pouch","ja":"香り袋（かおりぶくろ）","note":"LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.","pos":"n.","zh":"香火袋"},{"act":2,"def_en":"A building for worship.","def_zh":"祭祀神明的建築。","en":"temple","id":"act2-temple","ja":"お寺（おてら）","note":"FACT: Lungshan Temple was built in 1738, funded by local residents.","pos":"n.","zh":"廟宇"},{"act":2,"def_en":"A lion statue guarding a temple gate.","def_zh":"守護廟門的獅子石雕。","en":"stone lion","id":"act2-stone-lion","ja":"石獅子（いしじし）","note":"Lions guard the entrance against evil spirits.","pos":"n.","zh":"石獅"},{"act":2,"def_en":"A stone pillar carved with a dragon.","def_zh":"刻有龍紋的石柱。","en":"dragon pillar","id":"act2-dragon-pillar","ja":"龍柱（りゅうばしら）","note":"Dragons bring rain and protection.","pos":"n.","zh":"龍柱"},{"act":2,"def_en":"A vessel where incense sticks are burned.","def_zh":"插香焚燒的爐具。","en":"incense burner","id":"act2-incense-burner","ja":"香炉（こうろ）","note":"Worshippers pray with incense in hand.","pos":"n.","zh":"香爐"},{"act":2,"def_en":"Bamboo sticks drawn to ask the gods for guidance.","def_zh":"抽取以請示神明的竹籤。","en":"fortune sticks","id":"act2-fortune-sticks","ja":"おみくじ","note":"Each stick matches a written fortune poem.","pos":"n.","zh":"籤"},{"act":2,"def_en":"A portable light in a paper or cloth cover.","def_zh":"紙或布罩著的可攜式燈。","en":"lantern","id":"act2-lantern","ja":"提灯（ちょうちん）","note":"Lanterns lit the temple front on festival nights.","pos":"n.","zh":"燈籠"},{"act":2,"def_en":"A stall selling medicinal herbs.","def_zh":"販售藥用青草的攤位。","en":"herb stall","id":"act2-herb-stall","ja":"薬草店（やくそうてん）","note":"Herb Lane beside the temple still sells traditional remedies.","pos":"n.","zh":"青草攤"},{"act":2,"def_en":"An outdoor stage for opera performed for the gods.","def_zh":"為神明演戲的戶外戲台。","en":"temple stage","id":"act2-stage","ja":"野外舞台（やがいぶたい）","note":"Opera was entertainment for people and gods alike.","pos":"n.","zh":"戲台"},{"act":2,"def_en":"A table holding food offerings for the gods.","def_zh":"擺放供品的桌子。","en":"offering table","id":"act2-altar-table","ja":"供物台（くもつだい）","note":"Fruit, cakes, and flowers express gratitude.","pos":"n.","zh":"供桌"},{"act":3,"def_en":"A covered walkway along the front of shops.","def_zh":"店面前的有頂走廊。","en":"arcade","id":"act3-arcade","ja":"アーケード","note":"Arcades shelter shoppers from sun and rain — a Taiwan street signature.","pos":"n.","zh":"騎樓"},{"act":3,"def_en":"A building block of baked red clay.","def_zh":"紅色陶土燒製的建材。","en":"red brick","id":"act3-red-brick","ja":"赤レンガ（あかレンガ）","note":"Bopiliao's red-brick shophouses still stand today.","pos":"n.","zh":"紅磚"},{"act":3,"def_en":"A building with a shop below and a home above.","def_zh":"樓下做生意、樓上住人的房子。","en":"shophouse","id":"act3-shophouse","ja":"店舗兼住宅（てんぽけんじゅうたく）","note":"Merchant families lived above their stores.","pos":"n.","zh":"街屋"},{"act":3,"def_en":"A shop selling tea leaves.","def_zh":"販售茶葉的商行。","en":"tea shop","id":"act3-tea-shop","ja":"茶屋（ちゃや）","note":"Tea made Bangka rich; it was shipped around the world.","pos":"n.","zh":"茶行"},{"act":3,"def_en":"A large bag for storing rice.","def_zh":"裝米的大袋子。","en":"rice sack","id":"act3-rice-sack","ja":"米袋（こめぶくろ）","note":"Rice and tea were the two pillars of Bangka trade.","pos":"n.","zh":"米袋"},{"act":3,"def_en":"A frame with beads used for counting.","def_zh":"撥動算珠計算的工具。","en":"abacus","id":"act3-abacus","ja":"そろばん","note":"Shopkeepers calculated faster than early calculators.","pos":"n.","zh":"算盤"},{"act":3,"def_en":"A seat carried on poles by two bearers.","def_zh":"由轎夫抬著走的座椅。","en":"sedan chair","id":"act3-sedan-chair","ja":"駕籠（かご）","note":"Wealthy merchants rode; everyone else walked.","pos":"n.","zh":"轎子"},{"act":3,"def_en":"A lamp that burns oil with a wick.","def_zh":"燃燒燈油的燈。","en":"oil lamp","id":"act3-oil-lamp","ja":"油灯（ゆとう）","note":"Before electricity, night streets glowed with oil lamps.","pos":"n.","zh":"油燈"},{"act":3,"def_en":"A deep hole dug to reach underground water.","def_zh":"挖深取地下水的洞。","en":"well","id":"act3-well","ja":"井戸（いど）","note":"Neighborhood wells were daily gathering points.","pos":"n.","zh":"水井"},{"act":3,"def_en":"A board showing a shop's name.","def_zh":"寫著店名的牌子。","en":"signboard","id":"act3-signboard","ja":"看板（かんばん）","note":"Bopiliao's name: peeling bark or peeling hides? Two theories, still debated.","pos":"n.","zh":"招牌"},{"act":4,"def_en":"An eight-sided tower.","def_zh":"八邊形的樓塔。","en":"octagonal tower","id":"act4-red-house","ja":"八角塔（はっかくとう）","note":"FACT: the Red House opened in 1908, designed by architect Kondo Juro.","pos":"n.","zh":"八角樓"},{"act":4,"def_en":"A place where people buy and sell goods.","def_zh":"買賣貨品的地方。","en":"market","id":"act4-market","ja":"市場（いちば）","note":"The Red House was Taipei's first official public market.","pos":"n.","zh":"市場"},{"act":4,"def_en":"A two-wheeled cart pulled by a person.","def_zh":"由人拉動的兩輪車。","en":"rickshaw","id":"act4-rickshaw","ja":"人力車（じんりきしゃ）","note":"Rickshaws were the taxis of Japanese-era Taipei.","pos":"n.","zh":"人力車"},{"act":4,"def_en":"A two-wheeled vehicle moved by pedals.","def_zh":"踩踏板前進的兩輪車。","en":"bicycle","id":"act4-bicycle","ja":"自転車（じてんしゃ）","note":"Bicycles were modern status symbols in 1908.","pos":"n.","zh":"腳踏車"},{"act":4,"def_en":"A shop serving coffee and light meals.","def_zh":"供應咖啡與輕食的店。","en":"café","id":"act4-cafe","ja":"喫茶店（きっさてん）","note":"Cafés brought a new urban culture to Ximending.","pos":"n.","zh":"喫茶店"},{"act":4,"def_en":"A street light powered by electricity.","def_zh":"用電力的路燈。","en":"electric street lamp","id":"act4-street-lamp","ja":"電灯（でんとう）","note":"Electric light turned Ximending into a night district.","pos":"n.","zh":"電燈"},{"act":4,"def_en":"A box where letters are posted.","def_zh":"投寄信件的箱子。","en":"postbox","id":"act4-postbox","ja":"郵便ポスト（ゆうびんポスト）","note":"The round red postbox is a Japanese-era design.","pos":"n.","zh":"郵筒"},{"act":4,"def_en":"A small open shop in a market.","def_zh":"市場裡的小型攤販位置。","en":"market stall","id":"act4-stall","ja":"屋台（やたい）","note":"Vendors sold food, cloth, and daily goods.","pos":"n.","zh":"攤位"},{"act":4,"def_en":"A tower covered with advertisements.","def_zh":"貼滿廣告的塔柱。","en":"advertising tower","id":"act4-advertising-tower","ja":"広告塔（こうこくとう）","note":"Advertising towers were the billboards of 1908.","pos":"n.","zh":"廣告塔"},{"act":4,"def_en":"Rails for a street tram.","def_zh":"路面電車行駛的軌道。","en":"tram track","id":"act4-tram-track","ja":"路面電車の線路（ろめんでんしゃのせんろ）","note":"Trams soon connected Ximending to the whole city.","pos":"n.","zh":"電車軌道"}],"note":"Trilingual vocabulary cards. Legend vs fact marked in note field. Draft 2026-12-26, pending teacher review.","title":"300 Years of Bangka"};
 const $=s=>document.querySelector(s),curtain=$('#curtain'),view=$('#view');
 function fail(msg){curtain.hidden=false;curtain.classList.remove('clear');curtain.innerHTML='<h1>300 Years of Bangka</h1><p>'+msg+'</p><button class="primary" onclick="location.reload()">Retry · 重試</button>'}
-function loadThree(backup=false){
+function loadThree(){
  const el=document.createElement('script');
- el.src=backup?'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js':'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
- el.onerror=()=>backup?fail('請連上網路以載入 Three.js'):loadThree(true);
- el.onload=()=>start(THREE);document.head.appendChild(el)
+ el.src='vendor/three-0.160.0/three.min.js';
+ el.onerror=()=>fail('無法載入站內 Three.js');
+ el.onload=()=>start(THREE,true);document.head.appendChild(el)
 }
-function start(T){
+function start(T,enhanced){
 'use strict';
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Vector3(...a),C=x=>new T.Color(x),clamp=(v,a,b)=>max(a,min(b,v));
 let seed=57;
@@ -141,6 +142,74 @@ let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
+// One visual owner per visit. The legacy mesh stays in the raycast list,
+// independent of visibility, so badges, occlusion and review never change.
+const retryFerry=$('#retry-ferry');
+let cancelFerry=()=>{},loaderPromise;
+function loader(){
+ if(!loaderPromise)loaderPromise=new Promise((resolve,reject)=>{
+   const el=document.createElement('script');
+   el.src='vendor/three-0.160.0/gltf.js';
+   el.onerror=()=>{loaderPromise=null;el.remove();reject(Error('loader'))};
+   el.onload=()=>resolve(new FerryGLTF.GLTFLoader());
+   document.head.appendChild(el)
+ });
+ return loaderPromise
+}
+function releaseModel(root){
+ const owned=new Set();
+ root.removeFromParent();
+ root.traverse(o=>{
+   if(o.geometry)owned.add(o.geometry);
+   for(const m of [].concat(o.material||[])){
+     owned.add(m);
+     for(const t of Object.values(m))if(t?.isTexture)owned.add(t)
+   }
+ });
+ for(const resource of owned){resource.image?.close?.();resource.dispose()}
+}
+function ferryStatus(state){
+ view.dataset.ferry=state;
+ retryFerry.hidden=state!=='fallback'
+}
+async function loadFerry(){
+ if(!enhanced||act!==1||render.software||lock)return;
+ cancelFerry();
+ const visit=scene,legacy=items.find(i=>i.id==='act1-ferry').parts;
+ const request=new AbortController(),{signal}=request;
+ let visual;
+ function stop(){
+   clearTimeout(timer);request.abort();
+   if(visual){releaseModel(visual);visual=null}
+   legacy.forEach(m=>m.visible=true);
+   cancelFerry=()=>{}
+ }
+ function fallback(){
+   if(signal.aborted)return;
+   stop();ferryStatus('fallback')
+ }
+ const timer=setTimeout(fallback,12000);
+ cancelFerry=stop;ferryStatus('loading');
+ try{
+   const [decoder,response]=await Promise.all([loader(),fetch('assets/ferry.glb',{signal,mode:'same-origin',redirect:'error'})]);
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const bytes=await response.arrayBuffer();
+   if(signal.aborted)return;
+   const header=new DataView(bytes);
+   if(header.getUint32(0,true)!==0x46546c67||header.getUint32(8,true)!==bytes.byteLength)throw Error('GLB');
+   const json=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,header.getUint32(12,true))));
+   if([...json.buffers,...(json.images||[])].some(x=>x.uri))throw Error('external URI');
+   const result=await decoder.parseAsync(bytes,'');
+   if(signal.aborted||visit!==scene){releaseModel(result.scene);return}
+   visual=result.scene;
+   if(!visual.getObjectByProperty('isMesh',true))throw Error('empty');
+   clearTimeout(timer);
+   visual.name='enhanced-ferry';visit.add(visual);
+   legacy.forEach(m=>m.visible=false);
+   ferryStatus('ready')
+ }catch(error){if(!signal.aborted){console.warn('Ferry fallback',error);fallback()}}
+}
+retryFerry.onclick=loadFerry;
 // Canvas fallback for missing or lost WebGL. Use the same scene, camera and hit targets.
 // Rasterize in camera space with near clipping, perspective UVs and a depth buffer.
 function softwareRenderer(surface){
@@ -291,6 +360,7 @@ function softwareRenderer(surface){
 
 function useCanvas(){
  if(render?.software)return;
+ cancelFerry();ferryStatus('canvas');
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -990,6 +1060,7 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
+ cancelFerry();ferryStatus('simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
@@ -997,7 +1068,7 @@ async function travel(a){
  build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
- lock=false;elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
+ lock=false;loadFerry();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
  ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;

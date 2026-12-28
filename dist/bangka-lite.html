@@ -116,6 +116,7 @@ button:disabled{opacity:.4;cursor:default}
 <div id="stick"><div id="knob"></div></div>
 <div id="tip" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Drag to look</span><span><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2-7 7-2zM13 14l6 6"/></svg> Click to discover</span><div id="mobiletip">Drag to look · Tap to discover</div></div>
 <div id="focusHint" class="glass" hidden></div>
+<button class="glass" id="retry-ferry" style="position:absolute;right:var(--side);top:42%;min-height:44px;padding:10px" hidden>重試載入渡口</button>
 <button id="next" hidden></button>
 </div>
 <div id="label" hidden></div>
@@ -142,7 +143,7 @@ function loadThree(){
  if(typeof THREE==='undefined')return fail('無法載入內建 Three.js r160 引擎');
  start(THREE)
 }
-function start(T){
+function start(T,enhanced){
 'use strict';
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Vector3(...a),C=x=>new T.Color(x),clamp=(v,a,b)=>max(a,min(b,v));
 let seed=57;
@@ -154,6 +155,74 @@ let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
+// One visual owner per visit. The legacy mesh stays in the raycast list,
+// independent of visibility, so badges, occlusion and review never change.
+const retryFerry=$('#retry-ferry');
+let cancelFerry=()=>{},loaderPromise;
+function loader(){
+ if(!loaderPromise)loaderPromise=new Promise((resolve,reject)=>{
+   const el=document.createElement('script');
+   el.src='vendor/three-0.160.0/gltf.js';
+   el.onerror=()=>{loaderPromise=null;el.remove();reject(Error('loader'))};
+   el.onload=()=>resolve(new FerryGLTF.GLTFLoader());
+   document.head.appendChild(el)
+ });
+ return loaderPromise
+}
+function releaseModel(root){
+ const owned=new Set();
+ root.removeFromParent();
+ root.traverse(o=>{
+   if(o.geometry)owned.add(o.geometry);
+   for(const m of [].concat(o.material||[])){
+     owned.add(m);
+     for(const t of Object.values(m))if(t?.isTexture)owned.add(t)
+   }
+ });
+ for(const resource of owned){resource.image?.close?.();resource.dispose()}
+}
+function ferryStatus(state){
+ view.dataset.ferry=state;
+ retryFerry.hidden=state!=='fallback'
+}
+async function loadFerry(){
+ if(!enhanced||act!==1||render.software||lock)return;
+ cancelFerry();
+ const visit=scene,legacy=items.find(i=>i.id==='act1-ferry').parts;
+ const request=new AbortController(),{signal}=request;
+ let visual;
+ function stop(){
+   clearTimeout(timer);request.abort();
+   if(visual){releaseModel(visual);visual=null}
+   legacy.forEach(m=>m.visible=true);
+   cancelFerry=()=>{}
+ }
+ function fallback(){
+   if(signal.aborted)return;
+   stop();ferryStatus('fallback')
+ }
+ const timer=setTimeout(fallback,12000);
+ cancelFerry=stop;ferryStatus('loading');
+ try{
+   const [decoder,response]=await Promise.all([loader(),fetch('assets/ferry.glb',{signal,mode:'same-origin',redirect:'error'})]);
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const bytes=await response.arrayBuffer();
+   if(signal.aborted)return;
+   const header=new DataView(bytes);
+   if(header.getUint32(0,true)!==0x46546c67||header.getUint32(8,true)!==bytes.byteLength)throw Error('GLB');
+   const json=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,header.getUint32(12,true))));
+   if([...json.buffers,...(json.images||[])].some(x=>x.uri))throw Error('external URI');
+   const result=await decoder.parseAsync(bytes,'');
+   if(signal.aborted||visit!==scene){releaseModel(result.scene);return}
+   visual=result.scene;
+   if(!visual.getObjectByProperty('isMesh',true))throw Error('empty');
+   clearTimeout(timer);
+   visual.name='enhanced-ferry';visit.add(visual);
+   legacy.forEach(m=>m.visible=false);
+   ferryStatus('ready')
+ }catch(error){if(!signal.aborted){console.warn('Ferry fallback',error);fallback()}}
+}
+retryFerry.onclick=loadFerry;
 // Canvas fallback for missing or lost WebGL. Use the same scene, camera and hit targets.
 // Rasterize in camera space with near clipping, perspective UVs and a depth buffer.
 function softwareRenderer(surface){
@@ -304,6 +373,7 @@ function softwareRenderer(surface){
 
 function useCanvas(){
  if(render?.software)return;
+ cancelFerry();ferryStatus('canvas');
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -1003,6 +1073,7 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
+ cancelFerry();ferryStatus('simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
@@ -1010,7 +1081,7 @@ async function travel(a){
  build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
- lock=false;elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
+ lock=false;loadFerry();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
  ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;
