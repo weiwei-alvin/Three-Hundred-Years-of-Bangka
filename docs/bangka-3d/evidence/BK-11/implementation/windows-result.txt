@@ -1,0 +1,3 @@
+{ target: 24, offsets: 188, oldMiss: 138, maxFrames: 142, passed: 188 }
+{ target: 30, offsets: 188, oldMiss: 114, maxFrames: 139, passed: 188 }
+{ target: 55, offsets: 188, oldMiss: 25, maxFrames: 124, passed: 188 }

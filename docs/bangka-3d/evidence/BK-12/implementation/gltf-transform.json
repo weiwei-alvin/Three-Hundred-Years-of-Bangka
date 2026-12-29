@@ -1,6 +1,6 @@
 {
   "tool": "gltf-transform",
-  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+  "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
   "version": "4.5.1",
   "command": "node tests/bundle-e/release.mjs",
   "exitCode": 0,

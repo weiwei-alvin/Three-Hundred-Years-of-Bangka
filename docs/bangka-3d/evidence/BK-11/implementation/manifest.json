@@ -2,63 +2,63 @@
   "ticket": "BK-11",
   "role": "implementation",
   "actor": "GPT-6.3 Astra",
-  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+  "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
   "runs": [
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
+      "status": "PASS",
+      "command": "node tests/bundle-e/scene.mjs high",
+      "file": "playwright.json",
+      "sha256": "a80e00847461fd48e51ac0cf6bd6aef4d49c786137e832f36c617e31e1c7d0f1"
+    },
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "789827dc914b6d4de813268101008bbbf5f5c74db8d5f72a4327da6922253d66"
+      "sha256": "34e64f3159766403631cca1fff01219ed9347af507599ab29095105a7b4aa36f"
     },
     {
       "tool": "blender",
       "version": "Blender 4.3.2",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
       "status": "PASS",
       "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P tests/bundle-e/import.py -- shelters",
       "file": "blender.json",
-      "sha256": "aaaa90c5c7224653524cca0620e4d7c9075e6b72c4924d44c50bbfb3abf65fca"
+      "sha256": "906d8da75d55febb686deaa2fd9dd3a9d272e2c9d3bf1f9a984c1ba27a4acef6"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
       "status": "PASS",
       "command": "node tests/bundle-e/release.mjs",
       "file": "gltf-transform.json",
-      "sha256": "fea1166f015ae786f3db462bfa33a2086d5eb000b7741162cdafaec2bc810083"
-    },
-    {
-      "tool": "gltf-validator",
-      "version": "2.0.0-dev.3.10",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
-      "status": "PASS",
-      "command": "node tests/bundle-b/validate.mjs assets/shelters/straw-shed.low.glb assets/shelters/thatched-hut.low.glb assets/shelters/straw-shed.high.glb assets/shelters/thatched-hut.high.glb assets/gear/carrying-pole.low.glb assets/gear/fishing-net.low.glb assets/gear/carrying-pole.high.glb assets/gear/fishing-net.high.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
-      "file": "gltf-validator.json",
-      "sha256": "5a1ebb2318fddd2280f778c7603bfe574e75ebbaa94e8c2a53f89863dfbadb09"
+      "sha256": "0983419f0e0a7fa11e7426d47e6761bbcbe92052554a80394eb16b8fcccefd27"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
       "status": "PASS",
       "operator": "GPT-6.3 Astra",
-      "observation": "核對 shelters 發布 GLB 與清單、專案自製授權、零素材費、教學推定與公開署名。BK-03 原始檔雜湊鎖定，無外部退件素材。本輪未重製模型。",
+      "observation": "核對 shelters 自製來源、發布清單與 GLB 雜湊，BK-03 鎖定陶罐未變。專案自有、零素材費，公開署名不列退件候選。",
       "command": "manual provenance",
       "file": "provenance.artifact",
       "sha256": "a4332b107da66200b1b23b61cf083d32f5e7e8672f93f737e221a7a2a4fe1380"
     },
     {
-      "tool": "playwright",
-      "version": "1.52.0",
-      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "tool": "gltf-validator",
+      "version": "2.0.0-dev.3.10",
+      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
       "status": "PASS",
-      "command": "node tests/bundle-e/scene.mjs high",
-      "file": "playwright.json",
-      "sha256": "28f44b7d967e5c16b438f1c6e2d7f0594bfc14ce070f06740772949750c6fe11"
+      "command": "node tests/bundle-b/validate.mjs assets/shelters/straw-shed.low.glb assets/shelters/thatched-hut.low.glb assets/shelters/straw-shed.high.glb assets/shelters/thatched-hut.high.glb assets/gear/carrying-pole.low.glb assets/gear/fishing-net.low.glb assets/gear/carrying-pole.high.glb assets/gear/fishing-net.high.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
+      "file": "gltf-validator.json",
+      "sha256": "1f7dc0919eb0254daa70d796c44c115d37ab30f210063dab3a4ebeecbb34c64c"
     }
   ]
 }

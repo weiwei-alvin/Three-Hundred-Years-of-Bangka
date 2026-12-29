@@ -1,9 +1,9 @@
 {
   "tool": "playwright",
-  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+  "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
   "version": "1.52.0",
   "command": "node tests/bundle-e/scene.mjs high",
   "exitCode": 0,
-  "output": "high visible fragments { river: 6932, pier: 1800, sailboat: 9444, canoe: 843 }\nhigh act1-thatched-hut 15 48713\nhigh act1-straw-shed 16 41995\nhigh act1-fishing-net 33 62080\nact1-fishing-net {\n  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],\n  hits: [\n    [ 'act1-fishing-net', 'act1-fishing-net' ],\n    [ null, null ],\n    [ null, null ]\n  ]\n}\nhigh act1-clay-pot 41 63365\nact1-clay-pot {\n  world: [ -2.16, 0.06, 4.62 ],\n  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]\n}\nhigh act1-carrying-pole 41 59463\nact1-carrying-pole {\n  world: [ 3.06, 0.06, 5.36 ],\n  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]\n}\nhigh low {\n  before: { geometries: 33, textures: 7 },\n  after: { geometries: 33, textures: 7 },\n  resources: 9,\n  disposed: 9\n}\nlow simple {\n  before: { geometries: 33, textures: 7 },\n  after: { geometries: 27, textures: 3 },\n  resources: 9,\n  disposed: 9\n}\n",
+  "output": "high visible fragments { river: 6886, pier: 1800, sailboat: 9447, canoe: 842 }\nhigh act1-thatched-hut 15 48713\nhigh act1-straw-shed 16 41995\nhigh act1-fishing-net 33 62080\nact1-fishing-net {\n  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],\n  hits: [\n    [ 'act1-fishing-net', 'act1-fishing-net' ],\n    [ null, null ],\n    [ null, null ]\n  ]\n}\nhigh act1-clay-pot 41 63365\nact1-clay-pot {\n  world: [ -2.16, 0.06, 4.62 ],\n  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]\n}\nhigh act1-carrying-pole 41 59463\nact1-carrying-pole {\n  world: [ 3.06, 0.06, 5.36 ],\n  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]\n}\nhigh low {\n  before: { geometries: 33, textures: 7 },\n  after: { geometries: 33, textures: 7 },\n  resources: 9,\n  disposed: 9\n} slow frames 130\nlow simple {\n  before: { geometries: 33, textures: 7 },\n  after: { geometries: 27, textures: 3 },\n  resources: 9,\n  disposed: 9\n} slow frames 58\n",
   "loaded": "playwright"
 }

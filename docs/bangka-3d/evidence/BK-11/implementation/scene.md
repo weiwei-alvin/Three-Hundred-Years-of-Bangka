@@ -6,9 +6,21 @@ GPT-6.3 Astra ｜ BK-11 #12、BK-12 #13、BK-04 單檔同步
 |---|---|
 |包 D 基準|3327d02fe9b79e97c86f14f58f2b87aeec42a0bc|
 |[Draft PR #47](https://github.com/weiwei-alvin/Three-Hundred-Years-of-Bangka/pull/47) 指定來源|8b29da2cb73e2a40c02c19edcb7a998b69904de4|
-|astra/BK-11-BK-12-pr47 受測程式|ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8|
+|上輪受測程式|ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8|
+|astra/BK-11-BK-12-pr47 本輪受測提交|a6338ac8a3b98a957b0a6ebde8dbd28afad84c62|
 
 本次從 PR #47 的指定提交建立獨立分支，沿用前輪 Astra 的接入程式與測試，重新建置、跑測試及產生工具紀錄。未修改上游 GLB、渡口及河岸資產。三份工具清單置於 docs/bangka-3d/evidence/BK-{04,11,12}/implementation/manifest.json。本文位於 BK-11 的 implementation 目錄，其他兩票以相同目錄結構歸檔。
+
+## 重新驗證的範圍
+
+本輪在相同交付分支重建單檔，重新檢查票證、工具、模型、互動和 GPU 釋放。兩次受測提交之間，除了取證與指令紀錄，只改了 tests/bundle-e/scene.mjs。下列差異檢查應為空。沿用上輪同一程式的 Blender 雙建、24／40 雙路線、遮蔽矩陣、Canvas 路線及冷啟動結果，原始資料仍在同目錄。本輪重新匯入 Blender、核驗 GLB、比對單檔、重跑 35 項測試及四種場景，並增加跨幕釋放檢查。
+
+```bash
+git diff --exit-code ad35a33 a6338ac -- index.html dist src assets pipeline
+node --input-type=module < docs/bangka-3d/evidence/BK-11/implementation/windows.txt
+```
+
+舊版測試在 DPR 0.35 下等待 low 逾時，見 partial-window-failure.txt。測試先前固定餵入 120 個 100 ms 慢幀。若正在累計的第一個 3 秒視窗已有足夠快幀，該視窗可能合格，剩餘時間就不足以連續完成兩次降級。現在以正式監測器回報的品質級為準，最多額外等待一個視窗，超過就失敗。高低階的 GLB 實際載入及 dispose 斷言均保留。windows-result.txt 覆蓋 24、30、55 各 188 種起始偏移，564 組全過。正式品質門檻及程式碼不變。
 
 ## 實作與自審
 
@@ -49,10 +61,10 @@ node scripts/verify-tool-evidence.mjs 8b29da2cb73e2a40c02c19edcb7a998b69904de4 '
 
 |390×844 開場遮罩|河面像素|木棧道像素|遠帆像素|獨木舟像素|
 |---|---:|---:|---:|---:|
-|正式 high|6,932|1,800|9,444|843|
-|正式 low|6,936|1,792|9,446|844|
-|正式 GLB 404|6,836|1,884|9,457|835|
-|離線單檔|6,836|1,884|9,457|835|
+|正式 high|6,886|1,800|9,447|842|
+|正式 low|6,892|1,792|9,447|842|
+|正式 GLB 404|6,837|1,884|9,455|837|
+|離線單檔|6,837|1,884|9,455|837|
 
 - 正式 high 截圖見 high-opening.jpg，另附五件實景近照。原始計數見 BK-11 的 playwright.json（high）、BK-12 的 playwright.json（low、404）及 BK-04 的 playwright.json（lite）。
 - 高階轉低階收到 9/9 件舊資源釋放事件，載入替代模型後總量仍為 33 個幾何、7 張紋理。低階轉簡模收到 9/9 件釋放，總量降至 27 個幾何、3 張紋理。兩次切換均保留原卡與簡模所有權。高階五視點最高 63,365 三角形、41 calls，低階最高 55,097 三角形、40 calls。
@@ -60,12 +72,15 @@ node scripts/verify-tool-evidence.mjs 8b29da2cb73e2a40c02c19edcb7a998b69904de4 '
 - BK-04 的 parity.txt 逐一核對包 D、PR #47 與受測提交中 index.html 和 dist/bangka-lite.html 的 DATA。六份 SHA-256 一致，每幕 10 張共 40 張。rebuild.txt 確認單檔 780,947 bytes，可重建且資料相符。
 - routes.txt（BK-04）記錄正式版與斷網單檔分別完成 24/40、40/40，外站請求及頁面錯誤均為零。本次多個 Chromium 作業並行，開場正式版 10,722 ms、單檔 13,543 ms。雲端軟體繪圖在此條件下未達開場時間目標，不能當作真機冷啟動通過。
 
+- 低階組另逐一對準兩座主屋、四座背景屋和三件器物，追蹤九個真實模型的幾何、材質及紋理。移動視點造成的卸載與最後呼叫正式 travel(2) 換幕合計 78/78 個資源各收到一次 dispose。第二幕舊模型及可拾取的包 E 網格皆為零。詳見 BK-12 的 playwright.json。這是單輪生命週期測試，五輪記憶體仍待驗。
+- 高階 DPR 1 第一段注入 130 個慢幀到達 effects，第二段再注入 58 幀到達 simple。另在 2afaa31 的原逾時條件下關閉 SHOTS，以 DPR 0.35 重跑 high，通過結果見 partial-window-retest.txt。後續僅將低階換幕驗證改讀 textContent，避免 innerText 受 CSS 轉大寫影響。
+
 ## 取證基準
 
 驗證器對整段差異內的所有票採相同的附加工具要求，既拒絕缺項，也拒絕多出的工具。未修改驗證器。兩組紀錄的程式、單檔與受測 SHA 均相同。
 
 - 由包 D 到 PR #47，在 8b29da2 執行下列第一條指令，BK-11、BK-12 通過。
-- 由包 D 跨包檢驗，差異包含 agy 的 GLB。初次因 BK-04 缺 gltf-validator 未過。已在 ad35a33 重驗九個 GLB，並於 7b5797ecf3e3bbb0a3a1b5cb1603b3a0be63aca6 執行第二條指令，三票通過。該版 BK-04 清單另存 manifest-vs-bundle-d.json。
+- 由包 D 跨包檢驗，差異包含 agy 的 GLB。初次因 BK-04 缺 gltf-validator 未過。本輪已在 a6338ac 再驗九個 GLB。以包含 gltf-validator 的 BK-04 清單執行第二條指令，跨包取證版清單另存 manifest-vs-bundle-d.json。
 - 本分支交付差異以 PR #47 為起點，沒有 GLB 變動，BK-04 只接受 Git 及 Playwright。分支末端應執行第三條指令。直接對末端執行第二條會因兩個基準的清單要求不同而缺項。遠端檢查仍待驗。
 
 ```bash
