@@ -1,0 +1,88 @@
+{
+  "runs": {
+    "390x844-24-1": {
+      "viewport": true,
+      "ids": true,
+      "acts": true,
+      "settlement": true,
+      "restart": true,
+      "error": null,
+      "anchorDeltaMax": {
+        "act1-sailboat": 0.0025314381804555
+      },
+      "anchorsWithinTolerance": true,
+      "ferryAnchor": true,
+      "otherIds": true,
+      "pass": true
+    },
+    "390x844-24-2": {
+      "viewport": true,
+      "ids": true,
+      "acts": true,
+      "settlement": true,
+      "restart": true,
+      "error": null,
+      "anchorDeltaMax": {
+        "act1-sailboat": 0.004657752197077295
+      },
+      "anchorsWithinTolerance": true,
+      "ferryAnchor": true,
+      "otherIds": true,
+      "pass": true
+    },
+    "390x844-40-1": {
+      "viewport": true,
+      "ids": true,
+      "acts": true,
+      "settlement": true,
+      "restart": true,
+      "error": null,
+      "anchorDeltaMax": {
+        "act1-sailboat": 0.045258292911448894,
+        "act3-sedan-chair": 0.20307741556956124
+      },
+      "anchorsWithinTolerance": true,
+      "ferryAnchor": true,
+      "otherIds": true,
+      "pass": true
+    },
+    "390x844-40-2": {
+      "viewport": true,
+      "ids": true,
+      "acts": true,
+      "settlement": true,
+      "restart": true,
+      "error": null,
+      "anchorDeltaMax": {
+        "act1-sailboat": 0.01967273582529676,
+        "act3-sedan-chair": 0.7329596969722997
+      },
+      "anchorsWithinTolerance": true,
+      "ferryAnchor": true,
+      "otherIds": true,
+      "pass": true
+    }
+  },
+  "domCards": {
+    "count": 40,
+    "baselineCount": 40,
+    "differing": [],
+    "otherThirtyNineEqual": true,
+    "ferryEqual": true
+  },
+  "act1OpeningTree": {
+    "bk02": {
+      "fullRatio": 0.07126929152995504,
+      "centerRatio": 0.061192269649242945,
+      "pass": true
+    },
+    "baseline": {
+      "fullRatio": 0.07126929152995504,
+      "centerRatio": 0.061192269649242945,
+      "pass": true
+    },
+    "same": true
+  },
+  "pass": true,
+  "problems": []
+}

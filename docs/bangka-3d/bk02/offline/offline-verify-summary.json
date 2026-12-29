@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "criteria": {
+    "offlineNoExternalRequestsNoticeUnder2MB": "PASS",
+    "fiveOfflineOpensWithin5s": "FAIL (simulation; real devices pending)",
+    "allFourActsReachable": "PASS",
+    "routes24And40MatchBaselineWithReviewAndRestart": "PASS",
+    "realPhone": "PENDING (no physical device in this environment)"
+  },
+  "build": {
+    "file": "dist/bangka-lite.html",
+    "bytes": 761380,
+    "maxBytes": 2000000,
+    "sha256": "a2a2a5ea57d75d960e4550a7f7215db80eeaad24b9511c5b98517121a0d8c2e8",
+    "freshBuildSha256": "a2a2a5ea57d75d960e4550a7f7215db80eeaad24b9511c5b98517121a0d8c2e8",
+    "matchesFreshBuild": true,
+    "manifestMatches": true,
+    "indexSha256": "e3203515b5a8cc1ac0bfa2458ffb8dff676f28c0e8153972e354a572faab68db",
+    "manifestIndexSha256": "e3203515b5a8cc1ac0bfa2458ffb8dff676f28c0e8153972e354a572faab68db",
+    "dataMatchesIndex": true,
+    "cards": 40,
+    "externalUrlsOutsideVendor": [],
+    "vendorNonNetworkUrlLiterals": [
+      "https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+      "http://www.w3.org/1999/xhtml",
+      "https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."
+    ],
+    "threeSha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  },
+  "timing": {
+    "desktop-1366x768": {
+      "runs": 5,
+      "allWithinBudget": false,
+      "budgetMs": 5000,
+      "unlockedMs": {
+        "min": 7602.8000000000175,
+        "max": 8841.699999999997
+      },
+      "firstInputEffectiveMs": {
+        "min": 7788.200000000012,
+        "max": 9072.300000000003
+      }
+    },
+    "pixel7-emulation": {
+      "runs": 5,
+      "allWithinBudget": false,
+      "budgetMs": 5000,
+      "unlockedMs": {
+        "min": 7380.600000000006,
+        "max": 7646.5
+      },
+      "firstInputEffectiveMs": {
+        "min": 7565.1999999999825,
+        "max": 7783.299999999988
+      }
+    }
+  },
+  "routes": [
+    {
+      "score": 24,
+      "round": 1,
+      "settlement": "24 / 40 found",
+      "restart": "0/10",
+      "ids": 24,
+      "cardChecks": 24,
+      "reviews": 4,
+      "settlementReview": 24,
+      "misses": 0,
+      "requests": 1,
+      "error": null
+    },
+    {
+      "score": 24,
+      "round": 2,
+      "settlement": "24 / 40 found",
+      "restart": "0/10",
+      "ids": 24,
+      "cardChecks": 24,
+      "reviews": 4,
+      "settlementReview": 24,
+      "misses": 0,
+      "requests": 1,
+      "error": null
+    },
+    {
+      "score": 40,
+      "round": 1,
+      "settlement": "40 / 40 found",
+      "restart": "0/10",
+      "ids": 40,
+      "cardChecks": 40,
+      "reviews": 4,
+      "settlementReview": 40,
+      "misses": 0,
+      "requests": 1,
+      "error": null
+    },
+    {
+      "score": 40,
+      "round": 2,
+      "settlement": "40 / 40 found",
+      "restart": "0/10",
+      "ids": 40,
+      "cardChecks": 40,
+      "reviews": 4,
+      "settlementReview": 40,
+      "misses": 0,
+      "requests": 1,
+      "error": null
+    }
+  ],
+  "environment": {
+    "sourceCommit": "ee92de20a773b2a76b3cb8ffab0a71aab061956f",
+    "worktreeClean": false,
+    "platform": "linux 6.18.44-fc-v5796 x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpuCount": 4,
+    "node": "v22.24.0",
+    "playwright": "1.62.0",
+    "chromium": "/tmp/chromium",
+    "launchArgs": [
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader"
+    ],
+    "openPath": "file:// local file, context offline, every non-file request aborted, fresh browser process per cold open",
+    "simulation": "Headless Chromium with SwiftShader software WebGL; Pixel 7 is device emulation, not a phone."
+  }
+}

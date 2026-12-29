@@ -1,0 +1,792 @@
+{
+  "status": "PASS",
+  "ticket": "BK-02",
+  "playwrightVersion": "1.62.0",
+  "documentHash": "e3203515b5a8cc1ac0bfa2458ffb8dff676f28c0e8153972e354a572faab68db",
+  "runs": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": {
+        "plainEntry": {
+          "toggleHidden": true,
+          "look": "old"
+        },
+        "binding": {
+          "old": {
+            "id": "act1-ferry",
+            "look": "old",
+            "items": 1,
+            "loc": [
+              0,
+              0.21,
+              -4
+            ],
+            "world": [
+              0,
+              0.21,
+              -4
+            ],
+            "radius": 1.01,
+            "ring": [
+              0,
+              0.21,
+              -4
+            ],
+            "ringVisible": true,
+            "badge": [
+              0,
+              1.1884,
+              -4
+            ],
+            "badgeVisible": true,
+            "badgeOwner": true,
+            "hit": {
+              "center": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ],
+              "visible": false,
+              "owner": true,
+              "pickable": true
+            },
+            "parts": 1,
+            "looks": {
+              "old": {
+                "visible": true,
+                "meshes": 1,
+                "pickable": true
+              },
+              "simple": {
+                "visible": false,
+                "meshes": 1,
+                "pickable": false
+              }
+            },
+            "lane": {
+              "half": 1.13,
+              "start": -2.58,
+              "end": -14.37,
+              "hit": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ]
+            }
+          },
+          "simple": {
+            "id": "act1-ferry",
+            "look": "simple",
+            "items": 1,
+            "loc": [
+              0,
+              0.21,
+              -4
+            ],
+            "world": [
+              0,
+              0.21,
+              -4
+            ],
+            "radius": 1.01,
+            "ring": [
+              0,
+              0.21,
+              -4
+            ],
+            "ringVisible": true,
+            "badge": [
+              0,
+              1.212,
+              -4
+            ],
+            "badgeVisible": true,
+            "badgeOwner": true,
+            "hit": {
+              "center": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ],
+              "visible": false,
+              "owner": true,
+              "pickable": true
+            },
+            "parts": 1,
+            "looks": {
+              "old": {
+                "visible": false,
+                "meshes": 1,
+                "pickable": false
+              },
+              "simple": {
+                "visible": true,
+                "meshes": 1,
+                "pickable": true
+              }
+            },
+            "lane": {
+              "half": 1.13,
+              "start": -2.58,
+              "end": -14.37,
+              "hit": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ]
+            }
+          },
+          "sameAnchor": true,
+          "locateHint": [
+            "◆ 渡口　·　20 m　·　朝前方尋找",
+            "◆ 渡口　·　20 m　·　朝前方尋找"
+          ],
+          "aimOld": {
+            "look": 0.15264932839526515,
+            "badge": {
+              "x": 195,
+              "y": 421.91675774756146,
+              "z": 0.9958917270482031
+            }
+          },
+          "aimSimple": {
+            "look": 0.15264932839526515,
+            "badge": {
+              "x": 194.99999999999997,
+              "y": 422.397773823717,
+              "z": 0.9958931062776181
+            }
+          }
+        },
+        "occlusion": {
+          "spot": {
+            "spot": {
+              "x": 13,
+              "z": 21,
+              "blocker": "scenery",
+              "nearest": 2.7277052546427103,
+              "d": 11.412712210513327
+            },
+            "at": [
+              12.7197,
+              2.1407,
+              20.9735
+            ],
+            "hidden": {
+              "blocker": "scenery",
+              "nearest": 2.5604036385997437
+            }
+          },
+          "old": {
+            "camera": [
+              12.7197,
+              2.1407,
+              20.9735
+            ],
+            "badge": {
+              "x": 195,
+              "y": 421.6441340102828,
+              "z": 0.9972184021147897
+            },
+            "ferryPixels": 0,
+            "tap": {
+              "overlay": false,
+              "score": "0/10"
+            }
+          },
+          "simple": {
+            "camera": [
+              12.7197,
+              2.1407,
+              20.9735
+            ],
+            "badge": {
+              "x": 195,
+              "y": 422.4416825150416,
+              "z": 0.9972185297164771
+            },
+            "ferryPixels": 0,
+            "tap": {
+              "overlay": false,
+              "score": "0/10"
+            }
+          }
+        },
+        "lane": {
+          "old": {
+            "far": [
+              -1.1292,
+              2.272,
+              -14.3585
+            ],
+            "left": [
+              -1.0856,
+              2.2795,
+              -6.2016
+            ],
+            "right": [
+              1.1098,
+              2.312,
+              -8.0841
+            ],
+            "near": [
+              0.0631,
+              2.3108,
+              -2.3557
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          },
+          "simple": {
+            "far": [
+              -0.2388,
+              2.3093,
+              -14.3562
+            ],
+            "left": [
+              -1.08,
+              2.2719,
+              -8.0838
+            ],
+            "right": [
+              1.1169,
+              2.3077,
+              -8.1178
+            ],
+            "near": [
+              0.1576,
+              2.3115,
+              -2.3624
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          },
+          "oldAgain": {
+            "far": [
+              0.0208,
+              2.3093,
+              -14.3612
+            ],
+            "left": [
+              -1.0997,
+              2.2972,
+              -8.0282
+            ],
+            "right": [
+              1.0976,
+              2.2952,
+              -8.0611
+            ],
+            "near": [
+              0.0833,
+              2.3108,
+              -2.4176
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          }
+        },
+        "score": {
+          "first": {
+            "tap": {
+              "overlay": true,
+              "score": "1/10",
+              "opened": "渡口"
+            },
+            "card": {
+              "eyebrow": "Discovered　·　Act 1　1/10",
+              "en": "ferry pier",
+              "zh": "渡口"
+            }
+          },
+          "repeats": [
+            {
+              "look": "simple",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            },
+            {
+              "look": "old",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            },
+            {
+              "look": "simple",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            }
+          ],
+          "found": [
+            "act1-ferry"
+          ]
+        },
+        "draws": {
+          "frame": 5132,
+          "calls": 26,
+          "triangles": 53025,
+          "points": 0,
+          "lines": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "checks": {
+        "plainEntry": {
+          "toggleHidden": true,
+          "look": "old"
+        },
+        "binding": {
+          "old": {
+            "id": "act1-ferry",
+            "look": "old",
+            "items": 1,
+            "loc": [
+              0,
+              0.21,
+              -4
+            ],
+            "world": [
+              0,
+              0.21,
+              -4
+            ],
+            "radius": 1.01,
+            "ring": [
+              0,
+              0.21,
+              -4
+            ],
+            "ringVisible": true,
+            "badge": [
+              0,
+              1.0469,
+              -4
+            ],
+            "badgeVisible": true,
+            "badgeOwner": true,
+            "hit": {
+              "center": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ],
+              "visible": false,
+              "owner": true,
+              "pickable": true
+            },
+            "parts": 1,
+            "looks": {
+              "old": {
+                "visible": true,
+                "meshes": 1,
+                "pickable": true
+              },
+              "simple": {
+                "visible": false,
+                "meshes": 1,
+                "pickable": false
+              }
+            },
+            "lane": {
+              "half": 1.13,
+              "start": -2.58,
+              "end": -14.37,
+              "hit": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ]
+            }
+          },
+          "simple": {
+            "id": "act1-ferry",
+            "look": "simple",
+            "items": 1,
+            "loc": [
+              0,
+              0.21,
+              -4
+            ],
+            "world": [
+              0,
+              0.21,
+              -4
+            ],
+            "radius": 1.01,
+            "ring": [
+              0,
+              0.21,
+              -4
+            ],
+            "ringVisible": true,
+            "badge": [
+              0,
+              1.0301,
+              -4
+            ],
+            "badgeVisible": true,
+            "badgeOwner": true,
+            "hit": {
+              "center": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ],
+              "visible": false,
+              "owner": true,
+              "pickable": true
+            },
+            "parts": 1,
+            "looks": {
+              "old": {
+                "visible": false,
+                "meshes": 1,
+                "pickable": false
+              },
+              "simple": {
+                "visible": true,
+                "meshes": 1,
+                "pickable": true
+              }
+            },
+            "lane": {
+              "half": 1.13,
+              "start": -2.58,
+              "end": -14.37,
+              "hit": [
+                0,
+                0.5,
+                -8.3
+              ],
+              "size": [
+                3.05,
+                1.1,
+                12.6
+              ]
+            }
+          },
+          "sameAnchor": true,
+          "locateHint": [
+            "◆ 渡口　·　14 m　·　朝前方尋找",
+            "◆ 渡口　·　14 m　·　朝前方尋找"
+          ],
+          "aimOld": {
+            "look": 0.10598435798959989,
+            "badge": {
+              "x": 422,
+              "y": 195.0267284113427,
+              "z": 0.9941012150179626
+            }
+          },
+          "aimSimple": {
+            "look": 0.10598435798959989,
+            "badge": {
+              "x": 422,
+              "y": 194.87234468319994,
+              "z": 0.994100316278381
+            }
+          }
+        },
+        "occlusion": {
+          "spot": {
+            "spot": {
+              "x": 16,
+              "z": 11,
+              "blocker": "scenery",
+              "nearest": 2.6361841573714497,
+              "d": 14.527904184706063
+            },
+            "at": [
+              15.9096,
+              2.1486,
+              10.8213
+            ],
+            "hidden": {
+              "blocker": "scenery",
+              "nearest": 2.5115056340676345
+            }
+          },
+          "old": {
+            "camera": [
+              15.9096,
+              2.1486,
+              10.8213
+            ],
+            "badge": {
+              "x": 421.99999999999994,
+              "y": 194.50496421794878,
+              "z": 0.9962926721862052
+            },
+            "ferryPixels": 0,
+            "tap": {
+              "overlay": false,
+              "score": "0/10"
+            }
+          },
+          "simple": {
+            "camera": [
+              15.9096,
+              2.1486,
+              10.8213
+            ],
+            "badge": {
+              "x": 421.99999999999994,
+              "y": 194.7202061814992,
+              "z": 0.996292386159455
+            },
+            "ferryPixels": 0,
+            "tap": {
+              "overlay": false,
+              "score": "0/10"
+            }
+          }
+        },
+        "lane": {
+          "old": {
+            "far": [
+              -0.0637,
+              2.312,
+              -14.331
+            ],
+            "left": [
+              -1.1282,
+              2.2707,
+              -8.0759
+            ],
+            "right": [
+              1.1249,
+              2.309,
+              -8.0793
+            ],
+            "near": [
+              0.0606,
+              2.3109,
+              -2.3891
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          },
+          "simple": {
+            "far": [
+              1.1296,
+              2.2791,
+              -14.3242
+            ],
+            "left": [
+              -1.0762,
+              2.312,
+              -9.6933
+            ],
+            "right": [
+              1.1199,
+              2.2837,
+              -8.095
+            ],
+            "near": [
+              -0.0562,
+              2.2688,
+              -2.4371
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          },
+          "oldAgain": {
+            "far": [
+              0.1864,
+              2.3101,
+              -14.3172
+            ],
+            "left": [
+              -1.1267,
+              2.2924,
+              -8.094
+            ],
+            "right": [
+              1.1266,
+              2.2871,
+              -8.0519
+            ],
+            "near": [
+              -0.0106,
+              2.3068,
+              -2.4319
+            ],
+            "walkable": {
+              "leftWater": false,
+              "rightWater": false,
+              "beyondEnd": false,
+              "deckEdge": true,
+              "deckEnd": true,
+              "head": true
+            }
+          }
+        },
+        "score": {
+          "first": {
+            "tap": {
+              "overlay": true,
+              "score": "1/10",
+              "opened": "渡口"
+            },
+            "card": {
+              "eyebrow": "Discovered　·　Act 1　1/10",
+              "en": "ferry pier",
+              "zh": "渡口"
+            }
+          },
+          "repeats": [
+            {
+              "look": "simple",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            },
+            {
+              "look": "old",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            },
+            {
+              "look": "simple",
+              "tap": {
+                "overlay": true,
+                "score": "1/10",
+                "opened": "渡口"
+              },
+              "card": {
+                "eyebrow": "Field notes　·　Act 1　1/10",
+                "en": "ferry pier",
+                "zh": "渡口"
+              }
+            }
+          ],
+          "found": [
+            "act1-ferry"
+          ]
+        },
+        "draws": {
+          "frame": 4784,
+          "calls": 32,
+          "triangles": 54494,
+          "points": 0,
+          "lines": 0
+        }
+      },
+      "errors": []
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "scope": "Headless Chromium website entry, keyboard and mouse; touch and real devices not covered"
+}

@@ -33,6 +33,8 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 #eraZh{font:15px var(--serif);letter-spacing:3px;opacity:.84;margin-left:12px;display:inline-block}
 .tools{right:var(--side);top:var(--top);display:flex;align-items:center;gap:10px}
 .round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+#look{position:absolute;top:calc(100% + 8px);right:0;min-width:44px;min-height:44px;padding:0 14px;font-size:13px;white-space:nowrap}
+#look[data-look=simple]{background:var(--gold);color:#173632}
 #book{display:flex;gap:13px;align-items:center;padding:13px 18px;font-size:14px;text-align:left}
 #book svg{color:var(--gold);width:24px;height:24px}
 #book b{font-size:16px;font-variant-numeric:tabular-nums}
@@ -108,6 +110,7 @@ button:disabled{opacity:.4;cursor:default}
 <div class="tools">
 <button class="glass" id="book" aria-label="Vocabulary journal 單字簿"><svg><use href="#pages"/></svg><div><div aria-live="polite"><b id="score">0/10</b> found</div><div id="bars"></div></div></button>
 <button class="glass round" id="help" aria-label="How to explore 操作說明"><svg viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 0 1 9 0c0 3.6-4.5 3.3-4.5 6.5m0 4.2v.4" stroke-width="2.4"/></svg></button>
+<button class="glass" id="look" type="button" hidden aria-label="切換渡口外觀 Switch ferry pier look"></button>
 <button class="glass round" id="full" aria-label="Toggle fullscreen 全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </div>
 <div id="stick"><div id="knob"></div></div>
@@ -141,6 +144,9 @@ let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
+// BK-02: the ferry pier keeps one ID and anchor; its hit proxy, walk lane and looks are separate.
+const pier={half:1.13,start:-2.58,end:-14.37,hit:[0,.5,-8.3],size:[3.05,1.1,12.6]},pierQuery=new URLSearchParams(location.search),pierDemo=pierQuery.has('ferry');
+let ferryLook=pierQuery.get('ferry')==='simple'?'simple':'old',ferryLooks={};
 // Canvas fallback for missing or lost WebGL. Use the same scene, camera and hit targets.
 // Rasterize in camera space with near clipping, perspective UVs and a depth buffer.
 function softwareRenderer(surface){
@@ -634,13 +640,21 @@ function bank(){
  hut(-13,12,2.3);hut(5,20,PI,true);hut(12,16,-2.6);hut(-5,23,2.8);
  junk(9.9,-16.2,1.02,-.2,true);junk(-12,-23,.68,.28);junk(24,-25,.54,.45);junk(-2,-32,.37,-.52);
  mark('ferry',model,0,.21,-4,1.01,()=>{
- each(26,i=>{let z=-2.08-i*.49;box(model,pick([0x945932,0xc58e52,0xad7340,0xa76734]),0,.071,z,range(2.72,2.97),.135,.465).rotation.y=range(-.018,.018);
- each(3,()=>box(model,0x85512b,range(-.89,.89),.142,z+range(-.18,.18),range(.19,.82),.006,.013))});
- for(let s of [-1,1]){box(model,dark,s,-.01,-8, .24,.21,13);
- each(5,i=>{let z=-2.49-i*2.88;cyl(model,wood,s*1.37,.27,z,.139,1.38,.165);cyl(model,oak,s*1.37,.97,z,.135,.018);
- for(let j=0;j<4;j++)cyl(model,0xc49a59,s*1.37,.81-j*.054,z,.167,.048);
- if(i<4)each(6,j=>{let p=k=>[s*1.37,.71-.28*sin(k*PI/6),z-k*.48];rod(model,0xba884c,p(j),p(j+1),.032)})})}
+ // Invisible pick volume: the raycaster still tests it, the renderers skip it.
+ let hit=new T.Mesh(cube,keep(new T.MeshBasicMaterial()));hit.visible=false;hit.position.set(...pier.hit);hit.scale.set(...pier.size);hit.userData.item=owner;scene.add(hit);hit.updateMatrixWorld(true);objects.push(hit);owner.parts.push(hit)
  });
+ // Look 1, the old pier: same primitives and random draws as before BK-02, now without the card ID.
+ let old=group();
+ each(26,i=>{let z=-2.08-i*.49;box(old,pick([0x945932,0xc58e52,0xad7340,0xa76734]),0,.071,z,range(2.72,2.97),.135,.465).rotation.y=range(-.018,.018);
+ each(3,()=>box(old,0x85512b,range(-.89,.89),.142,z+range(-.18,.18),range(.19,.82),.006,.013))});
+ for(let s of [-1,1]){box(old,dark,s,-.01,-8, .24,.21,13);
+ each(5,i=>{let z=-2.49-i*2.88;cyl(old,wood,s*1.37,.27,z,.139,1.38,.165);cyl(old,oak,s*1.37,.97,z,.135,.018);
+ for(let j=0;j<4;j++)cyl(old,0xc49a59,s*1.37,.81-j*.054,z,.167,.048);
+ if(i<4)each(6,j=>{let p=k=>[s*1.37,.71-.28*sin(k*PI/6),z-k*.48];rod(old,0xba884c,p(j),p(j+1),.032)})})}
+ // Look 2, a plain stand-in block pier on the same footprint. It draws no random numbers.
+ let simple=group();box(simple,0x9a8f7a,0,.071,-8.32,2.9,.135,12.56);
+ for(let s of [-1,1]){box(simple,0x5f6a64,s*1.36,.22,-8.32,.18,.17,12.56);each(4,i=>cyl(simple,0x6e6455,s*1.36,.36,-2.5-i*3.9,.12,.7))}
+ bake(old);bake(simple,false);ferryLooks={old,simple};useLook(ferryLook);
  let net=group(-3.35,0,-1.17,-.26,model);
  mark('fishing-net',net,0,.08,.26,.71,()=>{
  for(let s of [-1,1])rod(net,wood,[s*1.32,0,0],[s*1.41,2.49,0],.071);
@@ -930,8 +944,21 @@ function refresh(){
  let n=count();$('#epoch').textContent='Act '+act+'  ·  '+info().era;$('#eraName').innerHTML=info().name_en+'<span id="eraZh">'+info().name_zh+'</span>';
  $('#score').textContent=n+'/10';$('#bars').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
  next.hidden=n<6;next.innerHTML=(act===4?'Finish journey':'Next Era')+icon('arrow');if(n>=6)hideTip();
- for(let i of items)i.ring.visible=i.badge.visible=!found.has(i.id)
+ for(let i of items)i.ring.visible=i.badge.visible=!found.has(i.id);
+ lookButton()
 }
+function lookButton(){
+ let b=$('#look');b.hidden=!(pierDemo&&act===1&&ferryLooks.old);b.dataset.look=ferryLook;b.setAttribute('aria-pressed',ferryLook==='simple');
+ b.textContent=ferryLook==='simple'?'外觀：簡單替身':'外觀：舊渡口'
+}
+// Switch only what is drawn and what can block a ray; ID, anchor, ring, badge, hit volume and walk lane stay put.
+function useLook(name){
+ ferryLook=name;
+ for(let [key,g] of Object.entries(ferryLooks)){let on=key===name;g.visible=on;
+ for(let m of g.children)if(m.isMesh){let i=objects.indexOf(m);if(on&&i<0)objects.push(m);if(!on&&i>=0)objects.splice(i,1)}}
+ lookButton()
+}
+$('#look').onclick=()=>{if(!lock&&overlay.hidden&&ferryLooks.old)useLook(ferryLook==='old'?'simple':'old')};
 function markers(){
  let c=canvas(128);c.shadowColor='#ffcb63';c.shadowBlur=20;c.fillStyle='#69441ab8';c.strokeStyle='#fff5be';c.lineWidth=5;c.beginPath();c.arc(64,64,39,0,TAU);c.fill();c.stroke();
  c.translate(64,64);c.rotate(PI/4);c.fillStyle='#fff7c6';c.fillRect(-13,-13,26,26);
@@ -955,7 +982,7 @@ function updateMarks(t){
 }
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
- resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
+ resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];ferryLooks={};focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
  shadow=canvas(1536);shadow.translate(768,768);shadow.scale(24,24);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
  landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
@@ -1097,7 +1124,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',resetInput);document.addEventListener('visibilitychange',resetInput);
 function allowed(x,z){
- if(abs(x)>28.6||abs(z)>28.6||act===1&&z< -2.58&&(abs(x)>1.13||z< -14.37))return false;
+ if(abs(x)>28.6||abs(z)>28.6||act===1&&z<pier.start&&(abs(x)>pier.half||z<pier.end))return false;
  return !blocks.some(b=>x>b[0]-.26&&x<b[1]+.26&&z>b[2]-.26&&z<b[3]+.26)
 }
 function walk(dt){
