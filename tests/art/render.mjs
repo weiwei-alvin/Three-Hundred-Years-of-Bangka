@@ -31,6 +31,10 @@ try{
     await p.context().setOffline(true);
     await p.setContent(html,{waitUntil:'domcontentloaded',timeout:90000});
   }else{
+    if(mode==='high')await p.addInitScript(()=>{
+      window.invites=new Map();
+      window.bangkaResidents=invitation=>invites.set(invitation.act,invitation);
+    });
     await p.route('**/index.html*',r=>r.fulfill({body:html,contentType:'text/html'}));
     await p.goto(server.baseUrl+'/index.html?pier='+mode,{timeout:90000});
   }
@@ -39,6 +43,17 @@ try{
   const shot=async name=>{if(shots)await p.screenshot({path:shots+'/'+mode+'-'+name+'.jpg',quality:94,timeout:90000})};
   for(let act=1;act<=(process.env.BANK_ONLY?1:4);act++){
     if(act>1)await p.evaluate(a=>visitAct(a),act);
+    if(mode==='high'){
+      await p.waitForFunction(n=>window.invites?.get(n),act,{timeout:45000});
+      const cast=await p.evaluate(()=>{
+        return [...invites].map(([n,{signal,slots}])=>({
+          act:n,expired:signal.aborted,slots:slots.map(s=>s.id)
+        }));
+      });
+      assert.equal(cast.length,act);
+      assert.ok(cast.every(v=>v.expired===(v.act!==act)&&v.slots.length>0));
+      console.log('invited',cast[act-1]);
+    }
     const light=await p.evaluate(()=>{
       const {scene,renderer}=frameScene();
       const key=scene.children.find(x=>x.isDirectionalLight);

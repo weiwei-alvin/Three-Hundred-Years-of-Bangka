@@ -210,6 +210,32 @@ function loader(){
  });
  return loaderPromise
 }
+// Optional host supplied by agy before an act starts. A missing host costs
+// no network requests. Only privately owned, non-interactive copies may mount.
+let residents,residentVisit;
+function clearResidents(){
+ residentVisit?.abort();residentVisit=null;residents=null
+}
+async function inviteResidents(){
+ const supply=window.bangkaResidents;
+ if(!enhanced||typeof supply!=='function'||lowPower||render.software||quality.step>=2)return;
+ residentVisit=new AbortController();
+ const {signal}=residentVisit;
+ try{
+   const [{castForAct},plan]=await Promise.all([
+     import('./src/bk38/people.mjs'),
+     fetch('assets/people/manifest.json',{signal,mode:'same-origin',redirect:'error'}).then(r=>{
+       if(!r.ok)throw Error('People manifest '+r.status);
+       return r.json()
+     })
+   ]);
+   if(signal.aborted)return;
+   residents=castForAct({THREE:T,scene,act,manifest:plan,signal});
+   await supply({act,slots:residents.slots,mount:residents.mount,signal})
+ }catch(error){
+   if(!signal.aborted){clearResidents();console.warn('People unavailable',error)}
+ }
+}
 let bankVisit;
 const backgrounds=new Map();
 function stopBank(){
@@ -444,7 +470,7 @@ function softwareRenderer(surface){
 function useCanvas(){
  if(render?.software)return;
  if(scene&&comparison.open)closeComparison();
- stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
+ clearResidents();stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
  view.dataset.quality='canvas';
  if(shadowPlane)shadowPlane.visible=false;
  if(scene)matte.map=null;
@@ -1572,7 +1598,7 @@ function updateScene(dt){
  }
  camera.rotation.set(pitch,look,0,'YXZ');camera.updateMatrixWorld();sky.position.copy(camera.position);
  if(water)water.material.uniforms.t.value=elapsed;
- animations.forEach(fn=>fn(elapsed));scene.updateMatrixWorld(true);updateMarks(elapsed)
+ animations.forEach(fn=>fn(elapsed));scene.updateMatrixWorld(true);updateMarks(elapsed);residents?.update(camera,items)
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function hideTip(){clearTimeout(tipTimer);tip.style.opacity=0}
@@ -1584,7 +1610,7 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
- stopBank();cancelFerry();ferryStatus(render.software?'canvas':'simple');
+ clearResidents();stopBank();cancelFerry();ferryStatus(render.software?'canvas':'simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
@@ -1592,7 +1618,7 @@ async function travel(a){
  build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
- lock=false;loadFerry();loadBank();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
+ lock=false;loadFerry();loadBank();inviteResidents();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
  ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;
@@ -1638,6 +1664,7 @@ $('#help').onclick=()=>{if(lock)return;
     [pierCredit.title,pierCredit.author,pierCredit.source,pierCredit.license,pierCredit.changes,pierCredit.history].join(' · ')):'');
  credit.textContent+=' '+Object.values(riverDetails).map(d=>d.title+'（18 世紀初教學推定）').join('、')+' · '+[riverDetails.banyan.author,riverDetails.banyan.source,riverDetails.banyan.license,riverDetails.banyan.changes].join(' · ');
  credit.textContent+=' 茅草屋、草寮、漁網、陶罐與扁擔簡模 · 專案自製 bank()，18 世紀初教學推定。';
+ credit.textContent+=' 今昔對照為自製教學示意，現代街景非實地復原。人物位置與動作屬推定。';
  content.insertBefore(credit,$('#resume'));
  for(const a of bankAssets?.credits||[]){
    const line=document.createElement('p');
@@ -1756,7 +1783,7 @@ function adapt(dt){
  if(sample.step===1){
    dpr=min(dpr,max(.65,dpr*.75));resizePending=true
  }else if(sample.step===2){
-   shadowPlane.visible=false;shoreEffects(false)
+   clearResidents();shadowPlane.visible=false;shoreEffects(false)
  }else if(act===1){
    stopBank();cancelFerry();ferryStatus('simple')
  }
