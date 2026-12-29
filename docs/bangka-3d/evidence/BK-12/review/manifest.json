@@ -1,0 +1,18 @@
+{
+  "ticket": "BK-12",
+  "role": "review",
+  "actor": "小卡",
+  "source": "8b29da2cb73e2a40c02c19edcb7a998b69904de4",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.43.0",
+      "source": "8b29da2cb73e2a40c02c19edcb7a998b69904de4",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "346e22582679bb4958297c26e3ad016ed9aebb14ce8b4b6af29cf25d9084b680"
+    }
+  ],
+  "implementer": "agy"
+}
