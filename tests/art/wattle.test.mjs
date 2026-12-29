@@ -19,3 +19,16 @@ test('actual wattle depth, stronger door posts, clear entrance and work bay',()=
  for(let x=-.65;x<=.65;x+=.1)for(let y=.2;y<2.08;y+=.15)assert.ok(!(depth(hut,x,y)>0));
  for(let x=-1.6;x<=1.6;x+=.1)assert.ok(depth(shed,x,1.46)<-1);
 });
+
+test('clay under eaves and at ground is darker than the exposed wall',()=>{
+ const wall=mesh(false);
+ const light=y=>{
+   const hit=new T.Raycaster(new T.Vector3(1.07,y,2.28),new T.Vector3(0,0,-1)).intersectObject(wall)[0];
+   const {a,b,c}=hit.face,{position,color}=wall.geometry.attributes;
+   const xyz=i=>new T.Vector3().fromBufferAttribute(position,i);
+   const w=T.Triangle.getBarycoord(hit.point,xyz(a),xyz(b),xyz(c),new T.Vector3());
+   return w.x*color.getX(a)+w.y*color.getX(b)+w.z*color.getX(c);
+ };
+ const mid=light(1.25);
+ assert.ok(light(2.02)<.58*mid&&light(.04)<.65*mid);
+});

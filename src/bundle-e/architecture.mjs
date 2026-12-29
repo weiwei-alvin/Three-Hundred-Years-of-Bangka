@@ -7,6 +7,14 @@ export function shelterFinish(T,shed,detail){
   const dye=new T.Color();
   const vertex=([x,y,z],light)=>{
     pos.push(x,y,z);
+    // Baked ambient occlusion in linear space. Leave sun-facing mid-wall
+    // warm, with a broad transition into the deep roof overhang.
+    if(y<2.7){
+      const smooth=t=>t*t*(3-2*t);
+      const foot=Math.min(1,y/.32);
+      const eave=Math.min(1,Math.max(0,(y-1.28)/.97));
+      light*=(.29+.71*smooth(foot))*(1-.82*smooth(eave));
+    }
     rgb.push(dye.r*light,dye.g*light,dye.b*light);
     uv.push(.72*(x+z),.72*y);
   };
