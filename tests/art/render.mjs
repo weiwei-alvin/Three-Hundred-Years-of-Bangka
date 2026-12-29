@@ -29,7 +29,7 @@ try{
   await p.waitForSelector('#curtain',{state:'hidden',timeout:90000});
   if(!offline)await p.waitForSelector('[data-ferry=ready]',{timeout:90000});
   const shot=async name=>{if(shots)await p.screenshot({path:shots+'/'+mode+'-'+name+'.jpg',quality:94,timeout:90000})};
-  for(let act=1;act<=4;act++){
+  for(let act=1;act<=(process.env.BANK_ONLY?1:4);act++){
     if(act>1)await p.evaluate(a=>visitAct(a),act);
     const light=await p.evaluate(()=>{
       const {scene,renderer}=frameScene();
@@ -42,6 +42,32 @@ try{
     const [r,,b]=light.sun;
     if(act===1){
       assert.ok(r>2*b&&light.direction[1]<Math.abs(light.direction[2]),'warm low morning key');
+      if(mode==='high'){
+        // Look at the same patch of river from two angles. Only the first
+        // reflected ray crosses the red sail; a painted-on stain fails.
+        const warmth=await p.evaluate(()=>{
+          const {scene,renderer}=frameScene(),T=window.THREE;
+          const river=scene.children.find(o=>o.material?.uniforms?.rich);
+          const target=new T.WebGLRenderTarget(16,16);
+          const waterOnly=new T.Scene(),camera=new T.PerspectiveCamera(6,1,.05,60);
+          waterOnly.add(river.clone());
+          const previous=renderer.getRenderTarget();
+          try{
+            renderer.setRenderTarget(target);
+            return [9.5,14.5].map(x=>{
+              camera.position.set(x,3,-6);camera.lookAt(9.5,-.17,-10);
+              renderer.render(waterOnly,camera);
+              const bytes=new Uint8Array(16*16*4);
+              renderer.readRenderTargetPixels(target,0,0,16,16,bytes);
+              let r=0,g=0;
+              for(let i=0;i<bytes.length;i+=4){r+=bytes[i];g+=bytes[i+1]}
+              return r/Math.max(g,1);
+            });
+          }finally{renderer.setRenderTarget(previous);target.dispose()}
+        });
+        console.log('sail and open water R/G',warmth);
+        assert.ok(warmth[0]-warmth[1]>.32,'sail reflection follows sightline');
+      }
     }
     if(act===2)assert.ok(light.sky[2]>light.sky[0]&&light.mist>.03,'indigo temple dusk');
     if(act===3)assert.ok(light.direction[1]>Math.abs(light.direction[0])&&b>.65*r,'midday sun');
