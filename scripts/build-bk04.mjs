@@ -1,3 +1,4 @@
+import { buildSync } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -124,9 +125,14 @@ export function buildLite() {
   // Keep the offline build independent of the same-site loader.
   const oldLoadThree = indexHtml.match(/function loadThree\(\)\{[\s\S]*?\n\}/)?.[0];
   if (!oldLoadThree) throw new Error('Missing loadThree');
+  const simple = buildSync({
+    entryPoints: [resolve(ROOT, 'src/bundle-e/simple.mjs')],
+    bundle: true, write: false, minify: true, pure: ['Object.freeze'], format: 'iife', globalName: 'BankSimple',
+  }).outputFiles[0].text;
   const newLoadThree = `function loadThree(){
  if(typeof THREE==='undefined')return fail('無法載入內建 Three.js r160 引擎');
- start(THREE)
+ ${simple}
+ start(THREE,false,BankSimple)
 }`;
 
   // 2. Inject Core License & Attribution block inside the #help modal (1-click accessible)

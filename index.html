@@ -128,7 +128,8 @@ function loadThree(){
  const el=document.createElement('script');
  el.src='vendor/three-0.160.0/three.min.js';
  el.onerror=()=>fail('無法載入站內 Three.js');
- el.onload=()=>start(THREE,true);document.head.appendChild(el)
+ const modules=import('./src/bundle-e/scene.mjs').catch(e=>console.warn('Bank fallback',e));
+ el.onload=async()=>start(THREE,true,await modules);document.head.appendChild(el)
 }
 /* quality rules */
 function lodFor(px,last){
@@ -153,7 +154,7 @@ function qualityMonitor(target){
  }
 }
 /* end quality rules */
-function start(T,enhanced){
+function start(T,enhanced,bankAssets){
 'use strict';
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Vector3(...a),C=x=>new T.Color(x),clamp=(v,a,b)=>max(a,min(b,v));
 let seed=57;
@@ -184,6 +185,25 @@ function loader(){
    document.head.appendChild(el)
  });
  return loaderPromise
+}
+let bankVisit;
+const backgrounds=new Map();
+function stopBank(){
+ bankVisit?.dispose();bankVisit=null
+}
+async function loadBank(){
+ if(!enhanced||!bankAssets||act!==1||render.software||(!pierLevel&&lowPower))return;
+ const visit=scene;
+ try{
+   const GLTFLoader=await loader();
+   if(scene!==visit||lock||render.software||quality.step===3)return;
+   bankVisit=bankAssets.visit({THREE:T,GLTFLoader,scene,items,backgrounds,swap(old,next){
+     objects=objects.filter(m=>!old.includes(m));
+     old.forEach(m=>m.visible=false);
+     next.forEach(m=>m.visible=true);
+     objects.push(...next)
+   }})
+ }catch(error){console.warn('Bank fallback',error)}
 }
 function releaseModel(root){
  const owned=new Set();
@@ -389,7 +409,7 @@ function softwareRenderer(surface){
 
 function useCanvas(){
  if(render?.software)return;
- cancelFerry();ferryStatus('canvas');shoreEffects(false);
+ stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
  view.dataset.quality='canvas';
  if(shadowPlane)shadowPlane.visible=false;
  const old=render;screenCanvas=document.createElement('canvas');
@@ -777,13 +797,17 @@ function pot(g,x,z,h=1,y=0){
  let v=group(x,y,z,0,g);v.scale.setScalar(h);let c=pick([0x994323,0xae5432,0x80432c]);
  cyl(v,c,0,.31,0,.48,.62,.27,14);cyl(v,c,0,.737,0,.26,.24,.48,14);cyl(v,0x74301d,0,.91,0,.24,.12,.225,14);cyl(v,c,0,.986,0,.29,.08,.29,14);cyl(v,0x311e17,0,1.03,0,.21,.01,.21,14);for(let a of [.53,.61])cyl(v,0xd1955e,0,a,0,.488,.028,.485,14)
 }
-function hut(x,z,a,shed=false,active=false){
- let g=group(x,0,z,a,model);solid(g,0,0,5.4,4);
+function hut(x,z,a,shed=false,active=false,id){
+ // Background copies need separate batches in world space to swap independently.
+ const parent=id?group():model,g=group(x,0,z,a,parent);
+ if(!active||!bankAssets)solid(g,0,0,5.4,4);
  function draw(){
  for(let s of [-1,1]){
- box(g,0x986035,s*2.56,1.35,0,.15,2.7,4.1);box(g,dark,0,1.3,-2,5.3,2.6,.15);
+ if(!shed)box(g,0x986035,s*2.56,1.35,0,.15,2.7,4.1);
+ box(g,dark,0,1.3,-2,5.3,2.6,.15);
  if(!shed){box(g,0xb48749,s*1.62,1.28,2,1.95,2.56,.14);each(10,i=>box(g,pick([oak,0xaf8547]),s*(.74+i*.196),1.24,2.09,.088,2.51,.07))}
- for(let xx of [-2.6,0,2.6])cyl(g,wood,xx,1.35,2*s,.1,2.7);
+ for(let xx of [-2.45,2.45])cyl(g,wood,xx,1.35,1.85*s,.1,2.7);
+ if(shed)cyl(g,wood,2.45*s,1.35,0,.1,2.7);
  for(let k=0;k<4;k++){
  let f=k*.25,h=4.55-2*f,zz=2.78*f;
  quad(g,pick([0xc39143,0xd09b46,0xb98136]),[-3.15,h,zz*s],[3.15,h,zz*s],[3.2,h-.72,(zz+.92)*s],[-3.2,h-.72,(zz+.92)*s]);
@@ -792,11 +816,27 @@ function hut(x,z,a,shed=false,active=false){
  faces(g,[s*2.63,2.6,-2.45,s*2.63,2.6,2.45,s*2.63,4.5,0],0x90512c)
  }rod(g,0x8b592b,[-3.34,4.58,0],[3.34,4.58,0],.115);box(g,wood,0,2.46,2.15,5.9,.18,.2)
  }
- if(active)mark(shed?'straw-shed':'thatched-hut',g,0,.08,2.52,1.09,draw);else draw()
+ if(shed){
+   box(g,wood,2.07,.45,-.15,.66,.9,2.26);
+   rod(g,oak,[-2.32,0,.6],[-2,2.32,-1.5],.09)
+ }
+ if(active)mark(shed?'straw-shed':'thatched-hut',g,0,.08,2.52,1.09,draw);else draw();
+ if(id){
+   bake(parent);
+   const parts=parent.children.filter(m=>m.isMesh);
+   parts.forEach(m=>Object.assign(m.userData,{interactive:false,cardId:null}));
+   backgrounds.set(id,parts)
+ }
 }
 function bank(){
- banyan(-6.8,1.1);hut(-12.4,.1,.57,false,true);hut(11.7,2.6,-.87,true,true);
+ banyan(-6.8,1.1);
+ if(bankAssets){
+   for(const {placement:{position:[x,,z],rotY},variant,interactive,id} of bankAssets.shelters)
+     hut(x,z,rotY,variant==='straw-shed',interactive,id)
+ }else{
+ hut(-12.4,.1,.57,false,true);hut(11.7,2.6,-.87,true,true);
  hut(-13,12,2.3);hut(5,20,PI,true);hut(12,16,-2.6);hut(-5,23,2.8);
+ }
  junk(9.9,-16.2,1.02,-.2,true);junk(-12,-23,.68,.28);junk(24,-25,.54,.45);junk(-2,-32,.37,-.52);
  mark('ferry',model,0,.21,-4,1.01,()=>{
  each(26,i=>{let z=-2.08-i*.49;box(model,pick([0x945932,0xc58e52,0xad7340,0xa76734]),0,.071,z,range(2.72,2.97),.135,.465).rotation.y=range(-.018,.018);
@@ -1129,6 +1169,7 @@ function markers(){
  }
 }
 function updateMarks(t){
+ bankVisit?.update(camera,height,lowPower||quality.step>=2?1:2);
  for(let i of items){
  i.world.copy(i.loc).applyMatrix4(i.g.matrixWorld);
  if(i.trim){
@@ -1150,7 +1191,7 @@ function updateMarks(t){
 }
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
- resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
+ backgrounds.clear();resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
  quality=qualityMonitor(lowPower?24:mobile?30:55);
  skipTiming=true;dpr=lowPower?min(1,initialDpr):initialDpr;
  view.dataset.quality=render.software?'canvas':'base';
@@ -1190,7 +1231,7 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
- cancelFerry();ferryStatus(render.software?'canvas':'simple');
+ stopBank();cancelFerry();ferryStatus(render.software?'canvas':'simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
@@ -1198,7 +1239,7 @@ async function travel(a){
  build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
- lock=false;loadFerry();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
+ lock=false;loadFerry();loadBank();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
  ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;
@@ -1243,7 +1284,13 @@ $('#help').onclick=()=>{if(lock)return;
    (enhanced?(pierLevel==='sample'?'渡口測試件 · 專案自製 scripts/build-delivery.mjs':
     [pierCredit.title,pierCredit.author,pierCredit.source,pierCredit.license,pierCredit.changes,pierCredit.history].join(' · ')):'');
  credit.textContent+=' '+Object.values(riverDetails).map(d=>d.title+'（18 世紀初教學推定）').join('、')+' · '+[riverDetails.banyan.author,riverDetails.banyan.source,riverDetails.banyan.license,riverDetails.banyan.changes].join(' · ');
+ credit.textContent+=' 茅草屋與草寮簡模 · 專案自製 bank()，18 世紀初教學推定。';
  content.insertBefore(credit,$('#resume'));
+ for(const a of bankAssets?.credits||[]){
+   const line=document.createElement('p');
+   line.textContent=[a.ticket,a.work_title,a.author,a.source_url,a.license_id+'/'+a.license_version,a.retained_notice,a.historical.card_short_note_zh].join(' · ');
+   content.insertBefore(line,$('#resume'))
+ }
  if(!render.software){
    const button=document.createElement('button');button.className='row';
    button.textContent='畫面異常？切換相容模式 · Use Canvas';
@@ -1308,6 +1355,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',resetInput);document.addEventListener('visibilitychange',resetInput);
 function allowed(x,z){
  if(abs(x)>28.6||abs(z)>28.6||act===1&&z< -2.58&&(abs(x)>1.13||z< -14.37))return false;
+ if(act===1&&bankAssets?.blocked(x,z))return false;
  return !blocks.some(b=>x>b[0]-.26&&x<b[1]+.26&&z>b[2]-.26&&z<b[3]+.26)
 }
 function walk(dt){
@@ -1324,7 +1372,9 @@ function walk(dt){
  if(!step)return;
  walked+=step;walkTime+=dt*9;
  const progress=clamp(walked/5.5,0,1),lift=openingLift*(1-progress*progress*(3-2*progress));
- p.y=(act===1?2.15:1.82)+lift+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
+ // Lower the eye before passing under the 2.08 m lintel.
+ const approach=act===1?clamp(5-Math.hypot(p.x+12.4,p.z-.1),0,1):0;
+ p.y=(act===1?2.15:1.82)+lift-(.37+lift)*approach+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
 }
 function adapt(dt){
  if(render.software)return;
@@ -1337,7 +1387,7 @@ function adapt(dt){
  }else if(sample.step===2){
    shadowPlane.visible=false;shoreEffects(false)
  }else if(act===1){
-   cancelFerry();ferryStatus('simple')
+   stopBank();cancelFerry();ferryStatus('simple')
  }
  view.dataset.quality=['base','dpr','effects','simple'][sample.step];
  view.dispatchEvent(new CustomEvent('qualitychange',{detail:{...sample,dpr,act}}))
