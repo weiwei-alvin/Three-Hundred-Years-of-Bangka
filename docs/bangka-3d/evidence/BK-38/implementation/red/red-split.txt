@@ -1,0 +1,26 @@
+lite 1 {
+  sun: [ 1, 0.5332764040016892, 0.19806931954941637 ],
+  sky: [ 0.7529422167708612, 0.8468732315065057, 1 ],
+  direction: [ 2.18, 7.6, -10 ],
+  mist: 0,
+  calls: 50
+}
+diffuse maps [ [ 512, 512, 147 ], [ 1536, 1536, 143 ] ]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: comparison entry
+
+0 !== 1
+
+    at file:///workspace/bangka/tests/art/render.mjs:95:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

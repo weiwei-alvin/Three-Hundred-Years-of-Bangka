@@ -1,0 +1,5 @@
+git version 2.56.1
+v24.22.3
+/workspace/bangka
+git git version 2.56.1
+playwright Version 1.52.0

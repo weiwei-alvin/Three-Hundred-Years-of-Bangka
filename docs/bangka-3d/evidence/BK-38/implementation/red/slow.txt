@@ -1,0 +1,20 @@
+{"browser":"156.0.8078.79","width":390,"height":844,"ms":[[5604,"data-ferry","simple"],[5604,"data-quality","base"],[8139,"hidden",""],[8139,"data-ferry","loading"],[11105,"data-ferry","ready"]],"errors":[]}
+{"browser":"156.0.8078.79","width":1120,"height":680,"ms":[[6596,"data-ferry","simple"],[6598,"data-quality","base"],[10786,"hidden",""],[10786,"data-ferry","loading"],[18345,"data-quality","dpr"],[23898,"data-ferry","fallback"],[25686,"data-quality","effects"]],"errors":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(data.some(([,a,v])=>a==='data-ferry'&&v==='ready'))
+
+    at file:///workspace/bangka/[eval1]:28:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

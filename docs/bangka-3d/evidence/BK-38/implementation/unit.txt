@@ -1,0 +1,47 @@
+✔ ticket coverage (108.675209ms)
+✔ admin only and missing ticket (2297.436197ms)
+✔ missing prompt (10276.3243ms)
+✔ wrong prompt (9433.553198ms)
+✔ missing tool (4890.086603ms)
+✔ FAIL (10734.14563ms)
+✔ BLOCKED (12560.266046ms)
+✔ NOT RUN (9480.638917ms)
+✔ N/A (10730.550603ms)
+✔ hash (8722.402124ms)
+✔ stale (6715.660194ms)
+✔ symlink (5640.721244ms)
+✔ traversal (7623.862231ms)
+✔ revision (10115.648143ms)
+✔ self review (10203.09489ms)
+✔ device missing (7932.543509ms)
+✔ extra ticket (7117.019933ms)
+✔ index.html keeps all 40 cards and labels the temple legend and completion separately (10.069846ms)
+✔ dist/bangka-lite.html keeps all 40 cards and labels the temple legend and completion separately (34.047522ms)
+✔ four acts reserve only non-scoring slots and have no unreleased model URL (7.904714ms)
+✔ a resident yields to a target, cannot be picked and detaches on abort, even if late (44.222793ms)
+✔ SHELTER_SPECS matches index.html bank() placements, anchors, and fallbacks (21.452341ms)
+✔ BACKGROUND_SHELTERS has exactly 4 non-scoring entries matching index.html L799 (9.479983ms)
+✔ GEAR_SPECS matches index.html bank() placements and BK-03 clay pot immutable lock (0.475745ms)
+✔ selectBundleELod enforces 160/48 CSS px thresholds with 10% hysteresis (0.371026ms)
+✔ thatched-hut walls block while front doorway allows passage in rotated world coordinates (47.678634ms)
+✔ straw-shed open interior center stays 100% OPEN (zero invisible walls) while posts/back screen block (0.690479ms)
+✔ isPointBlockedByBoxes also supports legacy flat [minX, maxX, minZ, maxZ] tuples (3.284786ms)
+✔ createBundleELoader loads high/low GLB, preserves userData.item/interactive/cardId, and handles background huts (16.0246ms)
+✔ createBundleELoader supports simple mode and degrades to fallback without unhandled rejections (40.328ms)
+✔ disposeBundleEAsset disposes geometries, materials, and textures cleanly to zero (2.919171ms)
+✔ getBundleEAttributions includes BK-11, BK-12, exact verbatim BK-03 clay pot, and NEVER rejected Tanit XR (7.596426ms)
+✔ pickGearHit enforces open-net-hole and inter-object gap non-misfire rules (0.425623ms)
+✔ applySheltersManifest and applyGearManifest merge runtime manifests and reject BK-03 SHA tampering (0.696917ms)
+✔ createBundleELoader cancelAll aborts in-flight loads and disposes late scenes without leaks (11.807927ms)
+✔ getBundleEAttributionManifest declares zero cost and rejected_candidates_included=false (4.627874ms)
+✔ applySheltersManifest and applyGearManifest support {minX,maxX,minZ,maxZ} boxes and high.file/low.file schemas (9.99143ms)
+✔ both doorways, walls and full shed core (57.823674ms)
+✔ turn around, share background downloads, cancel during decode and release once (765.053631ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136790.789446

@@ -1,0 +1,30 @@
+✔ index.html keeps all 40 cards and labels the temple legend and completion separately (19.805036ms)
+✔ dist/bangka-lite.html keeps all 40 cards and labels the temple legend and completion separately (49.810917ms)
+✔ four acts reserve only non-scoring slots and have no unreleased model URL (13.768674ms)
+✔ a resident yields to a target, cannot be picked and detaches on abort, even if late (63.792697ms)
+✔ SHELTER_SPECS matches index.html bank() placements, anchors, and fallbacks (10.155274ms)
+✔ BACKGROUND_SHELTERS has exactly 4 non-scoring entries matching index.html L799 (0.339093ms)
+✔ GEAR_SPECS matches index.html bank() placements and BK-03 clay pot immutable lock (7.388011ms)
+✔ selectBundleELod enforces 160/48 CSS px thresholds with 10% hysteresis (0.348141ms)
+✔ thatched-hut walls block while front doorway allows passage in rotated world coordinates (10.165432ms)
+✔ straw-shed open interior center stays 100% OPEN (zero invisible walls) while posts/back screen block (4.580796ms)
+✔ isPointBlockedByBoxes also supports legacy flat [minX, maxX, minZ, maxZ] tuples (2.805606ms)
+✔ createBundleELoader loads high/low GLB, preserves userData.item/interactive/cardId, and handles background huts (14.098224ms)
+✔ createBundleELoader supports simple mode and degrades to fallback without unhandled rejections (9.260068ms)
+✔ disposeBundleEAsset disposes geometries, materials, and textures cleanly to zero (5.253388ms)
+✔ getBundleEAttributions includes BK-11, BK-12, exact verbatim BK-03 clay pot, and NEVER rejected Tanit XR (3.954058ms)
+✔ pickGearHit enforces open-net-hole and inter-object gap non-misfire rules (3.331664ms)
+✔ applySheltersManifest and applyGearManifest merge runtime manifests and reject BK-03 SHA tampering (0.982231ms)
+✔ createBundleELoader cancelAll aborts in-flight loads and disposes late scenes without leaks (7.547755ms)
+✔ getBundleEAttributionManifest declares zero cost and rejected_candidates_included=false (0.264022ms)
+✔ applySheltersManifest and applyGearManifest support {minX,maxX,minZ,maxZ} boxes and high.file/low.file schemas (0.406101ms)
+✔ both doorways, walls and full shed core (23.64577ms)
+✔ turn around, share background downloads, cancel during decode and release once (293.931475ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3026.193501

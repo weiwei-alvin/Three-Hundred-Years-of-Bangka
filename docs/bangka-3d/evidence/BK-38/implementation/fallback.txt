@@ -1,0 +1,34 @@
+high visible fragments { river: 6887, pier: 1800, sailboat: 9444, canoe: 843 }
+high act1-thatched-hut 17 47417
+high act1-straw-shed 18 40699
+high act1-fishing-net 35 60784
+act1-fishing-net {
+  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],
+  hits: [
+    [ 'act1-fishing-net', 'act1-fishing-net' ],
+    [ null, null ],
+    [ null, null ]
+  ]
+}
+high act1-clay-pot 43 62069
+act1-clay-pot {
+  world: [ -2.16, 0.06, 4.62 ],
+  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]
+}
+high act1-carrying-pole 43 58167
+act1-carrying-pole {
+  world: [ 3.06, 0.06, 5.36 ],
+  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]
+}
+high low {
+  before: { geometries: 33, textures: 9 },
+  after: { geometries: 33, textures: 9 },
+  resources: 9,
+  disposed: 9
+} slow frames 138
+low simple {
+  before: { geometries: 33, textures: 9 },
+  after: { geometries: 27, textures: 5 },
+  resources: 9,
+  disposed: 9
+} slow frames 58

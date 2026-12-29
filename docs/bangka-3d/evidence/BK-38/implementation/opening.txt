@@ -1,0 +1,2 @@
+{"browser":"156.0.8078.79","width":390,"height":844,"ms":[[5116,"data-ferry","simple"],[5116,"data-quality","base"],[6412,"hidden",""],[6412,"data-ferry","loading"],[6504,"data-ferry","ready"]],"errors":[]}
+{"browser":"156.0.8078.79","width":1120,"height":680,"ms":[[5894,"data-ferry","simple"],[5894,"data-quality","base"],[8604,"hidden",""],[8604,"data-ferry","loading"],[8681,"data-ferry","ready"]],"errors":[]}
