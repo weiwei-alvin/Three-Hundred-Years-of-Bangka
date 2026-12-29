@@ -473,7 +473,7 @@ function useCanvas(){
  clearResidents();stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
  view.dataset.quality='canvas';
  if(shadowPlane)shadowPlane.visible=false;
- if(scene)matte.map=null;
+ if(scene){reduceShelterDetail();matte.map=null}
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -1046,6 +1046,19 @@ function pot(g,x,z,h=1,y=0){
 // GLB, hit test and collision boxes. Share geometry between matching houses.
 const finishGeometries=new Map();
 let finishMaterial;
+// Background houses already own the coarse version of both variants.
+// Reuse it when effects drop, keeping the doorway, wall shade and straw fringe.
+function reduceShelterDetail(){
+ for(const shed of [true,false]){
+   const key='wattle-'+shed+'-true';
+   const rich=finishGeometries.get(key),simple=finishGeometries.get('wattle-'+shed+'-false');
+   if(!rich||!simple)continue;
+   for(const mesh of scene.children)if(mesh.geometry===rich)mesh.geometry=simple;
+   finishGeometries.delete(key);
+   resources=resources.filter(o=>o!==rich);
+   rich.dispose()
+ }
+}
 function finishShelter(x,z,a,shed,active){
  if(!bankAssets?.shelterFinish)return;
  const detail=active&&!lowPower&&!render.software;
@@ -1980,7 +1993,7 @@ function adapt(dt){
  if(sample.step===1){
    dpr=min(dpr,max(.65,dpr*.75));resizePending=true
  }else if(sample.step===2){
-   clearResidents();shadowPlane.visible=false;shoreEffects(false)
+   clearResidents();shadowPlane.visible=false;shoreEffects(false);reduceShelterDetail()
  }else if(act===1){
    stopBank();cancelFerry();ferryStatus('simple')
  }

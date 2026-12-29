@@ -31,6 +31,16 @@ const fixture=`
    }
    return depths.size>=5&&tones.size>=6;
  };
+ window.effectsTest=()=>{
+   const layers=scene.children.filter(o=>['reed-screen','wattle'].includes(o.name));
+   const total=()=>layers.reduce((n,m)=>n+m.geometry.attributes.position.count,0)/3;
+   const before=total(),freed=new Set();
+   for(const m of layers)m.geometry.addEventListener('dispose',e=>freed.add(e.target));
+   for(let f=0;f<120;f++)adapt(.1);
+   return {count:layers.length,before,after:total(),freed:freed.size,step:quality.step,
+     interactive:layers.some(m=>objects.includes(m)||m.userData.cardId||m.userData.interactive),
+     stale:layers.some(m=>freed.has(m.geometry)||!scene.children.includes(m))}
+ };
  window.stats=()=>({...render.info.render,quality:view.dataset.quality});
 `;
 const hut='act1-thatched-hut',shed='act1-straw-shed';
@@ -60,7 +70,7 @@ try{
    await p.waitForSelector('#curtain',{state:'hidden',timeout:90000});
    if(!lite)await p.waitForSelector('[data-ferry=ready]',{timeout:60000});
    for(const [name,eye,target,id,act] of views){
-     if(process.env.ACT&&act!==+process.env.ACT)continue;
+
      if(level!=='high'&&!['hut','screen'].includes(name))continue;
      if(act)await p.evaluate(n=>visitAct(n),act);
      const args=[eye,target,id];
@@ -79,6 +89,14 @@ try{
      assert.equal(await p.textContent('#score'),'0/10');
      assert.deepEqual(errors,[]);
      if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+level+'-'+name+'.jpg',quality:95,timeout:90000});
+     if(name==='screen'&&level==='high'){
+       const check=await p.evaluate(()=>effectsTest());
+       console.log('effects',check);
+       assert.equal(check.count,6);
+       assert.equal(check.step,2);
+       assert.ok(!check.interactive&&!check.stale);
+       assert.ok(check.before>check.after&&check.freed===2,'release both high detail meshes on effects downgrade')
+     }
    }
    await p.close();
  }
