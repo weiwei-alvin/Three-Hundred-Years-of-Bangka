@@ -144,3 +144,31 @@
 ### BK-13 | implementation | 22a825896c8c8c6f6ade005cbda3e23795c94035
 指令摘要：驗連續兩個三秒慢速視窗與細節切換遲滯，先取兩卡再注入缺解碼、限速與 WebGL 中斷。另從無 WebGL 開始取六卡，保留降級與續玩紀錄。
 執行結果：逐階降低 DPR、效果與細節，最後回簡模，Canvas 兩路可至六卡。夜景確認未誤判。僅本機提交，實體裝置未簽，整包不能放行。
+
+### BK-11 | implementation | b049b7fcbe6081060631f7234e29de8bb213cfa7
+指令摘要：從 bundle-d-astra（3327d02）開出 bundle-e-agy，採 TDD 與 Swarm 製作 BK-11 茅草屋與草寮共用 Blender 模組、高低階 GLB、開放草寮無隱形牆碰撞、整合模組介面與隔離預覽驗證，不改正式 index.html。
+執行結果：茅草屋 7636/4150 面與草寮 7856/4119 面各 3 材質，8 顆 GLB 零錯零警、雙建一致、11 項 T2 負例全攔截；隔離預覽通過門框 1.32m、草寮 7/7 棚內無牆、背景不計分、複習不重計與 GPU 釋放歸零。待 6.3 整合正式入口、真機與小卡獨審。
+
+### BK-12 | implementation | b049b7fcbe6081060631f7234e29de8bb213cfa7
+指令摘要：於 bundle-e-agy 採 TDD 與 Swarm 製作 BK-12 漁網與扁擔高低階 GLB、原樣鎖定 BK-03 陶罐 SHA-256 與權利署名、執行桌機滑鼠與 390×844 觸控防誤觸及操作錄影，不改正式 index.html。
+執行結果：漁網 6740/2828 面（60/60 開放網孔）、扁擔 4612/1934 面、原樣 BK-03 陶罐 1344 面（a610a703…），9 顆 GLB 零錯零警、雙建一致、13 項負例全攔截；桌機與 390 觸控 3/3 命中、6/6 空隙與網孔零誤開、附 WebM 錄影。待 6.3 整合、真機與小卡獨審。
+
+### BK-11 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 shelters-asset 因 Blender 4.2+ 移除 export_colors 失敗問題；改以 RNA 動態偵測匯出參數相容 4.0–4.5 LTS 與 5.x，補齊跨版本參數單測與版本感知比對，並於 manifest 與文件註明支援範圍，僅本機提交不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 12 檔與原 GLB 位元組一致（scriptSha256 更新），3 組 RNA 情境單測（4.0/4.1、4.2–5.x、最小 RNA）、8 顆 GLB 零錯零警、11 項 T2 負例及隔離預覽全通過。跨版實機仍待使用者筆電重跑確認，正式整合、真機與獨審待驗。
+
+### BK-12 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 gear-asset 回報 carrying-pole.fixture.glb 與乾淨重建不一致；於 gear.py 同步 RNA 動態匯出參數相容 4.0–4.5 LTS 與 5.x，以乾淨重建重新發布 gear 資產並更新 manifest、source.json、provenance 與整合文件，保留 BK-03 陶罐鎖定且不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 14 檔位元組全一致（含 carrying-pole.fixture.glb ebc3d5721b2a…），確認筆電差異屬跨版 Blender 序列化；已補 3 組 RNA 單測與版本感知檢查，9 顆 GLB 零錯零警、60/60 開放網孔、13 項負例與隔離預覽全通過。待正式整合、筆電跨版重測、真機與獨審。
+
+### BK-11 | implementation | a5ba88788e2ebbbf566e5f18cb4262381d16e0f5
+指令摘要：依裁示改測試不鎖版本，將 shelters-asset 貼圖跨版本／跨編碼器逐位元比對改為視覺等價判定（尺寸相同 512×512、R/G/B 平均色差 ≤ 3.0、標準差差 ≤ 3.0、色彩分布 1D Wasserstein-1 CDF L1 ≤ 4.0、63-bit 2D-DCT pHash 漢明距離 ≤ 6），補齊正反例自測並於文件註明，資產不動，逐項 commit 不 push。
+執行結果：本機無 Blender 通過 shelters-asset.mjs --hash-only（含貼圖視覺等價正反例自測）、gear-asset.mjs --hash-only 與 module-contract.test.mjs（16/16 PASS）；資產、管線、模組與 index.html 零更動，僅本機提交尚未推送。待筆電含 Blender 完整實跑、同版取證更新、正式整合、真機與獨審。
+
+### BK-11 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容、補正二 CRLF LF 正規化與 .gitattributes、補正三貼圖視覺等價判定）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：shelters-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、貼圖視覺等價正反例自測、茅草屋 7636/4150 面與草寮 7856/4119 面雙建一致），8 顆 GLB 驗證 0 errors / 0 warnings，隔離預覽 exit 0 且 GPU 釋放歸零（geometries=0、textures=0）。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
+
+### BK-12 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容與 gear 重建發布、補正二 CRLF LF 正規化與 .gitattributes）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：gear-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、漁網高低階 60/60 開放網孔、13 項負例與原子回滾），9 顆 GLB（含原樣鎖定 BK-03 陶罐 1344 面）驗證 0 errors / 0 warnings；桌機滑鼠與 390×844 觸控 3/3 命中、複習 3/3、6/6 空隙與網孔零誤開、署名排除 Tanit XR／CC-BY-NC-SA。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。

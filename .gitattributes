@@ -1,0 +1,11 @@
+# Enforce LF line endings for scripts, manifests, and text sources so cross-platform
+# SHA-256 checks stay identical on Windows (core.autocrlf=true), macOS, and Linux.
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.glb binary
+*.png binary
+*.jpg binary
+*.webm binary
