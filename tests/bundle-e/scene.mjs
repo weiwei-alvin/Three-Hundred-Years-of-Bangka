@@ -16,7 +16,7 @@ window.requestAnimationFrame=f=>raf(t=>f(f===frame?(stamp=(stamp??t)+16):t));
 
 window.testScene={
  get scene(){return scene},get items(){return items},get objects(){return objects},
- camera,allowed,identify,useCanvas,travel,walk,
+ camera,get water(){return water},adapt,get renderer(){return render},allowed,identify,useCanvas,travel,walk,
  pose(x,y,z,yaw){
    moved=true;walked=10;look=yaw;pitch=0;camera.position.set(x,y,z);updateScene(0);draw()
  },
@@ -39,6 +39,54 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
    await p.goto(server.baseUrl+'/index.html?pier='+level,{waitUntil:'domcontentloaded',timeout:90000});
  }
  await p.waitForSelector('#curtain',{state:'hidden',timeout:90000});
+ // Render a depth-tested ID mask without changing the camera or scene geometry.
+ // Count only visible fragments; occluders continue to write depth.
+ function visiblePixels(){
+   const {scene,camera,renderer,water}=testScene;
+   const target=new THREE.WebGLRenderTarget(390,844);
+   const materials=[0,0xff0000,0x00ff00,0x0000ff,0xffff00].map(color=>
+     new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,fog:false}));
+   const restore=[],previous=renderer.getRenderTarget(),background=scene.background;
+   const pixels=new Uint8Array(390*844*4);
+   const pier=scene.getObjectByName('enhanced-ferry');
+   const boards=new Set();
+   pier?.traverse(o=>boards.add(o));
+   try{
+     scene.background=new THREE.Color(0);
+     scene.traverse(o=>{
+       if(!o.visible||!(o.isMesh||o.isSprite||o.isPoints))return;
+       const {material}=o;
+       restore.push(()=>{o.material=material;o.visible=true});
+       if(!o.isMesh||material.side===THREE.BackSide||material.transparent&&!material.depthWrite){
+         o.visible=false;return;
+       }
+       const id=o.userData.item?.id;
+       o.material=materials[o===water?1:boards.has(o)||id==='act1-ferry'?2:id==='act1-sailboat'?3:id==='act1-canoe'?4:0];
+     });
+     renderer.setRenderTarget(target);
+     renderer.render(scene,camera);
+     renderer.readRenderTargetPixels(target,0,0,390,844,pixels);
+   }finally{
+     renderer.setRenderTarget(previous);
+     scene.background=background;
+     restore.forEach(fn=>fn());
+     materials.forEach(m=>m.dispose());
+     target.dispose();
+   }
+   const counts={river:0,pier:0,sailboat:0,canoe:0};
+   for(let i=0;i<pixels.length;i+=4){
+     if(pixels[i]&&pixels[i+1])counts.canoe++;
+     else if(pixels[i])counts.river++;
+     else if(pixels[i+1])counts.pier++;
+     else if(pixels[i+2])counts.sailboat++;
+   }
+   return counts;
+ }
+ if(!simple)await p.waitForFunction(()=>document.querySelector('#view').dataset.ferry==='ready',null,{timeout:45000});
+ const counts=await p.evaluate(visiblePixels);
+ console.log(level,'visible fragments',counts);
+ for(const [name,count] of Object.entries(counts))assert.ok(count>0,name+' hidden');
+ if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+level+'-opening.jpg'});
  const pose=async (spec,z,y=1.78)=>{
    const {position:[x,,origin],rotY:a}=spec.placement;
    await p.evaluate(args=>testScene.pose(...args),[x+z*Math.sin(a),y,origin+z*Math.cos(a),a]);
@@ -104,9 +152,45 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
    assert.deepEqual(sample.hits[0],[spec.cardId,spec.cardId]);
    for(const hole of sample.hits.slice(1))assert.deepEqual(hole,[null,null]);
  }
+ if(level==='high'){
+   const hut=SHELTER_SPECS['act1-thatched-hut'];
+   await pose(hut,5);
+   const waitTier=tier=>p.waitForFunction(tier=>testScene.objects.some(o=>
+     o.userData.cardId==='act1-thatched-hut'&&o.userData.bundleE?.lod===tier),tier,{timeout:45000});
+   await waitTier('high');
+   for(const [from,to,steps] of [['high','low',2],['low','simple',1]]){
+     await p.evaluate(steps=>{
+       const {renderer,objects,scene,camera,adapt}=testScene;
+       renderer.render(scene,camera);
+       const live=new Set(),disposed=new Set();
+       for(const o of objects.filter(o=>o.userData.bundleE&&(steps===1||o.userData.bundleE.lod==="high"))){
+         live.add(o.geometry);
+         for(const m of [].concat(o.material)){
+           live.add(m);
+           for(const t of Object.values(m))if(t?.isTexture)live.add(t);
+         }
+       }
+       for(const resource of live)resource.addEventListener('dispose',()=>disposed.add(resource));
+       const before={...renderer.info.memory};
+       window.gpuSample=()=>({before,after:{...renderer.info.memory},resources:live.size,disposed:disposed.size});
+       // Use the real quality monitor; simulate two consecutive slow windows per step.
+       for(let i=0;i<60*steps;i++)adapt(.1);
+     },steps);
+     if(to==='low')await waitTier(to);
+     const result=await p.evaluate(()=>gpuSample());
+     console.log(from,to,result);
+     assert.ok(result.resources>0);
+     assert.equal(result.disposed,result.resources);
+     if(to==='simple'){
+       assert.ok(result.after.geometries<result.before.geometries);
+       assert.ok(result.after.textures<result.before.textures);
+       assert.equal(await p.evaluate(()=>testScene.objects.some(m=>m.userData.bundleE)),false);
+     }
+   }
+ }
  await p.evaluate(()=>document.querySelector('#help').click());
  const credits=await p.innerText('#overlay');
- assert.doesNotMatch(credits,/Tanit XR/);
+ assert.doesNotMatch(credits,/Tanit XR|CC-BY-NC-SA/i);
  if(!lite)for(const ticket of ['BK-03','BK-11','BK-12'])assert.ok(credits.includes(ticket));
  await p.evaluate(()=>testScene.useCanvas());
  assert.equal(await p.evaluate(()=>testScene.objects.some(m=>m.userData.bundleE)),false);
