@@ -1,0 +1,534 @@
+[
+  {
+    "score": 24,
+    "round": 1,
+    "baseline": "docs/bangka-3d/bk01/act1-fix/routes/390x844-24-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "ids": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-incense-burner",
+      "act2-fortune-sticks",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp"
+    ],
+    "acts": [
+      {
+        "act": 1,
+        "landmark": "The Riverbank河岸渡口",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 2,
+        "landmark": "The Legend of Lungshan Temple龍山寺傳說",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 3,
+        "landmark": "Bopiliao Merchant Street清領剝皮寮",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 4,
+        "landmark": "The Red House日治西門紅樓",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      }
+    ],
+    "cardChecks": 24,
+    "reviews": [
+      {
+        "id": "act1-sailboat",
+        "score": "1/10"
+      },
+      {
+        "id": "act2-incense-pouch",
+        "score": "1/10"
+      },
+      {
+        "id": "act3-arcade",
+        "score": "1/10"
+      },
+      {
+        "id": "act4-red-house",
+        "score": "1/10"
+      }
+    ],
+    "misses": [],
+    "settlement": "24 / 40 found",
+    "settlementReview": 24,
+    "restart": "0/10",
+    "error": null,
+    "requests": [
+      {
+        "url": "file:///home/claude/three-hundred-years-of-bangka/dist/bangka-lite.html",
+        "type": "document"
+      }
+    ],
+    "abortedNonFileRequests": [],
+    "pageErrors": []
+  },
+  {
+    "score": 24,
+    "round": 2,
+    "baseline": "docs/bangka-3d/bk01/act1-fix/routes/390x844-24-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "ids": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-incense-burner",
+      "act2-fortune-sticks",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp"
+    ],
+    "acts": [
+      {
+        "act": 1,
+        "landmark": "The Riverbank河岸渡口",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 2,
+        "landmark": "The Legend of Lungshan Temple龍山寺傳說",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 3,
+        "landmark": "Bopiliao Merchant Street清領剝皮寮",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      },
+      {
+        "act": 4,
+        "landmark": "The Red House日治西門紅樓",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10"
+        ]
+      }
+    ],
+    "cardChecks": 24,
+    "reviews": [
+      {
+        "id": "act1-sailboat",
+        "score": "1/10"
+      },
+      {
+        "id": "act2-incense-pouch",
+        "score": "1/10"
+      },
+      {
+        "id": "act3-arcade",
+        "score": "1/10"
+      },
+      {
+        "id": "act4-red-house",
+        "score": "1/10"
+      }
+    ],
+    "misses": [],
+    "settlement": "24 / 40 found",
+    "settlementReview": 24,
+    "restart": "0/10",
+    "error": null,
+    "requests": [
+      {
+        "url": "file:///home/claude/three-hundred-years-of-bangka/dist/bangka-lite.html",
+        "type": "document"
+      }
+    ],
+    "abortedNonFileRequests": [],
+    "pageErrors": []
+  },
+  {
+    "score": 40,
+    "round": 1,
+    "baseline": "docs/bangka-3d/bk01/act1-fix/routes/390x844-40-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "ids": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act1-canoe",
+      "act1-reeds",
+      "act1-carrying-pole",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-incense-burner",
+      "act2-fortune-sticks",
+      "act2-lantern",
+      "act2-herb-stall",
+      "act2-stage",
+      "act2-altar-table",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-sedan-chair",
+      "act3-oil-lamp",
+      "act3-well",
+      "act3-signboard",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp",
+      "act4-postbox",
+      "act4-stall",
+      "act4-advertising-tower",
+      "act4-tram-track"
+    ],
+    "acts": [
+      {
+        "act": 1,
+        "landmark": "The Riverbank河岸渡口",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 2,
+        "landmark": "The Legend of Lungshan Temple龍山寺傳說",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 3,
+        "landmark": "Bopiliao Merchant Street清領剝皮寮",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 4,
+        "landmark": "The Red House日治西門紅樓",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      }
+    ],
+    "cardChecks": 40,
+    "reviews": [
+      {
+        "id": "act1-sailboat",
+        "score": "1/10"
+      },
+      {
+        "id": "act2-incense-pouch",
+        "score": "1/10"
+      },
+      {
+        "id": "act3-arcade",
+        "score": "1/10"
+      },
+      {
+        "id": "act4-red-house",
+        "score": "1/10"
+      }
+    ],
+    "misses": [],
+    "settlement": "40 / 40 found",
+    "settlementReview": 40,
+    "restart": "0/10",
+    "error": null,
+    "requests": [
+      {
+        "url": "file:///home/claude/three-hundred-years-of-bangka/dist/bangka-lite.html",
+        "type": "document"
+      }
+    ],
+    "abortedNonFileRequests": [],
+    "pageErrors": []
+  },
+  {
+    "score": 40,
+    "round": 2,
+    "baseline": "docs/bangka-3d/bk01/act1-fix/routes/390x844-40-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "ids": [
+      "act1-sailboat",
+      "act1-ferry",
+      "act1-banyan",
+      "act1-thatched-hut",
+      "act1-straw-shed",
+      "act1-fishing-net",
+      "act1-clay-pot",
+      "act1-canoe",
+      "act1-reeds",
+      "act1-carrying-pole",
+      "act2-incense-pouch",
+      "act2-temple",
+      "act2-stone-lion",
+      "act2-dragon-pillar",
+      "act2-incense-burner",
+      "act2-fortune-sticks",
+      "act2-lantern",
+      "act2-herb-stall",
+      "act2-stage",
+      "act2-altar-table",
+      "act3-arcade",
+      "act3-red-brick",
+      "act3-shophouse",
+      "act3-tea-shop",
+      "act3-rice-sack",
+      "act3-abacus",
+      "act3-sedan-chair",
+      "act3-oil-lamp",
+      "act3-well",
+      "act3-signboard",
+      "act4-red-house",
+      "act4-market",
+      "act4-rickshaw",
+      "act4-bicycle",
+      "act4-cafe",
+      "act4-street-lamp",
+      "act4-postbox",
+      "act4-stall",
+      "act4-advertising-tower",
+      "act4-tram-track"
+    ],
+    "acts": [
+      {
+        "act": 1,
+        "landmark": "The Riverbank河岸渡口",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 2,
+        "landmark": "The Legend of Lungshan Temple龍山寺傳說",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 3,
+        "landmark": "Bopiliao Merchant Street清領剝皮寮",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      },
+      {
+        "act": 4,
+        "landmark": "The Red House日治西門紅樓",
+        "scores": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10",
+          "5/10",
+          "6/10",
+          "7/10",
+          "8/10",
+          "9/10",
+          "10/10"
+        ]
+      }
+    ],
+    "cardChecks": 40,
+    "reviews": [
+      {
+        "id": "act1-sailboat",
+        "score": "1/10"
+      },
+      {
+        "id": "act2-incense-pouch",
+        "score": "1/10"
+      },
+      {
+        "id": "act3-arcade",
+        "score": "1/10"
+      },
+      {
+        "id": "act4-red-house",
+        "score": "1/10"
+      }
+    ],
+    "misses": [],
+    "settlement": "40 / 40 found",
+    "settlementReview": 40,
+    "restart": "0/10",
+    "error": null,
+    "requests": [
+      {
+        "url": "file:///home/claude/three-hundred-years-of-bangka/dist/bangka-lite.html",
+        "type": "document"
+      }
+    ],
+    "abortedNonFileRequests": [],
+    "pageErrors": []
+  }
+]
