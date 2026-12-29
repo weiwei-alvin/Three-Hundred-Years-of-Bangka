@@ -1,0 +1,20 @@
+{
+  "file": "dist/bangka-lite.html",
+  "bytes": 759156,
+  "maxBytes": 2000000,
+  "sha256": "9bbc650c872c034081f080db5b44cfc92acd9e541d63ef7ed066aa85120222b9",
+  "freshBuildSha256": "9bbc650c872c034081f080db5b44cfc92acd9e541d63ef7ed066aa85120222b9",
+  "matchesFreshBuild": true,
+  "manifestMatches": true,
+  "indexSha256": "0ec1389bf1bb687e788b4ff086ef0080a20bc1fd18df117c74dcadf744517c87",
+  "manifestIndexSha256": "0ec1389bf1bb687e788b4ff086ef0080a20bc1fd18df117c74dcadf744517c87",
+  "dataMatchesIndex": true,
+  "cards": 40,
+  "externalUrlsOutsideVendor": [],
+  "vendorNonNetworkUrlLiterals": [
+    "https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+    "http://www.w3.org/1999/xhtml",
+    "https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."
+  ],
+  "threeSha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+}
