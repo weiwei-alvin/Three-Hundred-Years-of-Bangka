@@ -659,7 +659,7 @@ function bake(root,cast=true,decorations=null){
    const isWood=o.userData.timber&&attr.uv;
    if(o.userData.straw){
      const corner=i%6;
-     b.uv.push(corner===1||corner===2||corner===4?.995:.005,corner===0||corner===1||corner===3?.49:.012);
+     b.uv.push(corner===1||corner===2||corner===4 ? .995 : .005,corner===0||corner===1||corner===3 ? .49 : .012);
      shade=1.22
    }else if(isWood){
      const along=o.scale.x>o.scale.y;
@@ -1433,12 +1433,14 @@ function cityView(disposables){
  function slab(c,x,y,z,w,h,d){return box(town,c,x,y,z,w,h,d)}
  function tree(x,z){
    const h=2.7+sample()*1.4;
+   if(Math.hypot(x-camera.position.x,z-camera.position.z)<2.5)return;
    slab(0x5e5952,x,h*.43,z,.19,h*.86,.2);
    for(let n=0;n<7;n++)blob(town,[0x34634d,0x517e47,0x89ac55][n%3],
      x+cos(n*2.4)*.94,h+.55*(n%3),z+sin(n*2.4)*.8,1.26,1.05,1.2);
    blob(town,0x596462,x+1,.034,z-.6,2,.026,1.12)
  }
  function lamp(x,z,side){
+   if(Math.hypot(x-camera.position.x,z-camera.position.z)<1.1)return;
    slab(ink,x,2.42,z,.09,4.84,.09);
    slab(ink,x-.48*side,4.81,z,1.18,.11,.18);
    slab(line,x-.84*side,4.73,z,.61,.07,.15)
@@ -1447,6 +1449,7 @@ function cityView(disposables){
  for(let row=0;row<2;row++)for(let i=-7;i<=7;i++){
    const x=i*8+row*3,z=(quay?-46:-26)-row*13;
    const h=7+sample()*13+row*7,w=5+sample()*3;
+   if(abs(camera.position.z-z)<4.8&&abs(camera.position.x-x)<w/2+1)continue;
    slab([0x9fadb6,0xb4a9a1,0x758c99,0xd6cbb7][(i+7)%4],x,h/2,z,w,h,7);
    slab(0x657e8a,x-.7,h+.48,z,2.4,.96,3);
    for(let j=2;j<h-.6;j+=2.2){
@@ -1507,8 +1510,12 @@ function cityView(disposables){
    for(let i=-3;i<=4;i++){
      const z=i*6;
      if(quay&&z<2)continue;
-     const g=group(side*offset,0,z,-side*PI/2,town);
      const floors=3+Math.floor(4*sample()),h=floors*2.96;
+     // Historic walkable space can overlap the illustrative modern frontage.
+     // Omit only nearby bays, preserving the exact pose and distant skyline.
+     const along=side*camera.position.x;
+     if(abs(camera.position.z-z)<4.2&&along>offset-3.5&&along<offset+7)continue;
+     const g=group(side*offset,0,z,-side*PI/2,town);
      const wall=[0xc6b6a3,0xb0c3c2,0xab9488,0xe8decc,0xaeb8c1][(i+5+side)%5];
      const accent=accents[(i+5-side)%5];
      box(g,wall,0,h*.5,-3,5.99,h,6);
@@ -1551,7 +1558,7 @@ function closeComparison(){
  if(!comparison.open)return;
  comparison.close();
  for(const layer of comparison.querySelectorAll('canvas'))layer.width=layer.height=0;
- skipTiming=true;last=performance.now();draw()
+ skipTiming=true;last=performance.now()
 }
 $('#back-to-era').onclick=closeComparison;
 comparison.oncancel=e=>{e.preventDefault();closeComparison()};
@@ -1570,7 +1577,8 @@ $('#compare').onclick=()=>{
    }
    capture(scene,$('#historic-view'));
    capture(cityView(owned),$('#today-view'));
-   $('#then-label').textContent='昔　'+['18 世紀初','1738','19 世紀','1908'][act-1];
+   $('#then-label').textContent='昔　'+['18 世紀初','建寺傳說','19 世紀','1908'][act-1];
+   $('#compare-hint').textContent=act===2?'建寺傳說 · 1738 動工，1740 本殿落成':'左右拖曳看今昔　·　同機位教學示意';
    slider.value=50;setSplit();comparison.showModal();slider.focus()
  }finally{
    for(const marker of saved)marker.visible=true;
@@ -1672,6 +1680,9 @@ function journal(a){
 $('#book').onclick=()=>{if(!lock)journal(act)};
 $('#help').onclick=()=>{if(lock)return;
  modal('<div class="eyebrow">艋舺三百年　·　Taipei</div><h2>300 Years of Bangka</h2><p>Find 6 of 10 objects in each era to travel forward. Stay for all 10 to fill your journal.</p><p>每幕找到 6 個物件即可前進。換幕前可繼續收集，湊齊全部 40 個單字。</p><p class="sep"><b>W A S D</b>　行走　 <b>Shift</b>　快走<br>拖曳或方向鍵轉動視角，點選物件或金色標記。手機用左下搖桿行走，右手滑動轉向。</p><p>右上角單字簿（J）可回顧詞卡、尋找方向。Esc 關閉視窗。</p><p class="sep">場景為教學想像，年代與空間經過濃縮。詞卡為待審草稿。第四幕電車軌道為想像情境。</p><div class="note" id="license-notice"><small>CORE LICENSE &amp; ATTRIBUTION · 核心授權與聲明</small><p><strong>《艋舺三百年》離線單檔輕量版（BK-04）</strong></p><p>與正式入口共用同一份詞卡資料來源（4 幕 / 40 張三語詞卡），無新增付費資產（NT$0）。可於無網路環境直接開啟使用。</p><p><strong>Three.js r160 (three@0.160.0) — MIT License</strong></p><pre style="white-space:pre-wrap;font:11px/1.4 monospace;max-height:160px;overflow:auto;margin:8px 0 0;padding:8px;background:#fff9e9;border:1px solid #decfb1;border-radius:6px;color:#153733">The MIT License\n\nCopyright © 2010-2023 three.js authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the &quot;Software&quot;), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.</pre></div><button id="resume" class="primary">Explore '+icon('arrow')+'</button>');$('#resume').onclick=dismiss;
+ const artNote=document.createElement('p');
+ artNote.textContent='今昔對照 · 左右拖曳看同一視角。龍山寺於 1738 動工，1740 本殿落成。建寺故事屬傳說，舊街配置為推定，光色與現代街景為教學示意。';
+ content.append(artNote);
  const credit=document.createElement('p');
  credit.textContent='渡口簡模 · 專案自製 index.html / bank()，教學推定。'+
    (enhanced?(pierLevel==='sample'?'渡口測試件 · 專案自製 scripts/build-delivery.mjs':
