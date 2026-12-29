@@ -593,7 +593,7 @@ function sign(g,str,x,y,z,w,h,bg='#44261c',ink='#ffdd93'){
  box(g,dark,x,y,z,w+.09,h+.09,.14);put(g,plain,0xffffff,x,y,z+.075,w,h,1,basic(ctx))
 }
 function castShadow(a){
- const dx=act===3?1.25:-.72,dz=act===3?.65:.75;
+ const dx=-light.position.x/light.position.y,dz=-light.position.z/light.position.y;
  shadow.beginPath();
  for(let i=0;i<a.length;i+=9){
  if(Math.max(a[i+1],a[i+4],a[i+7])<.08)continue;
@@ -605,29 +605,50 @@ function castShadow(a){
  }shadow.fill()
 }
 function shadows(){
- const c=canvas(shadowSize);c.filter='blur(2px)';c.drawImage(shadow.canvas,0,0);
- const m=basic(c,{transparent:true,opacity:act===4?.26:.42,depthWrite:false,color:0x233334});
+ const c=canvas(shadowSize);
+ // Two penumbras from one projected silhouette. Radius is in metres.
+ for(const [radius,weight] of [[.24,.58],[.055,.72]]){
+   c.filter='blur('+max(1,shadowSize*radius/64)+'px)';
+   c.globalAlpha=weight;c.drawImage(shadow.canvas,0,0)
+ }
+ const m=basic(c,{transparent:true,opacity:atmosphere[act-1].shadow,depthWrite:false,color:0x15263a});
  const p=new T.Mesh(plain,m);p.scale.set(64,64,1);p.rotation.x=-PI/2;p.position.y=.016;scene.add(p);shadow=null;shadowPlane=p;p.visible=!render.software
 }
+// Sky zenith, lower sky and horizon, then key and bounced light.
+const atmosphere=[
+ {sky:[0x448da2,0xfab17c,0xffefd2],sun:[.218,.224,-1],key:0xffc17b,power:2.65,fill:0xe1edff,bounce:0xe8a977,shade:1.58,fog:0xffe3c0,density:.017,shadow:.43},
+ {sky:[0x638dac,0xf2ab86,0xffd9a0],sun:[.53,.28,-1],key:0xffcb90,power:2.08,fill:0xfff2df,bounce:0xcd866a,shade:1.68,fog:0xffdfbb,density:.023,shadow:.4},
+ {sky:[0x3f8abe,0x9ccfe0,0xfff2d9],sun:[-.7,1.36,-1],key:0xfff1db,power:2.48,fill:0xd8eeff,bounce:0xebaa83,shade:1.52,fog:0xffefda,density:.021,shadow:.55},
+ {sky:[0x233965,0x769cba,0xd9cee1],sun:[-.66,.17,-1],key:0xd0ebff,power:1.66,fill:0xbdd9ff,bounce:0xd49390,shade:1.61,fog:0xa4b9d7,density:.019,shadow:.36}
+];
 function landscape(){
- const dusk=act===4;
- const colors=dusk?[0x243359,0x9b7694,0xffb785]:act===3?[0x6ca5ad,0xffdda1,0xffe4a2]:[0x69aaaf,0xffdaa1,0xfff2d2];
- const uni={topC:{value:C(colors[0])},midC:{value:C(colors[1])},edge:{value:C(colors[2])},night:{value:night},sun:{value:V(.133,dusk?.1:.295,-1).normalize()}};
+ const tone=atmosphere[act-1],colors=tone.sky;
+ const uni={topC:{value:C(colors[0])},midC:{value:C(colors[1])},edge:{value:C(colors[2])},night:{value:night},sun:{value:V(...tone.sun).normalize()},tint:{value:C(tone.key)}};
  sky=new T.Mesh(keep(new T.SphereGeometry(157,36,20)),keep(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:uni,
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 v;uniform vec3 topC,midC,edge,sun;uniform float night;
+ fragmentShader:`varying vec3 v;uniform vec3 topC,midC,edge,sun,tint;uniform float night;
  void main(){vec3 d=normalize(v);float y=max(0.,d.y),a=distance(d,sun);
- vec3 c=mix(edge,midC,smoothstep(.0,.25,y));c=mix(c,topC,smoothstep(.055,.55,y));
- c+=vec3(1.,.72,.36)*(.67*exp(-5.*a)+.22*exp(-18.*a));
- c=mix(c,vec3(1.6,1.4,1.06),1.-smoothstep(.055,.057,a));
- vec3 dark=mix(vec3(.058,.106,.19),vec3(.004,.011,.043),smoothstep(.0,.65,y));
+ vec3 c=mix(edge,midC,smoothstep(.0,.18,y));c=mix(c,topC,smoothstep(.07,.59,y));
+ // Elongated cirrus bands in view direction, stationary during camera turns.
+ float u=d.x*11.+d.z*5., h=y*68.+sin(u)*1.6+sin(u*2.6)*.45;
+ float streak=sin(h+sin(u*.7))+.5*sin(h*2.6-u)+.22*sin(h*6.2+u*4.);
+ float wisps=smoothstep(.37,1.8,streak)*smoothstep(.08,.33,y)*(1.-smoothstep(.42,.8,y));
+ c=mix(c,edge,wisps*.42);
+ c+=tint*(.64*exp(-4.8*a)+.54*exp(-20.*a));
+ c=mix(c,vec3(1.8,1.58,1.08),1.-smoothstep(.041,.044,a));
+ vec3 dark=mix(vec3(.55,.198,.091),vec3(.054,.086,.21),smoothstep(.0,.26,y));
+ dark=mix(dark,vec3(.009,.021,.083),smoothstep(.19,.63,y))+wisps*.038;
  gl_FragColor=vec4(mix(c,dark,night),1.);
  #include <colorspace_fragment>
  }`})));
  scene.add(sky);
- ambient=new T.HemisphereLight(0xfff6dc,0xe5b58e,1.78);light=new T.DirectionalLight(0xffdf9f,2.12);light.position.set(act===3?-12:8,10,-7);scene.add(ambient,light);
- scene.fog=new T.FogExp2(dusk?0xbe8890:act===1?0xffefd1:0xffedcc,act===1?.016:.024);
- if(dusk){ambient.color.set(0xaebefc);ambient.groundColor.set(0xf59d7b);ambient.intensity=1.52;light.color.set(0xffad75);light.intensity=1.34}
+ ambient=new T.HemisphereLight(tone.fill,tone.bounce,tone.shade);
+ light=new T.DirectionalLight(tone.key,tone.power);
+ light.position.set(...tone.sun).multiplyScalar(10);
+ // Lift the grazing key enough to keep contact shadows local.
+ if(act!==3)light.position.y=act===1?7.6:9;
+ scene.add(ambient,light);
+ scene.fog=new T.FogExp2(tone.fog,tone.density);
  // Three contour layers across the Tamsui, with a two-peaked Guanyin ridge.
  let back=group();
  for(let l=0;l<3;l++){
@@ -643,7 +664,8 @@ function landscape(){
  faces(back,coords,[0x588181,0x477777,0x396458][l],lit);
  }
  for(let i=0;i<240;i++){let a=range(0,TAU);blob(back,pick([0x32554a,0x416352,0x566b4b]),40*sin(a),.68,40*cos(a),range(1,3),range(.6,2.4),2,lit)}
- for(let i=0;i<65;i++){let a=range(-PI,PI),y=range(8,34);blob(back,dusk?0xcc8a85:0xffedc4,72*sin(a),y,72*cos(a),range(3,15),range(.13,.65),4,lit)}
+ // Preserve the old cloud RNG span so landmarks keep their seeded geometry.
+ each(65*4,rand);
  bake(back,false);
  if(act===1||act===3){
  let birds=group();
@@ -682,7 +704,7 @@ function ground(){
 function shoreEffects(enabled){
  if(!water)return;
  water.material.uniforms.rich.value=enabled;
- scene.fog.density=enabled?.016:0;
+ scene.fog.density=enabled?atmosphere[0].density:0;
  view.dataset.shore=enabled?'mist':'clear'
 }
 function river(){
@@ -956,6 +978,13 @@ function temple(){
  });
  let flame=glow(scene,-2.87,2.74,5.77,3.1,0xff9d30),pl=new T.PointLight(0xff902a,13,7);pl.position.set(-2.84,2.8,5.9);scene.add(pl);
  animations.push(t=>{flame.material.opacity=(.85+sin(t*4)*.1)*night+.12;pl.intensity=night*(17+2*cos(t*4))});
+ const doorLight=new T.PointLight(0xff792f,0,9);
+ doorLight.position.set(0,3,-1.6);scene.add(doorLight);
+ for(let side of [-1,1]){
+   const halo=glow(scene,side*3.95,3.38,-3.21,4.6,0xff6e24);
+   animations.push(()=>{halo.material.opacity=.34*night})
+ }
+ animations.push(()=>{doorLight.intensity=quality.step<2?night*32:0});
  let g=group(0,0,-9,0,model);wall(0,-9,14.4,8.6);
  mark('temple',g,0,.44,4.83,1.06,()=>{
  box(g,0x993223,0,2.55,0,14.4,5,8.5);
@@ -1219,6 +1248,7 @@ function build(a){
  if(items.length!==10||!DATA.cards.filter(c=>c.act===a).every(c=>items.find(i=>i.id===c.id&&i.parts.length)))throw Error('Unmatched vocabulary');
  scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);draw()
 }
+function blendTime(day,dusk){return day+(dusk-day)*night}
 function updateScene(dt){
  if(act===2){
  if(!dayChange&&elapsed>=4){dayChange=true;mist(.96)}
@@ -1227,9 +1257,11 @@ function updateScene(dt){
  if(night<.4)mist(0);
  if(!dragging&&!moved)openingAim()
  }
- sky.material.uniforms.night.value=night;ambient.intensity=1.78-1.44*night;light.intensity=2.12-2*night;
- ambient.color.set(0xfff6dc).lerp(C(0x607ccd),night);ambient.groundColor.set(0xe5b58e).lerp(C(0x343459),night);
- scene.fog.color.set(0xffedcc).lerp(C(0x162237),night);scene.fog.density=.024+.052*night
+ const tone=atmosphere[1];
+ sky.material.uniforms.night.value=night;
+ ambient.intensity=blendTime(tone.shade,.69);light.intensity=blendTime(tone.power,.45);
+ ambient.color.set(tone.fill).lerp(C(0x819ee5),night);ambient.groundColor.set(tone.bounce).lerp(C(0x9e5575),night);
+ scene.fog.color.set(tone.fog).lerp(C(0x373556),night);scene.fog.density=blendTime(tone.density,.052)
  }
  camera.rotation.set(pitch,look,0,'YXZ');camera.updateMatrixWorld();sky.position.copy(camera.position);
  if(water)water.material.uniforms.t.value=elapsed;
