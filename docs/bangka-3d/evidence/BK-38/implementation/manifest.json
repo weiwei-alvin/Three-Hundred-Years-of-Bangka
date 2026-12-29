@@ -1,0 +1,55 @@
+{
+  "ticket": "BK-38",
+  "role": "implementation",
+  "actor": "agy",
+  "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+  "runs": [
+    {
+      "tool": "git",
+      "version": "git version 2.43.0",
+      "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+      "status": "PASS",
+      "command": "git rev-parse HEAD",
+      "file": "git.json",
+      "sha256": "9d6c97b364a54586fcac25eea86cae480910e3cb671338bf116cf5ccf2b718eb"
+    },
+    {
+      "tool": "gltf-validator",
+      "version": "2.0.0-dev.3.10",
+      "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+      "status": "PASS",
+      "command": "node tests/characters/characters-asset.mjs",
+      "file": "gltf-validator.json",
+      "sha256": "8bb09204eef7c1969ef901c032013233010cc3a113807ca07401e2779210bc1e"
+    },
+    {
+      "tool": "gltf-transform",
+      "version": "4.5.1",
+      "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+      "status": "PASS",
+      "command": "node tests/characters/characters-asset.mjs",
+      "file": "gltf-transform.json",
+      "sha256": "aa7d969fb216c3ce7c117f0ee7feebd6fa63b874dd755518b34c846669964807"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+      "status": "PASS",
+      "command": "node tests/characters/bk38-preview.mjs",
+      "file": "playwright.json",
+      "sha256": "9a36eae9246abdd7bc9589ab01e7ab2734efceb79dd82af6754d95ae6d2744a7"
+    },
+    {
+      "tool": "provenance",
+      "version": "internal-v1",
+      "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+      "status": "PASS",
+      "operator": "agy",
+      "observation": "已核對 BK-38 四位清代台灣人物皆為專案自製純 Node.js 程序資產（NT$0、SELF-OWNED-PROJECT/internal-v1、無退件外部候選），16 顆 GLB 與 7 張 256×256 貼圖 SHA-256 均與 assets/characters/manifest.json 一致，並完整標示史實／推定／示意。",
+      "command": "manual provenance",
+      "file": "provenance.artifact",
+      "sha256": "87530e44716c0b43f40b6da77f310116652f7a3867a044fad654b6b44ebf9b21"
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "schema_version": "bk38-characters-manifest/1.0",
+  "ticket": "BK-38",
+  "date": "2026-12-30",
+  "generator": "pure-node (@gltf-transform/core 4.5.1 + meshoptimizer 1.3.0 + sharp 0.35.6)",
+  "script": "pipeline/characters/geometry.mjs",
+  "scriptSha256": "d429aa8487077825e9b58d388e0e4ea2fd64eb5924787e923002145700fe2b98",
+  "textures": {
+    "skin-hair.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 21416,
+      "sha256": "50815dd602519748b73b39b8fbe570d36130d9d9f57e759ad063757efec6dbd2"
+    },
+    "cloth-porter.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 61989,
+      "sha256": "d20e1506b1be8f4c2e83c614e82f9c20d4d48c64f78132702190a2203682d154"
+    },
+    "cloth-fisherman.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 61618,
+      "sha256": "d9e1f1a9865fe06de3c4f1343737221ceaa3028a40e7f772ff74a44a2bd04fc4"
+    },
+    "cloth-pilgrim.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 61583,
+      "sha256": "04b9f6c8016ffc4c9453f81f7cb777f615883d6ba0155137fd8a9d309742d307"
+    },
+    "cloth-merchant.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 61491,
+      "sha256": "15fcfb93c815a56da5bf5b037dde13cd60f0b3f584b745ca9741eaf9a2ae26b1"
+    },
+    "bamboo-wood.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 65269,
+      "sha256": "e288d5d4887da709b4ea1885a5e3b8315c95454c2646d1bc0ca58deaf4d161b7"
+    },
+    "incense-wood.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 49346,
+      "sha256": "b9053986daa47885cdbe27fd6ed0cd1cd59cc19a6137cfef39fa47fe43557a66"
+    }
+  },
+  "characters": {
+    "porter": {
+      "key": "porter",
+      "id": "shared-character-porter-v1",
+      "title": "清代台灣挑夫（肩挑竹扁擔與貨簍）",
+      "role_zh": "挑夫",
+      "role_en": "porter",
+      "act": 1,
+      "optional_reuse_acts": [
+        3
+      ],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "skin-hair.png",
+        "cloth-porter.png",
+        "bamboo-wood.png"
+      ],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "collision_radius_m": 0.34,
+      "target_height_m": 1.72,
+      "placement": {
+        "act": 1,
+        "position": [
+          7,
+          0,
+          1.5
+        ],
+        "rotation_y": -1.1,
+        "scale": 1
+      },
+      "optional_placements": [
+        {
+          "act": 3,
+          "position": [
+            -4.4,
+            0,
+            -9.2
+          ],
+          "rotation_y": 1.15,
+          "scale": 1,
+          "note": "第三幕剝皮寮商街西側可選配複用，避開中央轎子動畫軌道。"
+        }
+      ],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，肩挑扁擔隨呼吸產生微幅上下與前後緩慢晃動（不移動座標）。"
+      },
+      "history": "推定：對應第一幕「Everything moved on shoulders before carts and cars.」與第三幕清領商街搬運脈絡。圓錐竹編斗笠、藍染粗布對襟短衫、挽袖、短褲、草鞋與腦後辮髮為清代台灣勞動者常見裝束之教學推定；確切色彩、貨簍編法與站位屬美術示意。",
+      "historical_classification": {
+        "fact": "18 至 19 世紀艋舺淡水河岸碼頭與商街仰賴人力肩挑貨物（米糧、茶葉、日常物資）接駁運輸；此背景脈絡對應既有第一幕扁擔與第三幕商街課程敘事。",
+        "inferred": "清代台灣苦力／挑夫著粗麻藍染短衫、捲褲、草鞋、竹編斗笠與辮髮，以弧形竹扁擔吊掛竹簍搬運，屬於同期社會勞動裝束之教學推定，非特定個人肖像或單件文物測繪。",
+        "illustrative": "第一幕河岸東側 [7.0, 0, 1.5] 站位、貨物布包色塊、低多邊形臉部簡化與 4.0 秒微晃循環動作屬課堂視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "d429aa8487077825e9b58d388e0e4ea2fd64eb5924787e923002145700fe2b98",
+      "parent": {
+        "file": "porter.parent.glb",
+        "triangles": 2996,
+        "bytes": 124284,
+        "sha256": "dd061c0cd271f2ffe0eaa3bb46a42a71e28a24aa5c3737a52c340c394754242e"
+      },
+      "fixture": {
+        "file": "porter.fixture.glb",
+        "triangles": 2996,
+        "bytes": 273604,
+        "sha256": "ff3d74ef45f771f6ce16f5edb9d2f3292a1faaa402a6b31d3f95d32ddccfb4e2"
+      },
+      "high": {
+        "file": "porter.high.glb",
+        "bounds": {
+          "min": [
+            -0.343,
+            0,
+            -0.915
+          ],
+          "max": [
+            0.385,
+            1.689,
+            0.955
+          ]
+        },
+        "dimensions": [
+          0.728,
+          1.689,
+          1.87
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 2996,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-porter",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61989
+          },
+          {
+            "name": "bamboo-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 65269
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4,
+          "channels": 5
+        },
+        "bytes": 268680,
+        "sha256": "781e84c9b72329c44d57bc179ced5b2aed287870bae4d96973d6bf3cdbfcd1d3"
+      },
+      "low": {
+        "file": "porter.low.glb",
+        "bounds": {
+          "min": [
+            -0.334,
+            0,
+            -0.905
+          ],
+          "max": [
+            0.385,
+            1.689,
+            0.955
+          ]
+        },
+        "dimensions": [
+          0.719,
+          1.689,
+          1.86
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 1568,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-porter",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61989
+          },
+          {
+            "name": "bamboo-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 65269
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4,
+          "channels": 5
+        },
+        "bytes": 226716,
+        "sha256": "793f21ff55ce413c106eaff9345a0920ba76886fb3579f19f9bd03a6d9d12e6c"
+      }
+    },
+    "fisherman": {
+      "key": "fisherman",
+      "id": "act1-character-fisherman-v1",
+      "title": "清代淡水河岸漁夫（斗笠持網與魚簍）",
+      "role_zh": "漁夫",
+      "role_en": "fisherman",
+      "act": 1,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "skin-hair.png",
+        "cloth-fisherman.png",
+        "bamboo-wood.png"
+      ],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "collision_radius_m": 0.34,
+      "target_height_m": 1.71,
+      "placement": {
+        "act": 1,
+        "position": [
+          -5.65,
+          0,
+          -1.55
+        ],
+        "rotation_y": 0.72,
+        "scale": 1
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4.4,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，緩慢呼吸並輕微轉頭俯視手中捲收麻繩漁網（不移動座標）。"
+      },
+      "history": "推定：對應第一幕「The river fed the first settlement.」淡水河岸捕魚與曬網情境。靛藍粗布大襟短打、捲褲管、麻繩腰帶、寬簷竹編斗笠、辮髮與腰側魚簍為清代漢人漁民常見裝束之教學推定；本角色不代表第一幕全體河岸居民，另保留原住民族（凱達格蘭族）早於聚落興起之水域活動與交易脈絡。",
+      "historical_classification": {
+        "fact": "18 世紀初艋舺淡水河系具有漁撈、渡河與交易聚落機能；第一幕課程亦明示原住民族（凱達格蘭族）與早期漢人移墾者並存於河岸。",
+        "inferred": "清領初期至中葉淡水河岸漢人漁夫著靛藍／茶褐短打、捲褲管、寬簷斗笠、束腰麻繩，手持麻繩漁網與竹編魚簍，屬類型化教學推定；不以單一漢人漁夫取代原住民族漁撈與獨木舟脈絡。",
+        "illustrative": "第一幕西岸 [-5.65, 0, -1.55] 站位（鄰近曬網架左側不擋網孔）、漁網捲束簡化造型與 4.4 秒緩慢檢視動作屬場景視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "d429aa8487077825e9b58d388e0e4ea2fd64eb5924787e923002145700fe2b98",
+      "parent": {
+        "file": "fisherman.parent.glb",
+        "triangles": 2872,
+        "bytes": 117476,
+        "sha256": "84f2dea64f71491d53bb382c4c83bba4b746a27f8694a4c981f1ec832db06fd2"
+      },
+      "fixture": {
+        "file": "fisherman.fixture.glb",
+        "triangles": 2872,
+        "bytes": 266432,
+        "sha256": "12fe79623f9589ff2dc27845b5f224924c45177c2126408dc17831b05c1dccc5"
+      },
+      "high": {
+        "file": "fisherman.high.glb",
+        "bounds": {
+          "min": [
+            -0.34,
+            0,
+            -0.3315
+          ],
+          "max": [
+            0.34,
+            1.664,
+            0.3888
+          ]
+        },
+        "dimensions": [
+          0.68,
+          1.664,
+          0.7202
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 2872,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-fisherman",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61618
+          },
+          {
+            "name": "bamboo-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 65269
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4.4,
+          "channels": 4
+        },
+        "bytes": 261588,
+        "sha256": "f09be7491fd037d10de90a297a323aeeb5dc4a665914d4fadf70782ed49b0f95"
+      },
+      "low": {
+        "file": "fisherman.low.glb",
+        "bounds": {
+          "min": [
+            -0.34,
+            0,
+            -0.3315
+          ],
+          "max": [
+            0.34,
+            1.664,
+            0.3888
+          ]
+        },
+        "dimensions": [
+          0.68,
+          1.664,
+          0.7202
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 1604,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-fisherman",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61618
+          },
+          {
+            "name": "bamboo-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 65269
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4.4,
+          "channels": 4
+        },
+        "bytes": 226320,
+        "sha256": "9c4bd15268b60ca488e1b947c591e5741fdf1a4657eef19194e95c61942d9b11"
+      }
+    },
+    "pilgrim": {
+      "key": "pilgrim",
+      "id": "act2-character-pilgrim-v1",
+      "title": "清代廟埕香客（長衫瓜皮帽持線香）",
+      "role_zh": "香客",
+      "role_en": "pilgrim",
+      "act": 2,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "skin-hair.png",
+        "cloth-pilgrim.png",
+        "incense-wood.png"
+      ],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "collision_radius_m": 0.32,
+      "target_height_m": 1.69,
+      "placement": {
+        "act": 2,
+        "position": [
+          -4.85,
+          0,
+          -0.25
+        ],
+        "rotation_y": 2.55,
+        "scale": 1
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4.8,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，雙手合持線香於胸前，隨呼吸緩慢微幅欠身敬拜（不移動座標）。"
+      },
+      "history": "推定：對應第二幕龍山寺廟埕祭祀脈絡（1738 年動工、1740 年正殿落成，與「香火袋發光」傳說敘事區隔）。素雅灰藍長衫、玄色瓜皮帽、辮髮、布鞋與三炷線香為清代信眾參拜之教學推定；不主張清代所有信眾皆著同款長衫。",
+      "historical_classification": {
+        "fact": "艋舺龍山寺於 1738 年動工、1740 年正殿落成，為地方居民集資興建之信仰中心，廟埕具備持香祭拜活動；既有課程並將「香火袋夜光」明標為傳說。",
+        "inferred": "清代赴廟參拜信眾著素色大襟長衫、瓜皮帽、布鞋，雙手持線香向殿內致敬，屬於歷史生活情境之教學推定。",
+        "illustrative": "第二幕廟埕西側 [-4.85, 0, -0.25] 面向香爐與廟門之站位（避開香火袋視線與供桌/籤筒動線）、線香朱紅簡化色塊與 4.8 秒欠身循環動作屬教學示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "d429aa8487077825e9b58d388e0e4ea2fd64eb5924787e923002145700fe2b98",
+      "parent": {
+        "file": "pilgrim.parent.glb",
+        "triangles": 2280,
+        "bytes": 90636,
+        "sha256": "c5f581dfb50548482028ea490693a469ac3825c90c3bc0ae519bf4a2905de3db"
+      },
+      "fixture": {
+        "file": "pilgrim.fixture.glb",
+        "triangles": 2280,
+        "bytes": 223636,
+        "sha256": "ba773486347b2b9e1979782bab13ff759fb9fe0518883a8933eaf1970d268f47"
+      },
+      "high": {
+        "file": "pilgrim.high.glb",
+        "bounds": {
+          "min": [
+            -0.262,
+            0,
+            -0.262
+          ],
+          "max": [
+            0.262,
+            1.626,
+            0.3178
+          ]
+        },
+        "dimensions": [
+          0.524,
+          1.626,
+          0.5798
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 2280,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-pilgrim",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61583
+          },
+          {
+            "name": "incense-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 49346
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4.8,
+          "channels": 3
+        },
+        "bytes": 218568,
+        "sha256": "4ce77e35b529172fa648cb0496f0ebd2b8750a131721a709729501573d336d56"
+      },
+      "low": {
+        "file": "pilgrim.low.glb",
+        "bounds": {
+          "min": [
+            -0.262,
+            0,
+            -0.262
+          ],
+          "max": [
+            0.262,
+            1.626,
+            0.3167
+          ]
+        },
+        "dimensions": [
+          0.524,
+          1.626,
+          0.5787
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 1175,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-pilgrim",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61583
+          },
+          {
+            "name": "incense-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 49346
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 4.8,
+          "channels": 3
+        },
+        "bytes": 186948,
+        "sha256": "cac945b934c809465391a36688e99a72e8aadf3be7d831b9e0727f3f39e711db"
+      }
+    },
+    "merchant": {
+      "key": "merchant",
+      "id": "act3-character-merchant-v1",
+      "title": "清領剝皮寮商人（長衫馬褂持算盤帳冊）",
+      "role_zh": "商人",
+      "role_en": "merchant",
+      "act": 3,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": [
+        "skin-hair.png",
+        "cloth-merchant.png",
+        "incense-wood.png"
+      ],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "collision_radius_m": 0.33,
+      "target_height_m": 1.73,
+      "placement": {
+        "act": 3,
+        "position": [
+          -3.95,
+          0,
+          -2.6
+        ],
+        "rotation_y": 1.35,
+        "scale": 1
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 5,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，手持算盤與帳冊，緩慢呼吸並輕微左右張望街市（不移動座標）。"
+      },
+      "history": "推定：對應第三幕 19 世紀清領剝皮寮商街（茶行、米行、算盤記帳）脈絡。米駝色長衫外罩深棗褐對襟馬褂、黑緞瓜皮帽、辮髮與木框算盤／帳冊為清末台灣店商服制之教學推定，嚴格排除日治洋裝與現代服飾元素。",
+      "historical_classification": {
+        "fact": "19 世紀剝皮寮為艋舺商街街區，以茶葉、米糧貿易與街屋店舖（前店後宅）為核心商業活動，店家日常使用算盤與帳冊計價。",
+        "inferred": "清代商行掌櫃或商人常著長衫外罩對襟馬褂、頭戴瓜皮帽並留辮髮，手持算盤與線裝帳冊；具體色調與配飾屬同期服制之教學推定。",
+        "illustrative": "第三幕街巷西側茶行前 [-3.95, 0, -2.60] 站位（避開中央轎子軌道與水井碰撞區）、簡化算盤珠色塊與 5.0 秒張望循環動作屬視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。",
+      "script_sha256": "d429aa8487077825e9b58d388e0e4ea2fd64eb5924787e923002145700fe2b98",
+      "parent": {
+        "file": "merchant.parent.glb",
+        "triangles": 2372,
+        "bytes": 101400,
+        "sha256": "d383b7086aad0562a210e3c31eb5e467abd518ac19bd86ac284e5000c6ba3863"
+      },
+      "fixture": {
+        "file": "merchant.fixture.glb",
+        "triangles": 2372,
+        "bytes": 234312,
+        "sha256": "18b044accf939a9fde29e4fb132f72f1ae04a5ba3b8fed7abcb95caa6fbc4971"
+      },
+      "high": {
+        "file": "merchant.high.glb",
+        "bounds": {
+          "min": [
+            -0.3744,
+            0,
+            -0.268
+          ],
+          "max": [
+            0.3504,
+            1.666,
+            0.4039
+          ]
+        },
+        "dimensions": [
+          0.7247,
+          1.666,
+          0.6719
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 2372,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-merchant",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61491
+          },
+          {
+            "name": "incense-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 49346
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 5,
+          "channels": 4
+        },
+        "bytes": 229180,
+        "sha256": "b3dcf22701db700553044b7001d6032dc2f1b569fbca717c372daee44e50746a"
+      },
+      "low": {
+        "file": "merchant.low.glb",
+        "bounds": {
+          "min": [
+            -0.3744,
+            0,
+            -0.268
+          ],
+          "max": [
+            0.3504,
+            1.666,
+            0.4039
+          ]
+        },
+        "dimensions": [
+          0.7247,
+          1.666,
+          0.6719
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 1299,
+        "materials": 3,
+        "pbr": [
+          [
+            "skin_hair",
+            0.84
+          ],
+          [
+            "garment",
+            0.9
+          ],
+          [
+            "prop_trim",
+            0.8
+          ]
+        ],
+        "textures": [
+          {
+            "name": "skin-hair",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 21416
+          },
+          {
+            "name": "cloth-merchant",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 61491
+          },
+          {
+            "name": "incense-wood",
+            "size": [
+              256,
+              256
+            ],
+            "bytes": 49346
+          }
+        ],
+        "animation": {
+          "clip": "idle",
+          "durationSec": 5,
+          "channels": 4
+        },
+        "bytes": 200368,
+        "sha256": "a4cf9d074f84f94d912c58cdafbf788aa74e6f09abd9c36bc1cdbfed046b4c10"
+      }
+    }
+  }
+}

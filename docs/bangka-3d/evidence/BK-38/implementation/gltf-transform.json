@@ -1,0 +1,9 @@
+{
+  "tool": "gltf-transform",
+  "source": "891f9f58608da1f88e47f049fa8c1860ca24d62d",
+  "version": "4.5.1",
+  "command": "node tests/characters/characters-asset.mjs",
+  "exitCode": 0,
+  "output": "Section 0 (LF/CRLF & 24-file manifest hash consistency): PASS\nSection 0c (texture visual-equivalence positive + negative): PASS\nSection 1 (double clean rebuild, 24/24 files byte-identical, texExact=true): PASS\nSection 2 (16/16 GLBs Khronos gltf-validator 0 errors / 0 warnings): PASS\nSection 3 (budgets, LOD, grounding, height, idle, non-scoring): PASS {\"porter\":{\"highTris\":2996,\"lowTris\":1568,\"reductionPct\":47.7,\"heightM\":1.689,\"animSec\":4},\"fisherman\":{\"highTris\":2872,\"lowTris\":1604,\"reductionPct\":44.2,\"heightM\":1.664,\"animSec\":4.4},\"pilgrim\":{\"highTris\":2280,\"lowTris\":1175,\"reductionPct\":48.5,\"heightM\":1.626,\"animSec\":4.8},\"merchant\":{\"highTris\":2372,\"lowTris\":1299,\"reductionPct\":45.2,\"heightM\":1.666,\"animSec\":5}}\nSection 4 (12/12 negative rejection cases, published intact): PASS\nSection 5 (atomic publish rollback): PASS\n",
+  "loaded": "@gltf-transform/core"
+}

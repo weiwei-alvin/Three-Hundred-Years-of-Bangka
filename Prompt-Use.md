@@ -109,14 +109,94 @@
 執行結果：<觀察結果及未驗事項>
 ```
 
-### BK-01 | implementation | 5e80f523725bb12c545d404a601eb92c4d8e7690
-指令摘要：以 Node Playwright 啟動系統 Chromium，從未插入探針的原始網站入口重播 390×844 的 24 分路線。使用日誌 Locate 和實際指標逐幕核對 ID、八個詞卡欄位、五張鎖六張開、地標、結算與重玩，再驗證 Git 來源及工具紀錄。
-執行結果：Chromium 模擬完成 24/40 結算、192 個 DOM 欄位與重玩 0/10，Git 與 Playwright 取證通過。既有四輪路線及 60 張開場證據重新核對，9 種畫幅的正常河岸 A4 遮蔽仍超標。真機與 BK-04 離線製品待驗。
+### BK-05 | implementation | 3e80eea9c88c6f9f4d7bee913f47746494bb89f4
+指令摘要：由包 A 接續，先測再實作同站載入，注入四種故障、跨幕遲到及 WebGL 中斷，從入口點選原卡，僅本機提交。
+執行結果：Chromium 156 模擬環境四故障可操作，重試及 Canvas 維持 1/10，切幕晚到釋放。實機、獨審與遠端 CI 待驗。
 
-### BK-01 | implementation | 228ff3bd7ff16b7622472af27db59b2c3d139ac6
-指令摘要：依使用者「先修遮蔽」裁決，由 Claude 接手補正第一幕開場中央遮蔽：只調開場鏡位，不改樹木幾何、詞卡、計分與驗收門檻，重拍 12 畫幅並重跑 24／40 分各兩輪與正負控制，交 Antigravity 驗收。
-執行結果：Chromium 151／SwiftShader 模擬下 12/12 畫幅正常樹中央 0.85%–6.12%、全畫面 ≤24.22%，符合 A4；過近負例 100% 判不通過，雙路線、40×8 DOM、其他三幕開場相機與基線一致，網站入口 24 分重播 PASS。真機、T1 效能與 BK-04 離線單檔待驗。
+### BK-05 | implementation | 971933c60342ce31df920d836093f3ffd20ba4ca
+指令摘要：換上正式棧道後，以同版原始碼重跑同站載入、逾時、損毀、缺解碼器、404、重試、WebGL 中斷及跨幕回收。
+執行結果：三個 GLB 無錯警，模擬瀏覽器中故障回退及重試可點，切幕清理通過，實機與包 A 取證仍待驗。
 
-### BK-04 | implementation | 9b82bd2d5aa504aa1a6a8d8216ddbf6a1f8462dc
-指令摘要：使用者改派 Claude 接手補正包 A 的 BK-04：只搬建置腳本與內嵌 three@0.160.0，對含 BK-01 補正的 main 重建單檔，以 file:// 斷網冷開啟桌機與 Pixel 7 模擬各 5 次，並重播 BK-01 已接受的 24、40 分路線各 2 輪，交 GPT-6.2 Sol 驗收。
-執行結果：759,156 B 單檔每次只讀本檔、外部請求 0，說明頁含 MIT 全文；兩條路線 ID、各幕分數、272 次 DOM 八欄、複習、結算與重玩全與基準一致。SwiftShader 下 10 次開啟 5.8–6.3 秒，5 秒門檻不通過，真機待驗。
+### BK-06 | implementation | 971933c60342ce31df920d836093f3ffd20ba4ca
+指令摘要：固定種子重建濕木板、木樁與繩結，查核自製來源及十一項拒絕案例，接通兩種 LOD、實走、兩版詞卡與署名，僅本機提交。
+執行結果：雙建一致，9024／4860 面、各三材質，十一項拒絕通過，正式兩種 LOD 走到底，離線 HTML 用斷網 setContent 測試。file:// 受限、實機及獨審待驗。
+
+### BK-05 | implementation | e94d04bfaef9facde97fa60bd7b9a038a9c1deb2
+指令摘要：BK-06 發布流程補正後，重跑同站渡口故障、重試、Canvas 與跨幕回收，保留兩票同版證據。
+執行結果：三件模型驗證、四種回退及跨幕釋放通過，真機與遠端 CI 待驗。
+
+### BK-06 | implementation | e94d04bfaef9facde97fa60bd7b9a038a9c1deb2
+指令摘要：以正式入口重現署名失敗後清單被覆寫，修正整包暫存與回滾，驗十一種退件的物件、原因、替代與前版保留，新增提交不得推送。
+執行結果：十四種故障均非零且十七檔摘要不變，第三次替換失敗可還原。雙建、模型驗證及兩種 LOD 實走重測通過。獨立複驗、實機與 BK-04 跨票證據待辦。
+
+### BK-08 | implementation | 22a825896c8c8c6f6ade005cbda3e23795c94035
+指令摘要：先以 BK-01 同視點遮罩重現 390×844 中央樹遮蔽 0.272607，保留渡口動線及四十卡，重建榕枝、氣根與榕葉並跑兩版矩陣、近冠反例和轉屏實走。
+執行結果：雙版各十二尺寸通過，390×844 中央降至零，近冠反例被拒，樹側轉屏不回出生點。真機與小卡審查待驗。
+
+### BK-09 | implementation | 22a825896c8c8c6f6ade005cbda3e23795c94035
+指令摘要：先量測船隻擺動與徽記，接通挖空獨木舟、木槳及主帆船的吃水和命中，從岸上和棧道驗兩張卡，保留背景船不計分。
+執行結果：主帆與獨木舟取得兩張不同卡，複習維持二分，無增強版可走至棧道取得。船型標為推定，真機待驗。
+
+### BK-10 | implementation | 22a825896c8c8c6f6ade005cbda3e23795c94035
+指令摘要：先驗低階關霧及高階水景，再加濕泥、草岸和共用蘆葦幾何。試走兩岸邊界，切換 Canvas 重點蘆葦，記錄繪製量。
+執行結果：高低與單檔開場抽樣五十二、五十一、五十次繪製，左右岸未越界，蘆葦複習一分。未宣告真機效能達標。
+
+### BK-13 | implementation | 22a825896c8c8c6f6ade005cbda3e23795c94035
+指令摘要：驗連續兩個三秒慢速視窗與細節切換遲滯，先取兩卡再注入缺解碼、限速與 WebGL 中斷。另從無 WebGL 開始取六卡，保留降級與續玩紀錄。
+執行結果：逐階降低 DPR、效果與細節，最後回簡模，Canvas 兩路可至六卡。夜景確認未誤判。僅本機提交，實體裝置未簽，整包不能放行。
+
+### BK-11 | implementation | b049b7fcbe6081060631f7234e29de8bb213cfa7
+指令摘要：從 bundle-d-astra（3327d02）開出 bundle-e-agy，採 TDD 與 Swarm 製作 BK-11 茅草屋與草寮共用 Blender 模組、高低階 GLB、開放草寮無隱形牆碰撞、整合模組介面與隔離預覽驗證，不改正式 index.html。
+執行結果：茅草屋 7636/4150 面與草寮 7856/4119 面各 3 材質，8 顆 GLB 零錯零警、雙建一致、11 項 T2 負例全攔截；隔離預覽通過門框 1.32m、草寮 7/7 棚內無牆、背景不計分、複習不重計與 GPU 釋放歸零。待 6.3 整合正式入口、真機與小卡獨審。
+
+### BK-12 | implementation | b049b7fcbe6081060631f7234e29de8bb213cfa7
+指令摘要：於 bundle-e-agy 採 TDD 與 Swarm 製作 BK-12 漁網與扁擔高低階 GLB、原樣鎖定 BK-03 陶罐 SHA-256 與權利署名、執行桌機滑鼠與 390×844 觸控防誤觸及操作錄影，不改正式 index.html。
+執行結果：漁網 6740/2828 面（60/60 開放網孔）、扁擔 4612/1934 面、原樣 BK-03 陶罐 1344 面（a610a703…），9 顆 GLB 零錯零警、雙建一致、13 項負例全攔截；桌機與 390 觸控 3/3 命中、6/6 空隙與網孔零誤開、附 WebM 錄影。待 6.3 整合、真機與小卡獨審。
+
+### BK-11 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 shelters-asset 因 Blender 4.2+ 移除 export_colors 失敗問題；改以 RNA 動態偵測匯出參數相容 4.0–4.5 LTS 與 5.x，補齊跨版本參數單測與版本感知比對，並於 manifest 與文件註明支援範圍，僅本機提交不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 12 檔與原 GLB 位元組一致（scriptSha256 更新），3 組 RNA 情境單測（4.0/4.1、4.2–5.x、最小 RNA）、8 顆 GLB 零錯零警、11 項 T2 負例及隔離預覽全通過。跨版實機仍待使用者筆電重跑確認，正式整合、真機與獨審待驗。
+
+### BK-12 | implementation | 56ccbf0961162628e55ed3dc1036cedf7211dcdf
+指令摘要：補正筆電實測 gear-asset 回報 carrying-pole.fixture.glb 與乾淨重建不一致；於 gear.py 同步 RNA 動態匯出參數相容 4.0–4.5 LTS 與 5.x，以乾淨重建重新發布 gear 資產並更新 manifest、source.json、provenance 與整合文件，保留 BK-03 陶罐鎖定且不 push、不合併。
+執行結果：Blender 4.0.2 乾淨重建發布 14 檔位元組全一致（含 carrying-pole.fixture.glb ebc3d5721b2a…），確認筆電差異屬跨版 Blender 序列化；已補 3 組 RNA 單測與版本感知檢查，9 顆 GLB 零錯零警、60/60 開放網孔、13 項負例與隔離預覽全通過。待正式整合、筆電跨版重測、真機與獨審。
+
+### BK-11 | implementation | a5ba88788e2ebbbf566e5f18cb4262381d16e0f5
+指令摘要：依裁示改測試不鎖版本，將 shelters-asset 貼圖跨版本／跨編碼器逐位元比對改為視覺等價判定（尺寸相同 512×512、R/G/B 平均色差 ≤ 3.0、標準差差 ≤ 3.0、色彩分布 1D Wasserstein-1 CDF L1 ≤ 4.0、63-bit 2D-DCT pHash 漢明距離 ≤ 6），補齊正反例自測並於文件註明，資產不動，逐項 commit 不 push。
+執行結果：本機無 Blender 通過 shelters-asset.mjs --hash-only（含貼圖視覺等價正反例自測）、gear-asset.mjs --hash-only 與 module-contract.test.mjs（16/16 PASS）；資產、管線、模組與 index.html 零更動，僅本機提交尚未推送。待筆電含 Blender 完整實跑、同版取證更新、正式整合、真機與獨審。
+
+### BK-11 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容、補正二 CRLF LF 正規化與 .gitattributes、補正三貼圖視覺等價判定）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：shelters-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、貼圖視覺等價正反例自測、茅草屋 7636/4150 面與草寮 7856/4119 面雙建一致），8 顆 GLB 驗證 0 errors / 0 warnings，隔離預覽 exit 0 且 GPU 釋放歸零（geometries=0、textures=0）。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
+
+### BK-12 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容與 gear 重建發布、補正二 CRLF LF 正規化與 .gitattributes）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：gear-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、漁網高低階 60/60 開放網孔、13 項負例與原子回滾），9 顆 GLB（含原樣鎖定 BK-03 陶罐 1344 面）驗證 0 errors / 0 warnings；桌機滑鼠與 390×844 觸控 3/3 命中、複習 3/3、6/6 空隙與網孔零誤開、署名排除 Tanit XR／CC-BY-NC-SA。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
+
+### BK-11 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 以 Draft PR #47 指定來源 8b29da2 和包 D 基準 3327d02 接入兩座可通行棚舍與四座不計分背景屋，保留榕樹改善，實測第一幕河面、棧道與遠帆，提交獨立分支及同版證據。
+執行結果：兩屋通行、開場可見像素與高低階切換通過，兩次切換各釋放 9/9 件舊資源。新版 Blender 重建及跨版貼圖比對通過。真機與五輪記憶體仍待驗。
+
+### BK-12 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 依 PR #47 契約接入漁網、扁擔和鎖定 BK-03 SHA 的陶罐，保留計分、複習與簡模降級，排除退件候選署名。
+執行結果：三物各自命中原卡，兩個網孔及兩處空隙無誤取，低階和 404 回退可操作。器物重建、13 項拒絕案例與陶罐原檔驗證通過。真機待驗。
+
+### BK-04 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 重建並核對離線單檔與正式版，驗證包 D 基準、PR #47 來源及整合後 40 張詞卡 ID 與內容一致，重播雙版路線。
+執行結果：單檔 780947 bytes，六份 DATA 雜湊一致，斷網重播 24 卡及 40 卡通過。受管瀏覽器下用單檔原文測試，直接檔案開啟與實機效能待驗。
+
+### BK-11 | implementation | a6338ac8a3b98a957b0a6ebde8dbd28afad84c62
+指令摘要：GPT-6.3 Astra 在原分支複驗兩棟主屋、四座無分數背景屋、開場構圖、逐級降級與切幕釋放。
+執行結果：調整測試慢幀視窗與追蹤範圍，正式品質門檻不變。564 組時序、兩座門框、開放工作區及高階降級通過。
+
+### BK-12 | implementation | a6338ac8a3b98a957b0a6ebde8dbd28afad84c62
+指令摘要：GPT-6.3 Astra 核對三物及 BK-03 陶罐鎖版、公開署名和三物防誤觸，檢查第一幕卸載。
+執行結果：三物各自命中，網孔及器物間隙無誤觸。跨視點與切至第二幕共追蹤九個模型，78 個資源各釋放一次。
+
+### BK-04 | implementation | a6338ac8a3b98a957b0a6ebde8dbd28afad84c62
+指令摘要：GPT-6.3 Astra 依 PR #47 指定來源再建離線單檔，與正式頁比對資料和簡模行為。
+執行結果：單檔 780947 bytes，重建無差異，六份 DATA 相同，離線場景可操作。真機、直接開檔及效能簽核待驗。
+
+### BK-38 | implementation | 891f9f58608da1f88e47f049fa8c1860ca24d62d
+指令摘要：以 agy 主責於獨立分支 bk-38-characters-agy 產製挑夫、漁夫、香客、商人四款清代台灣低多邊形人物 GLB（high/low）與緩慢 idle 動作，完整比照包 E 規格交付 manifest、史實／推定／示意標示、純 ES 模組契約、integration-astra.md、隔離預覽與工具證據，逐項 commit 不 push、不合併。
+執行結果：純 Node.js 管線（無 Blender、驗證器正則限 BK-01–37 已誠實揭露）產出 16 顆 GLB 與 7 張 256×256 貼圖；通過雙建一致、貼圖視覺等價正反例、16/16 gltf-validator 0 錯 0 警、12/12 負例攔截、契約測試 7/7 與 Playwright 預覽（不計分、穿透人物點中後方標靶 1/1、GPU 釋放歸零）及 6 張截圖視覺檢視補正。待 GPT-6.3 Astra 整合 index.html、驗證器擴充支援 BK-38、真機與獨審。

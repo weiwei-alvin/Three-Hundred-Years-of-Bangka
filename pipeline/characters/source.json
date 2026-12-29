@@ -1,0 +1,203 @@
+{
+  "schema_version": "bk38-characters-source/1.0",
+  "ticket": "BK-38",
+  "date": "2026-12-30",
+  "characters": [
+    {
+      "key": "porter",
+      "id": "shared-character-porter-v1",
+      "title": "清代台灣挑夫（肩挑竹扁擔與貨簍）",
+      "role_zh": "挑夫",
+      "role_en": "porter",
+      "act": 1,
+      "optional_reuse_acts": [3],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": ["commercial", "adapt", "web-redistribute", "AI-assisted"],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": ["skin-hair.png", "cloth-porter.png", "bamboo-wood.png"],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [0, 0, 0],
+      "collision_radius_m": 0.34,
+      "target_height_m": 1.72,
+      "placement": {
+        "act": 1,
+        "position": [7.0, 0, 1.5],
+        "rotation_y": -1.10,
+        "scale": 1.0
+      },
+      "optional_placements": [
+        {
+          "act": 3,
+          "position": [-4.4, 0, -9.2],
+          "rotation_y": 1.15,
+          "scale": 1.0,
+          "note": "第三幕剝皮寮商街西側可選配複用，避開中央轎子動畫軌道。"
+        }
+      ],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4.0,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，肩挑扁擔隨呼吸產生微幅上下與前後緩慢晃動（不移動座標）。"
+      },
+      "history": "推定：對應第一幕「Everything moved on shoulders before carts and cars.」與第三幕清領商街搬運脈絡。圓錐竹編斗笠、藍染粗布對襟短衫、挽袖、短褲、草鞋與腦後辮髮為清代台灣勞動者常見裝束之教學推定；確切色彩、貨簍編法與站位屬美術示意。",
+      "historical_classification": {
+        "fact": "18 至 19 世紀艋舺淡水河岸碼頭與商街仰賴人力肩挑貨物（米糧、茶葉、日常物資）接駁運輸；此背景脈絡對應既有第一幕扁擔與第三幕商街課程敘事。",
+        "inferred": "清代台灣苦力／挑夫著粗麻藍染短衫、捲褲、草鞋、竹編斗笠與辮髮，以弧形竹扁擔吊掛竹簍搬運，屬於同期社會勞動裝束之教學推定，非特定個人肖像或單件文物測繪。",
+        "illustrative": "第一幕河岸東側 [7.0, 0, 1.5] 站位、貨物布包色塊、低多邊形臉部簡化與 4.0 秒微晃循環動作屬課堂視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。"
+    },
+    {
+      "key": "fisherman",
+      "id": "act1-character-fisherman-v1",
+      "title": "清代淡水河岸漁夫（斗笠持網與魚簍）",
+      "role_zh": "漁夫",
+      "role_en": "fisherman",
+      "act": 1,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": ["commercial", "adapt", "web-redistribute", "AI-assisted"],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": ["skin-hair.png", "cloth-fisherman.png", "bamboo-wood.png"],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [0, 0, 0],
+      "collision_radius_m": 0.34,
+      "target_height_m": 1.71,
+      "placement": {
+        "act": 1,
+        "position": [-5.65, 0, -1.55],
+        "rotation_y": 0.72,
+        "scale": 1.0
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4.4,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，緩慢呼吸並輕微轉頭俯視手中捲收麻繩漁網（不移動座標）。"
+      },
+      "history": "推定：對應第一幕「The river fed the first settlement.」淡水河岸捕魚與曬網情境。靛藍粗布大襟短打、捲褲管、麻繩腰帶、寬簷竹編斗笠、辮髮與腰側魚簍為清代漢人漁民常見裝束之教學推定；本角色不代表第一幕全體河岸居民，另保留原住民族（凱達格蘭族）早於聚落興起之水域活動與交易脈絡。",
+      "historical_classification": {
+        "fact": "18 世紀初艋舺淡水河系具有漁撈、渡河與交易聚落機能；第一幕課程亦明示原住民族（凱達格蘭族）與早期漢人移墾者並存於河岸。",
+        "inferred": "清領初期至中葉淡水河岸漢人漁夫著靛藍／茶褐短打、捲褲管、寬簷斗笠、束腰麻繩，手持麻繩漁網與竹編魚簍，屬類型化教學推定；不以單一漢人漁夫取代原住民族漁撈與獨木舟脈絡。",
+        "illustrative": "第一幕西岸 [-5.65, 0, -1.55] 站位（鄰近曬網架左側不擋網孔）、漁網捲束簡化造型與 4.4 秒緩慢檢視動作屬場景視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。"
+    },
+    {
+      "key": "pilgrim",
+      "id": "act2-character-pilgrim-v1",
+      "title": "清代廟埕香客（長衫瓜皮帽持線香）",
+      "role_zh": "香客",
+      "role_en": "pilgrim",
+      "act": 2,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": ["commercial", "adapt", "web-redistribute", "AI-assisted"],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": ["skin-hair.png", "cloth-pilgrim.png", "incense-wood.png"],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [0, 0, 0],
+      "collision_radius_m": 0.32,
+      "target_height_m": 1.69,
+      "placement": {
+        "act": 2,
+        "position": [-4.85, 0, -0.25],
+        "rotation_y": 2.55,
+        "scale": 1.0
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 4.8,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，雙手合持線香於胸前，隨呼吸緩慢微幅欠身敬拜（不移動座標）。"
+      },
+      "history": "推定：對應第二幕龍山寺廟埕祭祀脈絡（1738 年動工、1740 年正殿落成，與「香火袋發光」傳說敘事區隔）。素雅灰藍長衫、玄色瓜皮帽、辮髮、布鞋與三炷線香為清代信眾參拜之教學推定；不主張清代所有信眾皆著同款長衫。",
+      "historical_classification": {
+        "fact": "艋舺龍山寺於 1738 年動工、1740 年正殿落成，為地方居民集資興建之信仰中心，廟埕具備持香祭拜活動；既有課程並將「香火袋夜光」明標為傳說。",
+        "inferred": "清代赴廟參拜信眾著素色大襟長衫、瓜皮帽、布鞋，雙手持線香向殿內致敬，屬於歷史生活情境之教學推定。",
+        "illustrative": "第二幕廟埕西側 [-4.85, 0, -0.25] 面向香爐與廟門之站位（避開香火袋視線與供桌/籤筒動線）、線香朱紅簡化色塊與 4.8 秒欠身循環動作屬教學示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。"
+    },
+    {
+      "key": "merchant",
+      "id": "act3-character-merchant-v1",
+      "title": "清領剝皮寮商人（長衫馬褂持算盤帳冊）",
+      "role_zh": "商人",
+      "role_en": "merchant",
+      "act": 3,
+      "optional_reuse_acts": [],
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / BK-38)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": ["commercial", "adapt", "web-redistribute", "AI-assisted"],
+      "source": "pipeline/characters/geometry.mjs",
+      "date": "2026-12-30",
+      "period": "Qing Taiwan 1700s-1800s (inferred)",
+      "evidence_level": "推定",
+      "cost": 0,
+      "texture": true,
+      "textures": ["skin-hair.png", "cloth-merchant.png", "incense-wood.png"],
+      "interactive": false,
+      "card": null,
+      "scoring": false,
+      "fallback": "none (ambient character omitted in simple/fallback mode)",
+      "anchor": [0, 0, 0],
+      "collision_radius_m": 0.33,
+      "target_height_m": 1.73,
+      "placement": {
+        "act": 3,
+        "position": [-3.95, 0, -2.60],
+        "rotation_y": 1.35,
+        "scale": 1.0
+      },
+      "optional_placements": [],
+      "motion": {
+        "type": "idle_loop",
+        "clip": "idle",
+        "duration_sec": 5.0,
+        "root_displacement_m": 0,
+        "description": "雙腳原地接地，手持算盤與帳冊，緩慢呼吸並輕微左右張望街市（不移動座標）。"
+      },
+      "history": "推定：對應第三幕 19 世紀清領剝皮寮商街（茶行、米行、算盤記帳）脈絡。米駝色長衫外罩深棗褐對襟馬褂、黑緞瓜皮帽、辮髮與木框算盤／帳冊為清末台灣店商服制之教學推定，嚴格排除日治洋裝與現代服飾元素。",
+      "historical_classification": {
+        "fact": "19 世紀剝皮寮為艋舺商街街區，以茶葉、米糧貿易與街屋店舖（前店後宅）為核心商業活動，店家日常使用算盤與帳冊計價。",
+        "inferred": "清代商行掌櫃或商人常著長衫外罩對襟馬褂、頭戴瓜皮帽並留辮髮，手持算盤與線裝帳冊；具體色調與配飾屬同期服制之教學推定。",
+        "illustrative": "第三幕街巷西側茶行前 [-3.95, 0, -2.60] 站位（避開中央轎子軌道與水井碰撞區）、簡化算盤珠色塊與 5.0 秒張望循環動作屬視覺示意。"
+      },
+      "changes": "純 Node.js 確定性程序化建模（@gltf-transform/core + meshoptimizer + sharp，零外部付費素材），3 組材質與 3 張 256×256 sRGB PNG 貼圖，內建 idle 循環動畫，輸出 parent/fixture/high/low 四階 GLB。"
+    }
+  ]
+}
