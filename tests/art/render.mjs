@@ -14,11 +14,19 @@ try{
   const offline=mode==='lite',errors=[];
   const p=await browser.newPage({viewport:shots?{width:1120,height:680}:{width:640,height:390},
     deviceScaleFactor:shots?1:.5});
-  p.on('pageerror',e=>errors.push(e.message));
+  p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   p.on('request',r=>{if(/^https?:/.test(r.url())&&(offline||!r.url().startsWith(server.baseUrl)))errors.push(r.url())});
   const html=fs.readFileSync(offline?'dist/bangka-lite.html':'index.html','utf8')
-    .replace('travel(1).catch','window.visitAct=travel;window.frameScene=()=>({scene,camera,renderer:render});travel(1).catch');
+    .replace('travel(1).catch',`
+      // Sample at 16 ms per frame so software-renderer latency cannot advance
+      // the temple's 4 s automatic pan while Playwright moves the pointer.
+      const nativeFrame=window.requestAnimationFrame;
+      let frameTime=0;
+      window.requestAnimationFrame=cb=>nativeFrame(t=>cb(cb===frame?(frameTime+=16):t));
+      window.visitAct=travel;
+      window.frameScene=()=>({scene,camera,renderer:render});
+      travel(1).catch`);
   if(offline){
     await p.context().setOffline(true);
     await p.setContent(html,{waitUntil:'domcontentloaded',timeout:90000});
@@ -90,6 +98,33 @@ try{
     if(act===4)assert.ok(light.sky[2]>light.sky[0]&&b>r,'cool market sky and key');
     assert.equal(await p.textContent('#score'),'0/10');
     assert.deepEqual(errors,[]);
+    const pose=()=>p.evaluate(()=>{const c=frameScene().camera;return [...c.position.toArray(),...c.quaternion.toArray(),c.fov]});
+    const before=await pose();
+    assert.equal(await p.getByRole('button',{name:/今昔對照/}).count(),1,'comparison entry');
+    await p.locator('#compare').click({timeout:60000});
+    await p.locator('#comparison[open]').waitFor({timeout:60000});
+    const delta=await p.evaluate(()=>{
+      const samples=[...document.querySelectorAll('#comparison canvas')].map(el=>{
+        const c=document.createElement('canvas').getContext('2d');
+        c.drawImage(el,0,0,64,48);
+        return c.getImageData(0,0,64,48).data;
+      });
+      const [a,b]=samples;
+      return a.reduce((sum,x,i)=>sum+Math.abs(x-b[i]),0)/a.length;
+    });
+    assert.ok(delta>5,'modern and historic images differ');
+    await shot(act+'-split');
+    const slider=p.getByRole('slider');
+    for(const [key,val] of [['Home','0'],['End','100']]){
+      await slider.press(key);
+      assert.equal(await slider.inputValue(),val);
+    }
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('#comparison',{state:'hidden'});
+    assert.deepEqual(await pose(),before);
+    assert.equal(await p.textContent('#score'),'0/10');
+    assert.deepEqual(errors,[]);
+    console.log('comparison',act,delta);
   }
   await p.close();
  }

@@ -94,6 +94,21 @@ button:disabled{opacity:.4;cursor:default}
 }
 @media(max-width:440px){#book svg{display:none}#era{max-width:calc(100% - 2 * var(--side) - 154px)}#tip{padding:10px}.sheet h2{font-size:34px}}
 @media(max-height:480px){#curtain .emblem,#eraZh{display:none}#stick{width:90px;height:90px}#era{max-width:min(55%,calc(100% - 2 * var(--side) - 154px))}}
+#compare{position:absolute;right:var(--side);top:calc(var(--top) + 74px);display:flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;border-radius:24px;font-size:14px;letter-spacing:1px}
+#compare svg{color:var(--gold);width:18px}
+#comparison{--cut:50%;position:fixed;margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;overflow:hidden;background:var(--pine);color:var(--ivory);touch-action:none}
+#comparison canvas,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#historic-view{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{cursor:ew-resize;opacity:0;touch-action:none}
+#divider{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--ivory);box-shadow:0 0 7px #172f3980}
+#divider span{display:grid;place-items:center;position:absolute;top:51%;transform:translate(-50%,-50%);border:2px solid var(--ivory);width:44px;height:44px;border-radius:50%;background:var(--pine);font-size:23px}
+#split:focus-visible+#divider span{outline:3px solid var(--gold);outline-offset:3px}
+#era-key,#back-to-era,#compare-hint{position:absolute;display:flex;align-items:center;font-size:14px;min-height:44px;padding:10px 15px;gap:12px}
+#era-key{top:var(--top);left:var(--side);pointer-events:none}
+#then-label{color:var(--gold);padding-right:12px;border-right:1px solid #fff6}
+#back-to-era{top:var(--top);right:var(--side)}
+#compare-hint{pointer-events:none;left:50%;transform:translateX(-50%);bottom:var(--bot);width:max-content;max-width:95%;text-align:center}
+@media(max-width:720px),(pointer:coarse){#compare{top:calc(var(--top) + 60px);padding:0 12px;font-size:13px}#era-key,#back-to-era,#compare-hint{font-size:12px;gap:8px;padding:9px 12px}}
 
 #license-notice p{font:12.5px/1.5 Arial,"PingFang TC","Microsoft JhengHei",sans-serif;margin:4px 0}
 </style>
@@ -113,12 +128,21 @@ button:disabled{opacity:.4;cursor:default}
 <button class="glass round" id="help" aria-label="How to explore 操作說明"><svg viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 0 1 9 0c0 3.6-4.5 3.3-4.5 6.5m0 4.2v.4" stroke-width="2.4"/></svg></button>
 <button class="glass round" id="full" aria-label="Toggle fullscreen 全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </div>
+<button id="compare" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4H2v16h7m6-16h7v16h-7M7 9l-3 3 3 3m10-6 3 3-3 3"/></svg>今昔對照</button>
 <div id="stick"><div id="knob"></div></div>
 <div id="tip" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Drag to look</span><span><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2-7 7-2zM13 14l6 6"/></svg> Click to discover</span><div id="mobiletip">Drag to look · Tap to discover</div></div>
 <div id="focusHint" class="glass" hidden></div>
 <button class="glass" id="retry-ferry" style="position:absolute;right:var(--side);top:42%;min-height:44px;padding:10px" hidden>重試載入渡口</button>
 <button id="next" hidden></button>
 </div>
+<dialog id="comparison" aria-label="今昔對照">
+<canvas id="today-view" aria-label="現代街景示意"></canvas><canvas id="historic-view" aria-label="歷史場景推定"></canvas>
+<input type="range" id="split" min="0" max="100" value="50" aria-label="歷史畫面比例">
+<div id="divider"><span>↔</span></div>
+<div class="glass" id="era-key"><span id="then-label"></span><span>今　現代示意</span></div>
+<div class="glass" id="compare-hint">左右拖曳看今昔　·　同機位教學示意</div>
+<button class="glass" id="back-to-era">返回探索　×</button>
+</dialog>
 <div id="label" hidden></div>
 <div id="mist" class="layer"></div>
 <div id="overlay" class="layer" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Bangka field notes"><button class="close round" aria-label="Close 關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button><div id="content"></div></section></div>
@@ -396,11 +420,11 @@ function softwareRenderer(surface){
    }else ctx.drawImage(mat.map.image,x-size/2,y-size/2,size,size);
    ctx.globalAlpha=1
  }
- function paint(){
+ function paint(world=scene){
    if(!picture)return;
    const started=performance.now();
    F=H*camera.projectionMatrix.elements[5]/2;
-   density=scene.fog.density**2;fog=scene.fog.color.clone().convertLinearToSRGB().multiplyScalar(255);
+   density=world.fog.density**2;fog=world.fog.color.clone().convertLinearToSRGB().multiplyScalar(255);
    sun.copy(light.position).normalize();depth.fill(0);
    const uni=sky.material.uniforms,high=uni.topC.value.clone().lerp(C(0x0b1930),night).convertLinearToSRGB(),
          low=uni.edge.value.clone().lerp(C(0x243655),night).convertLinearToSRGB();
@@ -410,7 +434,7 @@ function softwareRenderer(surface){
      for(let j=4*y*W,end=j+4*W;j<end;j+=4){rgba[j]=r;rgba[j+1]=g;rgba[j+2]=b;rgba[j+3]=255}
    }
    const transparent=[],sprites=[];
-   scene.traverseVisible(o=>{
+   world.traverseVisible(o=>{
      if(o===sky)return;
      if(o.isSprite||o.isPoints)sprites.push(o);
      else if(o.isMesh)o.material.transparent?transparent.push(o):drawMesh(o)
@@ -433,6 +457,7 @@ function softwareRenderer(surface){
 
 function useCanvas(){
  if(render?.software)return;
+ if(scene&&comparison.open)closeComparison();
  stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
  view.dataset.quality='canvas';
  if(shadowPlane)shadowPlane.visible=false;
@@ -507,6 +532,7 @@ function size(){
 }
 let queued=false,checkFrame=true;
 function scheduleResize(){
+ if(document.querySelector('#comparison').open)closeComparison();
  resizePending=true;checkFrame=true;
  if(queued)return;queued=true;
  requestAnimationFrame(()=>{queued=false;if(size()&&scene&&!document.hidden){updateScene(0);draw()}})
@@ -590,7 +616,7 @@ function mark(id,g,x,y,z,r,fn){
  let old=owner;owner={id:'act'+act+'-'+id,g,loc:V(x,y,z),r,parts:[],world:V()};items.push(owner);fn();owner=old
 }
 // Batch static triangles by material and word while keeping animated subtrees independent.
-function bake(root,cast=true){
+function bake(root,cast=true,decorations=null){
  root.updateWorldMatrix(true,true);
  const inv=root.matrixWorld.clone().invert(),batches=new Map(),p=V(),n=V(),M=new T.Matrix4(),N=new T.Matrix3();
  root.traverse(o=>{
@@ -625,8 +651,9 @@ function bake(root,cast=true){
  // Keep transforms of marker anchors, discard all primitive mesh nodes.
  let remove=[];root.traverse(o=>{if(o.isMesh)remove.push(o)});remove.forEach(o=>o.removeFromParent());
  for(const b of batches.values()){
- let geo=keep(new T.BufferGeometry());for(let [name,a,s] of [['position',b.pos,3],['normal',b.nor,3],['color',b.rgb,3],['uv',b.uv,2]])if(a.length)geo.setAttribute(name,new T.Float32BufferAttribute(a,s));
+ let geo=new T.BufferGeometry();(decorations||resources).push(geo);for(let [name,a,s] of [['position',b.pos,3],['normal',b.nor,3],['color',b.rgb,3],['uv',b.uv,2]])if(a.length)geo.setAttribute(name,new T.Float32BufferAttribute(a,s));
  let m=new T.Mesh(geo,b.mat);root.add(m);m.userData.item=b.item;
+ if(decorations)continue;
  // Extra trim never owns picking. The full trunk, hull and marked reeds stay in objects.
  if(b.detailLevel){
    m.name=b.item.id+'-trim-'+b.detailLevel;
@@ -1364,6 +1391,167 @@ function updateMarks(t){
  i.badge.material.opacity=(k?1:.9+.1*p)*(night&&i.id!=='act2-incense-pouch'?1-.93*night:1);
  }
 }
+// This illustration only exists during a pair of captures. Its batches never
+// enter the teaching world, ray list, collision map or random sequence.
+function cityView(disposables){
+ const now=new T.Scene(),town=group(0,0,0,0,now);
+ now.background=C(0xb6d9ee);now.fog=new T.FogExp2(0xcbe1ed,.019);
+ const sun=new T.DirectionalLight(0xfff3dd,2.48);
+ sun.position.set(-9,13,5);
+ now.add(sun,new T.HemisphereLight(0xd3eeff,0xc2ae9a,1.67));
+ const quay=act===1,streetView=act===3;
+ const asphalt=0x525d67,concrete=0xd1cbc1,ink=0x294258,line=0xf8efcd;
+ const accents=[0x087575,0xb94032,0xde9338,0x28517b,0x912e3e];
+ let state=584+act;
+ const sample=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ function slab(c,x,y,z,w,h,d){return box(town,c,x,y,z,w,h,d)}
+ function tree(x,z){
+   const h=2.7+sample()*1.4;
+   slab(0x5e5952,x,h*.43,z,.19,h*.86,.2);
+   for(let n=0;n<7;n++)blob(town,[0x34634d,0x517e47,0x89ac55][n%3],
+     x+cos(n*2.4)*.94,h+.55*(n%3),z+sin(n*2.4)*.8,1.26,1.05,1.2);
+   blob(town,0x596462,x+1,.034,z-.6,2,.026,1.12)
+ }
+ function lamp(x,z,side){
+   slab(ink,x,2.42,z,.09,4.84,.09);
+   slab(ink,x-.48*side,4.81,z,1.18,.11,.18);
+   slab(line,x-.84*side,4.73,z,.61,.07,.15)
+ }
+ // Staggered rooflines, service cores and shaded ribbon windows.
+ for(let row=0;row<2;row++)for(let i=-7;i<=7;i++){
+   const x=i*8+row*3,z=(quay?-46:-26)-row*13;
+   const h=7+sample()*13+row*7,w=5+sample()*3;
+   slab([0x9fadb6,0xb4a9a1,0x758c99,0xd6cbb7][(i+7)%4],x,h/2,z,w,h,7);
+   slab(0x657e8a,x-.7,h+.48,z,2.4,.96,3);
+   for(let j=2;j<h-.6;j+=2.2){
+     slab(0x436278,x,j,z+3.55,w-.8,1.2,.13);
+     slab(0xd7dbd8,x,j-.65,z+3.72,w-.6,.13,.53)
+   }
+   for(let k=-1;k<=1;k++)slab(0x9aabb0,x+k*w*.24,h/2,z+3.69,.14,h,.18)
+ }
+ if(quay){
+   slab(0x427e8b,0,-.27,-35,142,.2,66);
+   for(let i=0;i<170;i++)slab(i%2?0xa1cfcf:0x548f9b,62*sample()-31,-.163,-4-34*sample(),sample()*2,.01,.055);
+   slab(0x7d985e,0,-.13,15.5,100,.22,37);
+   slab(0x986255,0,0,3.55,88,.04,4.1);
+   for(let i=-14;i<=14;i++){
+     slab(line,i*3,.026,3.5,1.26,.01,.077);
+     slab(ink,i*3,.51,-2,.078,1.04,.08)
+   }
+   for(let y of [.42,.78,1.02])slab(ink,0,y,-2,84,.053,.06);
+   slab(0xb5baba,0,3.65,-26,112,.68,5);
+   slab(ink,0,4.12,-23.54,112,.33,.08);
+   for(let i=-3;i<=3;i++){
+     slab(0xa3acae,i*18-8,1.54,-26,1.53,3.78,3);
+     for(let j=0;j<18;j++){
+       const point=k=>[i*18-8+k,4.1+4.6*sin(k*PI/18),-23.6];
+       rod(town,0xbb4530,point(j),point(j+1),.16);
+       if(j%2)rod(town,ink,point(j),[i*18-8+j,4,-23.6],.039)
+     }
+   }
+   for(const s of [-1,1])for(let i=0;i<4;i++){
+     tree(s*(8.8+6*i),7.9);lamp(s*(6+i*7),.34,s)
+   }
+ }else{
+   slab(streetView?asphalt:0xa2998e,0,-.105,0,90,.2,90);
+   // Shared historic landmark, in its original world transform.
+   const landmark=items.find(i=>i.id==='act2-temple'||i.id==='act4-red-house');
+   for(const part of landmark?.parts||[]){
+     const copy=new T.Mesh(part.geometry,part.material);
+     copy.applyMatrix4(part.matrixWorld);now.add(copy)
+   }
+   if(streetView){
+     for(const s of [-1,1]){
+       slab(0xf3ce65,s*.1,.008,0,.08,.015,65);
+       slab(line,s*3.4,.006,0,.1,.01,65)
+     }
+     for(let i=-5;i<=5;i++)slab(line,i*.62,.014,6.5,.33,.01,2.1)
+   }else{
+     for(let i=-12;i<=12;i++){
+       slab(0x847c73,i*1.8,0,0,.035,.01,45);
+       slab(0x847c73,0,0,i*1.8,45,.01,.035)
+     }
+   }
+ }
+ // Street arcades line the original axis, with glazing, shop awnings,
+ // projecting blades, balconies, AC units and roof tanks.
+ for(const side of [-1,1]){
+   const offset=quay?21:streetView?6.5:12;
+   slab(concrete,side*(offset-1),.067,0,3.5,.15,66);
+   for(let i=-3;i<=4;i++){
+     const z=i*6;
+     if(quay&&z<2)continue;
+     const g=group(side*offset,0,z,-side*PI/2,town);
+     const floors=3+Math.floor(4*sample()),h=floors*2.96;
+     const wall=[0xc6b6a3,0xb0c3c2,0xab9488,0xe8decc,0xaeb8c1][(i+5+side)%5];
+     const accent=accents[(i+5-side)%5];
+     box(g,wall,0,h*.5,-3,5.99,h,6);
+     box(g,ink,0,1.51,.04,5.63,2.85,.1);
+     for(let k=-2;k<=2;k++){
+       box(g,0x608598,k*1.05,1.36,.12,.95,2.16,.08);
+       box(g,0xc2e3dd,k*1.05,1.31,.17,.93,.07,.03)
+     }
+     box(g,accent,0,2.68,.54,5.93,.57,1.18);
+     box(g,line,0,2.49,1.16,5.92,.061,.06);
+     box(g,wall,2.77,1.53,1.67,.41,3.06,.43);
+     box(g,concrete,0,3.1,1,6,.27,2);
+     for(let j=1;j<floors;j++){
+       const y=1.5+j*2.96;
+       for(let k=-1;k<=1;k++){
+         box(g,ink,k*1.84,y,.05,1.56,1.95,.1);
+         box(g,k===0?0x648799:0x446076,k*1.84,y+.12,.14,1.4,1.49,.1);
+         box(g,concrete,k*1.84,y,.24,.05,1.83,.09)
+       }
+       box(g,wall,0,y-1,.45,6,.22,1.04);
+       box(g,ink,0,y-.47,.94,5.85,.05,.05);
+       for(let k=-3;k<=3;k++)box(g,ink,k*.94,y-.68,.94,.036,.56,.04);
+       box(g,0xd6d2bd,-1.67,y-.59,.48,.94,.56,.62);
+       cyl(g,0x7a8785,-1.7,y-.58,.81,.21,.04).rotation.x=PI/2
+     }
+     box(g,accent,2.04,4.66,1.34,.77,2.62,.27);
+     for(let k=-1;k<=1;k++)box(g,line,2.04,4.66+k*.65,1.49,.32,.32,.032).rotation.z=PI/4;
+     cyl(g,0x929e9f,1.28,h+.78,-2,.74,1.56);
+     if(i%2===0)tree(side*(offset-2.13),z);
+     else lamp(side*(offset-2.23),z,side)
+   }
+ }
+ bake(town,false,disposables);
+ return now
+}
+const comparison=$('#comparison'),slider=$('#split');
+function setSplit(){comparison.style.setProperty('--cut',slider.value+'%')}
+slider.oninput=setSplit;
+function closeComparison(){
+ if(!comparison.open)return;
+ comparison.close();
+ for(const layer of comparison.querySelectorAll('canvas'))layer.width=layer.height=0;
+ skipTiming=true;last=performance.now();draw()
+}
+$('#back-to-era').onclick=closeComparison;
+comparison.oncancel=e=>{e.preventDefault();closeComparison()};
+$('#compare').onclick=()=>{
+ if(lock||!overlay.hidden||comparison.open)return;
+ resetInput();hideTip();
+ const saved=[],owned=[];
+ function capture(world,layer){
+   render.render(world,camera);
+   layer.width=screenCanvas.width;layer.height=screenCanvas.height;
+   layer.getContext('2d').drawImage(screenCanvas,0,0)
+ }
+ try{
+   for(const item of items)for(const marker of [item.ring,item.badge]){
+     if(marker.visible){saved.push(marker);marker.visible=false}
+   }
+   capture(scene,$('#historic-view'));
+   capture(cityView(owned),$('#today-view'));
+   $('#then-label').textContent='昔　'+['18 世紀初','1738','19 世紀','1908'][act-1];
+   slider.value=50;setSplit();comparison.showModal();slider.focus()
+ }finally{
+   for(const marker of saved)marker.visible=true;
+   for(const resource of owned)resource.dispose();
+   draw()
+ }
+};
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
  backgrounds.clear();resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
@@ -1543,6 +1731,7 @@ function joystick(e){
 stick.onpointerdown=e=>{if(lock||joy!==null)return;joy=e.pointerId;stick.setPointerCapture(joy);joystick(e);hideTip()};
 stick.onpointermove=joystick;stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=e=>{if(joy===e.pointerId){joy=null;joyX=joyY=0;$('#knob').style.transform=''}};
 addEventListener('keydown',e=>{
+ if(comparison.open)return;
  if(e.code==='Escape'&&!overlay.hidden){dismiss();return}
  if(!overlay.hidden||lock||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.code==='KeyJ'&&!e.repeat){journal(act);return}
@@ -1596,7 +1785,7 @@ function frame(now){
  last=now;
  if(document.hidden||!scene){skipTiming=true;return}
  if(resizePending&&!size())return;
- if(lock||!overlay.hidden){skipTiming=true;return}
+ if(lock||comparison.open||!overlay.hidden){skipTiming=true;return}
  if(!skipTiming)adapt(dt);
  skipTiming=false;
  elapsed+=min(dt,.35);walk(min(dt,.08));updateScene(dt);draw();
