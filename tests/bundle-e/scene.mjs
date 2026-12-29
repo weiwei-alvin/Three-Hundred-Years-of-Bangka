@@ -191,7 +191,7 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
    assert.equal(before.roots,9);
    assert.ok(before.mounted>0&&before.activeMeshes>0&&before.tracked>before.disposedOnce);
    await p.evaluate(()=>testScene.travel(2));
-   assert.match(await p.innerText('#epoch'),/^Act 2/);
+   assert.match(await p.textContent('#epoch'),/^Act 2/);
    const after=await p.evaluate(()=>releaseStats());
    console.log('Act 1 to 2',{before,after});
    assert.equal(after.mounted,0);
