@@ -1,0 +1,28 @@
+high hut 17 53184
+high jamb 24 64920
+high shed 17 46597
+high screen 14 46403
+effects {
+  count: 6,
+  before: 26576,
+  after: 26576,
+  freed: 0,
+  step: 2,
+  interactive: false,
+  stale: false
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: release both high detail meshes on effects downgrade
+    at file:///workspace/bangka/tests/art/walls.mjs:98:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

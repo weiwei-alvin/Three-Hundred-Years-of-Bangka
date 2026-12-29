@@ -1,0 +1,116 @@
+high visible fragments { river: 6722, pier: 1800, sailboat: 9444, canoe: 846 }
+high act1-thatched-hut 18 54429
+high act1-straw-shed 19 47887
+high act1-fishing-net 35 60784
+act1-fishing-net {
+  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],
+  hits: [
+    [ 'act1-fishing-net', 'act1-fishing-net' ],
+    [ null, null ],
+    [ null, null ]
+  ]
+}
+high act1-clay-pot 43 62069
+act1-clay-pot {
+  world: [ -2.16, 0.06, 4.62 ],
+  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]
+}
+high act1-carrying-pole 44 65355
+act1-carrying-pole {
+  world: [ 3.06, 0.06, 5.36 ],
+  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]
+}
+high low {
+  before: { geometries: 35, textures: 10 },
+  after: { geometries: 34, textures: 10 },
+  resources: 9,
+  disposed: 9
+} slow frames 138
+low simple {
+  before: { geometries: 34, textures: 10 },
+  after: { geometries: 28, textures: 6 },
+  resources: 9,
+  disposed: 9
+} slow frames 59
+low visible fragments { river: 6785, pier: 1792, sailboat: 9442, canoe: 854 }
+low act1-thatched-hut 16 47063
+low act1-straw-shed 16 39830
+low act1-fishing-net 32 52608
+act1-fishing-net {
+  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],
+  hits: [
+    [ 'act1-fishing-net', 'act1-fishing-net' ],
+    [ null, null ],
+    [ null, null ]
+  ]
+}
+low act1-clay-pot 39 53797
+act1-clay-pot {
+  world: [ -2.16, 0.06, 4.62 ],
+  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]
+}
+low act1-carrying-pole 41 50456
+act1-carrying-pole {
+  world: [ 3.06, 0.06, 5.36 ],
+  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]
+}
+Act 1 to 2 {
+  before: {
+    roots: 9,
+    mounted: 1,
+    tracked: 78,
+    disposedOnce: 69,
+    activeMeshes: 6
+  },
+  after: {
+    roots: 9,
+    mounted: 0,
+    tracked: 78,
+    disposedOnce: 78,
+    activeMeshes: 0
+  }
+}
+lite visible fragments { river: 6677, pier: 1884, sailboat: 9448, canoe: 835 }
+lite act1-thatched-hut 14 47643
+lite act1-straw-shed 15 40913
+lite act1-fishing-net 29 53480
+act1-fishing-net {
+  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],
+  hits: [
+    [ 'act1-fishing-net', 'act1-fishing-net' ],
+    [ null, null ],
+    [ null, null ]
+  ]
+}
+lite act1-clay-pot 35 54597
+act1-clay-pot {
+  world: [ -2.16, 0.06, 4.62 ],
+  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]
+}
+lite act1-carrying-pole 36 50221
+act1-carrying-pole {
+  world: [ 3.06, 0.06, 5.36 ],
+  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]
+}
+broken visible fragments { river: 6673, pier: 1884, sailboat: 9446, canoe: 841 }
+broken act1-thatched-hut 16 47647
+broken act1-straw-shed 17 40917
+broken act1-fishing-net 31 53484
+act1-fishing-net {
+  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],
+  hits: [
+    [ 'act1-fishing-net', 'act1-fishing-net' ],
+    [ null, null ],
+    [ null, null ]
+  ]
+}
+broken act1-clay-pot 37 54601
+act1-clay-pot {
+  world: [ -2.16, 0.06, 4.62 ],
+  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]
+}
+broken act1-carrying-pole 38 50225
+act1-carrying-pole {
+  world: [ 3.06, 0.06, 5.36 ],
+  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]
+}

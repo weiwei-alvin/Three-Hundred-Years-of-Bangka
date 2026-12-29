@@ -1,0 +1,3 @@
+threshold 24 passed
+threshold 30 passed
+threshold 55 passed

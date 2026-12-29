@@ -1,0 +1,33 @@
+✔ actual wattle depth, stronger door posts, clear entrance and work bay (507.529425ms)
+✖ clay under eaves and at ground is darker than the exposed wall (60.347321ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 583.780544
+
+✖ failing tests:
+
+test at tests/art/wattle.test.mjs:23:1
+✖ clay under eaves and at ground is darker than the exposed wall (60.347321ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(light(2.02)<.58*mid&&light(.04)<.65*mid)
+
+      at TestContext.<anonymous> (file:///workspace/bangka/tests/art/wattle.test.mjs:33:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,16 @@
+high temple 19 74864
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: temple entrance lacks relief
+    at file:///workspace/bangka/tests/art/walls.mjs:74:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

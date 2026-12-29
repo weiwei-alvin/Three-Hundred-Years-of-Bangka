@@ -1,0 +1,58 @@
+shelters.py export kwargs compat: PASS
+shelters.py scriptSha256 & manifest LF/CRLF consistency: PASS
+shelters textures visual-equivalence check (positive + negative): PASS
+prune: Removed types... Node (1)
+prune: Removed types... Node (1)
+prune: Removed types... Accessor (3)
+prune: Removed types... Node (1)
+prune: Removed types... Node (1)
+prune: Removed types... Accessor (3)
+prune: Removed types... Node (1)
+prune: Removed types... Node (1)
+prune: Removed types... Accessor (3)
+prune: Removed types... Node (1)
+prune: Removed types... Node (1)
+prune: Removed types... Accessor (3)
+Cross-version / cross-encoder check: Blender local 4.3.2 vs published 4.0.2; textures byte-identical=true
+  thatch.png visual equivalence: PASS {
+  width: 512,
+  height: 512,
+  meanDiff: [ 0, 0, 0 ],
+  stdDiff: [ 0, 0, 0 ],
+  distributionEmd: [ 0, 0, 0 ],
+  phashDistance: 0
+}
+  timber.png visual equivalence: PASS {
+  width: 512,
+  height: 512,
+  meanDiff: [ 0, 0, 0 ],
+  stdDiff: [ 0, 0, 0 ],
+  distributionEmd: [ 0, 0, 0 ],
+  phashDistance: 0
+}
+  plaster-rope.png visual equivalence: PASS {
+  width: 512,
+  height: 512,
+  meanDiff: [ 0, 0, 0 ],
+  stdDiff: [ 0, 0, 0 ],
+  distributionEmd: [ 0, 0, 0 ],
+  phashDistance: 0
+}
+shelters-asset.mjs: ALL PASS {
+  thatchedHut: {
+    highTris: 7636,
+    lowTris: 4150,
+    highBytes: 994716,
+    lowBytes: 881980,
+    sha256High: '361330a42130c477044048562c5a5663a2cda2ca85dd80993d035f7b74c183f3',
+    sha256Low: '34f6d2bf15ad912236530c391eaeeaeb71e7ce152a71c2a4208906a0281ff556'
+  },
+  strawShed: {
+    highTris: 7856,
+    lowTris: 4119,
+    highBytes: 1009852,
+    lowBytes: 878996,
+    sha256High: 'adc32317cc77dd8d7fb2a8ee91f7c34fa55d9f9efa1f05d000e1611c06b201da',
+    sha256Low: '24910ac03ae9e638eab05b7f896d1e518ebe1e6e6d660f936e56bcaddfbf5ca3'
+  }
+}

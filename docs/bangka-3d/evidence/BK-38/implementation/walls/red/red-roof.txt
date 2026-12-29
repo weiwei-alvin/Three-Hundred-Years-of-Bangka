@@ -1,0 +1,31 @@
+✔ actual wattle depth, stronger door posts, clear entrance and work bay (430.771068ms)
+✔ clay under eaves and at ground is darker than the exposed wall (28.684137ms)
+✖ deep irregular thatch along both slopes leaves headroom above the path (81.939792ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 578.696076
+
+✖ failing tests:
+
+test at tests/art/wattle.test.mjs:36:1
+✖ deep irregular thatch along both slopes leaves headroom above the path (81.939792ms)
+  AssertionError [ERR_ASSERTION]: broken drip line and visible roof thickness
+      at TestContext.<anonymous> (file:///workspace/bangka/tests/art/wattle.test.mjs:49:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

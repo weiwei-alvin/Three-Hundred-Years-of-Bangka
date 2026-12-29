@@ -1,0 +1,21 @@
+✔ actual wattle depth, stronger door posts, clear entrance and work bay (724.913597ms)
+✔ clay under eaves and at ground is darker than the exposed wall (81.528307ms)
+✔ deep irregular thatch along both slopes leaves headroom above the path (131.698042ms)
+✖ plaster mottling is repeatable with fine variation and no dominant stripe direction (7.616713ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 983.625619
+
+✖ failing tests:
+
+test at tests/art/wattle.test.mjs:54:1
+✖ plaster mottling is repeatable with fine variation and no dominant stripe direction (7.616713ms)
+  TypeError: plasterGrain is not a function
+      at TestContext.<anonymous> (file:///workspace/bangka/tests/art/wattle.test.mjs:56:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
