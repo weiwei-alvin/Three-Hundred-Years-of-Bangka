@@ -4,12 +4,13 @@ export function shelterFinish(T,shed,detail){
   const pos=[],rgb=[],uv=[];
   let seed=shed?821:349;
   const noise=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  let roofing=false;
   const dye=new T.Color();
   const vertex=([x,y,z],light)=>{
     pos.push(x,y,z);
     // Baked ambient occlusion in linear space. Leave sun-facing mid-wall
     // warm, with a broad transition into the deep roof overhang.
-    if(y<2.7){
+    if(!roofing){
       const smooth=t=>t*t*(3-2*t);
       const foot=Math.min(1,y/.32);
       const eave=Math.min(1,Math.max(0,(y-1.28)/.97));
@@ -105,6 +106,45 @@ export function shelterFinish(T,shed,detail){
     const beam=(x,y,z)=>[x,y,1.85+z];
     for(const [y,z,h,d] of [[2.08,-.1,2.08,.20],[2.08,.20,2.26,.20],[2.26,.20,2.3,.13],[2.3,.13,2.59,.13]])
       face(y>=2.3?0xad7643:bark,beam(-.95,y,z),beam(.95,y,z),beam(.95,h,d),beam(-.95,h,d));
+  }
+  // Closed bundles at the drip edge. Each has a sloping top, a deep cut
+  // end and a dark underside. A second staggered course breaks the seam.
+  roofing=true;
+  for(const s of [-1,1]){
+    const count=detail?42:23;
+    for(let i=0;i<count;i++){
+      const left=6.38*i/count-3.19,right=left+6.38/count+.013;
+      const clear=Math.abs((left+right)/2)<1.5;
+      const z=2.68+.16*noise(),end=clear?2.19+.1*noise():2.055+.19*noise();
+      const tint=[0xc89145,0xc28d4c,0xdba958,0xbb8041,0xd1a055][i%5];
+      const uneven=.075*noise(),lift=.072*noise();
+      const section=(x,k)=>[
+        [x,2.83+lift,2.12*s],
+        [x,end+.17+uneven*k,(z+.023*k)*s],
+        [x,end-.025*k,(z-.055)*s],
+        [x,2.56,2.04*s]
+      ];
+      const a=section(left,0),b=section(right,1);
+      for(let j=0;j<4;j++){
+        const next=(j+1)%4;
+        face(tint,a[j],b[j],b[next],a[next],[1,.73,.36,.47][j]);
+      }
+      face(tint,...a,.69);face(tint,...b,.69);
+      // Loose straw tips vary in both length and direction. No straight
+      // alpha-cut silhouette, even from below the eaves.
+      for(let j=0;j<(detail?6:3);j++){
+        const x=left+(right-left)*noise(),drift=(noise()-.5)*.09;
+        const tip=Math.max(clear?2.09:1.87,end-.032-noise()*.19);
+        const cap=(z+.04)*s,foot=(z+.075*noise())*s;
+        face(j%2?0xe2b568:tint,[x-.021,end+.22,cap],[x+.021,end+.22,cap],
+          [x+drift+.005,tip,foot],[x+drift-.005,tip+.016,foot],.81+noise()*.29);
+      }
+      if(detail){
+        const cut=2.64+noise()*.15;
+        face(tint,[left,3.35,1.58*s],[right,3.35,1.58*s],
+          [right,cut,2.34*s],[left,cut+.054,2.32*s],.89+noise()*.22);
+      }
+    }
   }
   const geometry=new T.BufferGeometry();
   for(const [key,a,n] of [['position',pos,3],['color',rgb,3],['uv',uv,2]])

@@ -32,3 +32,21 @@ test('clay under eaves and at ground is darker than the exposed wall',()=>{
  const mid=light(1.25);
  assert.ok(light(2.02)<.58*mid&&light(.04)<.65*mid);
 });
+
+test('deep irregular thatch along both slopes leaves headroom above the path',()=>{
+ for(const detail of [true,false]){
+   const a=shelterFinish(T,false,detail).attributes.position;
+   for(const s of [-1,1]){
+     const ends=new Set();
+     let lowest=Infinity,highest=0;
+     for(let i=0;i<a.count;i++){
+       if(a.getZ(i)*s<2.51)continue;
+       const y=a.getY(i);
+       if(Math.abs(a.getX(i))<=.66)assert.ok(y>=2.08);
+       if(y<2.24)ends.add(Math.round(y*100));
+       lowest=Math.min(lowest,y);highest=Math.max(highest,y);
+     }
+     assert.ok(ends.size>=9&&highest-lowest>.38,'broken drip line and visible roof thickness');
+   }
+ }
+});
