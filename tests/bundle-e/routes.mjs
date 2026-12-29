@@ -72,7 +72,12 @@ for(const version of process.argv.length>2?process.argv.slice(2):['web','lite'])
  if(offline)await p.context().setOffline(true);
  await p.addInitScript({path:'tests/bk01/probe.js'});
  const start=Date.now();
- await p.goto(offline?pathToFileURL(lite).href:server.baseUrl+'/?pier=high',{waitUntil:'domcontentloaded',timeout:120000});
+ if(offline&&process.env.OFFLINE_CONTENT){
+   // Managed Chromium may prohibit file: navigation. Use the same offline
+   // document injection as the river mask suite, without changing its bytes.
+   await p.evaluate(fs.readFileSync('tests/bk01/probe.js','utf8'));
+   await p.setContent(fs.readFileSync(lite,'utf8'),{waitUntil:'domcontentloaded',timeout:120000});
+ }else await p.goto(offline?pathToFileURL(lite).href:server.baseUrl+'/?pier=high',{waitUntil:'domcontentloaded',timeout:120000});
  const click=sel=>p.evaluate(s=>document.querySelector(s).click(),sel);
  const ready=(act=1)=>p.waitForFunction(a=>document.querySelector('#curtain').hidden&&document.querySelector('#epoch').textContent.startsWith('Act '+a),act,{timeout:120000});
  await ready();
