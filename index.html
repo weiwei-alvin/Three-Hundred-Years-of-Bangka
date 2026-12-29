@@ -793,7 +793,7 @@ function ground(){
  for(let i=0;i<65000;i++){
    const dark=rand()<.5,j=(rand()*65536|0)*4;
    dots.data[j]=dark?46:255;dots.data[j+1]=dark?31:244;dots.data[j+2]=dark?18:198;
-   dots.data[j+3]=rand()*rand()*109;rand();rand()
+   dots.data[j+3]=rand()*rand()*109;rand()
  }
  speck.putImageData(dots,0,0);
  ctx.fillStyle=ctx.createPattern(speck.canvas,'repeat');ctx.fillRect(0,0,1536,1536);
