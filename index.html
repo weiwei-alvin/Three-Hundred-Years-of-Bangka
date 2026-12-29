@@ -654,6 +654,7 @@ function bake(root,cast=true,decorations=null){
    }else b.uv.push(.03,.97);
    // Darken feet, column bases and the underside of deep eaves.
    shade*=.76+.24*clamp(p.y*2.2,0,1);
+   if(o.userData.fade)shade*=o.userData.fade[Number(attr.position.getY(i)>0)];
    shade*=1+.13*min(n.y,0)
  }else if(attr.uv)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
  b.rgb.push(col.r*shade,col.g*shade,col.b*shade);
@@ -794,6 +795,24 @@ function groundContacts(ctx,earth){
    for(const [p,a] of [[0,0],[.27,.23],[.5,.82],[.73,.23],[1,0]])
      fade.addColorStop(p,'rgba(33,20,15,'+a+')');
    ctx.fillStyle=fade;ctx.fillRect(x-w/2,z-depth,w,2*depth)
+ }
+ if(act===2){
+   strip(0,-3.82,15.4,.57);
+   ctx.save();ctx.rotate(Math.PI/2);
+   for(const s of [-1,1])strip(0,16.79*s,43,.72);
+   ctx.restore()
+ }else if(act===3){
+   ctx.save();ctx.rotate(Math.PI/2);
+   for(const s of [-1,1]){
+     strip(0,7*s,54,.84);
+     for(let i=-4;i<=4;i++)stamp(6*i-s*2.8,4.89*s,.72,.68,.89)
+   }
+   ctx.restore()
+ }else if(act===4){
+   strip(0,-14,29,.74);
+   ctx.save();ctx.translate(0,-9);
+   for(let i=0;i<8;i++){strip(0,6.09,5.18,.8);ctx.rotate(Math.PI/4)}
+   ctx.restore()
  }
  if(earth)for(const {placement:{position:[x,,z],rotY},variant} of bankAssets?.shelters||[]){
    ctx.save();ctx.translate(x,z);ctx.rotate(-rotY);
@@ -1193,6 +1212,100 @@ function stall(x,z,a,herb,idx){
  }
  }
  if(idx===0)mark(herb?'herb-stall':'stall',g,0,.08,1.42,.84,build);else build()
+}
+// Projecting joinery and masonry use one unpickable batch per district.
+// Keep the teaching model intact, including its signed brick and its posts.
+function facadeRelief(){
+ const root=group();root.name='facade-relief';
+ const band=(g,c,x,y,z,w,h,d,top=.42,bottom=1)=>{
+   box(g,c,x,y,z,w,h,d).userData.fade=[bottom,top]
+ };
+ const sides=[-1,1];
+ if(act===2){
+   const g=group(0,0,-9,0,root);
+   for(const x of [-4.12,0,4.12]){
+     band(g,red,x,3.54,4.4,3.62,.47,.062,.19);
+     box(g,oak,x,3.73,4.63,3.75,.13,.34);
+     for(const s of sides){
+       const dx=x+s*.87;
+       band(g,0x7a2217,dx,.84,4.53,1.68,.77,.085,.98,.43);
+       band(g,0xc5542b,dx,.85,4.58,1.38,.47,.07,.53);
+       for(const y of [.52,1.18])box(g,oak,dx,y,4.6,1.69,.084,.1);
+       for(const off of [-.74,.74])box(g,wood,dx+off,.85,4.6,.08,.63,.1);
+       box(g,brass,dx,.85,4.64,.23,.23,.06).rotation.z=PI/4;
+       box(g,red,x+s*1.77,2.08,4.56,.16,3.27,.26);
+       box(g,brass,x+s*1.69,2.08,4.68,.027,3.27,.045)
+     }
+   }
+   for(const s of sides){
+     const p=group(s*17,0,0,-s*PI/2,root);
+     band(p,0xb54524,0,2.72,.21,43,.88,.052,.21);
+     band(p,stone,0,.32,.23,43,.64,.16,1,.27);
+     box(p,0x58463d,0,3.03,.29,43,.13,.23);
+     for(let x=-20;x<=20;x+=4){
+       box(p,0x802b20,x,1.62,.29,.36,2.97,.26);
+       box(p,teal,x,2.95,.34,.55,.24,.32);
+       box(p,stone,x,.42,.32,.54,.84,.33)
+     }
+   }
+ }else if(act===3){
+   for(const s of sides)for(let i=-4;i<=4;i++){
+     const g=group(8.55*s,0,i*6,-s*PI/2,root);
+     band(g,0x652c1a,0,2.82,1.68,5.51,.53,.055,.18);
+     box(g,oak,0,3.04,1.79,5.7,.14,.33);
+     for(const side of sides){
+       if(i%3===1){
+         // Closed paired leaves only. Keep the tea and rice counters open.
+         const leaf=.79*side;
+         for(const y of [.15,.88,2.41])box(g,oak,leaf,y,1.724,1.53,.09,.13);
+         for(const offset of [-.72,.72])box(g,wood,leaf+offset,1.29,1.7,.08,2.4,.10);
+         band(g,0x9a552f,leaf,.52,1.7,1.3,.51,.056,.58,.94);
+         box(g,iron,.2*side,1.42,1.72,.18,.18,.084).rotation.z=PI/4;
+         blob(g,brass,.2*side,1.43,1.79,.044,.044,.05);
+         hoop(g,brass,.2*side,1.35,1.8,.076,.014)
+       }
+       const x=side*2.13;
+       band(g,0x854126,x,.45,1.69,1.05,.82,.083,1,.4);
+       for(const y of [.15,.88])box(g,oak,x,y,1.75,1.12,.09,.15);
+       for(const offset of [-.45,0,.45])box(g,wood,x+offset,.52,1.74,.059,.68,.105);
+       box(g,wood,side*2.67,1.54,1.72,.145,3.04,.24)
+     }
+     for(const [y,w] of [[.1,.66],[.76,.64],[.88,.57],[3.04,.58],[3.18,.71]])
+       band(g,y>2?wood:stone,-2.8,y,3.66,w,.13,w,1,.45);
+     band(g,0xa1482c,0,5.71,3.7,6,.25,.035,.25);
+     box(g,oak,0,3.85,3.86,6,.1,.44);
+     for(const x of [-1.71,0,1.71]){
+       box(g,wood,x,5.61,3.84,1.51,.12,.3);
+       for(const side of sides)box(g,wood,x+.69*side,4.74,3.79,.081,1.72,.23)
+     }
+   }
+ }else{
+   each(8,i=>{
+     const p=group(0,0,-9,i*PI/4,root);
+     // Separate arch stones, a dropped keystone and a stepped spring course.
+     each(19,j=>{
+       const angle=(j-9)*PI/19,key=j===9;
+       box(p,key?cream:j%2?0xe8bf8e:0xd4a377,1.79*sin(angle),2.12+1.79*cos(angle),
+         key?6.23:6.15,.265,key ? .39 : .22,key ? .29 : .19).rotation.z=-angle
+     });
+     for(const s of sides){
+       for(const y of [.48,2.12])box(p,cream,1.78*s,y,6.16,.42,.17,.32);
+       for(const y of [.29,3.83,5,8.27])band(p,0xe6ba89,s*2.34,y,6.19,.51,.24,.35,1,.47);
+       for(let j=1;j<=8;j++)band(p,0xb15b3c,s*2.34,.17+j*.89,6.25,.344,.7,.06,.52)
+     }
+     for(const y of [4.93,8.78]){
+       band(p,0x993f2a,0,y-.19,6.041,4.33,.36,.031,.21);
+       box(p,0xd19c72,0,y,6.15,4.32,.11,.2)
+     }
+   });
+   const hall=group(0,0,-18,0,root);
+   band(hall,0xa74931,0,4.24,4.01,29,.67,.046,.19);
+   for(let j=-5;j<=5;j++){
+     box(hall,cream,j*2.53,4.58,4.14,2.32,.12,.33);
+     for(const side of sides)box(hall,0xd39974,j*2.53+side*.96,2.84,4.16,.31,.17,.25)
+   }
+ }
+ bake(root,false,resources)
 }
 function temple(){
  const tree=banyan(-6.3,4.4);
@@ -1652,7 +1765,7 @@ function build(a){
  shadow=canvas(shadowSize);shadow.translate(shadowSize/2,shadowSize/2);shadow.scale(shadowSize/64,shadowSize/64);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
  matte.map=render.software?null:fibreMap();
- landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
+ landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);if(a>1)facadeRelief();shadows();markers();
  // Recompute even if the preceding act had exactly the same viewport.
  fitCamera();
  if(items.length!==10||!DATA.cards.filter(c=>c.act===a).every(c=>items.find(i=>i.id===c.id&&i.parts.length)))throw Error('Unmatched vocabulary');

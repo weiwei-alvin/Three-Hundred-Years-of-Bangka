@@ -17,6 +17,20 @@ const fixture=`
    look=angles.y;pitch=angles.x;updateScene(0);draw();
  };
  window.readyAt=(id,level)=>objects.some(m=>m.userData.cardId===id&&m.userData.bundleE?.lod===level);
+ window.relief=()=>{
+   const root=scene.getObjectByName('facade-relief');
+   const batch=root?.children.find(o=>o.isMesh);
+   if(!batch||objects.includes(batch))return false;
+   const {position,color}=batch.geometry.attributes;
+   // Check the visible entrance, not just the number of primitives.
+   const depths=new Set(),tones=new Set();
+   for(let i=0;i<position.count;i++){
+     const x=position.getX(i),z=position.getZ(i);
+     if(!(act===2?x>2&&x<6&&z>-4.75:act===3?x>4&&x<7.2&&z>3&&z<9:z>-3&&Math.abs(x)<2.54))continue;
+     depths.add(Math.round(100*(act===3?x:z)));tones.add(color.getX(i))
+   }
+   return depths.size>=5&&tones.size>=6;
+ };
  window.stats=()=>({...render.info.render,quality:view.dataset.quality});
 `;
 const hut='act1-thatched-hut',shed='act1-straw-shed';
@@ -46,6 +60,7 @@ try{
    await p.waitForSelector('#curtain',{state:'hidden',timeout:90000});
    if(!lite)await p.waitForSelector('[data-ferry=ready]',{timeout:60000});
    for(const [name,eye,target,id,act] of views){
+     if(process.env.ACT&&act!==+process.env.ACT)continue;
      if(level!=='high'&&!['hut','screen'].includes(name))continue;
      if(act)await p.evaluate(n=>visitAct(n),act);
      const args=[eye,target,id];
@@ -56,6 +71,7 @@ try{
      }
      const metrics=await p.evaluate(()=>stats());
      console.log(level,name,metrics.calls,metrics.triangles);
+     if(act)assert.ok(await p.evaluate(()=>relief()),name+" entrance lacks relief");
      if(id){
        assert.ok(metrics.calls<=(level==='low'?70:100));
        assert.ok(metrics.triangles<=(level==='low'?85000:150000));
