@@ -422,6 +422,7 @@ function useCanvas(){
  stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
  view.dataset.quality='canvas';
  if(shadowPlane)shadowPlane.visible=false;
+ if(scene)matte.map=null;
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -526,8 +527,37 @@ function geometry(key,fn){if(!cache.has(key)){let g=fn();cache.set(key,g.index?g
 const cube=geometry('cube',()=>new T.BoxGeometry()),ball=geometry('ico',()=>new T.IcosahedronGeometry(1,0)),orb=geometry('orb',()=>new T.IcosahedronGeometry(1,1)),plain=geometry('plane',()=>new T.PlaneGeometry()),matte=new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),lit=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
 const wood=0x75442a,oak=0xa77242,dark=0x432b23,brass=0xe2ac53,cream=0xffe6ac,red=0xb03724,teal=0x2f625c,iron=0x293535,stone=0x948e7e;
 const group=(x=0,y=0,z=0,rot=0,parent=scene)=>{let g=new T.Group();parent.add(g);g.position.set(x,y,z);g.rotation.y=rot;return g};
+// One 512px map for all the matte batches. The white patch leaves paint,
+// foliage and metal unchanged. No extra meshes or per-piece materials.
+const timber=new Set([wood,oak,dark,0x54412a,0x54412c,0x986035,0xb48749,0xaf8547,0x945932,0xc58e52,0xad7340,0xa76734,0x884929,0x733526,0x8a4024]);
+function fibreMap(){
+ const c=canvas(512),data=c.createImageData(512,512),a=data.data;
+ // Local seed: texture detail must never move a seeded teaching prop.
+ let state=718;
+ const noise=()=>((state=Math.imul(state,1664525)+1013904223>>>0)>>>24)/256;
+ const stalks=Array.from({length:520},()=>noise());
+ for(let y=0,i=0;y<512;y++){
+   const sway=2.5*sin(y*.026)+.6*sin(y*.084);
+   for(let x=0;x<512;x++,i+=4){
+     let level;
+     if(y<256){
+       const knot=max(0,1-((x-177)**2/1600+(y-128)**2/4096));
+       const u=x+sway+16*knot*knot;
+       level=226+13*sin(u*.44)+12*sin(u*1.71)+24*(noise()-.5)-42*knot;
+       if(sin(u*1.15)>.92)level-=28;
+     }else{
+       const strand=Math.floor(4+x+.45*sway);
+       level=170+80*stalks[strand]+18*(noise()-.5)+15*sin(strand*.21);
+       if(y%112<4)level-=42;
+     }
+     if(x<32&&y<32)level=255;
+     a[i]=a[i+1]=a[i+2]=level;a[i+3]=255
+   }
+ }
+ c.putImageData(data,0,0);return texture(c)
+}
 function put(g,geo,col,x,y,z,w=1,h=1,d=1,mat=matte){
- const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.userData={col:C(col),item:owner};g.add(m);return m
+ const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.userData={col:C(col),item:owner,timber:timber.has(col)};g.add(m);return m
 }
 const box=(g,c,x,y,z,w,h,d,m)=>put(g,cube,c,x,y,z,w,h,d,m);
 const blob=(g,c,x,y,z,w,h,d,m,detail=0)=>put(g,detail?orb:ball,c,x,y,z,w,h,d,m);
@@ -557,7 +587,25 @@ function bake(root,cast=true){
  M.multiplyMatrices(inv,o.matrixWorld);N.getNormalMatrix(M);
  for(let i=0;i<attr.position.count;i++){
  p.fromBufferAttribute(attr.position,i).applyMatrix4(M);n.fromBufferAttribute(attr.normal,i).applyNormalMatrix(N);
- b.pos.push(p.x,p.y,p.z);b.nor.push(n.x,n.y,n.z);b.rgb.push(col.r,col.g,col.b);if(attr.uv)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
+ b.pos.push(p.x,p.y,p.z);b.nor.push(n.x,n.y,n.z);
+ let shade=1;
+ if(b.mat===matte){
+   const isWood=o.userData.timber&&attr.uv;
+   if(o.userData.straw){
+     const corner=i%6;
+     b.uv.push(corner===1||corner===2||corner===4?.995:.005,corner===0||corner===1||corner===3?.49:.012);
+     shade=1.22
+   }else if(isWood){
+     const along=o.scale.x>o.scale.y;
+     b.uv.push(.005+.99*(along?attr.uv.getY(i):attr.uv.getX(i)),.51+.48*(along?attr.uv.getX(i):attr.uv.getY(i)));
+     shade=1.17
+   }else b.uv.push(.03,.97);
+   // Darken feet, column bases and the underside of deep eaves.
+   shade*=.76+.24*clamp(p.y*2.2,0,1);
+   shade*=1+.13*min(n.y,0)
+ }else if(attr.uv)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
+ b.rgb.push(col.r*shade,col.g*shade,col.b*shade);
+
  }
  });
  // Keep transforms of marker anchors, discard all primitive mesh nodes.
@@ -675,7 +723,9 @@ function landscape(){
  }
 }
 function ground(){
- const ctx=canvas(1536),earth=act===1;
+ const edge=lowPower||render.software?512:mobile?1024:1536;
+ const ctx=canvas(edge),earth=act===1;
+ ctx.scale(edge/1536,edge/1536);
  ctx.fillStyle=earth?'#c49e66':act===4?'#736461':'#ad9d85';ctx.fillRect(0,0,1536,1536);
  if(!earth){
  for(let j=0;j<104;j++)for(let i=-1;i<54;i++){
@@ -684,7 +734,25 @@ function ground(){
  }else{
  each(4600,()=>{let x=range(0,1536),y=range(0,930);ctx.fillStyle=pick(['#75512211','#fad98126','#ffedaa22','#5a672329']);ctx.beginPath();ctx.ellipse(x,y,range(5,50),range(3,20),range(-.2,.2),0,TAU);ctx.fill()})
  }
- each(65000,()=>{ctx.fillStyle=rand()<.5?'#37241221':'#fff4c51f';ctx.fillRect(rand()*1536,rand()*1536,rand()*4,rand()*2)});
+ // Batch the flecks into an ImageData tile. Retain the five RNG steps per
+ // original speck, independently of the raster resolution.
+ const speck=canvas(256),dots=speck.createImageData(256,256);
+ for(let i=0;i<65000;i++){
+   const dark=rand()<.5,j=(rand()*65536|0)*4;
+   dots.data[j]=dark?46:255;dots.data[j+1]=dark?31:244;dots.data[j+2]=dark?18:198;
+   dots.data[j+3]=rand()*rand()*109;rand();rand()
+ }
+ speck.putImageData(dots,0,0);
+ ctx.fillStyle=ctx.createPattern(speck.canvas,'repeat');ctx.fillRect(0,0,1536,1536);
+ if(!earth){
+   ctx.strokeStyle='#44332f45';ctx.lineWidth=.7;ctx.beginPath();
+   for(let j=0;j<104;j++)for(let i=-1;i<54;i++){
+     let x=i*30+(j%2)*15,y=j*15;
+     ctx.moveTo(x,y+1);ctx.lineTo(x,y+14);ctx.lineTo(x+29,y+14);
+     if((i*7+j*3)%13===1){ctx.moveTo(x+11,y);ctx.lineTo(x+8,y+4);ctx.lineTo(x+12,y+8)}
+   }
+   ctx.stroke()
+ }
  if(earth){
    // North edge is z=-3. Layer damp sediment, moss and a dry path in one map.
    for(let x=0;x<1536;x++){
@@ -877,7 +945,7 @@ function hut(x,z,a,shed=false,active=false,id){
  if(shed)cyl(g,wood,2.45*s,1.35,0,.1,2.7);
  for(let k=0;k<4;k++){
  let f=k*.25,h=4.55-2*f,zz=2.78*f;
- quad(g,pick([0xc39143,0xd09b46,0xb98136]),[-3.15,h,zz*s],[3.15,h,zz*s],[3.2,h-.72,(zz+.92)*s],[-3.2,h-.72,(zz+.92)*s]);
+ quad(g,pick([0xc39143,0xd09b46,0xb98136]),[-3.15,h,zz*s],[3.15,h,zz*s],[3.2,h-.72,(zz+.92)*s],[-3.2,h-.72,(zz+.92)*s]).userData.straw=true;
  each(active?72:23,i=>{let u=i*6.4/(active?72:23)-3.16;faces(g,[u-.072,h+.04,zz*s,u+.071,h+.04,zz*s,u+range(-.09,.09),h-range(.69,.91),(zz+.99)*s],pick([0xc99543,0xe1ba58,0x9c6b35,0xf7cc70]))})
  }
  faces(g,[s*2.63,2.6,-2.45,s*2.63,2.6,2.45,s*2.63,4.5,0],0x90512c)
@@ -1081,6 +1149,21 @@ let brick;
 function masonry(){
  let c=canvas(512);c.fillStyle='#c59171';c.fillRect(0,0,512,512);
  each(24,j=>each(11,i=>{c.fillStyle=pick(['#ae452f','#a33f26','#bd5c3d','#a34731','#9b371f','#ac4c37']);c.fillRect(i*51.2-j%2*25.6,j*512/24,50,20)}));
+ // Weathered mortar, worn upper edge and individual firing marks.
+ const img=c.getImageData(0,0,512,512),a=img.data;
+ let state=407;
+ for(let y=0,i=0;y<512;y++)for(let x=0;x<512;x++,i+=4){
+   const row=y*24/512,col=x*10/512+(Math.floor(row)%2)*.5;
+   const u=col%1,v=row%1;
+   state=(Math.imul(state,1664525)+1013904223)>>>0;
+   const r=state>>>24;
+   let wear=(r-128)*.21+8*sin(x*.23+y*.44)+6*sin(x*.08-y*.47);
+   if(u<.04||v<.08)wear+=21;
+   if(u>.92||v>.83)wear-=19;
+   if(r<6)wear-=36;
+   a[i]+=wear;a[i+1]+=wear*.78;a[i+2]+=wear*.65
+ }
+ c.putImageData(img,0,0);
  let tx=texture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(2,1);tx.anisotropy=4;brick=keep(new T.MeshLambertMaterial({map:tx}))
 }
 function arch(g,x,y,z,w,h,c,window=false){
@@ -1277,6 +1360,7 @@ function build(a){
  shadowSize=lowPower||render.software?512:mobile?1024:1536;
  shadow=canvas(shadowSize);shadow.translate(shadowSize/2,shadowSize/2);shadow.scale(shadowSize/64,shadowSize/64);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
+ matte.map=render.software?null:fibreMap();
  landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
  // Recompute even if the preceding act had exactly the same viewport.
  fitCamera();

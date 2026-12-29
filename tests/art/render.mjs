@@ -39,6 +39,22 @@ try{
     });
     console.log(mode,act,light);
     await shot(act);
+    // Inspect the actual diffuse maps sent to Three.js. Ignore card sprites.
+    const details=await p.evaluate(()=>{
+      const textures=new Map();
+      frameScene().scene.traverse(o=>{
+        const map=o.material?.map;
+        if(!o.isMesh||!o.material.isMeshLambertMaterial||!map?.image?.getContext||textures.has(map))return;
+        const {width:w,height:h}=map.image;
+        const pixels=map.image.getContext('2d').getImageData(0,0,w,h).data;
+        const tones=new Set();
+        for(let k=0;k<pixels.length;k+=16)tones.add(pixels[k]);
+        textures.set(map,[w,h,tones.size]);
+      });
+      return [...textures.values()];
+    });
+    console.log('diffuse maps',details);
+    assert.ok(details.filter(([,h,n])=>h>=256&&n>=40).length>=(act>2?3:2),'fine grain on timber, ground and masonry');
     const [r,,b]=light.sun;
     if(act===1){
       assert.ok(r>2*b&&light.direction[1]<Math.abs(light.direction[2]),'warm low morning key');
