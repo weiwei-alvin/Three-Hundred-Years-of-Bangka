@@ -1,0 +1,13 @@
+156.0.8078.79
+web 1 {"dom":322,"unlocked":6995,"input":8370}
+web 2 {"dom":392,"unlocked":6586,"input":7889}
+web 3 {"dom":372,"unlocked":6122,"input":7684}
+web 4 {"dom":489,"unlocked":7009,"input":8366}
+web 5 {"dom":391,"unlocked":6182,"input":7446}
+web ms, median 7889 max 8370
+lite 1 {"dom":3768,"unlocked":6066,"input":7133}
+lite 2 {"dom":3152,"unlocked":5472,"input":6676}
+lite 3 {"dom":3657,"unlocked":5959,"input":6989}
+lite 4 {"dom":3582,"unlocked":5900,"input":6957}
+lite 5 {"dom":3308,"unlocked":5639,"input":6624}
+lite ms, median 6957 max 7133

@@ -1,0 +1,37 @@
+// Run from the repository root via node --input-type=module < cold.txt
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+import {startServer} from './tests/bk01/server.mjs';
+const server=await startServer(), browser=await chromium.launch({
+ executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']
+});
+console.log(browser.version());
+const html=fs.readFileSync('dist/bangka-lite.html','utf8');
+try{
+for(const mode of ['web','lite']){
+ const results=[];
+ for(let i=1;i<=5;i++){
+  const p=await browser.newPage({viewport:{width:640,height:360},hasTouch:true,deviceScaleFactor:.25});
+  if(mode==='web'){
+   const c=await p.context().newCDPSession(p);
+   await c.send('Network.enable');
+   await c.send('Network.setCacheDisabled',{cacheDisabled:true});
+   await c.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:1250000,uploadThroughput:250000});
+  }else await p.context().setOffline(true);
+  const start=performance.now(),elapsed=()=>Math.round(performance.now()-start);
+  if(mode==='web')await p.goto(server.baseUrl+'/?pier=high',{waitUntil:'domcontentloaded'});
+  else await p.setContent(html,{waitUntil:'domcontentloaded'});
+  const dom=elapsed();
+  await p.waitForFunction(()=>document.querySelector('#curtain').hidden);
+  const unlocked=elapsed();
+  const point=await p.locator('#help').boundingBox();
+  await p.mouse.click(point.x+point.width/2,point.y+point.height/2);
+  await p.waitForSelector('#resume',{state:'visible'});
+  const input=elapsed();
+  results.push(input);
+  console.log(mode,i,JSON.stringify({dom,unlocked,input}));
+  await p.close();
+ }
+ console.log(mode,'ms, median',results.sort((a,b)=>a-b)[2],'max',results[4]);
+}
+}finally{await browser.close();await server.close()}

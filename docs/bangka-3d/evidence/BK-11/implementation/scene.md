@@ -58,3 +58,36 @@ node scripts/verify-tool-evidence.mjs 8b29da2cb73e2a40c02c19edcb7a998b69904de4 '
 - 高階轉低階收到 9/9 件舊資源釋放事件，載入替代模型後總量仍為 33 個幾何、7 張紋理。低階轉簡模收到 9/9 件釋放，總量降至 27 個幾何、3 張紋理。兩次切換均保留原卡與簡模所有權。高階五視點最高 63,365 三角形、41 calls，低階最高 55,097 三角形、40 calls。
 - unit.txt 有 35 項通過，含 957 個開放區點位、九件掛載／遲到結果的釋放與背景不計分檢查。兩套乾淨重建通過，含 Blender 4.3.2、三張 512×512 貼圖視覺等價與器物負例，分見 shelters-rebuild.txt 和 BK-12 的 gear-rebuild.txt。發布版 GLB 原檔未重寫，各票工具紀錄另有 Blender 匯入、glTF Transform 讀檔和 gltf-validator 檢查。
 - BK-04 的 parity.txt 逐一核對包 D、PR #47 與受測提交中 index.html 和 dist/bangka-lite.html 的 DATA。六份 SHA-256 一致，每幕 10 張共 40 張。rebuild.txt 確認單檔 780,947 bytes，可重建且資料相符。
+- routes.txt（BK-04）記錄正式版與斷網單檔分別完成 24/40、40/40，外站請求及頁面錯誤均為零。本次多個 Chromium 作業並行，開場正式版 10,722 ms、單檔 13,543 ms。雲端軟體繪圖在此條件下未達開場時間目標，不能當作真機冷啟動通過。
+
+## 取證基準
+
+驗證器對整段差異內的所有票採相同的附加工具要求，既拒絕缺項，也拒絕多出的工具。未修改驗證器。兩組紀錄的程式、單檔與受測 SHA 均相同。
+
+- 由包 D 到 PR #47，在 8b29da2 執行下列第一條指令，BK-11、BK-12 通過。
+- 由包 D 跨包檢驗，差異包含 agy 的 GLB。初次因 BK-04 缺 gltf-validator 未過。已在 ad35a33 重驗九個 GLB，並於 7b5797ecf3e3bbb0a3a1b5cb1603b3a0be63aca6 執行第二條指令，三票通過。該版 BK-04 清單另存 manifest-vs-bundle-d.json。
+- 本分支交付差異以 PR #47 為起點，沒有 GLB 變動，BK-04 只接受 Git 及 Playwright。分支末端應執行第三條指令。直接對末端執行第二條會因兩個基準的清單要求不同而缺項。遠端檢查仍待驗。
+
+```bash
+node scripts/verify-tool-evidence.mjs 3327d02 'BK-11 BK-12'
+node scripts/verify-tool-evidence.mjs 3327d02 'BK-04 BK-11 BK-12'
+node scripts/verify-tool-evidence.mjs 8b29da2 'BK-04 BK-11 BK-12'
+```
+
+## 開場與相容模式
+
+- matrix.txt 及 matrix-vs-d.csv 對照包 D 提交 3327d02 內 BK-08 的 playwright.json。兩版各 12 種畫幅全過，中央遮蔽未增加，最差 2.8699%。390×844 兩版全畫面 4.4747%、中央 0%，與包 D 相同。部分橫幅全畫面遮蔽略有增加，最大變動為 844×390 正式版增加 0.2215 個百分點，全畫面仍低於 30%。兩版重取榕樹後仍為 1/10。
+- 原包 D tests/river/route.mjs 單獨執行完整通過，含 24／30／55 門檻、載入失敗與重試、DPR → effects → simple、WebGL 中斷後維持進度、收滿六張進第二幕歸零。canvas-isolated.txt 中強制 Canvas 為 19.10 FPS、輸入 p95 49.3 ms，中斷後為 19.36 FPS、p95 53.6 ms。兩者符合相容模式 ≥15 FPS、p95 ≤200 ms。並行壓力下的 canvas-adapt.txt 中斷後僅 5.96 FPS、p95 249.4 ms，該次未過。這些量測不代表手機 WebGL 幀率。
+
+## 效能與自審發現
+
+- 首次必要檔案 index.html、Three.js 及六個包 E 模組原始總長 841,443 bytes。包 E 高／低各自的五個模型合計 2,574,324／2,153,708 bytes，另加同級渡口和 gltf.js 為 3,139,855／2,601,795 bytes。此處按每級每檔一次計算，不含跨級追加請求、傳輸協定及重試。單檔低於 2 MB。
+- P2　開場時間。從專案根目錄執行下列指令。每次使用新瀏覽器內容，640×360、DPR 0.25、SwiftShader。正式版設定 10 Mbps 下行、2 Mbps 上行及 80 ms 延遲，停用快取。單檔先斷網再注入原文。dom、unlocked、input 都是從啟動起算的累積毫秒，分別為文件就緒、幕卡退場、滑鼠點說明後可見繼續按鈕。包含瀏覽器自動化的耗時，未細分解碼和第一幀。單檔的 dom 包含插入整份 HTML。這項雲端測試不足以認定 E2 通過，待實機以正式驗收流程複驗。
+
+```bash
+CHROME_PATH=/tmp/fastchrome node --input-type=module < docs/bangka-3d/evidence/BK-04/implementation/cold.txt
+```
+
+- cold-5x.txt 記錄整合版正式頁首次操作中位 8,291 ms、最慢 8,688 ms，斷網單檔中位 7,006 ms、最慢 7,245 ms。均超過目標。兩版各五次點選說明都成功。
+- cold-d-5x.txt 以 git archive 3327d02 匯出 index.html、vendor、assets/ferry.glb、assets/pier、dist、tests/bk01/server.mjs，使用相同套件和 cold.txt 依序執行。包 D 正式頁首次操作中位 7,889 ms、最慢 8,370 ms，斷網單檔中位 6,957 ms、最慢 7,133 ms。整合版中位較基準多 402／49 ms。這是先後各五次的觀察值，無法單獨歸因於資產接入。正式版退幕時間中位則由 6,586 ms 降至 6,198 ms。
+- 暫無 P0、P1 或 P3 程式發現。上述 P2 阻擋效能簽核。建議 Astra 在實機上分段量測載入、解碼、繪製與首次輸入。若再現，優先檢查啟動期主執行緒及退幕後增強模型的工作量。保留原始 E2 門檻，交獨立審查者複驗後再送 G2。
