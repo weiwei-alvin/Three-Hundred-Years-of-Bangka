@@ -556,7 +556,7 @@ function size(){
  }
  resizePending=false;return true
 }
-let queued=false,checkFrame=true;
+let queued=false,checkFrame=true,openingCost=0;
 function scheduleResize(){
  if(document.querySelector('#comparison').open)closeComparison();
  resizePending=true;checkFrame=true;
@@ -1601,7 +1601,8 @@ function build(a){
  // Recompute even if the preceding act had exactly the same viewport.
  fitCamera();
  if(items.length!==10||!DATA.cards.filter(c=>c.act===a).every(c=>items.find(i=>i.id===c.id&&i.parts.length)))throw Error('Unmatched vocabulary');
- scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);draw()
+ scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);
+ const startPaint=performance.now();draw();openingCost=performance.now()-startPaint
 }
 function blendTime(day,dusk){return day+(dusk-day)*night}
 function updateScene(dt){
@@ -1637,7 +1638,10 @@ async function travel(a){
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
  curtain.innerHTML='<svg class="emblem"><use href="#junk"/></svg><div class="eyebrow">Act '+a+' · '+data.era+'</div><h1>'+data.name_en+'</h1><p>'+data.name_zh+'</p>';
- build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
+ // Let the title timer run during construction. build() already paints and
+ // verifies the opening. ResizeObserver handles any intervening orientation change.
+ const intro=sleep(first?1370:1950);
+ build(a);await intro;first=false;
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
  lock=false;loadFerry();loadBank();inviteResidents();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
@@ -1826,7 +1830,12 @@ function frame(now){
  if(lock||comparison.open||!overlay.hidden){skipTiming=true;return}
  if(!skipTiming)adapt(dt);
  skipTiming=false;
- elapsed+=min(dt,.35);walk(min(dt,.08));updateScene(dt);draw();
+ elapsed+=min(dt,.35);walk(min(dt,.08));
+ // On a slow GPU avoid queuing idle redraws during the first decode. The
+ // checked opening stays on screen. Input, resize and quality changes win.
+ if(openingCost>100&&act===1&&elapsed<1&&!moved&&!dragging&&!checkFrame&&
+    view.dataset.ferry==='loading'&&quality.step===0){skipTiming=true;return}
+ updateScene(dt);draw();
 
 }
 travel(1).catch(err=>{console.error(err);fail('無法載入場景，請重新整理')});requestAnimationFrame(frame)
