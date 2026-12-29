@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
 import {startServer} from '../bk01/server.mjs';
-import {SHELTER_SPECS} from '../../src/bundle-e/shelters-module.mjs';
+import {SHELTER_SPECS, BACKGROUND_SHELTERS} from '../../src/bundle-e/shelters-module.mjs';
 
 import {GEAR_SPECS} from '../../src/bundle-e/gear-module.mjs';
 const server=await startServer();
@@ -152,6 +152,52 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
    assert.deepEqual(sample.hits[0],[spec.cardId,spec.cardId]);
    for(const hole of sample.hits.slice(1))assert.deepEqual(hole,[null,null]);
  }
+ if(level==='low'){
+   // Inspect real decoded GLBs across nine viewpoints and one scene change.
+   await p.evaluate(()=>{
+     const roots=new Set(),counts=new Map();
+     function track(resource){
+       if(counts.has(resource))return;
+       counts.set(resource,0);
+       resource.addEventListener('dispose',()=>counts.set(resource,counts.get(resource)+1));
+     }
+     window.trackRoot=id=>{
+       const root=testScene.scene.children.find(o=>o.userData.bundleE?.assetId===id);
+       if(!root)return false;
+       roots.add(root);
+       root.traverse(o=>{
+         if(id.startsWith('act1-bg')&&(o.userData.cardId!==null||o.userData.interactive!==false||o.userData.item!==null))
+           throw Error('background can score');
+         if(!o.isMesh)return;
+         track(o.geometry);
+         for(const m of [].concat(o.material)){
+           track(m);
+           for(const t of Object.values(m))if(t?.isTexture)track(t);
+         }
+       });
+       return true;
+     };
+     window.releaseStats=()=>({
+       roots:roots.size,mounted:[...roots].filter(o=>o.parent).length,
+       tracked:counts.size,disposedOnce:[...counts.values()].filter(n=>n===1).length,
+       activeMeshes:testScene.objects.filter(o=>o.userData.bundleE).length
+     });
+   });
+   for(const spec of [...Object.values(SHELTER_SPECS),...BACKGROUND_SHELTERS,...Object.values(GEAR_SPECS)]){
+     await pose(spec,GEAR_SPECS[spec.cardId]?2:5);
+     await p.waitForFunction(id=>trackRoot(id),spec.assetId??spec.id,{timeout:45000});
+   }
+   const before=await p.evaluate(()=>releaseStats());
+   assert.equal(before.roots,9);
+   assert.ok(before.mounted>0&&before.activeMeshes>0&&before.tracked>before.disposedOnce);
+   await p.evaluate(()=>testScene.travel(2));
+   assert.match(await p.innerText('#epoch'),/^Act 2/);
+   const after=await p.evaluate(()=>releaseStats());
+   console.log('Act 1 to 2',{before,after});
+   assert.equal(after.mounted,0);
+   assert.equal(after.activeMeshes,0);
+   assert.equal(after.tracked,after.disposedOnce);
+ }
  if(level==='high'){
    const hut=SHELTER_SPECS['act1-thatched-hut'];
    await pose(hut,5);
@@ -173,12 +219,21 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
        for(const resource of live)resource.addEventListener('dispose',()=>disposed.add(resource));
        const before={...renderer.info.memory};
        window.gpuSample=()=>({before,after:{...renderer.info.memory},resources:live.size,disposed:disposed.size});
-       // Use the real quality monitor; simulate two consecutive slow windows per step.
-       for(let i=0;i<60*steps;i++)adapt(.1);
+       // The current 3s window can already contain fast frames. Allow its
+       // remainder, then at most two full slow windows per downgrade.
+       const target=steps===2?'effects':'simple';
+       const view=document.querySelector('#view');
+       let frames=0;
+       while(view.dataset.quality!==target && frames<(2*steps+1)*30){
+         adapt(.1);
+         frames++;
+       }
+       if(view.dataset.quality!==target)throw Error('quality did not reach '+target);
+       window.slowFrames=frames;
      },steps);
      if(to==='low')await waitTier(to);
      const result=await p.evaluate(()=>gpuSample());
-     console.log(from,to,result);
+     console.log(from,to,result,'slow frames',await p.evaluate(()=>slowFrames));
      assert.ok(result.resources>0);
      assert.equal(result.disposed,result.resources);
      if(to==='simple'){
