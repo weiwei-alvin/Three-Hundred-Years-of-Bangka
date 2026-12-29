@@ -80,7 +80,7 @@ node scripts/verify-tool-evidence.mjs 8b29da2cb73e2a40c02c19edcb7a998b69904de4 '
 驗證器對整段差異內的所有票採相同的附加工具要求，既拒絕缺項，也拒絕多出的工具。未修改驗證器。兩組紀錄的程式、單檔與受測 SHA 均相同。
 
 - 由包 D 到 PR #47，在 8b29da2 執行下列第一條指令，BK-11、BK-12 通過。
-- 由包 D 跨包檢驗，差異包含 agy 的 GLB。初次因 BK-04 缺 gltf-validator 未過。本輪已在 a6338ac 再驗九個 GLB。以包含 gltf-validator 的 BK-04 清單執行第二條指令，跨包取證版清單另存 manifest-vs-bundle-d.json。
+- 由包 D 跨包檢驗，差異包含 agy 的 GLB。初次因 BK-04 缺 gltf-validator 未過。本輪已在 a6338ac 再驗九個 GLB。在 39ee7f775c5a859f5cfaa25a0311f16c3e49671c 以包含 gltf-validator 的 BK-04 清單執行第二條指令，三票通過。跨包取證版清單另存 manifest-vs-bundle-d.json。
 - 本分支交付差異以 PR #47 為起點，沒有 GLB 變動，BK-04 只接受 Git 及 Playwright。分支末端應執行第三條指令。直接對末端執行第二條會因兩個基準的清單要求不同而缺項。遠端檢查仍待驗。
 
 ```bash

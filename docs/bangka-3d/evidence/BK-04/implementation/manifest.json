@@ -14,15 +14,6 @@
       "sha256": "34e64f3159766403631cca1fff01219ed9347af507599ab29095105a7b4aa36f"
     },
     {
-      "tool": "gltf-validator",
-      "version": "2.0.0-dev.3.10",
-      "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
-      "status": "PASS",
-      "command": "node tests/bundle-b/validate.mjs assets/shelters/straw-shed.low.glb assets/shelters/thatched-hut.low.glb assets/shelters/straw-shed.high.glb assets/shelters/thatched-hut.high.glb assets/gear/carrying-pole.low.glb assets/gear/fishing-net.low.glb assets/gear/carrying-pole.high.glb assets/gear/fishing-net.high.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
-      "file": "gltf-validator.json",
-      "sha256": "1f7dc0919eb0254daa70d796c44c115d37ab30f210063dab3a4ebeecbb34c64c"
-    },
-    {
       "tool": "playwright",
       "version": "1.52.0",
       "source": "a6338ac8a3b98a957b0a6ebde8dbd28afad84c62",
