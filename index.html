@@ -985,15 +985,36 @@ function pot(g,x,z,h=1,y=0){
  let v=group(x,y,z,0,g);v.scale.setScalar(h);let c=pick([0x994323,0xae5432,0x80432c]);
  cyl(v,c,0,.31,0,.48,.62,.27,14);cyl(v,c,0,.737,0,.26,.24,.48,14);cyl(v,0x74301d,0,.91,0,.24,.12,.225,14);cyl(v,c,0,.986,0,.29,.08,.29,14);cyl(v,0x311e17,0,1.03,0,.21,.01,.21,14);for(let a of [.53,.61])cyl(v,0xd1955e,0,a,0,.488,.028,.485,14)
 }
+// One unpickable finish for all LODs. The original item alone owns the
+// GLB, hit test and collision boxes. Share geometry between matching houses.
+const finishGeometries=new Map();
+let finishMaterial;
+function finishShelter(x,z,a,shed,active){
+ if(!bankAssets?.shelterFinish)return;
+ const detail=active&&!lowPower&&!render.software;
+ const key='wattle-'+shed+'-'+detail;
+ if(!finishGeometries.has(key))finishGeometries.set(key,keep(bankAssets.shelterFinish(T,shed,detail)));
+ const geo=finishGeometries.get(key);
+ const finish=new T.Mesh(geo,finishMaterial);
+ finish.name=shed?'reed-screen':'wattle';
+ finish.position.set(x,0,z);finish.rotation.y=a;
+ finish.userData={interactive:false,cardId:null};
+ finish.raycast=()=>{};
+ scene.add(finish)
+}
 function hut(x,z,a,shed=false,active=false,id){
+ finishShelter(x,z,a,shed,active);
  // Background copies need separate batches in world space to swap independently.
  const parent=id?group():model,g=group(x,0,z,a,parent);
  if(!active||!bankAssets)solid(g,0,0,5.4,4);
  function draw(){
  for(let s of [-1,1]){
- if(!shed)box(g,0x986035,s*2.56,1.35,0,.15,2.7,4.1);
- box(g,dark,0,1.3,-2,5.3,2.6,.15);
- if(!shed){box(g,0xb48749,s*1.62,1.28,2,1.95,2.56,.14);each(10,i=>box(g,pick([oak,0xaf8547]),s*(.74+i*.196),1.24,2.09,.088,2.51,.07))}
+ if(!shed)box(g,0x986035,s*2.45,1.29,0,.15,2.58,3.7);
+ if(s===1)box(g,dark,0,1.26,-1.85,4.86,2.52,shed ? .054 : .15);
+ if(!shed){
+   box(g,0xb48749,s*1.555,1.29,1.85,1.79,2.58,.15);
+   each(10,()=>rand()); // replaced slats, preserve subsequent seeded landmarks
+ }
  for(let xx of [-2.45,2.45])cyl(g,wood,xx,1.35,1.85*s,.1,2.7);
  if(shed)cyl(g,wood,2.45*s,1.35,0,.1,2.7);
  for(let k=0;k<4;k++){
@@ -1002,7 +1023,7 @@ function hut(x,z,a,shed=false,active=false,id){
  each(active?72:23,i=>{let u=i*6.4/(active?72:23)-3.16;faces(g,[u-.072,h+.04,zz*s,u+.071,h+.04,zz*s,u+range(-.09,.09),h-range(.69,.91),(zz+.99)*s],pick([0xc99543,0xe1ba58,0x9c6b35,0xf7cc70]))})
  }
  faces(g,[s*2.63,2.6,-2.45,s*2.63,2.6,2.45,s*2.63,4.5,0],0x90512c)
- }rod(g,0x8b592b,[-3.34,4.58,0],[3.34,4.58,0],.115);box(g,wood,0,2.46,2.15,5.9,.18,.2)
+ }rod(g,0x8b592b,[-3.34,4.58,0],[3.34,4.58,0],.115);box(g,wood,0,2.46,1.85,5.5,.18,.2)
  }
  if(shed){
    box(g,wood,2.07,.45,-.15,.66,.9,2.26);
@@ -1017,6 +1038,7 @@ function hut(x,z,a,shed=false,active=false,id){
  }
 }
 function bank(){
+ finishMaterial=keep(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
  banyan(-6.8,1.1);
  if(bankAssets){
    for(const {placement:{position:[x,,z],rotY},variant,interactive,id} of bankAssets.shelters)
@@ -1574,7 +1596,7 @@ $('#compare').onclick=()=>{
 };
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
- backgrounds.clear();resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
+ backgrounds.clear();finishGeometries.clear();finishMaterial=null;resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
  quality=qualityMonitor(lowPower?24:mobile?30:55);
  skipTiming=true;dpr=lowPower?min(1,initialDpr):initialDpr;
  view.dataset.quality=render.software?'canvas':'base';
