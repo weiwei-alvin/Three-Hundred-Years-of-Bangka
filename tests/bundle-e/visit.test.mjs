@@ -50,6 +50,13 @@ test('turn around, share background downloads, cancel during decode and release 
  await turn(0);
  assert.equal(pending.length,5);
  assert.equal(paths.length,5);
+ // Walking past the hut pivot must not cancel its pending near view.
+ camera.position.set(-12.4,1.78,-.4);
+ await turn(0);
+ assert.equal(paths.length,5);
+ pending.shift()();
+ await new Promise(r=>setImmediate(r));
+ assert.equal(scene.children[0]?.userData.cardId,"act1-thatched-hut");
  bank.dispose();
  pending.splice(0).forEach(f=>f());
  await new Promise(r=>setImmediate(r));

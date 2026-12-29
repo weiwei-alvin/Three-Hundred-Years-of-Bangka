@@ -95,7 +95,11 @@ export function visit({THREE, GLTFLoader, scene, items, backgrounds, swap}) {
       for (const slot of slots) {
         point.copy(slot.position).applyMatrix4(camera.matrixWorldInverse);
         // Don't request high detail for a building far off to one side.
-        const depth = -point.z;
+        // Once inside, the pivot may be behind the eye while the walls
+        // still fill the screen. Keep the near tier throughout the footprint.
+        const inside = slot.loader===buildings &&
+          Math.hypot(camera.position.x-slot.position.x,camera.position.z-slot.position.z)<3.4;
+        const depth = inside ? .1 : -point.z;
         const inView = Math.abs(point.x) <= depth/camera.projectionMatrix.elements[0]+slot.metres;
         slot.lod = selectBundleELod(inView&&depth>0 ? slot.metres*focal/depth : 0,slot.lod);
         const level = Math.min(cap,slot.lod,slot.item?2:1);
