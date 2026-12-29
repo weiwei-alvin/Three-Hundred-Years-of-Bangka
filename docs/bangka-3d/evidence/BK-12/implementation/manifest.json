@@ -1,64 +1,64 @@
 {
   "ticket": "BK-12",
   "role": "implementation",
-  "actor": "agy (Orchestrator Neon)",
-  "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+  "actor": "GPT-6.3 Astra",
+  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
   "runs": [
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "605252cbf75ec98bcc83fac007bd57cf240b1d5be48a8dbe68bf64247cee22d0"
+      "sha256": "789827dc914b6d4de813268101008bbbf5f5c74db8d5f72a4327da6922253d66"
     },
     {
       "tool": "blender",
-      "version": "Blender 4.0.2",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "version": "Blender 4.3.2",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/gear/gear.py -- /tmp/ev-bk12-gear",
+      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P tests/bundle-e/import.py -- gear",
       "file": "blender.json",
-      "sha256": "acd02515d1b9eabe4789b7342333d76a34a487813e2859a631cc19727f00a125"
+      "sha256": "253a5bca7c2170f4c9bc99e5c778aa2264d2ee615fd4272cf9b5ea2d7b67369c"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "node tests/bundle-e/gear-asset.mjs",
+      "command": "node tests/bundle-e/release.mjs",
       "file": "gltf-transform.json",
-      "sha256": "d34e5645df896a6b881c491fdfa1c2e4a55a954da27080609641e8a2367cba99"
+      "sha256": "fea1166f015ae786f3db462bfa33a2086d5eb000b7741162cdafaec2bc810083"
     },
     {
       "tool": "gltf-validator",
       "version": "2.0.0-dev.3.10",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "node tests/bundle-b/validate.mjs assets/gear/fishing-net.high.glb assets/gear/fishing-net.low.glb assets/gear/fishing-net.parent.glb assets/gear/fishing-net.fixture.glb assets/gear/carrying-pole.high.glb assets/gear/carrying-pole.low.glb assets/gear/carrying-pole.parent.glb assets/gear/carrying-pole.fixture.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
+      "command": "node tests/bundle-b/validate.mjs assets/shelters/straw-shed.low.glb assets/shelters/thatched-hut.low.glb assets/shelters/straw-shed.high.glb assets/shelters/thatched-hut.high.glb assets/gear/carrying-pole.low.glb assets/gear/fishing-net.low.glb assets/gear/carrying-pole.high.glb assets/gear/fishing-net.high.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
       "file": "gltf-validator.json",
-      "sha256": "4de1876f8d3abbc7a4e20a6a695056f0bf7984150362b72d56cf218abb6d3379"
-    },
-    {
-      "tool": "playwright",
-      "version": "1.52.0",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
-      "status": "PASS",
-      "command": "node tests/bundle-e/bk12-preview.mjs",
-      "file": "playwright.json",
-      "sha256": "1a856671016dfea1793120c7f568d5939476e3321eb45ab428609b840d3fd052"
+      "sha256": "5a1ebb2318fddd2280f778c7603bfe574e75ebbaa94e8c2a53f89863dfbadb09"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "operator": "agy (Orchestrator Neon)",
-      "observation": "核對 BK-12 漁網與扁擔 Blender 4.0–4.5 相容腳本（基準 4.0.2、RNA 動態相容 4.2+/5.x）、CRLF LF 正規化與原創程序 PBR 貼圖，原樣鎖定 BK-03 陶罐（SHA-256 a610a703caa26e6836ab99ca6c176a3f34679cd845e75133e89ac2abfced7f59、SELF-OWNED-PROJECT/internal-v1、推定），退件 Tanit XR 排除於公開署名，零元成本無未授權素材。",
+      "operator": "GPT-6.3 Astra",
+      "observation": "核對 gear 發布 GLB 與清單、專案自製授權、零素材費、教學推定與公開署名。BK-03 原始檔雜湊鎖定，無外部退件素材。本輪未重製模型。",
       "command": "manual provenance",
       "file": "provenance.artifact",
       "sha256": "4299166df7b43b364b34ed386e6f55391b9c422157ed898722fe6220150cedba"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "status": "PASS",
+      "command": "node tests/bundle-e/scene.mjs low broken",
+      "file": "playwright.json",
+      "sha256": "b14ab655c7f727bc2649faf529d1bae3c0061f419768fcd9846153327c19c49c"
     }
   ]
 }

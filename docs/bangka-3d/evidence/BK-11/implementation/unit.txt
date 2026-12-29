@@ -1,0 +1,43 @@
+✔ ticket coverage (89.034623ms)
+✔ admin only and missing ticket (1995.037634ms)
+✔ missing prompt (6230.526508ms)
+✔ wrong prompt (5906.102317ms)
+✔ missing tool (6305.515693ms)
+✔ FAIL (4457.733168ms)
+✔ BLOCKED (4983.998682ms)
+✔ NOT RUN (4429.147537ms)
+✔ N/A (3658.952698ms)
+✔ hash (3481.593523ms)
+✔ stale (4354.541718ms)
+✔ symlink (4969.64965ms)
+✔ traversal (3934.150181ms)
+✔ revision (4598.290205ms)
+✔ self review (4571.64425ms)
+✔ device missing (3625.240976ms)
+✔ extra ticket (5027.661672ms)
+✔ SHELTER_SPECS matches index.html bank() placements, anchors, and fallbacks (32.806814ms)
+✔ BACKGROUND_SHELTERS has exactly 4 non-scoring entries matching index.html L799 (0.326479ms)
+✔ GEAR_SPECS matches index.html bank() placements and BK-03 clay pot immutable lock (0.259355ms)
+✔ selectBundleELod enforces 160/48 CSS px thresholds with 10% hysteresis (17.703803ms)
+✔ thatched-hut walls block while front doorway allows passage in rotated world coordinates (15.50201ms)
+✔ straw-shed open interior center stays 100% OPEN (zero invisible walls) while posts/back screen block (27.300021ms)
+✔ isPointBlockedByBoxes also supports legacy flat [minX, maxX, minZ, maxZ] tuples (0.209566ms)
+✔ createBundleELoader loads high/low GLB, preserves userData.item/interactive/cardId, and handles background huts (18.390706ms)
+✔ createBundleELoader supports simple mode and degrades to fallback without unhandled rejections (11.991974ms)
+✔ disposeBundleEAsset disposes geometries, materials, and textures cleanly to zero (0.446931ms)
+✔ getBundleEAttributions includes BK-11, BK-12, exact verbatim BK-03 clay pot, and NEVER rejected Tanit XR (10.773011ms)
+✔ pickGearHit enforces open-net-hole and inter-object gap non-misfire rules (7.108319ms)
+✔ applySheltersManifest and applyGearManifest merge runtime manifests and reject BK-03 SHA tampering (0.720041ms)
+✔ createBundleELoader cancelAll aborts in-flight loads and disposes late scenes without leaks (20.419874ms)
+✔ getBundleEAttributionManifest declares zero cost and rejected_candidates_included=false (2.005969ms)
+✔ applySheltersManifest and applyGearManifest support {minX,maxX,minZ,maxZ} boxes and high.file/low.file schemas (2.965269ms)
+✔ both doorways, walls and full shed core (48.041798ms)
+✔ turn around, share background downloads, cancel during decode and release once (591.100079ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73799.998553

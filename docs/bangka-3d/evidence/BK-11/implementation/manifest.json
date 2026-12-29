@@ -1,64 +1,64 @@
 {
   "ticket": "BK-11",
   "role": "implementation",
-  "actor": "agy (Orchestrator Neon)",
-  "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+  "actor": "GPT-6.3 Astra",
+  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
   "runs": [
     {
       "tool": "git",
       "version": "git version 2.56.1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
       "command": "git rev-parse HEAD",
       "file": "git.json",
-      "sha256": "605252cbf75ec98bcc83fac007bd57cf240b1d5be48a8dbe68bf64247cee22d0"
+      "sha256": "789827dc914b6d4de813268101008bbbf5f5c74db8d5f72a4327da6922253d66"
     },
     {
       "tool": "blender",
-      "version": "Blender 4.0.2",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "version": "Blender 4.3.2",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/shelters/shelters.py -- thatched-hut /tmp/ev-bk11-hut.glb",
+      "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P tests/bundle-e/import.py -- shelters",
       "file": "blender.json",
-      "sha256": "720c855e7fae52b657aa42eecbea734801e0150a8e1a6e605cdb15a970425b21"
+      "sha256": "aaaa90c5c7224653524cca0620e4d7c9075e6b72c4924d44c50bbfb3abf65fca"
     },
     {
       "tool": "gltf-transform",
       "version": "4.5.1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "node tests/bundle-e/shelters-asset.mjs",
+      "command": "node tests/bundle-e/release.mjs",
       "file": "gltf-transform.json",
-      "sha256": "3cfb2e1418b62f40c4e2136d381a160bd5761bd6d5d763a0db5cba4bad1bf24f"
+      "sha256": "fea1166f015ae786f3db462bfa33a2086d5eb000b7741162cdafaec2bc810083"
     },
     {
       "tool": "gltf-validator",
       "version": "2.0.0-dev.3.10",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "command": "node tests/bundle-b/validate.mjs assets/shelters/thatched-hut.high.glb assets/shelters/thatched-hut.low.glb assets/shelters/thatched-hut.parent.glb assets/shelters/thatched-hut.fixture.glb assets/shelters/straw-shed.high.glb assets/shelters/straw-shed.low.glb assets/shelters/straw-shed.parent.glb assets/shelters/straw-shed.fixture.glb",
+      "command": "node tests/bundle-b/validate.mjs assets/shelters/straw-shed.low.glb assets/shelters/thatched-hut.low.glb assets/shelters/straw-shed.high.glb assets/shelters/thatched-hut.high.glb assets/gear/carrying-pole.low.glb assets/gear/fishing-net.low.glb assets/gear/carrying-pole.high.glb assets/gear/fishing-net.high.glb pipeline/release/current/assets/act1-prop-clay_pot-v1-lod0.glb",
       "file": "gltf-validator.json",
-      "sha256": "ffc3f06ae74498b0b1cfcac0a70739efcc319a5960ad490f9994533a16770390"
-    },
-    {
-      "tool": "playwright",
-      "version": "1.52.0",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
-      "status": "PASS",
-      "command": "node tests/bundle-e/bk11-preview.mjs",
-      "file": "playwright.json",
-      "sha256": "83c3db70464b9b060a8579eea5cadb0581acf9257200a0e045c5ec18f04e0094"
+      "sha256": "5a1ebb2318fddd2280f778c7603bfe574e75ebbaa94e8c2a53f89863dfbadb09"
     },
     {
       "tool": "provenance",
       "version": "internal-v1",
-      "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
       "status": "PASS",
-      "operator": "agy (Orchestrator Neon)",
-      "observation": "核對 BK-11 茅草屋與草寮共用 Blender 4.0–4.5 相容腳本（基準 4.0.2、RNA 動態相容 4.2+/5.x）、CRLF LF 正規化與貼圖視覺等價判定、原創程序 PBR 貼圖、零元成本、SELF-OWNED-PROJECT/internal-v1 權利與 18 世紀初教學推定標示，無未授權外部素材。",
+      "operator": "GPT-6.3 Astra",
+      "observation": "核對 shelters 發布 GLB 與清單、專案自製授權、零素材費、教學推定與公開署名。BK-03 原始檔雜湊鎖定，無外部退件素材。本輪未重製模型。",
       "command": "manual provenance",
       "file": "provenance.artifact",
       "sha256": "a4332b107da66200b1b23b61cf083d32f5e7e8672f93f737e221a7a2a4fe1380"
+    },
+    {
+      "tool": "playwright",
+      "version": "1.52.0",
+      "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+      "status": "PASS",
+      "command": "node tests/bundle-e/scene.mjs high",
+      "file": "playwright.json",
+      "sha256": "28f44b7d967e5c16b438f1c6e2d7f0594bfc14ce070f06740772949750c6fe11"
     }
   ]
 }

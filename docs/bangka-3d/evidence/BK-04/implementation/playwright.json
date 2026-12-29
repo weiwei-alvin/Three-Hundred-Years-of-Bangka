@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8",
+  "version": "1.52.0",
+  "command": "node tests/bundle-e/scene.mjs lite",
+  "exitCode": 0,
+  "output": "lite visible fragments { river: 6836, pier: 1884, sailboat: 9457, canoe: 835 }\nlite act1-thatched-hut 13 42183\nlite act1-straw-shed 14 35037\nlite act1-fishing-net 29 54780\nact1-fishing-net {\n  world: [ -3.41684094349196, 0.08, -0.9187386056850264 ],\n  hits: [\n    [ 'act1-fishing-net', 'act1-fishing-net' ],\n    [ null, null ],\n    [ null, null ]\n  ]\n}\nlite act1-clay-pot 35 55897\nact1-clay-pot {\n  world: [ -2.16, 0.06, 4.62 ],\n  hits: [ [ 'act1-clay-pot', 'act1-clay-pot' ], [ null, null ] ]\n}\nlite act1-carrying-pole 35 44345\nact1-carrying-pole {\n  world: [ 3.06, 0.06, 5.36 ],\n  hits: [ [ 'act1-carrying-pole', 'act1-carrying-pole' ], [ null, null ] ]\n}\n",
+  "loaded": "playwright"
+}

@@ -1,0 +1,7 @@
+3327d02 index.html 99075 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+3327d02 dist/bangka-lite.html 770863 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+8b29da2 index.html 99075 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+8b29da2 dist/bangka-lite.html 770863 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+HEAD index.html 102780 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+HEAD dist/bangka-lite.html 780947 95bdd4b5243e94d3c87bfeb207fb5aaf5ce2c50896f371d3e24f7bf020c16ceb
+all 6 DATA literals identical, 40 IDs, 10 per act

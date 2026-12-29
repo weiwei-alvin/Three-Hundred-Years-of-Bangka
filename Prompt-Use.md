@@ -172,3 +172,15 @@
 ### BK-12 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
 指令摘要：於遠端 0de2da6（含補正一 Blender 相容與 gear 重建發布、補正二 CRLF LF 正規化與 .gitattributes）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
 執行結果：gear-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、漁網高低階 60/60 開放網孔、13 項負例與原子回滾），9 顆 GLB（含原樣鎖定 BK-03 陶罐 1344 面）驗證 0 errors / 0 warnings；桌機滑鼠與 390×844 觸控 3/3 命中、複習 3/3、6/6 空隙與網孔零誤開、署名排除 Tanit XR／CC-BY-NC-SA。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
+
+### BK-11 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 以 Draft PR #47 指定來源 8b29da2 和包 D 基準 3327d02 接入兩座可通行棚舍與四座不計分背景屋，保留榕樹改善，實測第一幕河面、棧道與遠帆，提交獨立分支及同版證據。
+執行結果：兩屋通行、開場可見像素與高低階切換通過，兩次切換各釋放 9/9 件舊資源。新版 Blender 重建及跨版貼圖比對通過。真機與五輪記憶體仍待驗。
+
+### BK-12 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 依 PR #47 契約接入漁網、扁擔和鎖定 BK-03 SHA 的陶罐，保留計分、複習與簡模降級，排除退件候選署名。
+執行結果：三物各自命中原卡，兩個網孔及兩處空隙無誤取，低階和 404 回退可操作。器物重建、13 項拒絕案例與陶罐原檔驗證通過。真機待驗。
+
+### BK-04 | implementation | ad35a330ebd2b9fd0b3db3d2b3b7ce0fee3d04a8
+指令摘要：GPT-6.3 Astra 重建並核對離線單檔與正式版，驗證包 D 基準、PR #47 來源及整合後 40 張詞卡 ID 與內容一致，重播雙版路線。
+執行結果：單檔 780947 bytes，六份 DATA 雜湊一致，斷網重播 24 卡及 40 卡通過。受管瀏覽器下用單檔原文測試，直接檔案開啟與實機效能待驗。
