@@ -1,0 +1,10 @@
+[bk04] open desktop-1366x768 #1: unlocked 7940 ms, input 8145 ms, requests 1
+[bk04] open desktop-1366x768 #2: unlocked 7985 ms, input 8126 ms, requests 1
+[bk04] open desktop-1366x768 #3: unlocked 8118 ms, input 8284 ms, requests 1
+[bk04] open desktop-1366x768 #4: unlocked 7680 ms, input 7843 ms, requests 1
+[bk04] open desktop-1366x768 #5: unlocked 7714 ms, input 7871 ms, requests 1
+[bk04] open pixel7-emulation #1: unlocked 7553 ms, input 7725 ms, requests 1
+[bk04] open pixel7-emulation #2: unlocked 7343 ms, input 7483 ms, requests 1
+[bk04] open pixel7-emulation #3: unlocked 7526 ms, input 7657 ms, requests 1
+[bk04] open pixel7-emulation #4: unlocked 7368 ms, input 7527 ms, requests 1
+[bk04] open pixel7-emulation #5: unlocked 7480 ms, input 7635 ms, requests 1

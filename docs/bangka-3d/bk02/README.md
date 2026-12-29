@@ -45,6 +45,7 @@ Claude 主責，交 GPT-6.2 Sol 驗收。[BK-02 #3](https://github.com/weiwei-al
 
 ```bash
 npm ci --prefix tests/bk02
+# 離線單檔：加 --entry dist/bangka-lite.html（不需 BK01_THREE_JS）
 BK02_CHROMIUM=/path/to/chromium BK01_THREE_JS=/path/to/three.min.js \
   node tests/bk02/check-ferry.mjs --sizes 390x844,844x390 --out /tmp/bk02-run
 
@@ -64,3 +65,12 @@ python3 -I tests/bk02/compare-baseline.py --routes /tmp/bk02-bk01-routes \
 - 簡單替身不投影到預先烘好的陰影圖；舊渡口的陰影保留，所以切到替身時水面上仍留原陰影，屬示範簡模的限制。
 - 動態地標（帆船、轎子）的錨點每輪會因讀取時刻不同而偏移，比對容差取 BK-01 自己兩輪之間的最大差（0.05 m、1.0 m）。
 - `run/` 與 `baseline-routes/` 是在提交前的工作區跑出（runner 記錄的 HEAD 為合併提交 `65ce90b`），當時 `index.html` 的 SHA-256 為 `e3203515b5a8cc1ac0bfa2458ffb8dff676f28c0e8153972e354a572faab68db`，與本提交的檔案相同。正式工具紀錄在提交後於乾淨工作區重跑，見 `docs/bangka-3d/evidence/BK-02/implementation/`。
+
+## 2026-12-29 併入 BK-04 後
+
+BK-04（PR #45）合併進 main `ed4c81d` 後，本分支與 main 在 `Prompt-Use.md` 衝突，且 `dist/bangka-lite.html` 仍由 BK-02 之前的 `index.html` 建出。處理方式：
+
+- 合併 main，`Prompt-Use.md` 保留 main 的全部內容，BK-02 段落接在檔尾。
+- 用 BK-04 的 `node scripts/build-bk04.mjs` 從本版 `index.html` 重建離線單檔，讓正式版與離線單檔的渡口一致；`--check` 通過，40 張詞卡 DATA 雜湊不變（`95bdd4b5…`）。
+- 在重建後的離線單檔跑 `tests/bk04/verify-bk04.mjs`：外部請求 0、四幕可達、24／40 分各兩輪與基準一致（PASS）。五次斷網開啟仍超過 5 秒，這是 BK-04 已知的 P1。同一台雲端機器上，本版 7.5–8.8 秒、main 對照 7.3–8.1 秒，差距在同一範圍，沒有看到 BK-02 造成的退步，原始數字見 `offline/cold-opens-*.txt`。
+- 在離線單檔跑 `node tests/bk02/check-ferry.mjs --entry dist/bangka-lite.html --sizes 390x844`，四項渡口檢查與正式入口相同，結果見 `offline/result.json`，棧道末端回望截圖在 `offline/`。

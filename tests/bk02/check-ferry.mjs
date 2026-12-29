@@ -20,7 +20,9 @@ const sizes = arg('--sizes', '390x844,844x390').split(',').map(s => s.split('x')
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const THREE_SHA = '170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa'
 
-const documentBytes = readFileSync(new URL('index.html', root))
+// --entry dist/bangka-lite.html plays the BK-04 offline single file instead of the site entry.
+const entry = arg('--entry', 'index.html')
+const documentBytes = readFileSync(new URL(entry, root))
 const probe = readFileSync(new URL('probe.js', import.meta.url), 'utf8')
 const marker = 'travel(1).catch(err=>'
 assert.equal(documentBytes.toString().split(marker).length, 2, 'probe anchor changed')
@@ -167,7 +169,7 @@ const sameAnchor = (a, b) => ['id', 'items', 'loc', 'world', 'radius', 'ring', '
   .every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]))
 
 let browser
-const report = { status: 'FAIL', ticket: 'BK-02', playwrightVersion, documentHash: sha256(documentBytes), runs: [] }
+const report = { status: 'FAIL', ticket: 'BK-02', playwrightVersion, entry, documentHash: sha256(documentBytes), runs: [] }
 try {
   browser = await chromium.launch({
     executablePath: process.env.BK02_CHROMIUM || process.env.BK01_CHROMIUM || '/usr/bin/chromium',
@@ -280,8 +282,8 @@ try {
         leftWater: bk02.walkable(-1.2, -8), rightWater: bk02.walkable(1.2, -8), beyondEnd: bk02.walkable(0, -14.5),
         deckEdge: bk02.walkable(1.1, -8), deckEnd: bk02.walkable(0, -14.3), head: bk02.walkable(0, -2.7)
       }))
-      const entry = { far, left, right, near, walkable }
-      lanes[look === 'old' && lanes.old ? 'oldAgain' : look] = entry
+      const laneRun = { far, left, right, near, walkable }
+      lanes[look === 'old' && lanes.old ? 'oldAgain' : look] = laneRun
       assert.ok(far[2] < -14.2 && far[2] >= -14.37, `${look}: far end not reached (${far[2]})`)
       assert.ok(left[0] >= -1.13 && left[0] < -1.0 && right[0] <= 1.13 && right[0] > 1.0, `${look}: side rail`)
       assert.ok(near[2] > -2.6 && near[2] < -2, `${look}: shore end not reached (${near[2]})`)
