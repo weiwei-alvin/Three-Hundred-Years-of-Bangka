@@ -11,6 +11,8 @@
 > **取證定位**：本文供 `provenance` 稽核與 G2 審查對照；以下所列數值與 SHA-256 已與實際發布之 `assets/shelters/manifest.json`（腳本 `pipeline/shelters/shelters.py` SHA-256 `bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14`）逐欄同步核對，並通過雙次乾淨重建位元組一致（C3）與 Khronos `gltf-validator` 零錯誤零警告檢驗。
 >
 > **支援 Blender 版本範圍**：**Blender 4.0 – 4.5 LTS**（`shelters.py` 透過 `bpy.ops.export_scene.gltf.get_rna_type().properties` 動態相容 4.0–4.1 `export_colors=False` 與 4.2–4.5 / 5.x `export_vertex_color='NONE'`）。**已發布 GLB 基準鎖定版本為 Blender 4.0.2**（同版雙建與已發布資產位元組 100% 一致；跨版本執行時雙次重建位元組一致並驗證結構、包圍盒、清空區與格式等價，如需以其他版本鎖定發布則重跑 `node pipeline/shelters/build.mjs`）。
+>
+> **跨版本／跨平台貼圖比對原則（不鎖定 `sharp`／Blender 版本）**：已發布 `assets/shelters/` 資產維持不變。`tests/bundle-e/shelters-asset.mjs` 於同機雙次乾淨重建仍要求全 12 檔 SHA-256 100% 位元組一致（C3）；但跨版本／跨平台比對已發布貼圖時，因 64 色調色盤 PNG 量化在跨作業系統／`libvips`／`libimagequant`／`sharp` 版本下輸出位元組可能不同，改採**視覺等價判定**：尺寸完全相同（`512×512`）、R/G/B 平均色差 `≤ 3.0`、標準差差 `≤ 3.0`、色彩分布 1D Wasserstein-1 (CDF L1) 距離 `≤ 4.0`、63-bit 2D-DCT pHash 漢明距離 `≤ 6`。
 
 ---
 
@@ -37,6 +39,8 @@
 | `assets/shelters/thatch.png` | `512×512` | `195,444` | `ecc32e2463fa1fe1b0b349c1bef0018132a68840c6a14a937083ed6fde22c95d` |
 | `assets/shelters/timber.png` | `512×512` | `154,535` | `b6ff7affa3e5312904c24b138221f2434692cb297d30be1b564f660dc9b6cd22` |
 | `assets/shelters/plaster-rope.png` | `512×512` | `130,724` | `71f43642556fff61974127eda009d12f369dd24638a3f3b042b9e52514cd928c` |
+
+> 上表 SHA-256 為已鎖定發布資產之磁碟雜湊（資產本身未更動）；跨版本／跨平台驗證不鎖 `sharp`／Blender 版本，改以上述視覺等價門檻判定（尺寸 `512×512`、平均色差 `≤ 3.0`、標準差差 `≤ 3.0`、色彩分布 EMD `≤ 4.0`、pHash 漢明距離 `≤ 6`）。
 
 #### 2. GLB 產物、面數、尺寸與 SHA-256 鎖定（Khronos Validator 均為 0 Errors / 0 Warnings）
 

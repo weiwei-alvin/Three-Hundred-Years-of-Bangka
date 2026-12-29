@@ -1,8 +1,8 @@
 {
   "tool": "blender",
-  "source": "56ccbf0961162628e55ed3dc1036cedf7211dcdf",
+  "source": "0de2da6dd0cf75bfbfe63b64f9d762af5414f177",
   "version": "Blender 4.0.2",
   "command": "blender -b -t 2 --factory-startup --python-exit-code 1 -P pipeline/gear/gear.py -- /tmp/ev-bk12-gear",
   "exitCode": 0,
-  "output": "13:54:38 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so\n13:54:39 | INFO: Starting glTF 2.0 export\n13:54:39 | INFO: Extracting primitive: act1-fishing-net_mesh\n13:54:39 | INFO: Primitives created: 3\n13:54:39 | INFO: Finished glTF 2.0 export in 0.07047605514526367 s\n\n13:54:39 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so\n13:54:39 | INFO: Starting glTF 2.0 export\n13:54:39 | INFO: Extracting primitive: act1-carrying-pole_mesh\n13:54:39 | INFO: Primitives created: 3\n13:54:39 | INFO: Finished glTF 2.0 export in 0.023983001708984375 s\n\ngear seed 312 blender=4.0.2 fishing-net=(3596v,6740t) carrying-pole=(2468v,4612t)\nBlender 4.0.2\n\nBlender quit\n"
+  "output": "09:31:31 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so\n09:31:31 | INFO: Starting glTF 2.0 export\n09:31:31 | INFO: Extracting primitive: act1-fishing-net_mesh\n09:31:31 | INFO: Primitives created: 3\n09:31:31 | INFO: Finished glTF 2.0 export in 0.04540681838989258 s\n\n09:31:31 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so\n09:31:31 | INFO: Starting glTF 2.0 export\n09:31:31 | INFO: Extracting primitive: act1-carrying-pole_mesh\n09:31:31 | INFO: Primitives created: 3\n09:31:31 | INFO: Finished glTF 2.0 export in 0.03213620185852051 s\n\ngear seed 312 blender=4.0.2 fishing-net=(3596v,6740t) carrying-pole=(2468v,4612t)\nBlender 4.0.2\n\nBlender quit\n"
 }

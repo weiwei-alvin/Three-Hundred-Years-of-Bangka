@@ -164,3 +164,11 @@
 ### BK-11 | implementation | a5ba88788e2ebbbf566e5f18cb4262381d16e0f5
 指令摘要：依裁示改測試不鎖版本，將 shelters-asset 貼圖跨版本／跨編碼器逐位元比對改為視覺等價判定（尺寸相同 512×512、R/G/B 平均色差 ≤ 3.0、標準差差 ≤ 3.0、色彩分布 1D Wasserstein-1 CDF L1 ≤ 4.0、63-bit 2D-DCT pHash 漢明距離 ≤ 6），補齊正反例自測並於文件註明，資產不動，逐項 commit 不 push。
 執行結果：本機無 Blender 通過 shelters-asset.mjs --hash-only（含貼圖視覺等價正反例自測）、gear-asset.mjs --hash-only 與 module-contract.test.mjs（16/16 PASS）；資產、管線、模組與 index.html 零更動，僅本機提交尚未推送。待筆電含 Blender 完整實跑、同版取證更新、正式整合、真機與獨審。
+
+### BK-11 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容、補正二 CRLF LF 正規化與 .gitattributes、補正三貼圖視覺等價判定）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：shelters-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、貼圖視覺等價正反例自測、茅草屋 7636/4150 面與草寮 7856/4119 面雙建一致），8 顆 GLB 驗證 0 errors / 0 warnings，隔離預覽 exit 0 且 GPU 釋放歸零（geometries=0、textures=0）。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
+
+### BK-12 | implementation | 0de2da6dd0cf75bfbfe63b64f9d762af5414f177
+指令摘要：於遠端 0de2da6（含補正一 Blender 相容與 gear 重建發布、補正二 CRLF LF 正規化與 .gitattributes）以 Blender 4.0.2、glTF Transform 4.5.1、Khronos glTF Validator 2.0.0-dev.3.10 與 Playwright 1.52.0 補跑完整實測並重錄 6 項同版工具取證。
+執行結果：gear-asset.mjs 全數通過（RNA 相容單測、LF/CRLF 雜湊一致、漁網高低階 60/60 開放網孔、13 項負例與原子回滾），9 顆 GLB（含原樣鎖定 BK-03 陶罐 1344 面）驗證 0 errors / 0 warnings；桌機滑鼠與 390×844 觸控 3/3 命中、複習 3/3、6/6 空隙與網孔零誤開、署名排除 Tanit XR／CC-BY-NC-SA。筆電跨版 Blender、正式 index.html 整合、真機與小卡獨審維持待驗。
