@@ -50,3 +50,16 @@ test('deep irregular thatch along both slopes leaves headroom above the path',()
    }
  }
 });
+
+test('plaster mottling is repeatable with fine variation and no dominant stripe direction',async()=>{
+ const {plasterGrain}=await import('../../src/bundle-e/architecture.mjs');
+ const a=plasterGrain();
+ assert.deepEqual(a,plasterGrain());
+ let x=0,y=0;
+ for(let j=1;j<256;j++)for(let i=1;i<256;i++){
+   const k=j*256+i;
+   x+=Math.abs(a[k]-a[k-1]);y+=Math.abs(a[k]-a[k-256]);
+ }
+ assert.ok(x/y>.8&&x/y<1.2);
+ assert.ok(new Set(a).size>40&&Math.min(...a)>145);
+});

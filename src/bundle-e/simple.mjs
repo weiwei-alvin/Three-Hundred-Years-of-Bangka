@@ -13,4 +13,4 @@ export function blocked(x,z) {
 
 export {pickGearHit} from './pick.mjs';
 
-export {shelterFinish} from './architecture.mjs';
+export {shelterFinish,plasterGrain} from './architecture.mjs';

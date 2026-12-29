@@ -595,8 +595,8 @@ function fibreMap(){
      if(y<256){
        const knot=max(0,1-((x-177)**2/1600+(y-128)**2/4096));
        const u=x+sway+16*knot*knot;
-       level=226+13*sin(u*.44)+12*sin(u*1.71)+24*(noise()-.5)-42*knot;
-       if(sin(u*1.15)>.92)level-=28;
+       level=226+6*sin(u*.44)+5*sin(u*1.71)+32*(noise()-.5)-29*knot;
+       if(sin(u*1.15)>.97)level-=15;
      }else{
        const strand=Math.floor(4+x+.45*sway);
        level=170+80*stalks[strand]+18*(noise()-.5)+15*sin(strand*.21);
@@ -1076,7 +1076,16 @@ function hut(x,z,a,shed=false,active=false,id){
  }
 }
 function bank(){
- finishMaterial=keep(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
+ if(bankAssets?.plasterGrain){
+   const tile=bankAssets.plasterGrain(),c=canvas(256),image=c.createImageData(256,256);
+   for(let i=0;i<tile.length;i++){
+     const k=i*4;
+     image.data[k]=image.data[k+1]=image.data[k+2]=tile[i];image.data[k+3]=255
+   }
+   c.putImageData(image,0,0);
+   const map=texture(c);map.wrapS=map.wrapT=T.RepeatWrapping;
+   finishMaterial=keep(new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide}))
+ }
  banyan(-6.8,1.1);
  if(bankAssets){
    for(const {placement:{position:[x,,z],rotY},variant,interactive,id} of bankAssets.shelters)

@@ -152,3 +152,25 @@ export function shelterFinish(T,shed,detail){
   geometry.computeVertexNormals();
   return geometry;
 }
+
+// Tileable clay and straw dust. Interpolate independent random lattices
+// instead of repeating the strong longitudinal grain of a wooden beam.
+export function plasterGrain(){
+  const tile=new Uint8ClampedArray(256*256),field=new Float32Array(tile.length);
+  let state=879;
+  const sample=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)-.5;
+  for(const [n,weight] of [[5,30],[14,28],[48,23],[96,16]]){
+    const grid=Float32Array.from({length:n*n},sample);
+    const at=(u,v)=>grid[(v%n)*n+u%n];
+    for(let y=0,k=0;y<256;y++){
+      const v=y*n/256,j=Math.floor(v),b=v-j;
+      for(let x=0;x<256;x++,k++){
+        const u=x*n/256,i=Math.floor(u),a=u-i;
+        field[k]+=weight*((at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)
+          +(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b);
+      }
+    }
+  }
+  for(let i=0;i<tile.length;i++)tile[i]=227+field[i]+sample()*37;
+  return tile;
+}
