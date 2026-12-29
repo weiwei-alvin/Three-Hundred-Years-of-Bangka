@@ -6,10 +6,49 @@ export * from './simple.mjs';
 
 export const credits = getBundleEAttributions();
 
+// Share downloads, not parsed trees. Background copies can be released
+// independently; the last departing consumer aborts an unfinished transfer.
+function visitFetch() {
+  const files = new Map();
+  return async (url,options) => {
+    const {signal} = options;
+    signal.throwIfAborted();
+    let entry = files.get(url);
+    if (!entry) {
+      const controller = new AbortController();
+      const bytes = fetch(url,{...options,signal:controller.signal}).then(response => {
+        if (!response.ok) throw Error('HTTP '+response.status);
+        return response.arrayBuffer();
+      });
+      entry = {controller,bytes,users:0};
+      files.set(url,entry);
+    }
+    const leave = () => {
+      if (--entry.users === 0) {
+        entry.controller.abort();
+        files.delete(url);
+      }
+    };
+    entry.users++;
+    signal.addEventListener('abort',leave,{once:true});
+    try {
+      const bytes = await entry.bytes;
+      signal.throwIfAborted();
+      return {ok:true,arrayBuffer:async()=>bytes.slice(0)};
+    } catch (error) {
+      if (files.get(url)===entry) files.delete(url);
+      throw error;
+    } finally {
+      signal.removeEventListener('abort',leave);
+      if (!signal.aborted) entry.users--;
+    }
+  };
+}
+
 // Each slot has exactly one visible, pickable representation. Keep the baked
 // fallback (and its ground shadow) owned by the act, never by the GLB loader.
 export function visit({THREE, GLTFLoader, scene, items, backgrounds, swap}) {
-  const options = {THREE, GLTFLoader, timeoutMs:12000};
+  const options = {THREE, GLTFLoader, timeoutMs:12000, fetchImpl:visitFetch()};
   const buildings = sheltersLoader(options);
   const gear = gearLoader(options);
   const slots = [...shelters,...Object.values(GEAR_SPECS)].map(spec => {
@@ -54,8 +93,11 @@ export function visit({THREE, GLTFLoader, scene, items, backgrounds, swap}) {
     update(camera,height,cap) {
       const focal = height*camera.projectionMatrix.elements[5]/2;
       for (const slot of slots) {
-        const depth = -point.copy(slot.position).applyMatrix4(camera.matrixWorldInverse).z;
-        slot.lod = selectBundleELod(depth>0 ? slot.metres*focal/depth : 0,slot.lod);
+        point.copy(slot.position).applyMatrix4(camera.matrixWorldInverse);
+        // Don't request high detail for a building far off to one side.
+        const depth = -point.z;
+        const inView = Math.abs(point.x) <= depth/camera.projectionMatrix.elements[0]+slot.metres;
+        slot.lod = selectBundleELod(inView&&depth>0 ? slot.metres*focal/depth : 0,slot.lod);
         const level = Math.min(cap,slot.lod,slot.item?2:1);
         if (level !== slot.level) switchTo(slot,level);
       }

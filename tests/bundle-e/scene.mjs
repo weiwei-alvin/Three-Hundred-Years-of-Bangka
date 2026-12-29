@@ -25,7 +25,7 @@ window.testScene={
 `;
 try{
 for(const level of process.argv.length>2?process.argv.slice(2):['high','low','lite','broken']){
- const p=await browser.newPage({hasTouch:true,viewport:{width:390,height:844}});
+ const p=await browser.newPage({deviceScaleFactor:process.env.SHOTS?1:.35,hasTouch:true,viewport:{width:390,height:844}});
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(e)});
  const lite=level==='lite',simple=lite||level==='broken';
@@ -56,6 +56,7 @@ for(const level of process.argv.length>2?process.argv.slice(2):['high','low','li
      return testScene.stats();
    },id);
    console.log(level,id,stats.calls,stats.triangles);
+   assert.ok(stats.calls<=(level==='low'?70:100)&&stats.triangles<=(level==='low'?85000:150000));
    if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+level+'-'+id+'.jpg'});
  };
  for(const spec of Object.values(SHELTER_SPECS)){
