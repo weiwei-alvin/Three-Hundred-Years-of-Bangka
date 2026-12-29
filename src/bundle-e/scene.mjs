@@ -1,20 +1,22 @@
+import {createBundleELoader as gearLoader, GEAR_SPECS} from './gear-module.mjs';
 import {createBundleELoader as sheltersLoader, SHELTER_SPECS} from './shelters-module.mjs';
 import {disposeBundleEAsset, selectBundleELod, getBundleEAttributions} from './shared.mjs';
 import {shelters} from './simple.mjs';
 export * from './simple.mjs';
 
-export const credits = getBundleEAttributions({ticket:'BK-11'});
+export const credits = getBundleEAttributions();
 
 // Each slot has exactly one visible, pickable representation. Keep the baked
 // fallback (and its ground shadow) owned by the act, never by the GLB loader.
 export function visit({THREE, GLTFLoader, scene, items, backgrounds, swap}) {
   const options = {THREE, GLTFLoader, timeoutMs:12000};
   const buildings = sheltersLoader(options);
-  const slots = shelters.map(spec => {
+  const gear = gearLoader(options);
+  const slots = [...shelters,...Object.values(GEAR_SPECS)].map(spec => {
     const item = items.find(i => i.id === spec.cardId);
     const base = SHELTER_SPECS[spec.variantCardId] || spec;
     return {
-      item, spec, loader:buildings, parts:item?.parts || backgrounds.get(spec.id),
+      item, spec, loader:GEAR_SPECS[spec.cardId]?gear:buildings, parts:item?.parts || backgrounds.get(spec.id),
       metres:base.projectedMetres, position:new THREE.Vector3(...spec.placement.position),
       meshes:[], level:0
     };
@@ -47,18 +49,20 @@ export function visit({THREE, GLTFLoader, scene, items, backgrounds, swap}) {
     swap(slot.parts,slot.meshes);
   }
 
+  const point = new THREE.Vector3();
   return {
     update(camera,height,cap) {
       const focal = height*camera.projectionMatrix.elements[5]/2;
       for (const slot of slots) {
-        const depth = camera.position.distanceTo(slot.position);
-        slot.lod = selectBundleELod(slot.metres*focal/Math.max(.01,depth),slot.lod);
+        const depth = -point.copy(slot.position).applyMatrix4(camera.matrixWorldInverse).z;
+        slot.lod = selectBundleELod(depth>0 ? slot.metres*focal/depth : 0,slot.lod);
         const level = Math.min(cap,slot.lod,slot.item?2:1);
         if (level !== slot.level) switchTo(slot,level);
       }
     },
     dispose() {
       buildings.cancelAll();
+      gear.cancelAll();
       for (const slot of slots) {
         slot.request?.abort();
         clear(slot);

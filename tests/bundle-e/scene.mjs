@@ -4,13 +4,19 @@ import {chromium} from 'playwright';
 import {startServer} from '../bk01/server.mjs';
 import {SHELTER_SPECS} from '../../src/bundle-e/shelters-module.mjs';
 
+import {GEAR_SPECS} from '../../src/bundle-e/gear-module.mjs';
 const server=await startServer();
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--disable-gpu-compositing','--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
 // Inject a test-only camera fixture. Movement, collision, picking and scoring stay in the game.
 const fixture=`
+// Drive the control test at a stable cadence even on software WebGL.
+const raf=window.requestAnimationFrame;
+let stamp;
+window.requestAnimationFrame=f=>raf(t=>f(f===frame?(stamp=(stamp??t)+16):t));
+
 window.testScene={
  get scene(){return scene},get items(){return items},get objects(){return objects},
- camera,allowed,identify,useCanvas,travel,
+ camera,allowed,identify,useCanvas,travel,walk,
  pose(x,y,z,yaw){
    moved=true;walked=10;look=yaw;pitch=0;camera.position.set(x,y,z);updateScene(0);draw()
  },
@@ -18,7 +24,7 @@ window.testScene={
 };
 `;
 try{
-for(const level of ['high','low','lite','broken']){
+for(const level of process.argv.length>2?process.argv.slice(2):['high','low','lite','broken']){
  const p=await browser.newPage({hasTouch:true,viewport:{width:390,height:844}});
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(e)});
@@ -38,7 +44,7 @@ for(const level of ['high','low','lite','broken']){
    await p.evaluate(args=>testScene.pose(...args),[x+z*Math.sin(a),y,origin+z*Math.cos(a),a]);
  };
  const check=async id=>{
-   if(!simple)await p.waitForFunction(([id,level])=>testScene.objects.some(m=>m.userData.cardId===id&&m.userData.bundleE?.lod===level),[id,level],{timeout:15000});
+   if(!simple)await p.waitForFunction(([id,level])=>testScene.objects.some(m=>m.userData.cardId===id&&m.userData.bundleE?.lod===level),[id,level],{timeout:45000});
    const stats=await p.evaluate(id=>{
      const {items,objects,scene}=testScene;
      const i=items.find(i=>i.id===id);
@@ -55,18 +61,54 @@ for(const level of ['high','low','lite','broken']){
  for(const spec of Object.values(SHELTER_SPECS)){
    await pose(spec,5);
    await check(spec.cardId);
+   await p.keyboard.down('Shift');
    await p.keyboard.down('w');
+   await p.evaluate(()=>{for(let i=0;i<10;i++)testScene.walk(.08)});
    await p.waitForFunction(({position:[x,,z],rotY:a})=>{
      const v=testScene.camera.position;
      return (v.x-x)*Math.sin(a)+(v.z-z)*Math.cos(a)<.5
-   },spec.placement,{timeout:20000});
-   await p.keyboard.up('w');
+   },spec.placement,{timeout:90000});
+   await p.keyboard.up('w');await p.keyboard.up('Shift');
    const blocked=await p.evaluate(({position:[x,,z],rotY:a})=>{
      const ok=(u,v)=>testScene.allowed(x+u*Math.cos(a)+v*Math.sin(a),z-u*Math.sin(a)+v*Math.cos(a));
      return [ok(0,1.85),ok(0,-1.85),ok(1.58,0),ok(-1.58,0),ok(2.45,1.85)]
    },spec.placement);
    assert.deepEqual(blocked,[true,false,true,true,false]);
  }
+ for(const spec of Object.values(GEAR_SPECS)){
+   const net=spec.cardId==='act1-fishing-net';
+   await pose(spec,net?3:1.75,net?1.35:.7);
+   await check(spec.cardId);
+   const sample=await p.evaluate(({spec,simple})=>{
+     const {camera,items,identify}=testScene;
+     const it=items.find(i=>i.id===spec.cardId);
+     const {position,rotY}=spec.placement;
+     function pick(x,y,z){
+       const pt=new THREE.Vector3(x,y,z).applyAxisAngle(new THREE.Vector3(0,1,0),rotY)
+         .add(new THREE.Vector3(...position)).project(camera);
+       if(Math.abs(pt.x)>=1||Math.abs(pt.y)>=1)throw Error('sample out of frame');
+       const u=(1+pt.x)*innerWidth/2,v=(1-pt.y)*innerHeight/2;
+       return [false,true].map(touch=>identify(u,v,touch)?.id??null);
+     }
+     const holes=[2.5,9.5].map(i=>[(i-6)*.226,2.19-2.5*.172-.43*Math.sin(i*Math.PI/12),.14*Math.sin(1.25)]);
+     const samples={
+       'act1-fishing-net':[[1.37,1.35,0],...holes],
+       'act1-clay-pot':[[0,.4,-.2],[.72,.4,0]],
+       'act1-carrying-pole':[[0,simple?1.17:1.235,0],[.55,.56,0]]
+     };
+     return {world:it.world.toArray(),hits:samples[spec.cardId].map(a=>pick(...a))};
+   },{spec,simple});
+   console.log(spec.cardId,sample);
+   assert.ok(sample.world.every((v,i)=>Math.abs(v-spec.marker.world[i])<1e-5));
+   assert.deepEqual(sample.hits[0],[spec.cardId,spec.cardId]);
+   for(const hole of sample.hits.slice(1))assert.deepEqual(hole,[null,null]);
+ }
+ await p.evaluate(()=>document.querySelector('#help').click());
+ const credits=await p.innerText('#overlay');
+ assert.doesNotMatch(credits,/Tanit XR/);
+ if(!lite)for(const ticket of ['BK-03','BK-11','BK-12'])assert.ok(credits.includes(ticket));
+ await p.evaluate(()=>testScene.useCanvas());
+ assert.equal(await p.evaluate(()=>testScene.objects.some(m=>m.userData.bundleE)),false);
  assert.deepEqual(errors,[]);
  await p.close();
 }

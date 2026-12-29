@@ -10,3 +10,5 @@ export function blocked(x,z) {
   // centre line while keeping the normal shoulder clearance at walls/posts.
   return walls.some(box => isPointBlockedByBoxes(x,z,[box],box.id==='side-workbench' ? .139 : .26));
 }
+
+export {pickGearHit} from './pick.mjs';

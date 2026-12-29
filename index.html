@@ -886,7 +886,11 @@ function bank(){
  for(let q of [-1,1])rod(g,wood,[s*1.15,1.2,0],[s*1.15+q*.4,.62,0],.024)}
  });
  for(let x of [-23,-19,-16,-9,-7,8,10,13,15,18,23])reeds(model,x,-2.6,50,1.5);
- each(54,()=>{let x=range(-26,26),z=range(-1,25);if(abs(x)>6||z>14)reeds(model,x,z,12,.78)});
+ each(54,()=>{let x=range(-26,26),z=range(-1,25);if(abs(x)>6||z>14){
+   // Keep the seeded draw sequence stable when clearing the two doorsteps.
+   const doorway=Math.hypot(x+10.5,z-3)<3.3||Math.hypot(x-9,z-4.8)<3.3;
+   reeds(doorway?new T.Group():model,x,z,12,.78)
+ }});
  each(330,()=>{let x=range(-14,14),z=range(-2,20);if(abs(x)<1.6)return;let r=range(.03,.17);blob(model,pick([0xa57c48,0x866545,0xd9b374,0x8a8848]),x,.014,z,r,r*.37,r*.74)});
  for(let s of [-1,1])for(let i=0;i<20;i++){let x=s*range(16,30),z=range(2,32);blob(model,0x496537,x,1,z,4,range(1.3,3.9),4)}
 }
@@ -1284,11 +1288,12 @@ $('#help').onclick=()=>{if(lock)return;
    (enhanced?(pierLevel==='sample'?'渡口測試件 · 專案自製 scripts/build-delivery.mjs':
     [pierCredit.title,pierCredit.author,pierCredit.source,pierCredit.license,pierCredit.changes,pierCredit.history].join(' · ')):'');
  credit.textContent+=' '+Object.values(riverDetails).map(d=>d.title+'（18 世紀初教學推定）').join('、')+' · '+[riverDetails.banyan.author,riverDetails.banyan.source,riverDetails.banyan.license,riverDetails.banyan.changes].join(' · ');
- credit.textContent+=' 茅草屋與草寮簡模 · 專案自製 bank()，18 世紀初教學推定。';
+ credit.textContent+=' 茅草屋、草寮、漁網、陶罐與扁擔簡模 · 專案自製 bank()，18 世紀初教學推定。';
  content.insertBefore(credit,$('#resume'));
  for(const a of bankAssets?.credits||[]){
    const line=document.createElement('p');
-   line.textContent=[a.ticket,a.work_title,a.author,a.source_url,a.license_id+'/'+a.license_version,a.retained_notice,a.historical.card_short_note_zh].join(' · ');
+   line.style.overflowWrap="anywhere";
+   line.textContent=[a.ticket,a.work_title,a.author,a.source_url,a.license_id+'/'+a.license_version,a.retained_notice,a.historical.card_short_note_zh,a.delivery.sha256].filter(Boolean).join(' · ');
    content.insertBefore(line,$('#resume'))
  }
  if(!render.software){
@@ -1311,9 +1316,25 @@ function identify(x,y,touch=false){
  let dist=Math.hypot((p.x-pointer.x)*width*.5,(p.y-pointer.y)*height*.5);
  if(dist<(touch?28:18)&&dist<error&&(camera.position.distanceTo(it.badge.position)<near+.4||hit.object.userData.item===it)){best=it;error=dist}
  }
- if(best)return best;
  let ring=ray.intersectObjects(items.filter(i=>i.ring.visible).map(i=>i.ring),false)[0];
- if(ring&&ring.distance<near+.24)return items.find(i=>i.ring===ring.object);
+ const ringItem=ring&&items.find(i=>i.ring===ring.object);
+ if(act===1&&bankAssets){
+   // An open cell can frame the distant sail. Never promote a hit behind
+   // the net to a discovery. Only actual twine, posts or its UI can score it.
+   const net=items.find(i=>i.id==='act1-fishing-net');
+   const local=ray.ray.clone().applyMatrix4(net.g.matrixWorld.clone().invert());
+   const depth=-local.origin.z/local.direction.z;
+   if(depth>0&&depth<near&&hit?.object.userData.item!==net){
+     const {x,y}=local.at(depth,V()),column=x/.226+6;
+     const top=2.19-.43*sin(column*PI/12);
+     if(column>0&&column<12&&y<top&&y>top-8*.172&&best!==net&&ringItem!==net)return null
+   }
+   return bankAssets.pickGearHit(results,
+   best&&{item:best,touch,screenDistPx:error,distance:camera.position.distanceTo(best.badge.position)},
+   ring&&{item:ringItem,distance:ring.distance});
+ }
+ if(best)return best;
+ if(ring&&ring.distance<near+.24)return ringItem;
  return hit?.object.userData.item
 }
 let lastHover=0;
