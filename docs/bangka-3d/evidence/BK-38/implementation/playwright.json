@@ -1,0 +1,9 @@
+{
+  "tool": "playwright",
+  "source": "fd34cd5510b53673b40a761f860d41778baa71bc",
+  "version": "Version 1.52.0",
+  "command": "node tests/art/walls.mjs high low",
+  "exitCode": 0,
+  "output": "high hut 17 53184\nhigh jamb 24 64920\nhigh shed 17 46597\nhigh screen 14 46403\neffects {\n  count: 6,\n  before: 26576,\n  after: 18480,\n  freed: 2,\n  step: 2,\n  interactive: false,\n  stale: false\n}\nhigh temple 20 76448\nhigh street 16 63792\nhigh market 18 31052\nlow hut 14 45722\nlow screen 12 38442\n",
+  "loaded": "playwright"
+}
