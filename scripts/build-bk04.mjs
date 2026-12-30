@@ -1,3 +1,4 @@
+import { buildSync } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -121,16 +122,17 @@ export function buildLite() {
   const vendorStartMarker = `/* === BEGIN VENDOR three@${THREE_VERSION} (MIT) === */`;
   const vendorEndMarker = `/* === END VENDOR three@${THREE_VERSION} === */`;
 
-  // 1. Replace the entry's Three.js loader (CDN today, same-site after BK-05) with the inline engine.
-  //    Match any loadThree(...) definition so later loader changes in index.html still build.
-  const loaders = indexHtml.match(/^function loadThree\([^)]*\)\{[\s\S]*?\n\}$/gm) || [];
-  if (loaders.length !== 1) {
-    throw new Error(`Expected exactly one loadThree() block in index.html, found ${loaders.length}`);
-  }
-  const oldLoadThree = loaders[0];
+  // Keep the offline build independent of the same-site loader.
+  const oldLoadThree = indexHtml.match(/function loadThree\(\)\{[\s\S]*?\n\}/)?.[0];
+  if (!oldLoadThree) throw new Error('Missing loadThree');
+  const simple = buildSync({
+    entryPoints: [resolve(ROOT, 'src/bundle-e/simple.mjs')],
+    bundle: true, write: false, minify: true, pure: ['Object.freeze'], format: 'iife', globalName: 'BankSimple',
+  }).outputFiles[0].text;
   const newLoadThree = `function loadThree(){
  if(typeof THREE==='undefined')return fail('無法載入內建 Three.js r160 引擎');
- start(THREE)
+ ${simple}
+ start(THREE,false,BankSimple)
 }`;
 
   // 2. Inject Core License & Attribution block inside the #help modal (1-click accessible)
@@ -144,8 +146,6 @@ export function buildLite() {
     `<small>CORE LICENSE &amp; ATTRIBUTION · 核心授權與聲明</small>` +
     `<p><strong>《艋舺三百年》離線單檔輕量版（BK-04）</strong></p>` +
     `<p>與正式入口共用同一份詞卡資料來源（4 幕 / 40 張三語詞卡），無新增付費資產（NT$0）。可於無網路環境直接開啟使用。</p>` +
-    `<p>場景、物件與光影皆由本專案程式即時生成，未內嵌外部圖片、字型或模型。詞卡與小記為專案自撰教學草稿，史實補充、推定與傳說分別標示。</p>` +
-    `<p>來源：index.html SHA-256 ${indexHtmlSha256.slice(0, 12)}…；內嵌引擎取自 npm three@${THREE_VERSION} build/three.min.js，SHA-256 ${threeJsSha256.slice(0, 12)}…</p>` +
     `<p><strong>Three.js r160 (three@${THREE_VERSION}) — MIT License</strong></p>` +
     `<pre style="white-space:pre-wrap;font:11px/1.4 monospace;max-height:160px;overflow:auto;margin:8px 0 0;padding:8px;background:#fff9e9;border:1px solid #decfb1;border-radius:6px;color:#153733">${escapeHtml(threeLicense)}</pre>` +
     `</div>`;

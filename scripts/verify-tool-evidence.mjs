@@ -11,7 +11,7 @@ const root='docs/bangka-3d/evidence/'
 const git=(...args)=>exec('git',args,{maxBuffer:64*1024*1024})
 const lines=(...args)=>git(...args).toString().split('\0').filter(Boolean)
 const hash=b=>createHash('sha256').update(b).digest('hex')
-const ticket=/^BK-(0[1-9]|[12]\d|3[0-7])$/
+const ticket=/^BK-(0[1-9]|[12]\d|3[0-8])$/
 const full=/^[0-9a-f]{40}$/
 const text=x=>typeof x==='string' && x.trim().length>0
 const manual=['device','provenance','spector']

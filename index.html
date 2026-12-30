@@ -93,6 +93,21 @@ button:disabled{opacity:.4;cursor:default}
 }
 @media(max-width:440px){#book svg{display:none}#era{max-width:calc(100% - 2 * var(--side) - 154px)}#tip{padding:10px}.sheet h2{font-size:34px}}
 @media(max-height:480px){#curtain .emblem,#eraZh{display:none}#stick{width:90px;height:90px}#era{max-width:min(55%,calc(100% - 2 * var(--side) - 154px))}}
+#compare{position:absolute;right:var(--side);top:calc(var(--top) + 74px);display:flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;border-radius:24px;font-size:14px;letter-spacing:1px}
+#compare svg{color:var(--gold);width:18px}
+#comparison{--cut:50%;position:fixed;margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;overflow:hidden;background:var(--pine);color:var(--ivory);touch-action:none}
+#comparison canvas,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#historic-view{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{cursor:ew-resize;opacity:0;touch-action:none}
+#divider{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--ivory);box-shadow:0 0 7px #172f3980}
+#divider span{display:grid;place-items:center;position:absolute;top:51%;transform:translate(-50%,-50%);border:2px solid var(--ivory);width:44px;height:44px;border-radius:50%;background:var(--pine);font-size:23px}
+#split:focus-visible+#divider span{outline:3px solid var(--gold);outline-offset:3px}
+#era-key,#back-to-era,#compare-hint{position:absolute;display:flex;align-items:center;font-size:14px;min-height:44px;padding:10px 15px;gap:12px}
+#era-key{top:var(--top);left:var(--side);pointer-events:none}
+#then-label{color:var(--gold);padding-right:12px;border-right:1px solid #fff6}
+#back-to-era{top:var(--top);right:var(--side)}
+#compare-hint{pointer-events:none;left:50%;transform:translateX(-50%);bottom:var(--bot);width:max-content;max-width:95%;text-align:center}
+@media(max-width:720px),(pointer:coarse){#compare{top:calc(var(--top) + 60px);padding:0 12px;font-size:13px}#era-key,#back-to-era,#compare-hint{font-size:12px;gap:8px;padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -110,11 +125,21 @@ button:disabled{opacity:.4;cursor:default}
 <button class="glass round" id="help" aria-label="How to explore 操作說明"><svg viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 0 1 9 0c0 3.6-4.5 3.3-4.5 6.5m0 4.2v.4" stroke-width="2.4"/></svg></button>
 <button class="glass round" id="full" aria-label="Toggle fullscreen 全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </div>
+<button id="compare" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 4H2v16h7m6-16h7v16h-7M7 9l-3 3 3 3m10-6 3 3-3 3"/></svg>今昔對照</button>
 <div id="stick"><div id="knob"></div></div>
 <div id="tip" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Drag to look</span><span><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2-7 7-2zM13 14l6 6"/></svg> Click to discover</span><div id="mobiletip">Drag to look · Tap to discover</div></div>
 <div id="focusHint" class="glass" hidden></div>
+<button class="glass" id="retry-ferry" style="position:absolute;right:var(--side);top:42%;min-height:44px;padding:10px" hidden>重試載入渡口</button>
 <button id="next" hidden></button>
 </div>
+<dialog id="comparison" aria-label="今昔對照">
+<canvas id="today-view" aria-label="現代街景示意"></canvas><canvas id="historic-view" aria-label="歷史場景推定"></canvas>
+<input type="range" id="split" min="0" max="100" value="50" aria-label="歷史畫面比例">
+<div id="divider"><span>↔</span></div>
+<div class="glass" id="era-key"><span id="then-label"></span><span>今　現代示意</span></div>
+<div class="glass" id="compare-hint">左右拖曳看今昔　·　同機位教學示意</div>
+<button class="glass" id="back-to-era">返回探索　×</button>
+</dialog>
 <div id="label" hidden></div>
 <div id="mist" class="layer"></div>
 <div id="overlay" class="layer" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Bangka field notes"><button class="close round" aria-label="Close 關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button><div id="content"></div></section></div>
@@ -123,13 +148,37 @@ button:disabled{opacity:.4;cursor:default}
 const DATA={"acts":[{"act":1,"era":"c. early 1700s","name_en":"The Riverbank","name_zh":"河岸渡口"},{"act":2,"era":"1738","name_en":"The Legend of Lungshan Temple","name_zh":"龍山寺傳說"},{"act":3,"era":"1800s","name_en":"Bopiliao Merchant Street","name_zh":"清領剝皮寮"},{"act":4,"era":"1908","name_en":"The Red House","name_zh":"日治西門紅樓"}],"cards":[{"act":1,"def_en":"A boat moved by wind in its sails.","def_zh":"靠風帆航行的船。","en":"sailboat","id":"act1-sailboat","ja":"帆船（はんせん）","note":"Chinese sailboats carried goods between Bangka and the mainland.","pos":"n.","zh":"帆船"},{"act":1,"def_en":"A place where boats carry people across a river.","def_zh":"船隻載人渡河的地方。","en":"ferry pier","id":"act1-ferry","ja":"渡し場（わたしば）","note":"Bangka began as a river crossing on the Tamsui River system.","pos":"n.","zh":"渡口"},{"act":1,"def_en":"A large tree with roots that grow down from its branches.","def_zh":"枝條垂下氣根的大樹。","en":"banyan tree","id":"act1-banyan","ja":"ガジュマル","note":"Remember this tree. In Act 2, a legend begins under it.","pos":"n.","zh":"榕樹"},{"act":1,"def_en":"A small house with a roof made of dried grass.","def_zh":"用乾草蓋屋頂的小屋。","en":"thatched hut","id":"act1-thatched-hut","ja":"茅葺き小屋（かやぶきごや）","note":"Ketagalan indigenous families lived here before the town grew.","pos":"n.","zh":"茅草屋"},{"act":1,"def_en":"A simple shelter made of straw and bamboo.","def_zh":"用稻草和竹子搭的簡易住所。","en":"straw shed","id":"act1-straw-shed","ja":"藁小屋（わらごや）","note":"Early Han immigrants lived in sheds like this.","pos":"n.","zh":"草寮"},{"act":1,"def_en":"A net used to catch fish.","def_zh":"捕魚用的網。","en":"fishing net","id":"act1-fishing-net","ja":"漁網（ぎょもう）","note":"The river fed the first settlement.","pos":"n.","zh":"漁網"},{"act":1,"def_en":"A container made of baked clay.","def_zh":"陶土燒製的容器。","en":"clay pot","id":"act1-clay-pot","ja":"土器（どき）","note":"Used for water, rice, and trade goods.","pos":"n.","zh":"陶罐"},{"act":1,"def_en":"A narrow boat made from a single tree trunk.","def_zh":"整根樹幹挖成的小船。","en":"canoe","id":"act1-canoe","ja":"カヌー","note":"Indigenous boatmen knew every bend of the river.","pos":"n.","zh":"獨木舟"},{"act":1,"def_en":"Tall grass that grows at the edge of rivers.","def_zh":"長在河邊的高草。","en":"reeds","id":"act1-reeds","ja":"葦（あし）","note":"Reed beds marked the old riverbank.","pos":"n.","zh":"蘆葦"},{"act":1,"def_en":"A pole carried on the shoulder with loads at both ends.","def_zh":"挑在肩上、兩端掛重物的長桿。","en":"carrying pole","id":"act1-carrying-pole","ja":"天秤棒（てんびんぼう）","note":"Everything moved on shoulders before carts and cars.","pos":"n.","zh":"扁擔"},{"act":2,"def_en":"A small cloth pouch of incense ash, carried for blessing.","def_zh":"裝香灰的小布袋，隨身佩戴求平安。","en":"incense pouch","id":"act2-incense-pouch","ja":"香り袋（かおりぶくろ）","note":"LEGEND: a traveler hung his pouch on the banyan tree, and it glowed at night.","pos":"n.","zh":"香火袋"},{"act":2,"def_en":"A building for worship.","def_zh":"祭祀神明的建築。","en":"temple","id":"act2-temple","ja":"お寺（おてら）","note":"FACT: Lungshan Temple was built in 1738, funded by local residents.","pos":"n.","zh":"廟宇"},{"act":2,"def_en":"A lion statue guarding a temple gate.","def_zh":"守護廟門的獅子石雕。","en":"stone lion","id":"act2-stone-lion","ja":"石獅子（いしじし）","note":"Lions guard the entrance against evil spirits.","pos":"n.","zh":"石獅"},{"act":2,"def_en":"A stone pillar carved with a dragon.","def_zh":"刻有龍紋的石柱。","en":"dragon pillar","id":"act2-dragon-pillar","ja":"龍柱（りゅうばしら）","note":"Dragons bring rain and protection.","pos":"n.","zh":"龍柱"},{"act":2,"def_en":"A vessel where incense sticks are burned.","def_zh":"插香焚燒的爐具。","en":"incense burner","id":"act2-incense-burner","ja":"香炉（こうろ）","note":"Worshippers pray with incense in hand.","pos":"n.","zh":"香爐"},{"act":2,"def_en":"Bamboo sticks drawn to ask the gods for guidance.","def_zh":"抽取以請示神明的竹籤。","en":"fortune sticks","id":"act2-fortune-sticks","ja":"おみくじ","note":"Each stick matches a written fortune poem.","pos":"n.","zh":"籤"},{"act":2,"def_en":"A portable light in a paper or cloth cover.","def_zh":"紙或布罩著的可攜式燈。","en":"lantern","id":"act2-lantern","ja":"提灯（ちょうちん）","note":"Lanterns lit the temple front on festival nights.","pos":"n.","zh":"燈籠"},{"act":2,"def_en":"A stall selling medicinal herbs.","def_zh":"販售藥用青草的攤位。","en":"herb stall","id":"act2-herb-stall","ja":"薬草店（やくそうてん）","note":"Herb Lane beside the temple still sells traditional remedies.","pos":"n.","zh":"青草攤"},{"act":2,"def_en":"An outdoor stage for opera performed for the gods.","def_zh":"為神明演戲的戶外戲台。","en":"temple stage","id":"act2-stage","ja":"野外舞台（やがいぶたい）","note":"Opera was entertainment for people and gods alike.","pos":"n.","zh":"戲台"},{"act":2,"def_en":"A table holding food offerings for the gods.","def_zh":"擺放供品的桌子。","en":"offering table","id":"act2-altar-table","ja":"供物台（くもつだい）","note":"Fruit, cakes, and flowers express gratitude.","pos":"n.","zh":"供桌"},{"act":3,"def_en":"A covered walkway along the front of shops.","def_zh":"店面前的有頂走廊。","en":"arcade","id":"act3-arcade","ja":"アーケード","note":"Arcades shelter shoppers from sun and rain — a Taiwan street signature.","pos":"n.","zh":"騎樓"},{"act":3,"def_en":"A building block of baked red clay.","def_zh":"紅色陶土燒製的建材。","en":"red brick","id":"act3-red-brick","ja":"赤レンガ（あかレンガ）","note":"Bopiliao's red-brick shophouses still stand today.","pos":"n.","zh":"紅磚"},{"act":3,"def_en":"A building with a shop below and a home above.","def_zh":"樓下做生意、樓上住人的房子。","en":"shophouse","id":"act3-shophouse","ja":"店舗兼住宅（てんぽけんじゅうたく）","note":"Merchant families lived above their stores.","pos":"n.","zh":"街屋"},{"act":3,"def_en":"A shop selling tea leaves.","def_zh":"販售茶葉的商行。","en":"tea shop","id":"act3-tea-shop","ja":"茶屋（ちゃや）","note":"Tea made Bangka rich; it was shipped around the world.","pos":"n.","zh":"茶行"},{"act":3,"def_en":"A large bag for storing rice.","def_zh":"裝米的大袋子。","en":"rice sack","id":"act3-rice-sack","ja":"米袋（こめぶくろ）","note":"Rice and tea were the two pillars of Bangka trade.","pos":"n.","zh":"米袋"},{"act":3,"def_en":"A frame with beads used for counting.","def_zh":"撥動算珠計算的工具。","en":"abacus","id":"act3-abacus","ja":"そろばん","note":"Shopkeepers calculated faster than early calculators.","pos":"n.","zh":"算盤"},{"act":3,"def_en":"A seat carried on poles by two bearers.","def_zh":"由轎夫抬著走的座椅。","en":"sedan chair","id":"act3-sedan-chair","ja":"駕籠（かご）","note":"Wealthy merchants rode; everyone else walked.","pos":"n.","zh":"轎子"},{"act":3,"def_en":"A lamp that burns oil with a wick.","def_zh":"燃燒燈油的燈。","en":"oil lamp","id":"act3-oil-lamp","ja":"油灯（ゆとう）","note":"Before electricity, night streets glowed with oil lamps.","pos":"n.","zh":"油燈"},{"act":3,"def_en":"A deep hole dug to reach underground water.","def_zh":"挖深取地下水的洞。","en":"well","id":"act3-well","ja":"井戸（いど）","note":"Neighborhood wells were daily gathering points.","pos":"n.","zh":"水井"},{"act":3,"def_en":"A board showing a shop's name.","def_zh":"寫著店名的牌子。","en":"signboard","id":"act3-signboard","ja":"看板（かんばん）","note":"Bopiliao's name: peeling bark or peeling hides? Two theories, still debated.","pos":"n.","zh":"招牌"},{"act":4,"def_en":"An eight-sided tower.","def_zh":"八邊形的樓塔。","en":"octagonal tower","id":"act4-red-house","ja":"八角塔（はっかくとう）","note":"FACT: the Red House opened in 1908, designed by architect Kondo Juro.","pos":"n.","zh":"八角樓"},{"act":4,"def_en":"A place where people buy and sell goods.","def_zh":"買賣貨品的地方。","en":"market","id":"act4-market","ja":"市場（いちば）","note":"The Red House was Taipei's first official public market.","pos":"n.","zh":"市場"},{"act":4,"def_en":"A two-wheeled cart pulled by a person.","def_zh":"由人拉動的兩輪車。","en":"rickshaw","id":"act4-rickshaw","ja":"人力車（じんりきしゃ）","note":"Rickshaws were the taxis of Japanese-era Taipei.","pos":"n.","zh":"人力車"},{"act":4,"def_en":"A two-wheeled vehicle moved by pedals.","def_zh":"踩踏板前進的兩輪車。","en":"bicycle","id":"act4-bicycle","ja":"自転車（じてんしゃ）","note":"Bicycles were modern status symbols in 1908.","pos":"n.","zh":"腳踏車"},{"act":4,"def_en":"A shop serving coffee and light meals.","def_zh":"供應咖啡與輕食的店。","en":"café","id":"act4-cafe","ja":"喫茶店（きっさてん）","note":"Cafés brought a new urban culture to Ximending.","pos":"n.","zh":"喫茶店"},{"act":4,"def_en":"A street light powered by electricity.","def_zh":"用電力的路燈。","en":"electric street lamp","id":"act4-street-lamp","ja":"電灯（でんとう）","note":"Electric light turned Ximending into a night district.","pos":"n.","zh":"電燈"},{"act":4,"def_en":"A box where letters are posted.","def_zh":"投寄信件的箱子。","en":"postbox","id":"act4-postbox","ja":"郵便ポスト（ゆうびんポスト）","note":"The round red postbox is a Japanese-era design.","pos":"n.","zh":"郵筒"},{"act":4,"def_en":"A small open shop in a market.","def_zh":"市場裡的小型攤販位置。","en":"market stall","id":"act4-stall","ja":"屋台（やたい）","note":"Vendors sold food, cloth, and daily goods.","pos":"n.","zh":"攤位"},{"act":4,"def_en":"A tower covered with advertisements.","def_zh":"貼滿廣告的塔柱。","en":"advertising tower","id":"act4-advertising-tower","ja":"広告塔（こうこくとう）","note":"Advertising towers were the billboards of 1908.","pos":"n.","zh":"廣告塔"},{"act":4,"def_en":"Rails for a street tram.","def_zh":"路面電車行駛的軌道。","en":"tram track","id":"act4-tram-track","ja":"路面電車の線路（ろめんでんしゃのせんろ）","note":"Trams soon connected Ximending to the whole city.","pos":"n.","zh":"電車軌道"}],"note":"Trilingual vocabulary cards. Legend vs fact marked in note field. Draft 2026-12-26, pending teacher review.","title":"300 Years of Bangka"};
 const $=s=>document.querySelector(s),curtain=$('#curtain'),view=$('#view');
 function fail(msg){curtain.hidden=false;curtain.classList.remove('clear');curtain.innerHTML='<h1>300 Years of Bangka</h1><p>'+msg+'</p><button class="primary" onclick="location.reload()">Retry · 重試</button>'}
-function loadThree(backup=false){
+function loadThree(){
  const el=document.createElement('script');
- el.src=backup?'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js':'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
- el.onerror=()=>backup?fail('請連上網路以載入 Three.js'):loadThree(true);
- el.onload=()=>start(THREE);document.head.appendChild(el)
+ el.src='vendor/three-0.160.0/three.min.js';
+ el.onerror=()=>fail('無法載入站內 Three.js');
+ const modules=import('./src/bundle-e/scene.mjs').catch(e=>console.warn('Bank fallback',e));
+ el.onload=async()=>start(THREE,true,await modules);document.head.appendChild(el)
 }
-function start(T){
+/* quality rules */
+function lodFor(px,last){
+ if(px>=(last===2?144:176))return 2;
+ if(px>=(last>=1?43.2:52.8))return 1;
+ return 0
+}
+function qualityMonitor(target){
+ let seconds=0,frames=0,slow=0,step=0;
+ return {
+   get step(){return step},
+   tick(dt){
+     if(!(dt>0)||step===3)return;
+     seconds+=dt;frames++;
+     if(seconds<3-1e-9)return;
+     const fps=frames/seconds;
+     slow=fps+1e-6<target?slow+1:0;
+     seconds=frames=0;
+     if(slow===2){step++;slow=0}
+     return {step,fps,slow}
+   }
+ }
+}
+/* end quality rules */
+function start(T,enhanced,bankAssets){
 'use strict';
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,pow,sqrt}=Math,V=(...a)=>new T.Vector3(...a),C=x=>new T.Color(x),clamp=(v,a,b)=>max(a,min(b,v));
 let seed=57;
@@ -137,17 +186,139 @@ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/429496
 const range=(a,b)=>a+rand()*(b-a),pick=a=>a[Math.floor(rand()*a.length)],each=(n,f)=>{for(let i=0;i<n;i++) f(i)};
 let render,screenCanvas=view.querySelector('canvas'),width=0,height=0,scale=0,resizePending=true;
 const mobile=matchMedia('(pointer:coarse)').matches;
-let dpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
+const initialDpr=min(window.devicePixelRatio||1,mobile?1.45:1.8,2);
+let dpr=initialDpr,quality,shadowPlane,shadowSize,skipTiming=true;
 const camera=new T.PerspectiveCamera(60,1,.045,210),ray=new T.Raycaster(),pointer=new T.Vector2();
 camera.rotation.order='YXZ';
 let scene,sky,light,ambient,water,act=1,elapsed=0,lock=true,ended=false,look=0,pitch=0,focus=null,animations=[],blocks=[],items=[],found=new Set(),hover=null,resources=[],owner=null,model,shadow,night=0,dayChange=false,objects=[],walkTime=0;
+// One visual owner per visit. The legacy mesh stays in the raycast list,
+// independent of visibility, so badges, occlusion and review never change.
+const pierLevel=new URLSearchParams(location.search).get('pier');
+const lowPower=pierLevel==='low'||(!pierLevel&&mobile&&(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4));
+const pierPath=pierLevel==='sample'?'assets/ferry.glb':
+  pierLevel==='low'||(pierLevel!=='high'&&mobile)?'assets/pier/low.glb':'assets/pier/high.glb';
+const pierCredit=/*generated-pier*/{"id":"act1-structure-pier-v1","card":"act1-ferry","title":"河岸濕木棧道","author":"Three-Hundred-Years-of-Bangka Project Contributors (GPT-6.3 Astra)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"source":"pipeline/pier/pier.py","date":"2026-12-28","history":"D1 河岸渡口，沿用 bank() 的木板、樁距與纜繩，尺度與形制為教學推定","period":"early 1700s (inferred)","cost":0,"texture":true,"fallback":"bank() / act1-ferry","collision":[-1.13,1.13,-14.37,-2.58],"anchor":[0,0.21,-4],"changes":"Blender 自製幾何，方向校正、去重、減面與程序木紋 PNG 壓縮"};
+const retryFerry=$('#retry-ferry');
+let cancelFerry=()=>{},loaderPromise;
+function loader(){
+ if(!loaderPromise)loaderPromise=new Promise((resolve,reject)=>{
+   const el=document.createElement('script');
+   el.src='vendor/three-0.160.0/gltf.js';
+   el.onerror=()=>{loaderPromise=null;el.remove();reject(Error('loader'))};
+   el.onload=()=>resolve(new FerryGLTF.GLTFLoader());
+   document.head.appendChild(el)
+ });
+ return loaderPromise
+}
+// Optional host supplied by agy before an act starts. A missing host costs
+// no network requests. Only privately owned, non-interactive copies may mount.
+let residents,residentVisit;
+function clearResidents(){
+ residentVisit?.abort();residentVisit=null;residents=null
+}
+async function inviteResidents(){
+ const supply=window.bangkaResidents;
+ if(!enhanced||typeof supply!=='function'||lowPower||render.software||quality.step>=2)return;
+ residentVisit=new AbortController();
+ const {signal}=residentVisit;
+ try{
+   const [{castForAct},plan]=await Promise.all([
+     import('./src/bk38/people.mjs'),
+     fetch('assets/people/manifest.json',{signal,mode:'same-origin',redirect:'error'}).then(r=>{
+       if(!r.ok)throw Error('People manifest '+r.status);
+       return r.json()
+     })
+   ]);
+   if(signal.aborted)return;
+   residents=castForAct({THREE:T,scene,act,manifest:plan,signal});
+   await supply({act,slots:residents.slots,mount:residents.mount,signal})
+ }catch(error){
+   if(!signal.aborted){clearResidents();console.warn('People unavailable',error)}
+ }
+}
+let bankVisit;
+const backgrounds=new Map();
+function stopBank(){
+ bankVisit?.dispose();bankVisit=null
+}
+async function loadBank(){
+ if(!enhanced||!bankAssets||act!==1||render.software||(!pierLevel&&lowPower))return;
+ const visit=scene;
+ try{
+   const GLTFLoader=await loader();
+   if(scene!==visit||lock||render.software||quality.step===3)return;
+   bankVisit=bankAssets.visit({THREE:T,GLTFLoader,scene,items,backgrounds,swap(old,next){
+     objects=objects.filter(m=>!old.includes(m));
+     old.forEach(m=>m.visible=false);
+     next.forEach(m=>m.visible=true);
+     objects.push(...next)
+   }})
+ }catch(error){console.warn('Bank fallback',error)}
+}
+function releaseModel(root){
+ const owned=new Set();
+ root.removeFromParent();
+ root.traverse(o=>{
+   if(o.geometry)owned.add(o.geometry);
+   for(const m of [].concat(o.material||[])){
+     owned.add(m);
+     for(const t of Object.values(m))if(t?.isTexture)owned.add(t)
+   }
+ });
+ for(const resource of owned){resource.image?.close?.();resource.dispose()}
+}
+function ferryStatus(state){
+ view.dataset.ferry=state;
+ retryFerry.hidden=state!=='fallback'
+}
+async function loadFerry(){
+ if(!enhanced||act!==1||render.software||lock||(!pierLevel&&lowPower))return;
+ cancelFerry();
+ const visit=scene,legacy=items.find(i=>i.id==='act1-ferry').parts;
+ const request=new AbortController(),{signal}=request;
+ let visual;
+ function stop(){
+   clearTimeout(timer);request.abort();
+   if(visual){releaseModel(visual);visual=null}
+   legacy.forEach(m=>m.visible=true);
+   cancelFerry=()=>{}
+ }
+ function fallback(){
+   if(signal.aborted)return;
+   stop();ferryStatus('fallback')
+ }
+ const timer=setTimeout(fallback,12000);
+ cancelFerry=stop;ferryStatus('loading');
+ try{
+   const [decoder,response]=await Promise.all([loader(),fetch(pierPath,{signal,mode:'same-origin',redirect:'error'})]);
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const bytes=await response.arrayBuffer();
+   if(signal.aborted)return;
+   const header=new DataView(bytes);
+   if(header.getUint32(0,true)!==0x46546c67||header.getUint32(8,true)!==bytes.byteLength)throw Error('GLB');
+   const json=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,header.getUint32(12,true))));
+   if([...json.buffers,...(json.images||[])].some(x=>x.uri))throw Error('external URI');
+   const result=await decoder.parseAsync(bytes,'');
+   if(signal.aborted||visit!==scene){releaseModel(result.scene);return}
+   visual=result.scene;
+   if(!visual.getObjectByProperty('isMesh',true))throw Error('empty');
+   clearTimeout(timer);
+   visual.name='enhanced-ferry';visit.add(visual);
+   legacy.forEach(m=>m.visible=false);
+   ferryStatus('ready')
+ }catch(error){if(!signal.aborted){console.warn('Ferry fallback',error);fallback()}}
+}
+retryFerry.onclick=loadFerry;
 // Canvas fallback for missing or lost WebGL. Use the same scene, camera and hit targets.
 // Rasterize in camera space with near clipping, perspective UVs and a depth buffer.
 function softwareRenderer(surface){
  const ctx=surface.getContext('2d',{alpha:false}),textures=new WeakMap(),mv=new T.Matrix4();
  let W,H,F,picture,rgba,depth,tex,shadeR,shadeG,shadeB,opacity,fog,density;
+ // Canvas is the final fallback. Reduce only its raster buffer when the
+ // actual paint cost alone exceeds the 15 FPS budget for several frames.
+ let slowPaints=0,pixelBudget=490000;
  function resize(w,h){
-   const factor=min(1.3,sqrt(490000/(w*h)));
+   const factor=min(1.3,sqrt(pixelBudget/(w*h)));
    W=surface.width=max(1,Math.round(w*factor));H=surface.height=max(1,Math.round(h*factor));
    picture=ctx.createImageData(W,H);rgba=picture.data;depth=new Float32Array(W*H)
  }
@@ -261,10 +432,11 @@ function softwareRenderer(surface){
    }else ctx.drawImage(mat.map.image,x-size/2,y-size/2,size,size);
    ctx.globalAlpha=1
  }
- function paint(){
+ function paint(world=scene){
    if(!picture)return;
+   const started=performance.now();
    F=H*camera.projectionMatrix.elements[5]/2;
-   density=scene.fog.density**2;fog=scene.fog.color.clone().convertLinearToSRGB().multiplyScalar(255);
+   density=world.fog.density**2;fog=world.fog.color.clone().convertLinearToSRGB().multiplyScalar(255);
    sun.copy(light.position).normalize();depth.fill(0);
    const uni=sky.material.uniforms,high=uni.topC.value.clone().lerp(C(0x0b1930),night).convertLinearToSRGB(),
          low=uni.edge.value.clone().lerp(C(0x243655),night).convertLinearToSRGB();
@@ -274,7 +446,7 @@ function softwareRenderer(surface){
      for(let j=4*y*W,end=j+4*W;j<end;j+=4){rgba[j]=r;rgba[j+1]=g;rgba[j+2]=b;rgba[j+3]=255}
    }
    const transparent=[],sprites=[];
-   scene.traverseVisible(o=>{
+   world.traverseVisible(o=>{
      if(o===sky)return;
      if(o.isSprite||o.isPoints)sprites.push(o);
      else if(o.isMesh)o.material.transparent?transparent.push(o):drawMesh(o)
@@ -285,12 +457,23 @@ function softwareRenderer(surface){
      if(o.isPoints){let a=o.geometry.attributes.position;each(a.count,j=>billboard(V().fromBufferAttribute(a,j),o.material.size,o.material,true))}
      else billboard(o.position,o.scale.x,o.material)
    }
+   if(pixelBudget>150000){
+     slowPaints=performance.now()-started>1000/15?slowPaints+1:0;
+     if(slowPaints===5){
+       pixelBudget=150000;scale=0;resizePending=true
+     }
+   }
  }
  return {software:true,capabilities:{getMaxAnisotropy:()=>1},setDrawingBufferSize:resize,render:paint}
 }
 
 function useCanvas(){
  if(render?.software)return;
+ if(scene&&comparison.open)closeComparison();
+ clearResidents();stopBank();cancelFerry();ferryStatus('canvas');shoreEffects(false);
+ view.dataset.quality='canvas';
+ if(shadowPlane)shadowPlane.visible=false;
+ if(scene){reduceShelterDetail();matte.map=null}
  const old=render;screenCanvas=document.createElement('canvas');
  view.replaceChildren(screenCanvas);render=softwareRenderer(screenCanvas);
  old?.dispose();scale=0;resizePending=true
@@ -312,7 +495,7 @@ function initRenderer(){
 // on tall screens, with an upper bound to avoid excessive wide-angle distortion.
 // A pose is [x, eye height, z, yaw, pitch]. The river is toward negative Z.
 const openings=[
- {span:56,wide:[1.5,2.15,10.1,-.05,-.053],portrait:[3,3.33,15.5,-.08,-.05]},
+ {span:56,wide:[0,2.15,10.1,0,-.053],portrait:[1.55,3.33,15.5,.018,-.05]},
  {span:54,wide:[-.4,1.82,11.8,.32,.145],portrait:[.85,1.82,13.95,.272,.094],
   daylight:[0,.108],dayPortrait:[.042,.115]},
  {span:49,wide:[.55,1.81,15,.045,.028],portrait:[.26,1.82,15.75,.017,.038]},
@@ -359,8 +542,9 @@ function size(){
  }
  resizePending=false;return true
 }
-let queued=false,checkFrame=true;
+let queued=false,checkFrame=true,openingCost=0;
 function scheduleResize(){
+ if(document.querySelector('#comparison').open)closeComparison();
  resizePending=true;checkFrame=true;
  if(queued)return;queued=true;
  requestAnimationFrame(()=>{queued=false;if(size()&&scene&&!document.hidden){updateScene(0);draw()}})
@@ -389,14 +573,43 @@ if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(view);
 for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,scheduleResize);
 window.visualViewport?.addEventListener('resize',scheduleResize);
 document.addEventListener('fullscreenchange',scheduleResize);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResize()});
+document.addEventListener('visibilitychange',()=>{skipTiming=true;if(!document.hidden)scheduleResize()});
 const keep=o=>(resources.push(o),o),cache=new Map();
 function geometry(key,fn){if(!cache.has(key)){let g=fn();cache.set(key,g.index?g.toNonIndexed():g)}return cache.get(key)}
 const cube=geometry('cube',()=>new T.BoxGeometry()),ball=geometry('ico',()=>new T.IcosahedronGeometry(1,0)),orb=geometry('orb',()=>new T.IcosahedronGeometry(1,1)),plain=geometry('plane',()=>new T.PlaneGeometry()),matte=new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),lit=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
 const wood=0x75442a,oak=0xa77242,dark=0x432b23,brass=0xe2ac53,cream=0xffe6ac,red=0xb03724,teal=0x2f625c,iron=0x293535,stone=0x948e7e;
 const group=(x=0,y=0,z=0,rot=0,parent=scene)=>{let g=new T.Group();parent.add(g);g.position.set(x,y,z);g.rotation.y=rot;return g};
+// One 512px map for all the matte batches. The white patch leaves paint,
+// foliage and metal unchanged. No extra meshes or per-piece materials.
+const timber=new Set([wood,oak,dark,0x54412a,0x54412c,0x986035,0xb48749,0xaf8547,0x945932,0xc58e52,0xad7340,0xa76734,0x884929,0x733526,0x8a4024]);
+function fibreMap(){
+ const c=canvas(512),data=c.createImageData(512,512),a=data.data;
+ // Local seed: texture detail must never move a seeded teaching prop.
+ let state=718;
+ const noise=()=>((state=Math.imul(state,1664525)+1013904223>>>0)>>>24)/256;
+ const stalks=Array.from({length:520},()=>noise());
+ for(let y=0,i=0;y<512;y++){
+   const sway=2.5*sin(y*.026)+.6*sin(y*.084);
+   for(let x=0;x<512;x++,i+=4){
+     let level;
+     if(y<256){
+       const knot=max(0,1-((x-177)**2/1600+(y-128)**2/4096));
+       const u=x+sway+16*knot*knot;
+       level=226+6*sin(u*.44)+5*sin(u*1.71)+32*(noise()-.5)-29*knot;
+       if(sin(u*1.15)>.97)level-=15;
+     }else{
+       const strand=Math.floor(4+x+.45*sway);
+       level=170+80*stalks[strand]+18*(noise()-.5)+15*sin(strand*.21);
+       if(y%112<4)level-=42;
+     }
+     if(x<32&&y<32)level=255;
+     a[i]=a[i+1]=a[i+2]=level;a[i+3]=255
+   }
+ }
+ c.putImageData(data,0,0);return texture(c)
+}
 function put(g,geo,col,x,y,z,w=1,h=1,d=1,mat=matte){
- const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.userData={col:C(col),item:owner};g.add(m);return m
+ const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.userData={col:C(col),item:owner,timber:timber.has(col)};g.add(m);return m
 }
 const box=(g,c,x,y,z,w,h,d,m)=>put(g,cube,c,x,y,z,w,h,d,m);
 const blob=(g,c,x,y,z,w,h,d,m,detail=0)=>put(g,detail?orb:ball,c,x,y,z,w,h,d,m);
@@ -415,25 +628,52 @@ function mark(id,g,x,y,z,r,fn){
  let old=owner;owner={id:'act'+act+'-'+id,g,loc:V(x,y,z),r,parts:[],world:V()};items.push(owner);fn();owner=old
 }
 // Batch static triangles by material and word while keeping animated subtrees independent.
-function bake(root,cast=true){
+function bake(root,cast=true,decorations=null){
  root.updateWorldMatrix(true,true);
  const inv=root.matrixWorld.clone().invert(),batches=new Map(),p=V(),n=V(),M=new T.Matrix4(),N=new T.Matrix3();
  root.traverse(o=>{
  if(!o.isMesh)return;
- let {col,item}=o.userData,key=o.material.id+(item?.id||'');
- if(!batches.has(key))batches.set(key,{item,mat:o.material,pos:[],nor:[],rgb:[],uv:[]});
+ let {col,item,detailLevel=0}=o.userData,key=o.material.id+':'+(item?.id||'')+':'+detailLevel;
+ if(!batches.has(key))batches.set(key,{item,detailLevel,mat:o.material,pos:[],nor:[],rgb:[],uv:[]});
  let b=batches.get(key),attr=o.geometry.attributes;
  M.multiplyMatrices(inv,o.matrixWorld);N.getNormalMatrix(M);
  for(let i=0;i<attr.position.count;i++){
  p.fromBufferAttribute(attr.position,i).applyMatrix4(M);n.fromBufferAttribute(attr.normal,i).applyNormalMatrix(N);
- b.pos.push(p.x,p.y,p.z);b.nor.push(n.x,n.y,n.z);b.rgb.push(col.r,col.g,col.b);if(attr.uv)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
+ b.pos.push(p.x,p.y,p.z);b.nor.push(n.x,n.y,n.z);
+ let shade=1;
+ if(b.mat===matte){
+   const isWood=o.userData.timber&&attr.uv;
+   if(o.userData.straw){
+     const corner=i%6;
+     b.uv.push(corner===1||corner===2||corner===4 ? .995 : .005,corner===0||corner===1||corner===3 ? .49 : .012);
+     shade=1.22
+   }else if(isWood){
+     const along=o.scale.x>o.scale.y;
+     b.uv.push(.005+.99*(along?attr.uv.getY(i):attr.uv.getX(i)),.51+.48*(along?attr.uv.getX(i):attr.uv.getY(i)));
+     shade=1.17
+   }else b.uv.push(.03,.97);
+   // Darken feet, column bases and the underside of deep eaves.
+   shade*=.76+.24*clamp(p.y*2.2,0,1);
+   if(o.userData.fade)shade*=o.userData.fade[Number(attr.position.getY(i)>0)];
+   shade*=1+.13*min(n.y,0)
+ }else if(attr.uv)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
+ b.rgb.push(col.r*shade,col.g*shade,col.b*shade);
+
  }
  });
  // Keep transforms of marker anchors, discard all primitive mesh nodes.
  let remove=[];root.traverse(o=>{if(o.isMesh)remove.push(o)});remove.forEach(o=>o.removeFromParent());
  for(const b of batches.values()){
- let geo=keep(new T.BufferGeometry());for(let [name,a,s] of [['position',b.pos,3],['normal',b.nor,3],['color',b.rgb,3],['uv',b.uv,2]])if(a.length)geo.setAttribute(name,new T.Float32BufferAttribute(a,s));
- let m=new T.Mesh(geo,b.mat);root.add(m);objects.push(m);m.userData.item=b.item;if(b.item)b.item.parts.push(m);
+ let geo=new T.BufferGeometry();(decorations||resources).push(geo);for(let [name,a,s] of [['position',b.pos,3],['normal',b.nor,3],['color',b.rgb,3],['uv',b.uv,2]])if(a.length)geo.setAttribute(name,new T.Float32BufferAttribute(a,s));
+ let m=new T.Mesh(geo,b.mat);root.add(m);m.userData.item=b.item;
+ if(decorations)continue;
+ // Extra trim never owns picking. The full trunk, hull and marked reeds stay in objects.
+ if(b.detailLevel){
+   m.name=b.item.id+'-trim-'+b.detailLevel;
+   b.item.trim??=[];b.item.trim.push({mesh:m,level:b.detailLevel})
+ }else{
+   objects.push(m);if(b.item)b.item.parts.push(m)
+ }
  if(cast&&b.mat===matte)castShadow(b.pos);
  }
 }
@@ -455,7 +695,7 @@ function sign(g,str,x,y,z,w,h,bg='#44261c',ink='#ffdd93'){
  box(g,dark,x,y,z,w+.09,h+.09,.14);put(g,plain,0xffffff,x,y,z+.075,w,h,1,basic(ctx))
 }
 function castShadow(a){
- const dx=act===3?1.25:-.72,dz=act===3?.65:.75;
+ const dx=-light.position.x/light.position.y,dz=-light.position.z/light.position.y;
  shadow.beginPath();
  for(let i=0;i<a.length;i+=9){
  if(Math.max(a[i+1],a[i+4],a[i+7])<.08)continue;
@@ -467,29 +707,50 @@ function castShadow(a){
  }shadow.fill()
 }
 function shadows(){
- const c=canvas(1536);c.filter='blur(2px)';c.drawImage(shadow.canvas,0,0);
- const m=basic(c,{transparent:true,opacity:act===4?.26:.42,depthWrite:false,color:0x233334});
- const p=new T.Mesh(plain,m);p.scale.set(64,64,1);p.rotation.x=-PI/2;p.position.y=.016;scene.add(p);shadow=null
+ const c=canvas(shadowSize);
+ // Two penumbras from one projected silhouette. Radius is in metres.
+ for(const [radius,weight] of [[.24,.58],[.055,.72]]){
+   c.filter='blur('+max(1,shadowSize*radius/64)+'px)';
+   c.globalAlpha=weight;c.drawImage(shadow.canvas,0,0)
+ }
+ const m=basic(c,{transparent:true,opacity:atmosphere[act-1].shadow,depthWrite:false,color:0x15263a});
+ const p=new T.Mesh(plain,m);p.scale.set(64,64,1);p.rotation.x=-PI/2;p.position.y=.016;scene.add(p);shadow=null;shadowPlane=p;p.visible=!render.software
 }
+// Sky zenith, lower sky and horizon, then key and bounced light.
+const atmosphere=[
+ {sky:[0x448da2,0xfab17c,0xffefd2],sun:[.218,.224,-1],key:0xffc17b,power:2.65,fill:0xe1edff,bounce:0xe8a977,shade:1.58,fog:0xffe3c0,density:.017,shadow:.43},
+ {sky:[0x638dac,0xf2ab86,0xffd9a0],sun:[.53,.28,-1],key:0xffcb90,power:2.08,fill:0xfff2df,bounce:0xcd866a,shade:1.68,fog:0xffdfbb,density:.023,shadow:.4},
+ {sky:[0x3f8abe,0x9ccfe0,0xfff2d9],sun:[-.7,1.36,-1],key:0xfff1db,power:2.48,fill:0xd8eeff,bounce:0xebaa83,shade:1.52,fog:0xffefda,density:.021,shadow:.55},
+ {sky:[0x233965,0x769cba,0xd9cee1],sun:[-.66,.17,-1],key:0xd0ebff,power:1.66,fill:0xbdd9ff,bounce:0xd49390,shade:1.61,fog:0xa4b9d7,density:.019,shadow:.36}
+];
 function landscape(){
- const dusk=act===4;
- const colors=dusk?[0x243359,0x9b7694,0xffb785]:act===3?[0x6ca5ad,0xffdda1,0xffe4a2]:[0x69aaaf,0xffdaa1,0xfff2d2];
- const uni={topC:{value:C(colors[0])},midC:{value:C(colors[1])},edge:{value:C(colors[2])},night:{value:night},sun:{value:V(.133,dusk?.1:.295,-1).normalize()}};
+ const tone=atmosphere[act-1],colors=tone.sky;
+ const uni={topC:{value:C(colors[0])},midC:{value:C(colors[1])},edge:{value:C(colors[2])},night:{value:night},sun:{value:V(...tone.sun).normalize()},tint:{value:C(tone.key)}};
  sky=new T.Mesh(keep(new T.SphereGeometry(157,36,20)),keep(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:uni,
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 v;uniform vec3 topC,midC,edge,sun;uniform float night;
+ fragmentShader:`varying vec3 v;uniform vec3 topC,midC,edge,sun,tint;uniform float night;
  void main(){vec3 d=normalize(v);float y=max(0.,d.y),a=distance(d,sun);
- vec3 c=mix(edge,midC,smoothstep(.0,.25,y));c=mix(c,topC,smoothstep(.055,.55,y));
- c+=vec3(1.,.72,.36)*(.67*exp(-5.*a)+.22*exp(-18.*a));
- c=mix(c,vec3(1.6,1.4,1.06),1.-smoothstep(.055,.057,a));
- vec3 dark=mix(vec3(.058,.106,.19),vec3(.004,.011,.043),smoothstep(.0,.65,y));
+ vec3 c=mix(edge,midC,smoothstep(.0,.18,y));c=mix(c,topC,smoothstep(.07,.59,y));
+ // Elongated cirrus bands in view direction, stationary during camera turns.
+ float u=d.x*11.+d.z*5., h=y*68.+sin(u)*1.6+sin(u*2.6)*.45;
+ float streak=sin(h+sin(u*.7))+.5*sin(h*2.6-u)+.22*sin(h*6.2+u*4.);
+ float wisps=smoothstep(.37,1.8,streak)*smoothstep(.08,.33,y)*(1.-smoothstep(.42,.8,y));
+ c=mix(c,edge,wisps*.42);
+ c+=tint*(.64*exp(-4.8*a)+.54*exp(-20.*a));
+ c=mix(c,vec3(1.8,1.58,1.08),1.-smoothstep(.041,.044,a));
+ vec3 dark=mix(vec3(.55,.198,.091),vec3(.054,.086,.21),smoothstep(.0,.26,y));
+ dark=mix(dark,vec3(.009,.021,.083),smoothstep(.19,.63,y))+wisps*.038;
  gl_FragColor=vec4(mix(c,dark,night),1.);
  #include <colorspace_fragment>
  }`})));
  scene.add(sky);
- ambient=new T.HemisphereLight(0xfff6dc,0xe5b58e,1.78);light=new T.DirectionalLight(0xffdf9f,2.12);light.position.set(act===3?-12:8,10,-7);scene.add(ambient,light);
- scene.fog=new T.FogExp2(dusk?0xbe8890:act===1?0xffefd1:0xffedcc,act===1?.016:.024);
- if(dusk){ambient.color.set(0xaebefc);ambient.groundColor.set(0xf59d7b);ambient.intensity=1.52;light.color.set(0xffad75);light.intensity=1.34}
+ ambient=new T.HemisphereLight(tone.fill,tone.bounce,tone.shade);
+ light=new T.DirectionalLight(tone.key,tone.power);
+ light.position.set(...tone.sun).multiplyScalar(10);
+ // Lift the grazing key enough to keep contact shadows local.
+ if(act!==3)light.position.y=act===1?7.6:9;
+ scene.add(ambient,light);
+ scene.fog=new T.FogExp2(tone.fog,tone.density);
  // Three contour layers across the Tamsui, with a two-peaked Guanyin ridge.
  let back=group();
  for(let l=0;l<3;l++){
@@ -505,7 +766,8 @@ function landscape(){
  faces(back,coords,[0x588181,0x477777,0x396458][l],lit);
  }
  for(let i=0;i<240;i++){let a=range(0,TAU);blob(back,pick([0x32554a,0x416352,0x566b4b]),40*sin(a),.68,40*cos(a),range(1,3),range(.6,2.4),2,lit)}
- for(let i=0;i<65;i++){let a=range(-PI,PI),y=range(8,34);blob(back,dusk?0xcc8a85:0xffedc4,72*sin(a),y,72*cos(a),range(3,15),range(.13,.65),4,lit)}
+ // Preserve the old cloud RNG span so landmarks keep their seeded geometry.
+ each(65*4,rand);
  bake(back,false);
  if(act===1||act===3){
  let birds=group();
@@ -514,8 +776,65 @@ function landscape(){
  bake(birds,false);animations.push(t=>{birds.position.x=sin(t*.09)*9;birds.position.y=.34*sin(t*.69)})
  }
 }
+// Bake soft contact into the existing diffuse map, independent of the
+// optional projected shadow. Coordinates here and at the callers are metres.
+function groundContacts(ctx,earth){
+ ctx.save();
+ ctx.translate(768,earth?1536*3/39:768);
+ ctx.scale(1536/70,1536/(earth?39:70));
+ function stamp(x,z,rx,rz,dark=.64){
+   ctx.save();ctx.translate(x,z);ctx.scale(rx,rz);
+   const fade=ctx.createRadialGradient(0,0,0,0,0,1);
+   fade.addColorStop(0,'rgba(27,16,11,'+dark+')');
+   fade.addColorStop(.47,'rgba(30,20,19,'+dark*.64+')');
+   fade.addColorStop(1,'rgba(39,22,18,0)');
+   ctx.fillStyle=fade;ctx.fillRect(-1,-1,2,2);ctx.restore()
+ }
+ function strip(x,z,w,depth){
+   const fade=ctx.createLinearGradient(0,z-depth,0,z+depth);
+   for(const [p,a] of [[0,0],[.27,.23],[.5,.82],[.73,.23],[1,0]])
+     fade.addColorStop(p,'rgba(33,20,15,'+a+')');
+   ctx.fillStyle=fade;ctx.fillRect(x-w/2,z-depth,w,2*depth)
+ }
+ if(act===2){
+   strip(0,-3.82,15.4,.57);
+   ctx.save();ctx.rotate(Math.PI/2);
+   for(const s of [-1,1])strip(0,16.79*s,43,.72);
+   ctx.restore()
+ }else if(act===3){
+   ctx.save();ctx.rotate(Math.PI/2);
+   for(const s of [-1,1]){
+     strip(0,7*s,54,.84);
+     for(let i=-4;i<=4;i++)stamp(6*i-s*2.8,4.89*s,.72,.68,.89)
+   }
+   ctx.restore()
+ }else if(act===4){
+   strip(0,-14,29,.74);
+   ctx.save();ctx.translate(0,-9);
+   for(let i=0;i<8;i++){strip(0,6.09,5.18,.8);ctx.rotate(Math.PI/4)}
+   ctx.restore()
+ }
+ if(earth)for(const {placement:{position:[x,,z],rotY},variant} of bankAssets?.shelters||[]){
+   ctx.save();ctx.translate(x,z);ctx.rotate(-rotY);
+   const closed=variant==='thatched-hut';
+   stamp(0,0,4.1,3.45,closed ? .77 : .57);
+   strip(0,-1.85,4.93,.53);
+   for(const side of [-1,1]){
+     for(const v of [-1.85,0,1.85])stamp(2.45*side,v,.47,.4,.89);
+     if(closed){
+       strip(1.57*side,1.85,1.74,.57);
+       stamp(.79*side,1.91,.49,.5,.88);
+       ctx.save();ctx.rotate(Math.PI/2);strip(0,side*2.45,3.7,.5);ctx.restore()
+     }
+   }
+   ctx.restore()
+ }
+ ctx.restore()
+}
 function ground(){
- const ctx=canvas(1536),earth=act===1;
+ const edge=lowPower||render.software?512:mobile?1024:1536;
+ const ctx=canvas(edge),earth=act===1;
+ ctx.scale(edge/1536,edge/1536);
  ctx.fillStyle=earth?'#c49e66':act===4?'#736461':'#ad9d85';ctx.fillRect(0,0,1536,1536);
  if(!earth){
  for(let j=0;j<104;j++)for(let i=-1;i<54;i++){
@@ -524,31 +843,118 @@ function ground(){
  }else{
  each(4600,()=>{let x=range(0,1536),y=range(0,930);ctx.fillStyle=pick(['#75512211','#fad98126','#ffedaa22','#5a672329']);ctx.beginPath();ctx.ellipse(x,y,range(5,50),range(3,20),range(-.2,.2),0,TAU);ctx.fill()})
  }
- each(65000,()=>{ctx.fillStyle=rand()<.5?'#37241221':'#fff4c51f';ctx.fillRect(rand()*1536,rand()*1536,rand()*4,rand()*2)});
+ // Batch the flecks into an ImageData tile. Retain the five RNG steps per
+ // original speck, independently of the raster resolution.
+ const speck=canvas(256),dots=speck.createImageData(256,256);
+ for(let i=0;i<65000;i++){
+   const dark=rand()<.5,j=(rand()*65536|0)*4;
+   dots.data[j]=dark?46:255;dots.data[j+1]=dark?31:244;dots.data[j+2]=dark?18:198;
+   dots.data[j+3]=rand()*rand()*109;rand()
+ }
+ speck.putImageData(dots,0,0);
+ ctx.fillStyle=ctx.createPattern(speck.canvas,'repeat');ctx.fillRect(0,0,1536,1536);
+ if(!earth){
+   ctx.strokeStyle='#44332f45';ctx.lineWidth=.7;ctx.beginPath();
+   for(let j=0;j<104;j++)for(let i=-1;i<54;i++){
+     let x=i*30+(j%2)*15,y=j*15;
+     ctx.moveTo(x,y+1);ctx.lineTo(x,y+14);ctx.lineTo(x+29,y+14);
+     if((i*7+j*3)%13===1){ctx.moveTo(x+11,y);ctx.lineTo(x+8,y+4);ctx.lineTo(x+12,y+8)}
+   }
+   ctx.stroke()
+ }
+ if(earth){
+   // North edge is z=-3. Layer damp sediment, moss and a dry path in one map.
+   for(let x=0;x<1536;x++){
+     const lip=22+5*sin(x*.07)+2*cos(x*.43);
+     ctx.fillStyle='#635443';ctx.fillRect(x,0,1,lip);
+     ctx.fillStyle='#806541';ctx.fillRect(x,lip-2,1,16+6*sin(x*.12));
+     if(abs(x-768)>34){
+       ctx.fillStyle='#757333b8';ctx.fillRect(x,lip+15,1,27+12*cos(x*.044));
+       ctx.fillStyle='#8f873977';ctx.fillRect(x,lip+32,1,36+17*sin(x*.1))
+     }
+   }
+ }
+ groundContacts(ctx,earth);
  let tx=texture(ctx);tx.anisotropy=min(4,render.capabilities.getMaxAnisotropy());
  let mat=keep(new T.MeshLambertMaterial({map:tx})),floor=new T.Mesh(plain,mat);floor.scale.set(70,earth?39:70,1);floor.rotation.x=-PI/2;floor.position.z=earth?16.5:0;scene.add(floor);
  if(earth)river()
 }
+function shoreEffects(enabled){
+ if(!water)return;
+ water.material.uniforms.rich.value=enabled;
+ for(const veil of water.userData.veils)veil.visible=enabled;
+ scene.fog.density=enabled?atmosphere[0].density:0;
+ view.dataset.shore=enabled?'mist':'clear'
+}
 function river(){
- const shader=keep(new T.ShaderMaterial({uniforms:{t:{value:0}},
+ const shader=keep(new T.ShaderMaterial({uniforms:{t:{value:0},rich:{value:false}},
  vertexShader:'varying vec3 pos;void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}',
- fragmentShader:`varying vec3 pos;uniform float t;
+ fragmentShader:`varying vec3 pos;uniform float t;uniform bool rich;
  float hash(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
  void main(){vec2 p=pos.xz;vec3 d=normalize(pos-cameraPosition);float dist=length(pos-cameraPosition);
- float v=sin(p.x*1.8+p.y*12.+t*1.5)+sin(p.y*16.-p.x*1.23+t)+cos(25.*p.y+sin(p.x*2.+t));
- float s=abs(d.x-.133+.046*v);float k=hash(floor(p*vec2(1.8,12.)+vec2(t*.34,0.)));
- vec3 c=mix(vec3(.083,.314,.32),vec3(.43,.59,.53),smoothstep(4.,39.,dist));
- c+=.017*v+.022*k;c+=vec3(.56,.35,.11)*exp(-5.*s);
- float b=abs(p.x-9.9+v*.53);if(p.y> -16.2 && p.y< -5.+v*.48 && b<4.-.22*(p.y+14.)) c=mix(c,vec3(.36,.12,.043),.48);
- c+=vec3(.29,.29,.22)*smoothstep(1.95,2.18,v)*k;
- c+=vec3(1.3,1.08,.58)*smoothstep(.92,1.05,k+.16*v)*exp(-10.*s);
- c=mix(c,vec3(.96,.82,.61),smoothstep(23.,64.,dist));
+ float v=sin(p.x*1.8+p.y*12.+t*1.5);
+ float k=hash(floor(p*vec2(1.8,12.)));
+ vec3 c=mix(vec3(.033,.164,.17),vec3(.34,.51,.46),smoothstep(3.,37.,dist));
+ c+=.014*v+.017*k;
+ if(rich){
+   v+=sin(p.y*16.-p.x*1.23+t)+cos(21.*p.y+sin(p.x*2.+t));
+   vec3 normal=normalize(vec3(.042*v,1.,.06*sin(5.*p.y+t+.21*p.x)));
+   vec3 ref=reflect(d,normal);
+   float grazing=pow(1.-abs(d.y),3.);
+   float ridge=.082+.039*sin(16.*ref.x)+.02*cos(23.*ref.x);
+   vec3 sky=mix(vec3(.085,.24,.225),vec3(.97,.65,.37),smoothstep(ridge-.05,ridge+.06,ref.y));
+   sky=mix(sky,vec3(.16,.44,.62),smoothstep(.18,.69,ref.y));
+   c=mix(c,sky,.16+.44*grazing);
+   // Intersect the rippled sightline with the junk's sail plane. No mirror pass.
+   float depth=pos.z+16.2;
+   if(depth>0. && ref.z<-.03){
+     vec2 sail=vec2(pos.x-9.9,0.)+ref.xy*depth/(-ref.z);
+     sail.y-=.065*sin(1.4*t+9.9);
+     float h=sail.y;
+     bool cloth=(h>2. && h<10.-abs(sail.x+.85) && abs(sail.x+1.)<2.3-.085*h)
+       ||(h>1.6 && h<6.7 && abs(sail.x-2.8)<1.56-.08*h)
+       ||(h>2.4 && h<6.2 && abs(sail.x+4.)<.85);
+     if(cloth)c=mix(c,vec3(.61,.14,.052),.55+.18*k);
+     if(h>-.3 && h<1.4 && abs(sail.x)<4.7)c=mix(c,vec3(.082,.037,.021),.68);
+   }
+   float path=exp(-13.*abs(ref.x-.211))*smoothstep(.2,.8,-ref.z);
+   c+=vec3(1.,.71,.32)*path*(.27+.83*smoothstep(.82,1.26,k+.16*v));
+ }
+ c=mix(c,vec3(.94,.76,.53),smoothstep(26.,68.,dist));
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`}));
  water=new T.Mesh(plain,shader);water.rotation.x=-PI/2;water.position.set(0,-.17,-38);water.scale.set(145,72,1);scene.add(water);
+ water.userData.veils=[];
+ // Shallow, uneven bands behind the boats. Both use a single alpha map.
+ if(enhanced&&!render.software&&!lowPower){
+   const c=canvas(256,48);
+   for(let x=0;x<256;x++){
+     const top=13+6*sin(x*.085)+3*sin(x*.18)+1.5*sin(x*.39);
+     const fog=c.createLinearGradient(0,top,0,48);
+     fog.addColorStop(0,'#fff0ce00');fog.addColorStop(.73,'#ffebc6cb');fog.addColorStop(1,'#ffedd300');
+     c.fillStyle=fog;c.fillRect(x,0,1,48)
+   }
+   const mat=basic(c,{transparent:true,opacity:.61,depthWrite:false,fog:false});
+   for(const [z,h] of [[-38,5.5],[-26,2.65]]){
+     const veil=new T.Mesh(plain,mat);veil.position.set(0,h*.31,z);veil.scale.set(112,h,1);
+     scene.add(veil);water.userData.veils.push(veil);
+     animations.push(t=>{veil.position.x=5*sin(t*.085+z)})
+   }
+ }
+ shoreEffects(enhanced&&!render.software&&!lowPower);
  box(model,0x8a6846,0,-.21,-2.9,70,.41,.2);
  each(110,i=>{let x=range(-31,31);if(abs(x)>1.6)blob(model,pick([0x9e895d,0xb29567,0x7c7556]),x,-.13,range(-3.5,-2.7),range(.13,.85),range(.09,.29),range(.2,.82))})
+}
+const riverDetails={"banyan":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-banyan","title":"榕葉","anchor":[1.28,0.12,1.05],"fallback":"bank() / act1-banyan","id":"act1-detail-banyan-v1-near","xyz":[0,0,0,0.081,0.136,0,0,0.17,-0.04,0,0.17,-0.04,0.081,0.136,0,0,0.34,0,0,0,0,0,0.17,-0.04,-0.081,0.136,0,-0.081,0.136,0,0,0.17,-0.04,0,0.34,0]},"canoe":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-canoe","title":"獨木舟木槳與三桅帆船（船型推定）","anchor":[0,0.07,0.62],"fallback":"bank() / act1-canoe","id":"act1-detail-canoe-v1-near","xyz":[0,0,0,0.12,0.228,0,0,0.285,-0.024,0,0.285,-0.024,0.12,0.228,0,0,0.57,0,0,0,0,0,0.285,-0.024,-0.12,0.228,0,-0.12,0.228,0,0,0.285,-0.024,0,0.57,0]},"reeds":{"author":"Bangka Project Contributors (GPT-6.3 Astra)","source":"pipeline/river/detail.py","period":"early 1700s (inferred)","license":"SELF-OWNED-PROJECT/internal-v1","rights":["commercial","adapt","web-redistribute","AI-assisted"],"cost":0,"texture":false,"date":"2026-12-28","changes":"Blender 程序造型，去重、移除未用屬性，轉為合批頂點","card":"act1-reeds","title":"岸邊蘆葦穗","anchor":[2.61,0.06,-0.62],"fallback":"bank() / act1-reeds","id":"act1-detail-reeds-v1-near","xyz":[0,0,0,0.059,0.136,0,0,0.17,-0.033,0,0.17,-0.033,0.059,0.136,0,0,0.34,0,0,0,0,0,0.17,-0.033,-0.059,0.136,0,-0.059,0.136,0,0,0.17,-0.033,0,0.34,0]}};
+function detail(parent,id,color,x,y,z){
+ const geo=geometry('river-'+id,()=>{
+   const mesh=new T.BufferGeometry();
+   mesh.setAttribute('position',new T.Float32BufferAttribute(riverDetails[id].xyz,3));
+   mesh.computeVertexNormals();return mesh
+ });
+ const m=put(parent,geo,color,x,y,z);
+ m.userData.detailLevel=1;return m
 }
 function banyan(x,z){
  let g=group(x,0,z,0,model);wall(x,z,2.35,2.25);
@@ -559,21 +965,39 @@ function banyan(x,z){
  cyl(g,0x54412a,.1,2.4,0,.82,4.65,1.02);
  each(13,i=>{
  let a=i*2.4,b=range(3.3,5.7),h=range(4.8,7.2),p=[b*.52*cos(a),h-1.27,b*.52*sin(a)],e=[b*cos(a),h,b*sin(a)];
+ // Keep a continuous fork and hanging roots but leave a gap over the net.
+ if(act===1&&e[0]>0){p[0]*=.36;e[0]*=.36}
  rod(g,pick(bark),[0,range(2.1,3.9),0],p,.55,.32);rod(g,pick(bark),p,e,.34,.12);
  for(let j=0;j<7;j++){let f=rand(),u=p[0]+(e[0]-p[0])*f,v=p[1]+1.27*f,w=p[2]+(e[2]-p[2])*f;
  let len=range(.32,2.9);rod(g,0x54412c,[u,v,w],[u+.08,max(.08,v-len),w+.09],.044,.013,5)}
  for(let j=0;j<12;j++){
  let off=range(-.65,1.5),color=pick(off<0?[0x214338,0x2b5133,0x365829]:[0x617828,0x7b902d,0x41652c,0x8c9938]);
- let o=blob(g,color,e[0]+range(-1.75,1.75),h+off+(act===2&&e[0]>0?1.65:0),e[2]+range(-1.7,1.7),range(1.1,2.8),range(.67,1.65),range(1.6,2.5));o.rotation.y=a
+ let o=blob(g,color,e[0]+range(-1.75,1.75),h+off+(act===2&&e[0]>0?1.65:0),e[2]+range(-1.7,1.7),range(1.1,2.8),range(.67,1.65),range(1.6,2.5));o.rotation.y=a;
+ if(act===1&&o.position.x>0){
+   o.position.x=Math.min(1.6,o.position.x);
+   o.scale.multiplyScalar(.58)
+ }
  }
  });
- each(70,()=>{let a=rand()*TAU,k=rand()*4.6;blob(g,pick([0x5b7a26,0x48682e,0x9fa234]),cos(a)*k,range(7,9.2),sin(a)*k,2,1.22,2.1)});
+ each(70,()=>{let a=rand()*TAU,k=rand()*4.6;blob(g,pick([0x5b7a26,0x48682e,0x9fa234]),(act===1&&cos(a)>0?.24:1)*cos(a)*k,range(7,9.2),sin(a)*k,2,1.22,2.1)});
  for(let s of [-1,1]){
- let p=[2.1*s,3.55,.6],q=[3.6*s,4.05,1.1];rod(g,0x644426,[0,2.7,0],p,.46,.26);rod(g,0x644426,p,q,.27,.13);
- for(let i=0;i<6;i++)rod(g,0x735535,[2.1*s+i*.08,3.7,.62],[2*s+i*.09,0,.7],.064,.028)
+ let reach=act===1&&s>0?1.28:2.1*s;
+ let p=[reach,3.55,.6],q=[act===1&&s>0?2.2:3.6*s,4.05,1.1];rod(g,0x644426,[0,2.7,0],p,.46,.26);rod(g,0x644426,p,q,.27,.13);
+ for(let i=0;i<6;i++)rod(g,0x735535,[reach+i*.08,3.7,.62],[(act===1&&s>0?1.18:2*s)+i*.09,0,.7],.064,.028)
  }
  };
- if(act===1)mark('banyan',g,1.28,.12,1.05,1.27,draw);else draw();return g
+ if(act===1){
+   mark('banyan',g,1.28,.12,1.05,1.27,()=>{
+     draw();
+     for(const side of [-1,1]){
+       const fork=side>0?1.28:-2.1;
+       each(12,i=>{
+         const leaf=detail(g,'banyan',i%2?0x87a435:0x547226,fork+side*i*.069,3.57+i*.04,.64+i*.032);
+         leaf.userData.detailLevel=2;leaf.rotation.set(2.1,i*2.4,.6)
+       })
+     }
+   })
+ }else draw();return g
 }
 function reeds(g,x,z,num=44,w=1){
  const pal=[0xb0913e,0xd5b552,0x7a812f,0x667335,0xa6a044];
@@ -591,6 +1015,9 @@ function junk(x,z,scale,rot,active=false){
  for(let h of [0,.22])for(let [a,b] of [[[-5,1.65],[-2,.92]],[[-2,.92],[3,.94]],[[3,.94],[5.3,1.43]]])rod(g,h?0xb85928:0xe6ab58,[a[0],a[1]-h,d*1.065],[b[0],b[1]-h,d*1.065],.057);
  rod(g,wood,[-4.88,1.53,d],[-5.46,2.1,d],.12)
  }
+ // Carry the hull through the waterline. A contrasting rubbing strake stays dry.
+ box(g,0x572f22,.12,.098,0,7.28,.59,2.05);
+ for(const d of [-1,1])rod(g,0xc68547,[-3.84,.46,d*1.05],[3.6,.39,d*1.05],.052);
  box(g,wood,0,.65,0,8,.56,2);box(g,dark,-2.88,1.46,0,2.1,1.07,1.76);box(g,0x9c6132,-2.88,2.04,0,2.4,.17,2.14);
  each(5,i=>box(g,oak,-3.86+i*.47,1.52,.92,.09,1,.1));
  for(let [mx,my,w,h] of [[-.32,2,4.45,8.35],[3.23,1.6,2.95,5.14],[-3.72,2.4,1.78,3.95]]){
@@ -601,7 +1028,10 @@ function junk(x,z,scale,rot,active=false){
  if(prev)quad(g,active?pick([0xbd4825,0xd2602a,0xc95225,0xe07d37]):0xe1bc80,prev[0],prev[1],b,a,lit);
  rod(g,0x683320,[a[0]-.11,a[1],a[2]+.045],[b[0]+.11,b[1],b[2]+.045],.036,.035,5);prev=[a,b]
  }
- for(let d of [-1,1])rod(g,wood,[mx,my+h+.29,0],[d*4.28,1,d*.85],.024,.016,4);
+ for(let d of [-1,1]){
+   const line=rod(g,wood,[mx,my+h+.29,0],[d*4.28,1,d*.85],.024,.016,4);
+   if(active)line.userData.detailLevel=2
+ }
  faces(g,[mx,my+h+.62,0,mx-1.35,my+h+.36,0,mx,my+h+.15,0],red,lit)
  }
  }
@@ -612,26 +1042,90 @@ function pot(g,x,z,h=1,y=0){
  let v=group(x,y,z,0,g);v.scale.setScalar(h);let c=pick([0x994323,0xae5432,0x80432c]);
  cyl(v,c,0,.31,0,.48,.62,.27,14);cyl(v,c,0,.737,0,.26,.24,.48,14);cyl(v,0x74301d,0,.91,0,.24,.12,.225,14);cyl(v,c,0,.986,0,.29,.08,.29,14);cyl(v,0x311e17,0,1.03,0,.21,.01,.21,14);for(let a of [.53,.61])cyl(v,0xd1955e,0,a,0,.488,.028,.485,14)
 }
-function hut(x,z,a,shed=false,active=false){
- let g=group(x,0,z,a,model);solid(g,0,0,5.4,4);
+// One unpickable finish for all LODs. The original item alone owns the
+// GLB, hit test and collision boxes. Share geometry between matching houses.
+const finishGeometries=new Map();
+let finishMaterial;
+// Background houses already own the coarse version of both variants.
+// Reuse it when effects drop, keeping the doorway, wall shade and straw fringe.
+function reduceShelterDetail(){
+ for(const shed of [true,false]){
+   const key='wattle-'+shed+'-true';
+   const rich=finishGeometries.get(key),simple=finishGeometries.get('wattle-'+shed+'-false');
+   if(!rich||!simple)continue;
+   for(const mesh of scene.children)if(mesh.geometry===rich)mesh.geometry=simple;
+   finishGeometries.delete(key);
+   resources=resources.filter(o=>o!==rich);
+   rich.dispose()
+ }
+}
+function finishShelter(x,z,a,shed,active){
+ if(!bankAssets?.shelterFinish)return;
+ const detail=active&&!lowPower&&!render.software;
+ const key='wattle-'+shed+'-'+detail;
+ if(!finishGeometries.has(key))finishGeometries.set(key,keep(bankAssets.shelterFinish(T,shed,detail)));
+ const geo=finishGeometries.get(key);
+ const finish=new T.Mesh(geo,finishMaterial);
+ finish.name=shed?'reed-screen':'wattle';
+ finish.position.set(x,0,z);finish.rotation.y=a;
+ finish.userData={interactive:false,cardId:null};
+ finish.raycast=()=>{};
+ scene.add(finish)
+}
+function hut(x,z,a,shed=false,active=false,id){
+ finishShelter(x,z,a,shed,active);
+ // Background copies need separate batches in world space to swap independently.
+ const parent=id?group():model,g=group(x,0,z,a,parent);
+ if(!active||!bankAssets)solid(g,0,0,5.4,4);
  function draw(){
  for(let s of [-1,1]){
- box(g,0x986035,s*2.56,1.35,0,.15,2.7,4.1);box(g,dark,0,1.3,-2,5.3,2.6,.15);
- if(!shed){box(g,0xb48749,s*1.62,1.28,2,1.95,2.56,.14);each(10,i=>box(g,pick([oak,0xaf8547]),s*(.74+i*.196),1.24,2.09,.088,2.51,.07))}
- for(let xx of [-2.6,0,2.6])cyl(g,wood,xx,1.35,2*s,.1,2.7);
+ if(!shed)box(g,0x986035,s*2.45,1.29,0,.15,2.58,3.7);
+ if(s===1)box(g,dark,0,1.26,-1.85,4.86,2.52,shed ? .054 : .15);
+ if(!shed){
+   box(g,0xb48749,s*1.555,1.29,1.85,1.79,2.58,.15);
+   each(10,()=>rand()); // replaced slats, preserve subsequent seeded landmarks
+ }
+ for(let xx of [-2.45,2.45])cyl(g,wood,xx,1.35,1.85*s,.1,2.7);
+ if(shed)cyl(g,wood,2.45*s,1.35,0,.1,2.7);
  for(let k=0;k<4;k++){
- let f=k*.25,h=4.55-2*f,zz=2.78*f;
- quad(g,pick([0xc39143,0xd09b46,0xb98136]),[-3.15,h,zz*s],[3.15,h,zz*s],[3.2,h-.72,(zz+.92)*s],[-3.2,h-.72,(zz+.92)*s]);
- each(active?72:23,i=>{let u=i*6.4/(active?72:23)-3.16;faces(g,[u-.072,h+.04,zz*s,u+.071,h+.04,zz*s,u+range(-.09,.09),h-range(.69,.91),(zz+.99)*s],pick([0xc99543,0xe1ba58,0x9c6b35,0xf7cc70]))})
+ let f=k*.25,h=4.64-2.35*f,zz=2.46*f;
+ quad(g,pick([0xc39143,0xd09b46,0xb98136]),[-3.15,h,zz*s],[3.15,h,zz*s],[3.2,h-.64,(zz+.67)*s],[-3.2,h-.64,(zz+.67)*s]).userData.straw=true;
+ each(active?72:23,i=>{let u=i*6.4/(active?72:23)-3.16;faces(g,[u-.072,h+.04,zz*s,u+.071,h+.04,zz*s,u+range(-.09,.09),h-range(.62,.72),(zz+.69)*s],pick([0xc99543,0xe1ba58,0x9c6b35,0xf7cc70]))})
  }
- faces(g,[s*2.63,2.6,-2.45,s*2.63,2.6,2.45,s*2.63,4.5,0],0x90512c)
- }rod(g,0x8b592b,[-3.34,4.58,0],[3.34,4.58,0],.115);box(g,wood,0,2.46,2.15,5.9,.18,.2)
+ faces(g,[s*2.45,2.58,-1.85,s*2.45,2.58,1.85,s*2.45,4.5,0],0x90512c)
+ }rod(g,0x8b592b,[-3.34,4.58,0],[3.34,4.58,0],.115);box(g,wood,0,2.46,1.85,5.5,.18,.2)
  }
- if(active)mark(shed?'straw-shed':'thatched-hut',g,0,.08,2.52,1.09,draw);else draw()
+ if(shed){
+   box(g,wood,2.07,.45,-.15,.66,.9,2.26);
+   rod(g,oak,[-2.32,0,.6],[-2,2.32,-1.5],.09)
+ }
+ if(active)mark(shed?'straw-shed':'thatched-hut',g,0,.08,2.52,1.09,draw);else draw();
+ if(id){
+   bake(parent);
+   const parts=parent.children.filter(m=>m.isMesh);
+   parts.forEach(m=>Object.assign(m.userData,{interactive:false,cardId:null}));
+   backgrounds.set(id,parts)
+ }
 }
 function bank(){
- banyan(-5.7,1.1);hut(-12.4,.1,.57,false,true);hut(11.7,2.6,-.87,true,true);
+ if(bankAssets?.plasterGrain){
+   const tile=bankAssets.plasterGrain(),c=canvas(256),image=c.createImageData(256,256);
+   for(let i=0;i<tile.length;i++){
+     const k=i*4;
+     image.data[k]=image.data[k+1]=image.data[k+2]=tile[i];image.data[k+3]=255
+   }
+   c.putImageData(image,0,0);
+   const map=texture(c);map.wrapS=map.wrapT=T.RepeatWrapping;
+   finishMaterial=keep(new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide}))
+ }
+ banyan(-6.8,1.1);
+ if(bankAssets){
+   for(const {placement:{position:[x,,z],rotY},variant,interactive,id} of bankAssets.shelters)
+     hut(x,z,rotY,variant==='straw-shed',interactive,id)
+ }else{
+ hut(-12.4,.1,.57,false,true);hut(11.7,2.6,-.87,true,true);
  hut(-13,12,2.3);hut(5,20,PI,true);hut(12,16,-2.6);hut(-5,23,2.8);
+ }
  junk(9.9,-16.2,1.02,-.2,true);junk(-12,-23,.68,.28);junk(24,-25,.54,.45);junk(-2,-32,.37,-.52);
  mark('ferry',model,0,.21,-4,1.01,()=>{
  each(26,i=>{let z=-2.08-i*.49;box(model,pick([0x945932,0xc58e52,0xad7340,0xa76734]),0,.071,z,range(2.72,2.97),.135,.465).rotation.y=range(-.018,.018);
@@ -647,12 +1141,33 @@ function bank(){
  let p=(i,j)=>[(i-6)*.226,2.19-j*.172-.43*sin(i*PI/12),.14*sin(j*.5)];
  for(let i=0;i<=12;i++)for(let j=0;j<=8;j++){if(i<12)rod(net,dark,p(i,j),p(i+1,j),j?.013:.034,.015,4);if(j<8)rod(net,dark,p(i,j),p(i,j+1),.012,.012,4)}
  });
- let canoe=group(5.35,0,-3.27,.12,model);
+ let canoe=group(5.35,0,-5.15,.12);
  mark('canoe',canoe,0,.07,.62,.93,()=>{
- for(let s of [-1,1])each(12,i=>{let p=(k,t)=>[(k-6)*.44,t?.36+.39*pow((k-6)/6,4):-.07,s*(t?.6:.35)*sin(PI*k/12)];quad(canoe,wood,p(i,0),p(i+1,0),p(i+1,1),p(i,1));rod(canoe,oak,p(i,1),p(i+1,1),.047)});
+ for(let s of [-1,1])each(12,i=>{let p=(k,t)=>[(k-6)*.44,t?.36+.39*pow((k-6)/6,4):-.31,s*(t?.6:.35)*sin(PI*k/12)];quad(canoe,wood,p(i,0),p(i+1,0),p(i+1,1),p(i,1));rod(canoe,oak,p(i,1),p(i+1,1),.047)});
+ // A hollowed log, with its keel below -0.17 even at the top of the swell.
+ each(12,i=>{
+   const edge=(k,s)=>[(k-6)*.44,.04,s*.44*sin(PI*k/12)];
+   quad(canoe,0x59341e,edge(i,1),edge(i+1,1),edge(i+1,-1),edge(i,-1))
+ });
+ const blade=detail(canoe,'canoe',0xb8793b,1.46,.475,-.37);
+ blade.quaternion.setFromUnitVectors(V(0,1,0),V(1,.026,-.27).normalize());
  for(let k of [-1,1])box(canoe,wood,k,.23,0,.29,.1,.87);rod(canoe,oak,[-1.26,.41,.36],[1.6,.48,-.41],.05)
  });
- mark('reeds',model,2.61,.06,-.62,.74,()=>reeds(model,2.7,-1.31,58,.94));
+ bake(canoe,false);
+ animations.push(t=>{
+   canoe.position.y=-.025+.028*sin(t*1.65);
+   canoe.rotation.z=.009*cos(t*1.65);
+   canoe.rotation.x=.022*sin(t*1.65+.6)
+ });
+ mark('reeds',model,2.61,.06,-.62,.74,()=>{
+   reeds(model,2.7,-1.31,58,.94);
+   each(9,i=>{
+     const x=2+i*.18,z=-1.32+.28*sin(i),h=1.45+.18*cos(i);
+     rod(model,0x827532,[x,0,z],[x+.16,h,z],.021,.012,4);
+     const plume=detail(model,'reeds',i%2?0xf6d58a:0xe2b864,x+.16,h,z);
+     plume.rotation.set(.08,i*.7,-.18-.15*sin(i))
+   })
+ });
  mark('clay-pot',model,-2.16,.06,4.62,.66,()=>{pot(model,-2.15,4.42,1.14);pot(model,-2.93,4.84,.69);pot(model,-2.95,3.96,.93)});
  mark('carrying-pole',model,3.06,.06,5.36,.83,()=>{
  let g=group(3.06,0,5,-.32,model);rod(g,oak,[-1.59,1.17,0],[1.59,1.17,0],.05);
@@ -660,7 +1175,11 @@ function bank(){
  for(let q of [-1,1])rod(g,wood,[s*1.15,1.2,0],[s*1.15+q*.4,.62,0],.024)}
  });
  for(let x of [-23,-19,-16,-9,-7,8,10,13,15,18,23])reeds(model,x,-2.6,50,1.5);
- each(54,()=>{let x=range(-26,26),z=range(-1,25);if(abs(x)>6||z>14)reeds(model,x,z,12,.78)});
+ each(54,()=>{let x=range(-26,26),z=range(-1,25);if(abs(x)>6||z>14){
+   // Keep the seeded draw sequence stable when clearing the two doorsteps.
+   const doorway=Math.hypot(x+10.5,z-3)<3.3||Math.hypot(x-9,z-4.8)<3.3;
+   reeds(doorway?new T.Group():model,x,z,12,.78)
+ }});
  each(330,()=>{let x=range(-14,14),z=range(-2,20);if(abs(x)<1.6)return;let r=range(.03,.17);blob(model,pick([0xa57c48,0x866545,0xd9b374,0x8a8848]),x,.014,z,r,r*.37,r*.74)});
  for(let s of [-1,1])for(let i=0;i<20;i++){let x=s*range(16,30),z=range(2,32);blob(model,0x496537,x,1,z,4,range(1.3,3.9),4)}
 }
@@ -707,6 +1226,100 @@ function stall(x,z,a,herb,idx){
  }
  if(idx===0)mark(herb?'herb-stall':'stall',g,0,.08,1.42,.84,build);else build()
 }
+// Projecting joinery and masonry use one unpickable batch per district.
+// Keep the teaching model intact, including its signed brick and its posts.
+function facadeRelief(){
+ const root=group();root.name='facade-relief';
+ const band=(g,c,x,y,z,w,h,d,top=.42,bottom=1)=>{
+   box(g,c,x,y,z,w,h,d).userData.fade=[bottom,top]
+ };
+ const sides=[-1,1];
+ if(act===2){
+   const g=group(0,0,-9,0,root);
+   for(const x of [-4.12,0,4.12]){
+     band(g,red,x,3.54,4.4,3.62,.47,.062,.19);
+     box(g,oak,x,3.73,4.63,3.75,.13,.34);
+     for(const s of sides){
+       const dx=x+s*.87;
+       band(g,0x7a2217,dx,.84,4.53,1.68,.77,.085,.98,.43);
+       band(g,0xc5542b,dx,.85,4.58,1.38,.47,.07,.53);
+       for(const y of [.52,1.18])box(g,oak,dx,y,4.6,1.69,.084,.1);
+       for(const off of [-.74,.74])box(g,wood,dx+off,.85,4.6,.08,.63,.1);
+       box(g,brass,dx,.85,4.64,.23,.23,.06).rotation.z=PI/4;
+       box(g,red,x+s*1.77,2.08,4.56,.16,3.27,.26);
+       box(g,brass,x+s*1.69,2.08,4.68,.027,3.27,.045)
+     }
+   }
+   for(const s of sides){
+     const p=group(s*17,0,0,-s*PI/2,root);
+     band(p,0xb54524,0,2.72,.21,43,.88,.052,.21);
+     band(p,stone,0,.32,.23,43,.64,.16,1,.27);
+     box(p,0x58463d,0,3.03,.29,43,.13,.23);
+     for(let x=-20;x<=20;x+=4){
+       box(p,0x802b20,x,1.62,.29,.36,2.97,.26);
+       box(p,teal,x,2.95,.34,.55,.24,.32);
+       box(p,stone,x,.42,.32,.54,.84,.33)
+     }
+   }
+ }else if(act===3){
+   for(const s of sides)for(let i=-4;i<=4;i++){
+     const g=group(8.55*s,0,i*6,-s*PI/2,root);
+     band(g,0x652c1a,0,2.82,1.68,5.51,.53,.055,.18);
+     box(g,oak,0,3.04,1.79,5.7,.14,.33);
+     for(const side of sides){
+       if(i%3===1){
+         // Closed paired leaves only. Keep the tea and rice counters open.
+         const leaf=.79*side;
+         for(const y of [.15,.88,2.41])box(g,oak,leaf,y,1.724,1.53,.09,.13);
+         for(const offset of [-.72,.72])box(g,wood,leaf+offset,1.29,1.7,.08,2.4,.10);
+         band(g,0x9a552f,leaf,.52,1.7,1.3,.51,.056,.58,.94);
+         box(g,iron,.2*side,1.42,1.72,.18,.18,.084).rotation.z=PI/4;
+         blob(g,brass,.2*side,1.43,1.79,.044,.044,.05);
+         hoop(g,brass,.2*side,1.35,1.8,.076,.014)
+       }
+       const x=side*2.13;
+       band(g,0x854126,x,.45,1.69,1.05,.82,.083,1,.4);
+       for(const y of [.15,.88])box(g,oak,x,y,1.75,1.12,.09,.15);
+       for(const offset of [-.45,0,.45])box(g,wood,x+offset,.52,1.74,.059,.68,.105);
+       box(g,wood,side*2.67,1.54,1.72,.145,3.04,.24)
+     }
+     for(const [y,w] of [[.1,.66],[.76,.64],[.88,.57],[3.04,.58],[3.18,.71]])
+       band(g,y>2?wood:stone,-2.8,y,3.66,w,.13,w,1,.45);
+     band(g,0xa1482c,0,5.71,3.7,6,.25,.035,.25);
+     box(g,oak,0,3.85,3.86,6,.1,.44);
+     for(const x of [-1.71,0,1.71]){
+       box(g,wood,x,5.61,3.84,1.51,.12,.3);
+       for(const side of sides)box(g,wood,x+.69*side,4.74,3.79,.081,1.72,.23)
+     }
+   }
+ }else{
+   each(8,i=>{
+     const p=group(0,0,-9,i*PI/4,root);
+     // Separate arch stones, a dropped keystone and a stepped spring course.
+     each(19,j=>{
+       const angle=(j-9)*PI/19,key=j===9;
+       box(p,key?cream:j%2?0xe8bf8e:0xd4a377,1.79*sin(angle),2.12+1.79*cos(angle),
+         key?6.23:6.15,.265,key ? .39 : .22,key ? .29 : .19).rotation.z=-angle
+     });
+     for(const s of sides){
+       for(const y of [.48,2.12])box(p,cream,1.78*s,y,6.16,.42,.17,.32);
+       for(const y of [.29,3.83,5,8.27])band(p,0xe6ba89,s*2.34,y,6.19,.51,.24,.35,1,.47);
+       for(let j=1;j<=8;j++)band(p,0xb15b3c,s*2.34,.17+j*.89,6.25,.344,.7,.06,.52)
+     }
+     for(const y of [4.93,8.78]){
+       band(p,0x993f2a,0,y-.19,6.041,4.33,.36,.031,.21);
+       box(p,0xd19c72,0,y,6.15,4.32,.11,.2)
+     }
+   });
+   const hall=group(0,0,-18,0,root);
+   band(hall,0xa74931,0,4.24,4.01,29,.67,.046,.19);
+   for(let j=-5;j<=5;j++){
+     box(hall,cream,j*2.53,4.58,4.14,2.32,.12,.33);
+     for(const side of sides)box(hall,0xd39974,j*2.53+side*.96,2.84,4.16,.31,.17,.25)
+   }
+ }
+ bake(root,false,resources)
+}
 function temple(){
  const tree=banyan(-6.3,4.4);
  mark('incense-pouch',tree,3.43,2.33,1.4,.38,()=>{
@@ -716,6 +1329,13 @@ function temple(){
  });
  let flame=glow(scene,-2.87,2.74,5.77,3.1,0xff9d30),pl=new T.PointLight(0xff902a,13,7);pl.position.set(-2.84,2.8,5.9);scene.add(pl);
  animations.push(t=>{flame.material.opacity=(.85+sin(t*4)*.1)*night+.12;pl.intensity=night*(17+2*cos(t*4))});
+ const doorLight=new T.PointLight(0xff792f,0,9);
+ doorLight.position.set(0,3,-1.6);scene.add(doorLight);
+ for(let side of [-1,1]){
+   const halo=glow(scene,side*3.95,3.38,-3.21,4.6,0xff6e24);
+   animations.push(()=>{halo.material.opacity=.34*night})
+ }
+ animations.push(()=>{doorLight.intensity=quality.step<2?night*32:0});
  let g=group(0,0,-9,0,model);wall(0,-9,14.4,8.6);
  mark('temple',g,0,.44,4.83,1.06,()=>{
  box(g,0x993223,0,2.55,0,14.4,5,8.5);
@@ -777,6 +1397,21 @@ let brick;
 function masonry(){
  let c=canvas(512);c.fillStyle='#c59171';c.fillRect(0,0,512,512);
  each(24,j=>each(11,i=>{c.fillStyle=pick(['#ae452f','#a33f26','#bd5c3d','#a34731','#9b371f','#ac4c37']);c.fillRect(i*51.2-j%2*25.6,j*512/24,50,20)}));
+ // Weathered mortar, worn upper edge and individual firing marks.
+ const img=c.getImageData(0,0,512,512),a=img.data;
+ let state=407;
+ for(let y=0,i=0;y<512;y++)for(let x=0;x<512;x++,i+=4){
+   const row=y*24/512,col=x*10/512+(Math.floor(row)%2)*.5;
+   const u=col%1,v=row%1;
+   state=(Math.imul(state,1664525)+1013904223)>>>0;
+   const r=state>>>24;
+   let wear=(r-128)*.21+8*sin(x*.23+y*.44)+6*sin(x*.08-y*.47);
+   if(u<.04||v<.08)wear+=21;
+   if(u>.92||v>.83)wear-=19;
+   if(r<6)wear-=36;
+   a[i]+=wear;a[i+1]+=wear*.78;a[i+2]+=wear*.65
+ }
+ c.putImageData(img,0,0);
  let tx=texture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(2,1);tx.anisotropy=4;brick=keep(new T.MeshLambertMaterial({map:tx}))
 }
 function arch(g,x,y,z,w,h,c,window=false){
@@ -943,8 +1578,18 @@ function markers(){
  }
 }
 function updateMarks(t){
+ bankVisit?.update(camera,height,lowPower||quality.step>=2?1:2);
  for(let i of items){
- i.world.copy(i.loc).applyMatrix4(i.g.matrixWorld);if(found.has(i.id))continue;
+ i.world.copy(i.loc).applyMatrix4(i.g.matrixWorld);
+ if(i.trim){
+   const metres={'act1-banyan':9,'act1-sailboat':11,'act1-canoe':.9,'act1-reeds':2}[i.id];
+   const depth=-i.world.clone().applyMatrix4(camera.matrixWorldInverse).z;
+   const px=depth>0?metres*height*camera.projectionMatrix.elements[5]/(2*depth):0;
+   i.lod=lodFor(px,i.lod??(px>=160?2:px>=48?1:0));
+   const cap=render.software||quality.step===3?0:lowPower||quality.step>=2?1:2;
+   for(const t of i.trim)t.mesh.visible=t.level<=min(cap,i.lod)
+ }
+ if(found.has(i.id))continue;
  let k=i===hover||i===focus,dist=camera.position.distanceTo(i.world),p=.5+.5*sin(t*2.65);
  i.ring.position.copy(i.world);i.ring.scale.setScalar(i.r*(1+.085*p));i.ring.material.opacity=(k?1:.57+.33*p)*(night?1-.87*night:1);
  i.badge.position.copy(i.world);let bump=({'act1-clay-pot':1.23,'act1-sailboat':2.46,'act1-reeds':1.55,'act1-carrying-pole':1.41,'act1-banyan':1.04,'act2-incense-pouch':1.12,'act2-fortune-sticks':1.37,'act2-incense-burner':1.63,'act2-dragon-pillar':2.64,'act2-stone-lion':1.59,'act2-lantern':.11,'act3-well':1.39,'act3-oil-lamp':1.22,'act3-sedan-chair':2.93,'act4-red-house':2.55,'act4-street-lamp':2.11,'act4-postbox':2.16,'act4-rickshaw':2.54,'act4-bicycle':.69})[i.id];
@@ -953,17 +1598,194 @@ function updateMarks(t){
  i.badge.material.opacity=(k?1:.9+.1*p)*(night&&i.id!=='act2-incense-pouch'?1-.93*night:1);
  }
 }
+// This illustration only exists during a pair of captures. Its batches never
+// enter the teaching world, ray list, collision map or random sequence.
+function cityView(disposables){
+ const now=new T.Scene(),town=group(0,0,0,0,now);
+ now.background=C(0xb6d9ee);now.fog=new T.FogExp2(0xcbe1ed,.019);
+ const sun=new T.DirectionalLight(0xfff3dd,2.48);
+ sun.position.set(-9,13,5);
+ now.add(sun,new T.HemisphereLight(0xd3eeff,0xc2ae9a,1.67));
+ const quay=act===1,streetView=act===3;
+ const asphalt=0x525d67,concrete=0xd1cbc1,ink=0x294258,line=0xf8efcd;
+ const accents=[0x087575,0xb94032,0xde9338,0x28517b,0x912e3e];
+ let state=584+act;
+ const sample=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ function slab(c,x,y,z,w,h,d){return box(town,c,x,y,z,w,h,d)}
+ function tree(x,z){
+   const h=2.7+sample()*1.4;
+   if(Math.hypot(x-camera.position.x,z-camera.position.z)<2.5)return;
+   slab(0x5e5952,x,h*.43,z,.19,h*.86,.2);
+   for(let n=0;n<7;n++)blob(town,[0x34634d,0x517e47,0x89ac55][n%3],
+     x+cos(n*2.4)*.94,h+.55*(n%3),z+sin(n*2.4)*.8,1.26,1.05,1.2);
+   blob(town,0x596462,x+1,.034,z-.6,2,.026,1.12)
+ }
+ function lamp(x,z,side){
+   if(Math.hypot(x-camera.position.x,z-camera.position.z)<1.1)return;
+   slab(ink,x,2.42,z,.09,4.84,.09);
+   slab(ink,x-.48*side,4.81,z,1.18,.11,.18);
+   slab(line,x-.84*side,4.73,z,.61,.07,.15)
+ }
+ // Staggered rooflines, service cores and shaded ribbon windows.
+ for(let row=0;row<2;row++)for(let i=-7;i<=7;i++){
+   const x=i*8+row*3,z=(quay?-46:-26)-row*13;
+   const h=7+sample()*13+row*7,w=5+sample()*3;
+   if(abs(camera.position.z-z)<4.8&&abs(camera.position.x-x)<w/2+1)continue;
+   slab([0x9fadb6,0xb4a9a1,0x758c99,0xd6cbb7][(i+7)%4],x,h/2,z,w,h,7);
+   slab(0x657e8a,x-.7,h+.48,z,2.4,.96,3);
+   for(let j=2;j<h-.6;j+=2.2){
+     slab(0x436278,x,j,z+3.55,w-.8,1.2,.13);
+     slab(0xd7dbd8,x,j-.65,z+3.72,w-.6,.13,.53)
+   }
+   for(let k=-1;k<=1;k++)slab(0x9aabb0,x+k*w*.24,h/2,z+3.69,.14,h,.18)
+ }
+ if(quay){
+   slab(0x427e8b,0,-.27,-35,142,.2,66);
+   for(let i=0;i<170;i++)slab(i%2?0xa1cfcf:0x548f9b,62*sample()-31,-.163,-4-34*sample(),sample()*2,.01,.055);
+   slab(0x7d985e,0,-.13,15.5,100,.22,37);
+   slab(0x986255,0,0,3.55,88,.04,4.1);
+   for(let i=-14;i<=14;i++){
+     slab(line,i*3,.026,3.5,1.26,.01,.077);
+     slab(ink,i*3,.51,-2,.078,1.04,.08)
+   }
+   for(let y of [.42,.78,1.02])slab(ink,0,y,-2,84,.053,.06);
+   slab(0xb5baba,0,3.65,-26,112,.68,5);
+   slab(ink,0,4.12,-23.54,112,.33,.08);
+   for(let i=-3;i<=3;i++){
+     slab(0xa3acae,i*18-8,1.54,-26,1.53,3.78,3);
+     for(let j=0;j<18;j++){
+       const point=k=>[i*18-8+k,4.1+4.6*sin(k*PI/18),-23.6];
+       rod(town,0xbb4530,point(j),point(j+1),.16);
+       if(j%2)rod(town,ink,point(j),[i*18-8+j,4,-23.6],.039)
+     }
+   }
+   for(const s of [-1,1])for(let i=0;i<4;i++){
+     tree(s*(8.8+6*i),7.9);lamp(s*(6+i*7),.34,s)
+   }
+ }else{
+   slab(streetView?asphalt:0xa2998e,0,-.105,0,90,.2,90);
+   // Shared historic landmark, in its original world transform.
+   const landmark=items.find(i=>i.id==='act2-temple'||i.id==='act4-red-house');
+   for(const part of landmark?.parts||[]){
+     const copy=new T.Mesh(part.geometry,part.material);
+     copy.applyMatrix4(part.matrixWorld);now.add(copy)
+   }
+   if(streetView){
+     for(const s of [-1,1]){
+       slab(0xf3ce65,s*.1,.008,0,.08,.015,65);
+       slab(line,s*3.4,.006,0,.1,.01,65)
+     }
+     for(let i=-5;i<=5;i++)slab(line,i*.62,.014,6.5,.33,.01,2.1)
+   }else{
+     for(let i=-12;i<=12;i++){
+       slab(0x847c73,i*1.8,0,0,.035,.01,45);
+       slab(0x847c73,0,0,i*1.8,45,.01,.035)
+     }
+   }
+ }
+ // Street arcades line the original axis, with glazing, shop awnings,
+ // projecting blades, balconies, AC units and roof tanks.
+ for(const side of [-1,1]){
+   const offset=quay?21:streetView?6.5:12;
+   slab(concrete,side*(offset-1),.067,0,3.5,.15,66);
+   for(let i=-3;i<=4;i++){
+     const z=i*6;
+     if(quay&&z<2)continue;
+     const floors=3+Math.floor(4*sample()),h=floors*2.96;
+     // Historic walkable space can overlap the illustrative modern frontage.
+     // Omit only nearby bays, preserving the exact pose and distant skyline.
+     const along=side*camera.position.x;
+     if(abs(camera.position.z-z)<4.2&&along>offset-3.5&&along<offset+7)continue;
+     const g=group(side*offset,0,z,-side*PI/2,town);
+     const wall=[0xc6b6a3,0xb0c3c2,0xab9488,0xe8decc,0xaeb8c1][(i+5+side)%5];
+     const accent=accents[(i+5-side)%5];
+     box(g,wall,0,h*.5,-3,5.99,h,6);
+     box(g,ink,0,1.51,.04,5.63,2.85,.1);
+     for(let k=-2;k<=2;k++){
+       box(g,0x608598,k*1.05,1.36,.12,.95,2.16,.08);
+       box(g,0xc2e3dd,k*1.05,1.31,.17,.93,.07,.03)
+     }
+     box(g,accent,0,2.68,.54,5.93,.57,1.18);
+     box(g,line,0,2.49,1.16,5.92,.061,.06);
+     box(g,wall,2.77,1.53,1.67,.41,3.06,.43);
+     box(g,concrete,0,3.1,1,6,.27,2);
+     for(let j=1;j<floors;j++){
+       const y=1.5+j*2.96;
+       for(let k=-1;k<=1;k++){
+         box(g,ink,k*1.84,y,.05,1.56,1.95,.1);
+         box(g,k===0?0x648799:0x446076,k*1.84,y+.12,.14,1.4,1.49,.1);
+         box(g,concrete,k*1.84,y,.24,.05,1.83,.09)
+       }
+       box(g,wall,0,y-1,.45,6,.22,1.04);
+       box(g,ink,0,y-.47,.94,5.85,.05,.05);
+       for(let k=-3;k<=3;k++)box(g,ink,k*.94,y-.68,.94,.036,.56,.04);
+       box(g,0xd6d2bd,-1.67,y-.59,.48,.94,.56,.62);
+       cyl(g,0x7a8785,-1.7,y-.58,.81,.21,.04).rotation.x=PI/2
+     }
+     box(g,accent,2.04,4.66,1.34,.77,2.62,.27);
+     for(let k=-1;k<=1;k++)box(g,line,2.04,4.66+k*.65,1.49,.32,.32,.032).rotation.z=PI/4;
+     cyl(g,0x929e9f,1.28,h+.78,-2,.74,1.56);
+     if(i%2===0)tree(side*(offset-2.13),z);
+     else lamp(side*(offset-2.23),z,side)
+   }
+ }
+ bake(town,false,disposables);
+ return now
+}
+const comparison=$('#comparison'),slider=$('#split');
+function setSplit(){comparison.style.setProperty('--cut',slider.value+'%')}
+slider.oninput=setSplit;
+function closeComparison(){
+ if(!comparison.open)return;
+ comparison.close();
+ for(const layer of comparison.querySelectorAll('canvas'))layer.width=layer.height=0;
+ skipTiming=true;last=performance.now()
+}
+$('#back-to-era').onclick=closeComparison;
+comparison.oncancel=e=>{e.preventDefault();closeComparison()};
+$('#compare').onclick=()=>{
+ if(lock||!overlay.hidden||comparison.open)return;
+ resetInput();hideTip();
+ const saved=[],owned=[];
+ function capture(world,layer){
+   render.render(world,camera);
+   layer.width=screenCanvas.width;layer.height=screenCanvas.height;
+   layer.getContext('2d').drawImage(screenCanvas,0,0)
+ }
+ try{
+   for(const item of items)for(const marker of [item.ring,item.badge]){
+     if(marker.visible){saved.push(marker);marker.visible=false}
+   }
+   capture(scene,$('#historic-view'));
+   capture(cityView(owned),$('#today-view'));
+   $('#then-label').textContent='昔　'+['18 世紀初','建寺傳說','19 世紀','1908'][act-1];
+   $('#compare-hint').textContent=act===2?'建寺傳說 · 1738 動工，1740 本殿落成':'左右拖曳看今昔　·　同機位教學示意';
+   slider.value=50;setSplit();comparison.showModal();slider.focus()
+ }finally{
+   for(const marker of saved)marker.visible=true;
+   for(const resource of owned)resource.dispose();
+   draw()
+ }
+};
 function resetInput(){keys={};view.style.cursor="grab";joy=dragging=null;joyX=joyY=0;$('#knob').style.transform='';hover=null;label.hidden=true}
 function build(a){
- resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
- shadow=canvas(1536);shadow.translate(768,768);shadow.scale(24,24);shadow.fillStyle='#ffffff';
+ backgrounds.clear();finishGeometries.clear();finishMaterial=null;resetInput();resources.forEach(o=>o.dispose());resources=[];items=[];blocks=[];animations=[];objects=[];focus=null;owner=null;scene=new T.Scene();model=group();act=a;seed=88+a;elapsed=0;water=null;night=a===2?1:0;dayChange=false;
+ quality=qualityMonitor(lowPower?24:mobile?30:55);
+ skipTiming=true;dpr=lowPower?min(1,initialDpr):initialDpr;
+ view.dataset.quality=render.software?'canvas':'base';
+ delete view.dataset.windowFps;
+ shadowSize=lowPower||render.software?512:mobile?1024:1536;
+ shadow=canvas(shadowSize);shadow.translate(shadowSize/2,shadowSize/2);shadow.scale(shadowSize/64,shadowSize/64);shadow.fillStyle='#ffffff';
  let c=canvas(128),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.23,'rgba(255,255,255,.56)');gr.addColorStop(.62,'rgba(255,255,255,.13)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);glowTex=texture(c);
- landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);shadows();markers();
+ matte.map=render.software?null:fibreMap();
+ landscape();ground();[bank,temple,street,redHouse][a-1]();bake(model);if(a>1)facadeRelief();shadows();markers();
  // Recompute even if the preceding act had exactly the same viewport.
  fitCamera();
  if(items.length!==10||!DATA.cards.filter(c=>c.act===a).every(c=>items.find(i=>i.id===c.id&&i.parts.length)))throw Error('Unmatched vocabulary');
- scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);draw()
+ scene.updateMatrixWorld(true);refresh();hideTip();hint.hidden=true;checkFrame=true;size();updateScene(0);
+ const startPaint=performance.now();draw();openingCost=performance.now()-startPaint
 }
+function blendTime(day,dusk){return day+(dusk-day)*night}
 function updateScene(dt){
  if(act===2){
  if(!dayChange&&elapsed>=4){dayChange=true;mist(.96)}
@@ -972,13 +1794,15 @@ function updateScene(dt){
  if(night<.4)mist(0);
  if(!dragging&&!moved)openingAim()
  }
- sky.material.uniforms.night.value=night;ambient.intensity=1.78-1.44*night;light.intensity=2.12-2*night;
- ambient.color.set(0xfff6dc).lerp(C(0x607ccd),night);ambient.groundColor.set(0xe5b58e).lerp(C(0x343459),night);
- scene.fog.color.set(0xffedcc).lerp(C(0x162237),night);scene.fog.density=.024+.052*night
+ const tone=atmosphere[1];
+ sky.material.uniforms.night.value=night;
+ ambient.intensity=blendTime(tone.shade,.69);light.intensity=blendTime(tone.power,.45);
+ ambient.color.set(tone.fill).lerp(C(0x819ee5),night);ambient.groundColor.set(tone.bounce).lerp(C(0x9e5575),night);
+ scene.fog.color.set(tone.fog).lerp(C(0x373556),night);scene.fog.density=blendTime(tone.density,.052)
  }
  camera.rotation.set(pitch,look,0,'YXZ');camera.updateMatrixWorld();sky.position.copy(camera.position);
  if(water)water.material.uniforms.t.value=elapsed;
- animations.forEach(fn=>fn(elapsed));scene.updateMatrixWorld(true);updateMarks(elapsed)
+ animations.forEach(fn=>fn(elapsed));scene.updateMatrixWorld(true);updateMarks(elapsed);residents?.update(camera,items)
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function hideTip(){clearTimeout(tipTimer);tip.style.opacity=0}
@@ -990,14 +1814,18 @@ function mist(amount){
  if(!amount)mistTimeout=setTimeout(()=>{el.style.visibility='hidden'},790)
 }
 async function travel(a){
+ clearResidents();stopBank();cancelFerry();ferryStatus(render.software?'canvas':'simple');
  lock=true;ended=false;resetInput();moved=false;
  $('#hud').style.opacity=0;mist(.93);if(!first)await sleep(460);curtain.hidden=false;void curtain.offsetWidth;curtain.classList.remove('clear');if(!first){await sleep(830);curtain.innerHTML=""}
  const data=DATA.acts[a-1];
  curtain.innerHTML='<svg class="emblem"><use href="#junk"/></svg><div class="eyebrow">Act '+a+' · '+data.era+'</div><h1>'+data.name_en+'</h1><p>'+data.name_zh+'</p>';
- build(a);await sleep(first?1370:1950);first=false;size();updateScene(0);checkFrame=true;draw();
+ // Let the title timer run during construction. build() already paints and
+ // verifies the opening. ResizeObserver handles any intervening orientation change.
+ const intro=sleep(first?1370:1950);
+ build(a);await intro;first=false;
  $('#hud').style.opacity=1;curtain.classList.add('clear');await sleep(230);mist(0);await sleep(640);
  curtain.hidden=true;
- lock=false;elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
+ lock=false;loadFerry();loadBank();inviteResidents();elapsed=0;last=performance.now();tip.style.opacity=1;tipTimer=setTimeout(hideTip,12500);
 }
 function finish(){
  ended=true;lock=true;resetInput();curtain.hidden=false;void curtain.offsetWidth;$('#hud').style.opacity=0;
@@ -1028,12 +1856,32 @@ function journal(a){
  content.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>journal(+el.dataset.tab));
  content.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{
  let id=el.dataset.id;if(found.has(id))return card(id,true);
- dismiss();focus=items.find(i=>i.id===id);let v=focus.badge.position.clone().sub(camera.position);look=Math.atan2(-v.x,-v.z);pitch=clamp(Math.atan2(v.y,Math.hypot(v.x,v.z)),-1.3,1.2);moved=true;showHint('◆  '+DATA.cards.find(c=>c.id===id).zh+'　·　'+Math.round(v.length())+' m　·　朝前方尋找')
+ dismiss();focus=items.find(i=>i.id===id);let v=focus.badge.position.clone().sub(camera.position);look=Math.atan2(-v.x,-v.z);pitch=clamp(Math.atan2(v.y,Math.hypot(v.x,v.z)),-1.3,1.2);moved=true;
+ // Canvas paints at a lower cadence. Commit the new ray and image before the next tap.
+ if(render.software){updateScene(0);draw()}
+ showHint('◆  '+DATA.cards.find(c=>c.id===id).zh+'　·　'+Math.round(v.length())+' m　·　朝前方尋找')
  })
 }
 $('#book').onclick=()=>{if(!lock)journal(act)};
 $('#help').onclick=()=>{if(lock)return;
  modal('<div class="eyebrow">艋舺三百年　·　Taipei</div><h2>300 Years of Bangka</h2><p>Find 6 of 10 objects in each era to travel forward. Stay for all 10 to fill your journal.</p><p>每幕找到 6 個物件即可前進。換幕前可繼續收集，湊齊全部 40 個單字。</p><p class="sep"><b>W A S D</b>　行走　 <b>Shift</b>　快走<br>拖曳或方向鍵轉動視角，點選物件或金色標記。手機用左下搖桿行走，右手滑動轉向。</p><p>右上角單字簿（J）可回顧詞卡、尋找方向。Esc 關閉視窗。</p><p class="sep">場景為教學想像，年代與空間經過濃縮。詞卡為待審草稿。第四幕電車軌道為想像情境。</p><button id="resume" class="primary">Explore '+icon('arrow')+'</button>');$('#resume').onclick=dismiss;
+ const artNote=document.createElement('p');
+ artNote.textContent='今昔對照 · 左右拖曳看同一視角。龍山寺於 1738 動工，1740 本殿落成。建寺故事屬傳說，舊街配置為推定，光色與現代街景為教學示意。';
+ content.append(artNote);
+ const credit=document.createElement('p');
+ credit.textContent='渡口簡模 · 專案自製 index.html / bank()，教學推定。'+
+   (enhanced?(pierLevel==='sample'?'渡口測試件 · 專案自製 scripts/build-delivery.mjs':
+    [pierCredit.title,pierCredit.author,pierCredit.source,pierCredit.license,pierCredit.changes,pierCredit.history].join(' · ')):'');
+ credit.textContent+=' '+Object.values(riverDetails).map(d=>d.title+'（18 世紀初教學推定）').join('、')+' · '+[riverDetails.banyan.author,riverDetails.banyan.source,riverDetails.banyan.license,riverDetails.banyan.changes].join(' · ');
+ credit.textContent+=' 茅草屋、草寮、漁網、陶罐與扁擔簡模 · 專案自製 bank()，18 世紀初教學推定。';
+ credit.textContent+=' 今昔對照為自製教學示意，現代街景非實地復原。人物位置與動作屬推定。';
+ content.insertBefore(credit,$('#resume'));
+ for(const a of bankAssets?.credits||[]){
+   const line=document.createElement('p');
+   line.style.overflowWrap="anywhere";
+   line.textContent=[a.ticket,a.work_title,a.author,a.source_url,a.license_id+'/'+a.license_version,a.retained_notice,a.historical.card_short_note_zh,a.delivery.sha256].filter(Boolean).join(' · ');
+   content.insertBefore(line,$('#resume'))
+ }
  if(!render.software){
    const button=document.createElement('button');button.className='row';
    button.textContent='畫面異常？切換相容模式 · Use Canvas';
@@ -1054,9 +1902,25 @@ function identify(x,y,touch=false){
  let dist=Math.hypot((p.x-pointer.x)*width*.5,(p.y-pointer.y)*height*.5);
  if(dist<(touch?28:18)&&dist<error&&(camera.position.distanceTo(it.badge.position)<near+.4||hit.object.userData.item===it)){best=it;error=dist}
  }
- if(best)return best;
  let ring=ray.intersectObjects(items.filter(i=>i.ring.visible).map(i=>i.ring),false)[0];
- if(ring&&ring.distance<near+.24)return items.find(i=>i.ring===ring.object);
+ const ringItem=ring&&items.find(i=>i.ring===ring.object);
+ if(act===1&&bankAssets){
+   // An open cell can frame the distant sail. Never promote a hit behind
+   // the net to a discovery. Only actual twine, posts or its UI can score it.
+   const net=items.find(i=>i.id==='act1-fishing-net');
+   const local=ray.ray.clone().applyMatrix4(net.g.matrixWorld.clone().invert());
+   const depth=-local.origin.z/local.direction.z;
+   if(depth>0&&depth<near&&hit?.object.userData.item!==net){
+     const {x,y}=local.at(depth,V()),column=x/.226+6;
+     const top=2.19-.43*sin(column*PI/12);
+     if(column>0&&column<12&&y<top&&y>top-8*.172&&best!==net&&ringItem!==net)return null
+   }
+   return bankAssets.pickGearHit(results,
+   best&&{item:best,touch,screenDistPx:error,distance:camera.position.distanceTo(best.badge.position)},
+   ring&&{item:ringItem,distance:ring.distance});
+ }
+ if(best)return best;
+ if(ring&&ring.distance<near+.24)return ringItem;
  return hit?.object.userData.item
 }
 let lastHover=0;
@@ -1090,6 +1954,7 @@ function joystick(e){
 stick.onpointerdown=e=>{if(lock||joy!==null)return;joy=e.pointerId;stick.setPointerCapture(joy);joystick(e);hideTip()};
 stick.onpointermove=joystick;stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=e=>{if(joy===e.pointerId){joy=null;joyX=joyY=0;$('#knob').style.transform=''}};
 addEventListener('keydown',e=>{
+ if(comparison.open)return;
  if(e.code==='Escape'&&!overlay.hidden){dismiss();return}
  if(!overlay.hidden||lock||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.code==='KeyJ'&&!e.repeat){journal(act);return}
@@ -1098,6 +1963,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',resetInput);document.addEventListener('visibilitychange',resetInput);
 function allowed(x,z){
  if(abs(x)>28.6||abs(z)>28.6||act===1&&z< -2.58&&(abs(x)>1.13||z< -14.37))return false;
+ if(act===1&&bankAssets?.blocked(x,z))return false;
  return !blocks.some(b=>x>b[0]-.26&&x<b[1]+.26&&z>b[2]-.26&&z<b[3]+.26)
 }
 function walk(dt){
@@ -1114,20 +1980,44 @@ function walk(dt){
  if(!step)return;
  walked+=step;walkTime+=dt*9;
  const progress=clamp(walked/5.5,0,1),lift=openingLift*(1-progress*progress*(3-2*progress));
- p.y=(act===1?2.15:1.82)+lift+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
+ // Lower the eye before passing under the 2.08 m lintel.
+ const approach=act===1?clamp(5-Math.hypot(p.x+12.4,p.z-.1),0,1):0;
+ p.y=(act===1?2.15:1.82)+lift-(.37+lift)*approach+(act===1&&p.z< -2?.14:0)+.022*sin(walkTime)
 }
-let last=performance.now(),frames=0,span=0;
+function adapt(dt){
+ if(render.software)return;
+ const prior=quality.step,sample=quality.tick(dt);
+ if(!sample)return;
+ view.dataset.windowFps=sample.fps.toFixed(2);
+ if(sample.step===prior)return;
+ if(sample.step===1){
+   dpr=min(dpr,max(.65,dpr*.75));resizePending=true
+ }else if(sample.step===2){
+   clearResidents();shadowPlane.visible=false;shoreEffects(false);reduceShelterDetail()
+ }else if(act===1){
+   stopBank();cancelFerry();ferryStatus('simple')
+ }
+ view.dataset.quality=['base','dpr','effects','simple'][sample.step];
+ view.dispatchEvent(new CustomEvent('qualitychange',{detail:{...sample,dpr,act}}))
+}
+let last=performance.now();
 function frame(now){
  requestAnimationFrame(frame);
  let dt=max(0,(now-last)/1000);
- if(render.software&&dt<1/24&&!resizePending)return;
+ if(render.software&&now>=last&&dt<1/24&&!resizePending)return;
  last=now;
- if(document.hidden||!scene)return;
+ if(document.hidden||!scene){skipTiming=true;return}
  if(resizePending&&!size())return;
- if(lock||!overlay.hidden)return;
- elapsed+=min(dt,.35);walk(min(dt,.08));updateScene(dt);draw();
- if(dt>0){frames++;span+=min(.25,dt)}
- if(span>3){if(!render.software&&frames/span<28&&dpr>.8){dpr=max(.8,dpr*.8);resizePending=true}frames=0;span=0}
+ if(lock||comparison.open||!overlay.hidden){skipTiming=true;return}
+ if(!skipTiming)adapt(dt);
+ skipTiming=false;
+ elapsed+=min(dt,.35);walk(min(dt,.08));
+ // On a slow GPU avoid queuing idle redraws during the first decode. The
+ // checked opening stays on screen. Input, resize and quality changes win.
+ if(openingCost>100&&act===1&&elapsed<1&&!moved&&!dragging&&!checkFrame&&
+    view.dataset.ferry==='loading'&&quality.step===0){skipTiming=true;return}
+ updateScene(dt);draw();
+
 }
 travel(1).catch(err=>{console.error(err);fail('無法載入場景，請重新整理')});requestAnimationFrame(frame)
 }
