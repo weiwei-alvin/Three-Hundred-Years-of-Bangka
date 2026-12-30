@@ -19,11 +19,12 @@ function repo(fn){
   }finally{process.chdir(prev);rmSync(dir,{recursive:true,force:true})}
 }
 test('ticket coverage',()=>{
-  for(let i=1;i<=37;i++){
+  for(let i=1;i<=38;i++){
     const tools=required('BK-'+String(i).padStart(2,'0'))
     assert(tools.includes('git')&&tools.length>=2)
   }
-  assert.throws(()=>required('BK-38'))
+  assert.deepEqual(required('BK-38'),['git','playwright'])
+  assert.throws(()=>required('BK-39'))
   assert(required('BK-07').includes('device'))
   assert(required('BK-06').includes('blender'))
   assert(required('BK-03').includes('gltf-validator'))

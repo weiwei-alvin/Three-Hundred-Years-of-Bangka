@@ -1,0 +1,461 @@
+{
+  "bundle": "E",
+  "ticket": "BK-11",
+  "script": "pipeline/shelters/shelters.py",
+  "scriptSha256": "bbdeb35a7f2c50904c9bdf61b106bb3c05760ba19f217d290d30e86c7baa1d14",
+  "blenderVersion": "4.0.2",
+  "supportedBlenderRange": "4.0–4.5 LTS (RNA-compatible with 4.2+ export_vertex_color & 5.x; canonical build 4.0.2)",
+  "textures": {
+    "thatch.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 195444,
+      "sha256": "ecc32e2463fa1fe1b0b349c1bef0018132a68840c6a14a937083ed6fde22c95d"
+    },
+    "timber.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 154535,
+      "sha256": "b6ff7affa3e5312904c24b138221f2434692cb297d30be1b564f660dc9b6cd22"
+    },
+    "plaster-rope.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 130724,
+      "sha256": "71f43642556fff61974127eda009d12f369dd24638a3f3b042b9e52514cd928c"
+    }
+  },
+  "variants": {
+    "thatched-hut": {
+      "id": "act1-structure-thatched-hut-v1",
+      "variant": "thatched-hut",
+      "card": "act1-thatched-hut",
+      "title": "封閉茅草屋",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / shelters-modeler)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/shelters/shelters.py",
+      "date": "2026-12-28",
+      "history": "D1 淡水河岸早期茅草住居，依 index.html bank() 尺度與教學需求推定之土埆竹編圍牆、門框與分層茅草屋頂，無現代建材；細節屬教學推定與示意，不作直接歷史考證依據。",
+      "period": "early 1700s (inferred)",
+      "cost": 0,
+      "texture": true,
+      "fallback": "bank() / act1-thatched-hut",
+      "anchor": [
+        0,
+        0.08,
+        2.52
+      ],
+      "ringRadius": 1.09,
+      "doorway": {
+        "minX": -0.66,
+        "maxX": 0.66,
+        "minY": 0,
+        "maxY": 2.08,
+        "z": 1.85,
+        "width": 1.32,
+        "height": 2.08
+      },
+      "collisionBoxes": [
+        {
+          "id": "back-wall",
+          "minX": -2.58,
+          "maxX": 2.58,
+          "minZ": -1.98,
+          "maxZ": -1.72
+        },
+        {
+          "id": "left-wall",
+          "minX": -2.58,
+          "maxX": -2.32,
+          "minZ": -1.98,
+          "maxZ": 1.98
+        },
+        {
+          "id": "right-wall",
+          "minX": 2.32,
+          "maxX": 2.58,
+          "minZ": -1.98,
+          "maxZ": 1.98
+        },
+        {
+          "id": "front-wall-left",
+          "minX": -2.58,
+          "maxX": -0.66,
+          "minZ": 1.72,
+          "maxZ": 1.98
+        },
+        {
+          "id": "front-wall-right",
+          "minX": 0.66,
+          "maxX": 2.58,
+          "minZ": 1.72,
+          "maxZ": 1.98
+        }
+      ],
+      "changes": "Blender 共用參數腳本自製封閉茅草屋，落地柱礎、分層茅草屋頂、竹泥圍牆、可通行門框與生活痕跡，去重減面並附程序 sRGB 貼圖",
+      "parentSha256": "9d67ada4aba68ddd8edb89d2d8641d248a420f4a8d98121eb795ea4794168925",
+      "originalTriangles": 7636,
+      "fixtureSha256": "e1828c57288ec9bbeb3332305dbd486e25de6ef4c26a615410eaab7cd6616bdc",
+      "high": {
+        "bounds": {
+          "min": [
+            -3.1600000858306885,
+            0,
+            -2.6651551723480225
+          ],
+          "max": [
+            3.1600000858306885,
+            4.840244293212891,
+            2.673980236053467
+          ]
+        },
+        "dimensions": [
+          6.32,
+          4.8402,
+          5.3391
+        ],
+        "anchor": [
+          0,
+          0.08,
+          2.52
+        ],
+        "triangles": 7636,
+        "materials": 3,
+        "pbr": [
+          [
+            "thatch",
+            0.9200000166893005
+          ],
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "plaster_rope",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          [
+            "thatch",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "timber",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "plaster-rope",
+            [
+              512,
+              512
+            ]
+          ]
+        ],
+        "bytes": 994716,
+        "sha256": "f6e2edb78df38560e82c780ba5e7a8aeec9f69f84dc8356c72d64e0c331a99c0"
+      },
+      "low": {
+        "bounds": {
+          "min": [
+            -3.1600000858306885,
+            0,
+            -2.6651551723480225
+          ],
+          "max": [
+            3.1600000858306885,
+            4.840244293212891,
+            2.673980236053467
+          ]
+        },
+        "dimensions": [
+          6.32,
+          4.8402,
+          5.3391
+        ],
+        "anchor": [
+          0,
+          0.08,
+          2.52
+        ],
+        "triangles": 4150,
+        "materials": 3,
+        "pbr": [
+          [
+            "thatch",
+            0.9200000166893005
+          ],
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "plaster_rope",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          [
+            "thatch",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "timber",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "plaster-rope",
+            [
+              512,
+              512
+            ]
+          ]
+        ],
+        "bytes": 881980,
+        "sha256": "b92c6d124fcc646d322510a59e1ec768dc53503f14d4c0cdca6610b1aa454982"
+      }
+    },
+    "straw-shed": {
+      "id": "act1-structure-straw-shed-v1",
+      "variant": "straw-shed",
+      "card": "act1-straw-shed",
+      "title": "開放工作草寮",
+      "author": "Three-Hundred-Years-of-Bangka Project Contributors (agy / shelters-modeler)",
+      "license": "SELF-OWNED-PROJECT/internal-v1",
+      "rights": [
+        "commercial",
+        "adapt",
+        "web-redistribute",
+        "AI-assisted"
+      ],
+      "source": "pipeline/shelters/shelters.py",
+      "date": "2026-12-28",
+      "history": "D1 淡水河岸早期開放工作草寮，依 index.html bank() 尺度與教學需求推定之露明木竹桁架、後側竹編防風屏與側邊工作檯，棚內中央全開無阻隔；細節屬教學推定與示意，不作直接歷史考證依據。",
+      "period": "early 1700s (inferred)",
+      "cost": 0,
+      "texture": true,
+      "fallback": "bank() / act1-straw-shed",
+      "anchor": [
+        0,
+        0.08,
+        2.52
+      ],
+      "ringRadius": 1.09,
+      "openCore": {
+        "minX": -1.6,
+        "maxX": 1.6,
+        "minZ": -1,
+        "maxZ": 1.8
+      },
+      "collisionBoxes": [
+        {
+          "id": "back-screen",
+          "minX": -2.58,
+          "maxX": 2.58,
+          "minZ": -1.98,
+          "maxZ": -1.72
+        },
+        {
+          "id": "post-front-left",
+          "minX": -2.6,
+          "maxX": -2.3,
+          "minZ": 1.7,
+          "maxZ": 2
+        },
+        {
+          "id": "post-mid-left",
+          "minX": -2.6,
+          "maxX": -2.3,
+          "minZ": -0.15,
+          "maxZ": 0.15
+        },
+        {
+          "id": "post-front-right",
+          "minX": 2.3,
+          "maxX": 2.6,
+          "minZ": 1.7,
+          "maxZ": 2
+        },
+        {
+          "id": "post-mid-right",
+          "minX": 2.3,
+          "maxX": 2.6,
+          "minZ": -0.15,
+          "maxZ": 0.15
+        },
+        {
+          "id": "side-workbench",
+          "minX": 1.74,
+          "maxX": 2.4,
+          "minZ": -1.28,
+          "maxZ": 0.98
+        },
+        {
+          "id": "leaning-poles-left",
+          "minX": -2.46,
+          "maxX": -1.88,
+          "minZ": -1.58,
+          "maxZ": 0.68
+        }
+      ],
+      "changes": "Blender 共用參數腳本自製開放草寮，露明屋架與斜撐、後側竹編屏、側邊工作檯、竹篩麻繩與倚靠竹竿，分段碰撞保留中央開放區，去重減面並附程序 sRGB 貼圖",
+      "parentSha256": "9b8707570ed0200020631cf65089d65b0a64999addbf25189ff4732a9b319939",
+      "originalTriangles": 7856,
+      "fixtureSha256": "48bcb4a98a08c81ab47f6c8e76c84496cac1bc32215b2f2a88e0b005bf81af7e",
+      "high": {
+        "bounds": {
+          "min": [
+            -3.1600000858306885,
+            0,
+            -2.675429344177246
+          ],
+          "max": [
+            3.1600000858306885,
+            4.840244293212891,
+            2.666548728942871
+          ]
+        },
+        "dimensions": [
+          6.32,
+          4.8402,
+          5.342
+        ],
+        "anchor": [
+          0,
+          0.08,
+          2.52
+        ],
+        "triangles": 7856,
+        "materials": 3,
+        "pbr": [
+          [
+            "thatch",
+            0.9200000166893005
+          ],
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "plaster_rope",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          [
+            "thatch",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "timber",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "plaster-rope",
+            [
+              512,
+              512
+            ]
+          ]
+        ],
+        "bytes": 1009852,
+        "sha256": "4cf5d8d288cb912284ac19f5ef48da8430d57069b625d28e1daca3f53d19853c"
+      },
+      "low": {
+        "bounds": {
+          "min": [
+            -3.1600000858306885,
+            0,
+            -2.675429344177246
+          ],
+          "max": [
+            3.1600000858306885,
+            4.840244293212891,
+            2.666548728942871
+          ]
+        },
+        "dimensions": [
+          6.32,
+          4.8402,
+          5.342
+        ],
+        "anchor": [
+          0,
+          0.08,
+          2.52
+        ],
+        "triangles": 4119,
+        "materials": 3,
+        "pbr": [
+          [
+            "thatch",
+            0.9200000166893005
+          ],
+          [
+            "timber",
+            0.7799999713897705
+          ],
+          [
+            "plaster_rope",
+            0.8799999952316284
+          ]
+        ],
+        "textures": [
+          [
+            "thatch",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "timber",
+            [
+              512,
+              512
+            ]
+          ],
+          [
+            "plaster-rope",
+            [
+              512,
+              512
+            ]
+          ]
+        ],
+        "bytes": 878996,
+        "sha256": "a814bfb14267a3606ed90154b7a744324d72856fb2a816a19d8aad7290009845"
+      }
+    }
+  }
+}

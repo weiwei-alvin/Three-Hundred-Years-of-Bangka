@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "ticket": "BK-38",
+  "status": "placement-only",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "feet",
+  "placement": "教學示意，人物位置與動作為推定",
+  "assetOwner": "agy",
+  "publishedAssets": [],
+  "slots": [
+    {"id":"bank-fisher","act":1,"role":"fisher","position":[7.35,0,-1.45],"yaw":-2.74,"interactive":false,"cardId":null,"asset":null},
+    {"id":"bank-porter","act":1,"role":"porter","position":[-8.15,0,6.2],"yaw":1.92,"interactive":false,"cardId":null,"asset":null},
+    {"id":"court-pilgrim","act":2,"role":"pilgrim","position":[1.7,0,0.32],"yaw":-2.82,"interactive":false,"cardId":null,"asset":null},
+    {"id":"tea-merchant","act":3,"role":"merchant","position":[-4.1,0,-1.25],"yaw":1.25,"interactive":false,"cardId":null,"asset":null},
+    {"id":"market-merchant","act":4,"role":"merchant","position":[8.15,0,6.2],"yaw":-1.3,"interactive":false,"cardId":null,"asset":null}
+  ]
+}
