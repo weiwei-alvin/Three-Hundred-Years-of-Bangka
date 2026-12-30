@@ -37,7 +37,7 @@ Honesty note: the incense-bag founding story is a legend, not documented history
 
 The scene engine and its hardest engineering were done by **GPT-6.3 Astra**: the ferry pier and walkable boardwalk (BK-05/06), banyan occlusion control (BK-08), sailboat/canoe recognition (BK-09), reed-bank water and morning mist (BK-10), adaptive degradation (BK-13), and the final integration of the GLB asset pack into the live scene (commit `f521fbb`) — including degradation timing tests and cross-act GPU release verification.
 
-Other models contributed under a strict one-owner-per-bundle pipeline with independent review: asset modeling and rebuild pipelines, offline packaging, review and acceptance. Full breakdown, with what Astra did and did not do: **[docs/showcase/astra-case-study.md](docs/showcase/astra-case-study.md)**. Prompts and process records: `Prompt-Use.md`.
+Other models contributed under a strict one-owner-per-bundle pipeline with independent review: asset modeling and rebuild pipelines, offline packaging, review and acceptance. Full breakdown, with what Astra did and did not do: **[docs/bangka-3d/astra-case-study.md](docs/bangka-3d/astra-case-study.md)**. Prompts and process records: `Prompt-Use.md`.
 
 ## Run locally
 
