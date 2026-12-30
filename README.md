@@ -1,18 +1,18 @@
 # Three Hundred Years of Bangka
 
-**Walk through three centuries of Taipei. Discover its history, explore four 3D worlds, and learn 40 words in three languages.**
+**Walk through three centuries of Taipei. Discover its history, explore four 3D worlds, and learn words in three languages.**
 
 Procedurally generated worlds. Browser-based exploration. An offline edition under 1 MB.
 
 ## Play Now
 
-**[▶ Play in your browser](https://bangka-g1-preview.cerulean-apogee.workers.dev)** — no install, works on phone and desktop. First scene is interactive within about 3 seconds on a real phone (verified on device, G1 gate passed).
+**[▶ Play in your browser](https://weiwei-alvin.github.io/Three-Hundred-Years-of-Bangka/)** — no install, works on phone and desktop. First scene is interactive within about 3 seconds on a real phone (verified on device, G1 gate passed).
 
 Offline: download `dist/bangka-lite.html` (811,428 bytes) and open it directly — the full four-act game, Three.js included, zero network requests.
 
 ## What it is
 
-Bangka (艋舺) is the old name of today's Wanhua District, Taipei — once the city's busiest river port. This is a walkable 3D history lesson: four acts, each a different century, each hiding 10 objects to find. Every object opens a trilingual word card (Chinese / English / Taiwanese Hokkien) with a short historical note. Find 6 of 10 to unlock the next act; collect all 40 and review them in your word journal.
+Bangka (艋舺) is the old name of today's Wanhua District, Taipei — once the city's busiest river port. This is a walkable 3D history lesson: four acts, each a different century, each with objects to find. Objects open trilingual word cards (Chinese / English / Taiwanese Hokkien) with short historical notes.
 
 | Act | Era | Scene |
 |---|---|---|
@@ -21,7 +21,7 @@ Bangka (艋舺) is the old name of today's Wanhua District, Taipei — once the 
 | 3 · Qing-era Bopiliao | 1800s | Shophouses, tea merchants, covered arcades, street life |
 | 4 · Japanese-era Red House | 1908 | Ximen Red House market, early modern city |
 
-Historical honesty is built in: content is labeled **historical record / interpretation / legend / unbuilt proposal** — the incense-bag story is presented as legend, and the never-built tram line is marked as an unbuilt plan, not a fact.
+Honesty note: the incense-bag founding story is a legend, not documented history (the temple was funded by Quanzhou settlers in 1738). The legend's in-game narration is still being written; the never-built tram line is an unbuilt proposal, not a fact.
 
 ## Technical highlights
 
@@ -51,4 +51,4 @@ Tests: `node --test tests/bundle-e/module-contract.test.mjs scripts/tool-evidenc
 
 ## Sources & licensing
 
-Historical content is drawn from public sources including the Longshan Temple and Ximen Red House official materials; interpretation and legend are labeled as such in-game. All 3D assets are procedurally generated for this project (no third-party models in the shipped build; a submitted external asset that failed rights review was rejected and is not credited or used). Three.js is MIT-licensed. Code and prompts are shared for the 12 Days of Astra competition.
+Historical content is drawn from public sources including the Longshan Temple and Ximen Red House official materials; interpretation and legend are distinguished from documented history. All 3D assets are procedurally generated for this project (no third-party models in the shipped build; a submitted external asset that failed rights review was rejected and is not credited or used). Three.js is MIT-licensed. Code and prompts are shared for the 12 Days of Astra competition.
